@@ -875,8 +875,8 @@
       .cf-tool .ic-sel::after{ content:""; position:absolute; right:-5px; bottom:-5px; width:9px; height:9px; background:#fff; border:2px solid #ffb27a; border-radius:2px; }
       .cf-tool[aria-expanded="true"], .cf-tool[aria-pressed="true"]{ background:var(--cf-acc,#8a5a2b); }
       .cf-pop{
-        position:fixed; left:14px; bottom:250px; z-index:94; width:min(452px, calc(100vw - 28px));
-        max-height:calc(100svh - 278px); overflow:auto; overscroll-behavior:contain;
+        position:fixed; left:14px; bottom:308px; z-index:94; width:min(452px, calc(100vw - 28px));
+        max-height:calc(100svh - 336px); overflow:auto; overscroll-behavior:contain;
         background:var(--cf-bg,#faf5ec); color:var(--cf-ink,#3d2f23);
         border:1px solid var(--cf-line,#e8dcc4); border-radius:18px;
         box-shadow:0 24px 60px rgba(20,10,4,.4); padding:20px 20px 8px;
@@ -891,7 +891,7 @@
       .cf-mode button:disabled{ opacity:.42; cursor:not-allowed; }
       .cf-mode-note{ margin:9px 2px 0; font-size:.8rem; line-height:1.7; color:var(--cf-sub,#6d5942); }
       .cf-pick-hint{
-        position:fixed; left:50%; transform:translateX(-50%); bottom:252px; z-index:96;
+        position:fixed; left:50%; transform:translateX(-50%); bottom:312px; z-index:96;
         display:flex; align-items:center; gap:12px; max-width:calc(100vw - 24px);
         background:rgba(24,16,9,.93); color:#fff; font-size:.84rem; font-weight:700; line-height:1.6;
         padding:10px 10px 10px 18px; border-radius:999px; box-shadow:0 14px 34px rgba(0,0,0,.35);
@@ -899,7 +899,7 @@
       .cf-pick-hint button{ flex:none; border:0; border-radius:999px; background:var(--cf-acc,#8a5a2b); color:#fff; font-weight:800; font-size:.84rem; padding:7px 16px; cursor:pointer; font-family:inherit; }
       .cf-pick-hint[hidden]{ display:none; }
       .theme-cafe.cf-picking, .theme-cafe.cf-picking *{ cursor:crosshair !important; }
-      @media (max-width:640px){ .cf-pick-hint{ bottom:250px; border-radius:16px; flex-wrap:wrap; justify-content:center; text-align:center; padding:12px 14px; } }
+      @media (max-width:640px){ .cf-pick-hint{ bottom:308px; border-radius:16px; flex-wrap:wrap; justify-content:center; text-align:center; padding:12px 14px; } }
       .cf-pop .cftry-box{ margin-top:16px; padding:20px 18px; gap:20px; }
       /* ---------- cafe popups: drag the head to move / pull the corner grip to resize ---------- */
       .cf-pop{ display:flex; flex-direction:column; overflow:visible; }
@@ -973,7 +973,35 @@
       .cf-sel-rect .hd.s{ left:50%; top:100%; cursor:ns-resize; }
       .cf-sel-rect .hd.sw{ left:0; top:100%; cursor:nesw-resize; }
       .cf-sel-rect .hd.w{ left:0; top:50%; cursor:ew-resize; }
-      @media (max-width:640px){ .cf-pop{ bottom:246px; } .cf-sel-hint{ top:60px; border-radius:16px; } }
+      @media (max-width:640px){ .cf-pop{ bottom:304px; } .cf-sel-hint{ top:60px; border-radius:16px; } }
+
+      /* ---------- 伝える道具：全Base共通の前面レイヤー ---------- */
+      body:not(.base-open) .cf-tools{ display:none; }
+      .cf-tools{ z-index:300; }
+      .cf-tools-handle{
+        display:inline-flex; align-items:center; gap:8px; cursor:grab; touch-action:none;
+        background:rgba(24,16,9,.92); color:#fff; border:1px solid rgba(255,255,255,.22);
+        border-radius:999px; padding:6px 14px 6px 10px; font-size:.76rem; font-weight:800;
+        box-shadow:0 10px 26px rgba(20,10,4,.35); user-select:none; -webkit-user-select:none;
+      }
+      .cf-tools-handle:active{ cursor:grabbing; }
+      .cf-tools-handle .grip{ display:grid; grid-template-columns:repeat(3,4px); gap:3px; flex:none; }
+      .cf-tools-handle .grip i{ width:4px; height:4px; border-radius:50%; background:rgba(255,255,255,.65); }
+      .cf-tools-handle .mode{
+        background:var(--cf-acc,#8a5a2b); color:#fff; border-radius:999px; padding:2px 10px;
+        font-size:.7rem; font-weight:800; white-space:nowrap; max-width:46vw; overflow:hidden; text-overflow:ellipsis;
+      }
+      body.ref-mode .cf-tools-handle .mode{ background:#14508c; }
+      .cf-tool.cf-backedit{ background:#14508c; }
+      .cf-tool.cf-backedit[hidden]{ display:none; }
+      .cf-tool .ic-back{ width:30px; height:30px; flex:none; display:grid; place-items:center; font-size:1rem; font-weight:900; color:#ffb27a; }
+      body.ref-mode #cfPartsBtn, body.ref-mode #cfSitesBtn{ display:none; }
+      .cf-pick-hint{ z-index:290; }
+      .cf-pick-hint button.end{ background:transparent; border:1.5px solid rgba(255,255,255,.55); }
+      body.gx-picking, body.gx-picking *{ cursor:crosshair !important; }
+      body.gx-picking .cf-pop, body.gx-picking .cf-pop *{ cursor:auto !important; }
+      .card .open-btn.edit{ border-color:var(--accent); color:#b34d00; }
+      @media (prefers-color-scheme: dark){ .card .open-btn.edit{ color:#ffb27a; } }
 
       /* ---------- esthe full (esx) ---------- */
       .esx-steps{ display:grid; gap:0; }
@@ -1113,6 +1141,7 @@
               <p class="desc">音楽フェスの公式サイト型Base。映像と大きなタイポで熱量を伝え、出演者ラインナップとチケット料金まで一枚に収めた、派手さの上限を示す見本です。</p>
               <p class="meta"><b>向いている人：</b>フェス・ライブ・イベント主催者 ／ <b>構成：</b>1ページ＋契約・申し込み一覧・規約ページ</p>
               <a class="open-btn" href="#/base/festival">このBaseを開く →</a>
+              <a class="open-btn ghost edit" href="#/base/festival" data-edit-base="festival" data-edit-name="PLASMA FESTIVAL 2027">このBaseをベースに作る（編集）→</a>
             </div>
           </article>
 
@@ -1130,6 +1159,7 @@
               <p class="meta"><b>向いている人：</b>美容室・理容室・個人サロン ／ <b>構成：</b>LP型＋契約・申し込み一覧・規約ページ</p>
               <a class="open-btn" href="#/base/salon">通常版を開く →</a>
               <a class="open-btn ghost" href="#/base/salon-scrub">動画スクラブ版を開く →</a>
+              <a class="open-btn ghost edit" href="#/base/salon" data-edit-base="salon" data-edit-name="LUMIÈRE（ルミエール）">このBaseをベースに作る（編集）→</a>
             </div>
           </article>
 
@@ -1147,6 +1177,7 @@
               <p class="meta"><b>向いている人：</b>エステ・リラクゼーション ／ <b>構成：</b>複数ページ型（契約・申し込み一覧・規約ページ付き）</p>
               <a class="open-btn" href="#/base/esthe">通常版を開く →</a>
               <a class="open-btn ghost" href="#/base/esthe-scrub">動画スクラブ版を開く →</a>
+              <a class="open-btn ghost edit" href="#/base/esthe" data-edit-base="esthe" data-edit-name="Clair（クレール）">このBaseをベースに作る（編集）→</a>
             </div>
           </article>
 
@@ -1164,6 +1195,7 @@
               <p class="meta"><b>向いている人：</b>カフェ・喫茶店・小さな飲食店 ／ <b>構成：</b>LP型＋契約・申し込み一覧・規約ページ</p>
               <a class="open-btn" href="#/base/cafe">通常版を開く →</a>
               <a class="open-btn ghost" href="#/base/cafe-scrub">動画スクラブ版を開く →</a>
+              <a class="open-btn ghost edit" href="#/base/cafe" data-edit-base="cafe" data-edit-name="ひだまり珈琲">このBaseをベースに作る（編集）→</a>
             </div>
           </article>
 
@@ -1181,6 +1213,7 @@
               <p class="meta"><b>向いている人：</b>製造業・BtoB企業・クリニック等 ／ <b>構成：</b>複数ページ型（製品・契約・申し込み一覧・規約類）</p>
               <a class="open-btn" href="#/base/company">通常版を開く →</a>
               <a class="open-btn ghost" href="#/base/company-scrub">動画スクラブ版を開く →</a>
+              <a class="open-btn ghost edit" href="#/base/company" data-edit-base="company" data-edit-name="株式会社あおい製作所">このBaseをベースに作る（編集）→</a>
             </div>
           </article>
 
@@ -1197,6 +1230,7 @@
               <p class="desc">サービス紹介LPのBase。動き続けるビジュアルと流れる文字で目を引き、製品ラインナップと料金まで一気に読ませる。このBase自体が営業資料になる型です。</p>
               <p class="meta"><b>向いている人：</b>自社サービス・製品の紹介 ／ <b>構成：</b>LP型＋製品・契約・申し込み一覧・規約ページ</p>
               <a class="open-btn" href="#/base/dxtaro">このBaseを開く →</a>
+              <a class="open-btn ghost edit" href="#/base/dxtaro" data-edit-base="dxtaro" data-edit-name="DX-taro.">このBaseをベースに作る（編集）→</a>
             </div>
           </article>
         </div>
@@ -1245,7 +1279,7 @@
                 </li>
                 <li>
                   <span class="dot latin">3</span>
-                  <div><b>部品庫と、他の見本も、その場で開ける</b><span class="tx">プレビューの左下からは、「部品庫」と「サイト一覧」もポップアップで開けます。部品庫には、作ってきたサイトの見せ方が名前付きで貯まっていて（P-01「スクラブヒーロー」、P-03「コース・シーケンス」など）、気になったものは番号と名前でそのまま指定できます。他の見本サイトも一覧からその場で開けるので、「あのサイトの、この部分がいい」と指して、自分のサイトに持ってくることもできます。カフェのページで試せます。</span></div>
+                  <div><b>部品庫と、他の見本も、その場で開ける</b><span class="tx">プレビューの左下からは、「部品庫」と「サイト一覧」もポップアップで開けます。部品庫には、作ってきたサイトの見せ方が名前付きで貯まっていて（P-01「スクラブヒーロー」、P-03「コース・シーケンス」など）、気になったものは番号と名前でそのまま指定できます。他の見本サイトも一覧からその場で開けます。開いた先でも道具は前面に残り、範囲選択と色プレビューで「あのサイトの、この部分がいい」をそのまま指せます（参照中の色変更は保存されず、パレットを閉じると元に戻ります）。「編集プレビューに戻る」ボタンで、いつでも編集中のサイトへ戻れます。カフェのページで試せます。</span></div>
                 </li>
                 <li>
                   <span class="dot latin">4</span>
@@ -2278,84 +2312,6 @@
       </div>
       <div class="gpage" data-gpage="contract" hidden><div class="site-wrap"><section class="sec"><p class="kick latin">ORDER & CONTRACT</p><h2>ご注文・契約方法 — 席の予約、貸切、豆の通販と定期便</h2><p class="lead">ひだまり珈琲の申し込みは、席のご予約・貸切、コーヒー豆の通信販売、豆の定期便の3種類です。いずれも、内容と金額を確認してから確定する形にしています。</p><div class="gsteps" style="margin-top:16px;"><div class="gstep"><span class="n">1</span><div><h4>席のご予約・貸切</h4><p>お電話または店頭で。6名以上のご利用と、閉店後の貸切（〜20名）は事前予約制です。貸切はご利用日の2週間前までに、人数と時間をお知らせください。</p></div></div><div class="gstep"><span class="n">2</span><div><h4>通信販売のご注文</h4><p>豆と焼き菓子は、申し込みフォームからご注文いただけます。注文確認メールが届いた時点で売買契約が成立します。</p></div></div><div class="gstep"><span class="n">3</span><div><h4>お支払い</h4><p>通販はクレジットカードまたは銀行振込（前払い）。定期便はクレジットカードのみです。店内でのお支払いは現金・カード・QR決済に対応しています。</p></div></div><div class="gstep"><span class="n">4</span><div><h4>発送・お渡し</h4><p>豆は焙煎後、原則2営業日以内に発送します。鮮度のため、注文を受けてから焙煎する受注焙煎です。</p></div></div><div class="gstep"><span class="n">5</span><div><h4>定期便の変更・解約</h4><p>豆の定期便は、いつでも変更・解約できます。次回発送の5日前までにご連絡いただければ、次回分から停止します。解約金はありません。</p></div></div></div><div class="trio" style="margin-top:22px;"><div class="mini-card"><h3>キャンセルについて</h3><p>通販のご注文は、発送前まで無料でキャンセルできます。食品の性質上、発送後のお客様都合による返品はお受けできません。</p></div><div class="mini-card"><h3>貸切のキャンセル料</h3><p>貸切は、7日前まで無料、3日前まで50%、前日・当日は100%を申し受けます。人数の変更は前日まで可能です。</p></div><div class="mini-card"><h3>不良品について</h3><p>商品に破損・品質の問題があった場合は、到着後7日以内にご連絡ください。新しい商品と交換、または返金します。</p></div></div></section></div></div><div class="gpage" data-gpage="applications" hidden><div class="site-wrap"><section class="sec"><p class="kick latin">APPLICATIONS</p><h2>申し込み一覧</h2><p class="lead">ひだまり珈琲で受け付けている申し込みの一覧です。席の予約から豆の定期便まで、種類ごとに状態を管理しています。</p><div class="trio" style="margin-top:18px;"><div class="mini-card"><h3>席のご予約・貸切</h3><p>6名以上のご利用と貸切のご予約。お電話と店頭で受け付けています。</p></div><div class="mini-card"><h3>豆の通信販売</h3><p>自家焙煎豆と焼き菓子のご注文。受注焙煎で発送します。</p></div><div class="mini-card"><h3>豆の定期便</h3><p>毎月決まった豆が届く定期便。変更・解約はいつでも可能です。</p></div></div><h3 style="margin:30px 0 4px;">最近の受付一覧</h3><ul class="app-list" data-apps-for="cafe"></ul><p style="font-size:.84rem;color:var(--sub);margin-top:14px;">※ この一覧は見本サイト用のデモ表示です。実在の申し込みデータではありません。実際の運用では、受け付けた申し込みがこのような形で一覧になり、状態（確認中／確定など）を更新して管理します。</p></section></div></div><div class="gpage" data-gpage="terms" hidden><div class="site-wrap"><section class="sec"><p class="kick latin">TERMS</p><h2>利用規約</h2><div class="legal-doc" data-legal-for="cafe" data-legal-doc="terms"></div></section></div></div><div class="gpage" data-gpage="privacy" hidden><div class="site-wrap"><section class="sec"><p class="kick latin">PRIVACY POLICY</p><h2>プライバシーポリシー</h2><div class="legal-doc" data-legal-for="cafe" data-legal-doc="privacy"></div></section></div></div><div class="gpage" data-gpage="tokushoho" hidden><div class="site-wrap"><section class="sec"><p class="kick latin">LEGAL</p><h2>特定商取引法に基づく表記</h2><div class="legal-doc" data-legal-for="cafe" data-legal-doc="tokushoho"></div></section></div></div>
       <div class="legal-bar"><a data-gnav="terms" href="#/base/cafe/terms">利用規約</a><a data-gnav="privacy" href="#/base/cafe/privacy">プライバシーポリシー</a><a data-gnav="tokushoho" href="#/base/cafe/tokushoho">特定商取引法に基づく表記</a></div>
-      <!-- 共有プレビューの道具：左下に常駐し、ポップアップで開く -->
-      <div class="cf-tools">
-        <button type="button" class="cf-tool" id="cfSelBtn" aria-pressed="false">
-          <span class="ic-sel" aria-hidden="true"></span><span class="lb">範囲選択</span>
-        </button>
-        <button type="button" class="cf-tool" id="cfWheelBtn" aria-expanded="false" aria-controls="cfPop">
-          <span class="ic-wheel" aria-hidden="true"></span><span class="lb">カラーパレット</span>
-        </button>
-        <button type="button" class="cf-tool" id="cfPartsBtn" aria-expanded="false" aria-controls="cfPartsPop">
-          <span class="ic-parts" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="lb">部品庫</span>
-        </button>
-        <button type="button" class="cf-tool" id="cfSitesBtn" aria-expanded="false" aria-controls="cfSitesPop">
-          <span class="ic-sites" aria-hidden="true"><i></i><i></i><i></i></span><span class="lb">サイト一覧</span>
-        </button>
-      </div>
-      <div class="cf-pop" id="cfPop" hidden role="dialog" aria-modal="false" aria-label="カラーパレット">
-        <div class="cf-pop-head">
-          <h3>色は、丸いパレットで選べます</h3>
-          <button type="button" class="cf-pop-x" id="cfPopClose" aria-label="カラーパレットを閉じる">×</button>
-        </div>
-        <p class="cf-pop-lead">本番の共有プレビューと同じカラーパレットです。効かせ方は2通り。「全体」なら、選んだ1色を基準にページ全体の配色を組み直します。「部分指定」なら、ページ上の素材をタップして選んだ、その部分だけに色を付けられます。このパレット自体も、見出しをドラッグすれば画面の好きな場所へ動かせて、右下の角を引っ張ると大きさも変えられます。ページが隠れるときは、脇へどけてください。</p>
-        <div class="cf-mode" role="group" aria-label="色の効かせ方">
-          <button type="button" id="cfModeAll" aria-pressed="true">全体</button>
-          <button type="button" id="cfModePart" aria-pressed="false">部分指定（素材をタップ）</button>
-        </div>
-        <p class="cf-mode-note" id="cfModeNote"></p>
-        <div class="cftry-box">
-          <div class="cftry-wheelwrap">
-            <div class="cftry-wheel" id="cfWheel" role="slider" tabindex="0" aria-label="カラーホイール：基調色の色相" aria-valuemin="0" aria-valuemax="360" aria-valuenow="30" aria-valuetext="焙煎ブラウン系">
-              <div class="cftry-handle" id="cfWheelHandle"><i></i></div>
-              <div class="cftry-core"><span class="sw" id="cfWheelSw"></span><span class="nm" id="cfWheelName">焙煎ブラウン系</span><span class="hx" id="cfWheelHex">#8A5A2B</span></div>
-            </div>
-            <p class="cftry-wheelcap">ドラッグ／タップで色相が変わります<br />（キーボードの ← → でも動きます）</p>
-          </div>
-          <div class="cftry-side">
-            <h3>1色選ぶだけで、全体が組み直ります</h3>
-            <p>ホイールで選んだ1色から、背景・文字・ボタン・帯まで、調和する配色を自動で組み立てます。まずは雰囲気の違う色をタップしてみてください。変えたあとはポップアップを閉じて、ページを下まで見てみてください。</p>
-            <div class="cftry-chips" role="group" aria-label="おすすめの基調色">
-              <button type="button" class="cftry-chip" data-cfhue="30" aria-pressed="true"><i style="background:#8a5a2b"></i>焙煎ブラウン</button>
-              <button type="button" class="cftry-chip" data-cfhue="100" aria-pressed="false"><i style="background:#5d7a2e"></i>抹茶グリーン</button>
-              <button type="button" class="cftry-chip" data-cfhue="205" aria-pressed="false"><i style="background:#2e5d7a"></i>深海ネイビー</button>
-              <button type="button" class="cftry-chip" data-cfhue="345" aria-pressed="false"><i style="background:#8a2b3d"></i>ワインレッド</button>
-              <button type="button" class="cftry-chip" data-cfhue="262" aria-pressed="false"><i style="background:#5d4a8a"></i>ラベンダー</button>
-            </div>
-            <button type="button" class="cftry-reset" id="cfWheelReset">元の色に戻す</button>
-          </div>
-        </div>
-      </div>
-      <div class="cf-pop wide" id="cfPartsPop" hidden role="dialog" aria-modal="false" aria-label="部品庫">
-        <div class="cf-pop-head">
-          <h3>部品庫 — 見せ方は、名前で指せます</h3>
-          <button type="button" class="cf-pop-x" id="cfPartsClose" aria-label="部品庫を閉じる">×</button>
-        </div>
-        <p class="cf-pop-lead">作ってきたサイトで使った「見せ方」を、名前付きの部品として貯めた書庫です。プレビューを見ながら気になる見せ方があったら、番号と名前でそのまま指定できます。各部品の「指定例」は、そのままコピーしてAIに渡せる文になっています。</p>
-        <div class="cf-parts" id="cfPartsList"></div>
-      </div>
-      <div class="cf-pop wide" id="cfSitesPop" hidden role="dialog" aria-modal="false" aria-label="サイト一覧">
-        <div class="cf-pop-head">
-          <h3>サイト一覧 — 他の見本も、その場で開けます</h3>
-          <button type="button" class="cf-pop-x" id="cfSitesClose" aria-label="サイト一覧を閉じる">×</button>
-        </div>
-        <p class="cf-pop-lead">作ってきた見本サイト（Base）の一覧です。プレビューを見ている途中でも、他の見本を開いて比べられます。「あのサイトの、この部分がいい」が見つかったら、戻ってきて範囲選択で「ここ」を指してください。</p>
-        <div class="cf-sites" id="cfSitesList"></div>
-      </div>
-      <div class="cf-pick-hint" id="cfPickHint" hidden>
-        <span>部分指定モード：色を付けたい素材（写真・見出し・カードなど）をタップしてください</span>
-        <button type="button" id="cfPickOpen">色を選ぶ</button>
-      </div>
-      <div class="cf-sel-layer" id="cfSelLayer" hidden>
-        <div class="cf-sel-hint">
-          <span>ドラッグで範囲を選択 — 中をドラッグで移動、四隅と辺のハンドルで自由に変形できます</span>
-          <button type="button" id="cfSelDone">終了</button>
-        </div>
-        <div class="cf-sel-rect" id="cfSelRect" hidden>
-          <span class="cf-sel-tag" id="cfSelTag"></span>
-          <i class="hd nw" data-dir="nw"></i><i class="hd n" data-dir="n"></i><i class="hd ne" data-dir="ne"></i><i class="hd e" data-dir="e"></i><i class="hd se" data-dir="se"></i><i class="hd s" data-dir="s"></i><i class="hd sw" data-dir="sw"></i><i class="hd w" data-dir="w"></i>
-        </div>
-      </div>
     </section>
     <!-- ======================= BASE 05: COMPANY ======================= -->
     <section class="base-view theme-company" id="view-company" hidden aria-label="株式会社あおい製作所 のBaseページ">
@@ -2549,6 +2505,127 @@
       <div class="legal-bar"><a data-gnav="terms" href="#/base/dxtaro/terms">利用規約</a><a data-gnav="privacy" href="#/base/dxtaro/privacy">プライバシーポリシー</a><a data-gnav="tokushoho" href="#/base/dxtaro/tokushoho">特定商取引法に基づく表記</a></div>
     </section>
 
+    <!-- ===== 共有プレビューの道具（全Base共通・前面レイヤー） ===== -->
+      <!-- 共有プレビューの道具：左下に常駐し、ポップアップで開く -->
+      <div class="cf-tools" id="cfTools">
+        <div class="cf-tools-handle" id="cfToolsHandle" title="ドラッグで道具を移動できます">
+          <span class="grip" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+          <span class="lb">伝える道具</span>
+          <span class="mode" id="cfModeBadge">編集中</span>
+        </div>
+        <button type="button" class="cf-tool cf-backedit" id="cfBackEdit" hidden>
+          <span class="ic-back" aria-hidden="true">←</span><span class="lb">編集プレビューに戻る</span>
+        </button>
+        <button type="button" class="cf-tool" id="cfSelBtn" aria-pressed="false">
+          <span class="ic-sel" aria-hidden="true"></span><span class="lb">範囲選択</span>
+        </button>
+        <button type="button" class="cf-tool" id="cfWheelBtn" aria-expanded="false" aria-controls="cfPop">
+          <span class="ic-wheel" aria-hidden="true"></span><span class="lb">カラーパレット</span>
+        </button>
+        <button type="button" class="cf-tool" id="cfPartsBtn" aria-expanded="false" aria-controls="cfPartsPop">
+          <span class="ic-parts" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="lb">部品庫</span>
+        </button>
+        <button type="button" class="cf-tool" id="cfSitesBtn" aria-expanded="false" aria-controls="cfSitesPop">
+          <span class="ic-sites" aria-hidden="true"><i></i><i></i><i></i></span><span class="lb">サイト一覧</span>
+        </button>
+      </div>
+      <div class="cf-pop" id="cfPop" hidden role="dialog" aria-modal="false" aria-label="カラーパレット">
+        <div class="cf-pop-head">
+          <h3>色は、丸いパレットで選べます</h3>
+          <button type="button" class="cf-pop-x" id="cfPopClose" aria-label="カラーパレットを閉じる">×</button>
+        </div>
+        <p class="cf-pop-lead">本番の共有プレビューと同じカラーパレットです。効かせ方は2通り。「全体」なら、選んだ1色を基準にページ全体の配色を組み直します。「部分指定」なら、ページ上の素材をタップして選んだ、その部分だけに色を付けられます。このパレット自体も、見出しをドラッグすれば画面の好きな場所へ動かせて、右下の角を引っ張ると大きさも変えられます。ページが隠れるときは、脇へどけてください。</p>
+        <div class="cf-mode" role="group" aria-label="色の効かせ方">
+          <button type="button" id="cfModeAll" aria-pressed="true">全体</button>
+          <button type="button" id="cfModePart" aria-pressed="false">部分指定（素材をタップ）</button>
+        </div>
+        <p class="cf-mode-note" id="cfModeNote"></p>
+        <div class="cftry-box">
+          <div class="cftry-wheelwrap">
+            <div class="cftry-wheel" id="cfWheel" role="slider" tabindex="0" aria-label="カラーホイール：基調色の色相" aria-valuemin="0" aria-valuemax="360" aria-valuenow="30" aria-valuetext="焙煎ブラウン系">
+              <div class="cftry-handle" id="cfWheelHandle"><i></i></div>
+              <div class="cftry-core"><span class="sw" id="cfWheelSw"></span><span class="nm" id="cfWheelName">焙煎ブラウン系</span><span class="hx" id="cfWheelHex">#8A5A2B</span></div>
+            </div>
+            <p class="cftry-wheelcap">ドラッグ／タップで色相が変わります<br />（キーボードの ← → でも動きます）</p>
+          </div>
+          <div class="cftry-side">
+            <h3>1色選ぶだけで、全体が組み直ります</h3>
+            <p>ホイールで選んだ1色から、背景・文字・ボタン・帯まで、調和する配色を自動で組み立てます。まずは雰囲気の違う色をタップしてみてください。変えたあとはポップアップを閉じて、ページを下まで見てみてください。</p>
+            <div class="cftry-chips" role="group" aria-label="おすすめの基調色">
+              <button type="button" class="cftry-chip" data-cfhue="30" aria-pressed="true"><i style="background:#8a5a2b"></i>焙煎ブラウン</button>
+              <button type="button" class="cftry-chip" data-cfhue="100" aria-pressed="false"><i style="background:#5d7a2e"></i>抹茶グリーン</button>
+              <button type="button" class="cftry-chip" data-cfhue="205" aria-pressed="false"><i style="background:#2e5d7a"></i>深海ネイビー</button>
+              <button type="button" class="cftry-chip" data-cfhue="345" aria-pressed="false"><i style="background:#8a2b3d"></i>ワインレッド</button>
+              <button type="button" class="cftry-chip" data-cfhue="262" aria-pressed="false"><i style="background:#5d4a8a"></i>ラベンダー</button>
+            </div>
+            <button type="button" class="cftry-reset" id="cfWheelReset">元の色に戻す</button>
+          </div>
+        </div>
+      </div>
+      <div class="cf-pop wide" id="cfPartsPop" hidden role="dialog" aria-modal="false" aria-label="部品庫">
+        <div class="cf-pop-head">
+          <h3>部品庫 — 見せ方は、名前で指せます</h3>
+          <button type="button" class="cf-pop-x" id="cfPartsClose" aria-label="部品庫を閉じる">×</button>
+        </div>
+        <p class="cf-pop-lead">作ってきたサイトで使った「見せ方」を、名前付きの部品として貯めた書庫です。プレビューを見ながら気になる見せ方があったら、番号と名前でそのまま指定できます。各部品の「指定例」は、そのままコピーしてAIに渡せる文になっています。</p>
+        <div class="cf-parts" id="cfPartsList"></div>
+      </div>
+      <div class="cf-pop wide" id="cfSitesPop" hidden role="dialog" aria-modal="false" aria-label="サイト一覧">
+        <div class="cf-pop-head">
+          <h3>サイト一覧 — 他の見本も、その場で開けます</h3>
+          <button type="button" class="cf-pop-x" id="cfSitesClose" aria-label="サイト一覧を閉じる">×</button>
+        </div>
+        <p class="cf-pop-lead">作ってきた見本サイト（Base）の一覧です。プレビューを見ている途中でも、他の見本を開いて比べられます。開いた先でも「伝える道具」は前面に残り、範囲選択と色プレビュー（閉じると元に戻ります）で「この部分がいい」「こんな感じに」をそのまま伝えられます。伝え終わったら「編集プレビューに戻る」ボタンで戻れます。</p>
+        <div class="cf-sites" id="cfSitesList"></div>
+      </div>
+      <div class="cf-pop" id="gxPop" hidden role="dialog" aria-modal="false" aria-label="色プレビュー">
+        <div class="cf-pop-head">
+          <h3>色プレビュー — 閉じると元に戻ります</h3>
+          <button type="button" class="cf-pop-x" id="gxPopClose" aria-label="色プレビューを閉じる">×</button>
+        </div>
+        <p class="cf-pop-lead" id="gxPopLead">このBaseは「参照中」です。ここでの色変更は、AIに「この部分を、この色に」と伝えるためのプレビューだけ。保存はされず、パレットを閉じると元の色に戻ります。実際に変えるのはAIです。パレットは見出しをドラッグで移動、右下の角でリサイズできます。</p>
+        <div class="cf-mode" role="group" aria-label="色の効かせ方">
+          <button type="button" id="gxModeAll" aria-pressed="true">全体の色味</button>
+          <button type="button" id="gxModePart" aria-pressed="false">部分指定（素材をタップ）</button>
+        </div>
+        <p class="cf-mode-note" id="gxModeNote"></p>
+        <div class="cftry-box">
+          <div class="cftry-wheelwrap">
+            <div class="cftry-wheel" id="gxWheel" role="slider" tabindex="0" aria-label="カラーホイール：プレビューの色相" aria-valuemin="0" aria-valuemax="360" aria-valuenow="30" aria-valuetext="ブラウン系">
+              <div class="cftry-handle" id="gxWheelHandle"><i></i></div>
+              <div class="cftry-core"><span class="sw" id="gxWheelSw"></span><span class="nm" id="gxWheelName">ブラウン系</span><span class="hx" id="gxWheelHex">#8A5A2B</span></div>
+            </div>
+            <p class="cftry-wheelcap">ドラッグ／タップで色相が変わります<br />（キーボードの ← → でも動きます）</p>
+          </div>
+          <div class="cftry-side">
+            <h3>見せたい色を、その場で重ねられます</h3>
+            <p>「全体の色味」では写真の色味ごとプレビューが寄ります。「部分指定」では、パレットを開いたままページの素材をタップすると、その部分だけに色が付きます。伝えたい場所と色が決まったら、そのままAIに伝えてください。</p>
+            <div class="cftry-chips" role="group" aria-label="おすすめの色">
+              <button type="button" class="cftry-chip" data-gxhue="30" aria-pressed="true"><i style="background:#8a5a2b"></i>ブラウン</button>
+              <button type="button" class="cftry-chip" data-gxhue="100" aria-pressed="false"><i style="background:#5d7a2e"></i>グリーン</button>
+              <button type="button" class="cftry-chip" data-gxhue="205" aria-pressed="false"><i style="background:#2e5d7a"></i>ネイビー</button>
+              <button type="button" class="cftry-chip" data-gxhue="345" aria-pressed="false"><i style="background:#8a2b3d"></i>ワイン</button>
+              <button type="button" class="cftry-chip" data-gxhue="262" aria-pressed="false"><i style="background:#5d4a8a"></i>ラベンダー</button>
+            </div>
+            <button type="button" class="cftry-reset" id="gxWheelReset">プレビューを元に戻す</button>
+          </div>
+        </div>
+      </div>
+      <div class="cf-pick-hint" id="cfPickHint" hidden>
+        <span>部分指定モード：色を付けたい素材（写真・見出し・カードなど）をタップしてください</span>
+        <button type="button" id="cfPickOpen">色を選ぶ</button>
+        <button type="button" id="cfPickEnd" class="end">終了</button>
+      </div>
+      <div class="cf-sel-layer" id="cfSelLayer" hidden>
+        <div class="cf-sel-hint">
+          <span>ドラッグで範囲を選択 — 中をドラッグで移動、四隅と辺のハンドルで自由に変形できます</span>
+          <button type="button" id="cfSelDone">終了</button>
+        </div>
+        <div class="cf-sel-rect" id="cfSelRect" hidden>
+          <span class="cf-sel-tag" id="cfSelTag"></span>
+          <i class="hd nw" data-dir="nw"></i><i class="hd n" data-dir="n"></i><i class="hd ne" data-dir="ne"></i><i class="hd e" data-dir="e"></i><i class="hd se" data-dir="se"></i><i class="hd s" data-dir="s"></i><i class="hd sw" data-dir="sw"></i><i class="hd w" data-dir="w"></i>
+        </div>
+      </div>
     <script>
       (function () {
         "use strict";
@@ -2598,6 +2675,13 @@
           if (k !== "index") views[k] = document.getElementById("view-" + k);
         });
 
+        // ---------- 伝える道具の共有状態（編集プレビュー／参照モード） ----------
+        var currentBaseKey = "index";
+        var editingBase = "cafe";
+        var editingName = "ひだまり珈琲";
+        var cfRouteReset = null;
+        var BASE_NAMES = { festival: "PLASMA FESTIVAL 2027", salon: "LUMIÈRE（ルミエール）", esthe: "Clair（クレール）", cafe: "ひだまり珈琲", company: "株式会社あおい製作所", dxtaro: "DX-taro." };
+
         function route() {
           var hash = location.hash || "#/";
           var m = hash.match(/^#\/base\/([a-z]+)(-scrub)?/);
@@ -2642,10 +2726,22 @@
             var sub2 = (SUBTITLES[key] && SUBTITLES[key][page]) || "";
             document.title = META[key].title + sub2 + (scrub ? "（動画スクラブ版）" : "");
           }
+          currentBaseKey = key;
+          document.body.classList.toggle("base-open", key !== "index");
+          document.body.classList.toggle("ref-mode", key !== "index" && key !== editingBase);
+          if (cfRouteReset) cfRouteReset(key);
           window.scrollTo(0, 0);
           updateScrubs();
         }
         window.addEventListener("hashchange", route);
+
+        // ---------- 一覧カードの「このBaseをベースに作る（編集）」 ----------
+        Array.prototype.forEach.call(document.querySelectorAll("[data-edit-base]"), function (a) {
+          a.addEventListener("click", function () {
+            editingBase = a.getAttribute("data-edit-base");
+            editingName = a.getAttribute("data-edit-name") || BASE_NAMES[editingBase] || editingName;
+          });
+        });
 
         // ---------- filters ----------
         var chips = Array.prototype.slice.call(document.querySelectorAll(".chip[data-filter]"));
@@ -2954,7 +3050,7 @@
         })();
 
         // ---------- cafe shared state (palette mode + selection) ----------
-        var cfShared = { mode: "all", sel: null, onSel: null, partEl: null, partOrig: null, syncHint: null };
+        var cfShared = { mode: "all", sel: null, onSel: null, partEl: null, partOrig: null, syncHint: null, restorePart: null };
 
         // ---------- cafe color wheel trial ----------
         (function cafeColor() {
@@ -3186,6 +3282,7 @@
               refreshMode();
             });
             cfShared.onSel = refreshMode;
+            cfShared.restorePart = restorePartAll;
             refreshMode();
           }
 
@@ -3260,6 +3357,13 @@
           var sitesBtn = document.getElementById("cfSitesBtn");
           var sitesPop = document.getElementById("cfSitesPop");
           var sitesClose = document.getElementById("cfSitesClose");
+          var gxPop = document.getElementById("gxPop");
+          var gxPopClose = document.getElementById("gxPopClose");
+          var gxPopLead = document.getElementById("gxPopLead");
+          var toolsEl = document.getElementById("cfTools");
+          var toolsHandle = document.getElementById("cfToolsHandle");
+          var modeBadge = document.getElementById("cfModeBadge");
+          var backEditBtn = document.getElementById("cfBackEdit");
           if (!view || !wheelBtn || !pop || !selBtn || !layer || !rect) return;
 
           var pickHint = document.getElementById("cfPickHint");
@@ -3267,7 +3371,7 @@
           var pickHintText = pickHint ? pickHint.querySelector("span") : null;
           function syncHint() {
             if (!pickHint) return;
-            var show = cfShared.mode === "part" && pop.hidden && (!partsPop || partsPop.hidden) && (!sitesPop || sitesPop.hidden);
+            var show = cfShared.mode === "part" && currentBaseKey === "cafe" && currentBaseKey === editingBase && pop.hidden && (!partsPop || partsPop.hidden) && (!sitesPop || sitesPop.hidden) && (!gxPop || gxPop.hidden);
             pickHint.hidden = !show;
             if (show && pickHintText) {
               pickHintText.textContent = cfShared.partEl
@@ -3294,14 +3398,38 @@
             if (sitesBtn) sitesBtn.setAttribute("aria-expanded", open ? "true" : "false");
             syncHint();
           }
-          function closeAllPops() { setPop(false); setPartsPop(false); setSitesPop(false); }
-          wheelBtn.addEventListener("click", function () { var open = pop.hidden; closeAllPops(); if (open) setPop(true); });
+          function setGxPop(open) {
+            if (!gxPop) return;
+            var wasOpen = !gxPop.hidden;
+            gxPop.hidden = !open;
+            if (useCafePalette()) wheelBtn.setAttribute("aria-expanded", "false");
+            else wheelBtn.setAttribute("aria-expanded", open ? "true" : "false");
+            if (wasOpen && !open) gxOnPopClose();
+            if (open) gxOnPopOpen();
+            syncHint();
+          }
+          function useCafePalette() { return currentBaseKey === "cafe" && currentBaseKey === editingBase; }
+          function closeAllPops() { setPop(false); setPartsPop(false); setSitesPop(false); setGxPop(false); }
+          wheelBtn.addEventListener("click", function () {
+            if (!layer.hidden) setSelMode(false);
+            if (useCafePalette()) { var open = pop.hidden; closeAllPops(); if (open) setPop(true); }
+            else { var open2 = gxPop ? gxPop.hidden : true; closeAllPops(); if (open2) setGxPop(true); }
+          });
           if (popClose) popClose.addEventListener("click", function () { setPop(false); });
+          if (gxPopClose) gxPopClose.addEventListener("click", function () { setGxPop(false); });
           if (pickOpen) pickOpen.addEventListener("click", function () { closeAllPops(); setPop(true); });
-          if (partsBtn && partsPop) partsBtn.addEventListener("click", function () { var open = partsPop.hidden; closeAllPops(); if (open) setPartsPop(true); });
+          var pickEnd = document.getElementById("cfPickEnd");
+          if (pickEnd) pickEnd.addEventListener("click", function () {
+            // ヒントバーの「終了」：部分指定モードを抜けて、バーを確実に消す
+            cfShared.mode = "all";
+            if (cfShared.onSel) cfShared.onSel();
+            if (pickHint) pickHint.hidden = true;
+          });
+          if (partsBtn && partsPop) partsBtn.addEventListener("click", function () { if (!layer.hidden) setSelMode(false); var open = partsPop.hidden; closeAllPops(); if (open) setPartsPop(true); });
           if (partsClose) partsClose.addEventListener("click", function () { setPartsPop(false); });
-          if (sitesBtn && sitesPop) sitesBtn.addEventListener("click", function () { var open = sitesPop.hidden; closeAllPops(); if (open) setSitesPop(true); });
+          if (sitesBtn && sitesPop) sitesBtn.addEventListener("click", function () { if (!layer.hidden) setSelMode(false); var open = sitesPop.hidden; closeAllPops(); if (open) { refreshSitesNow(); setSitesPop(true); } });
           if (sitesClose) sitesClose.addEventListener("click", function () { setSitesPop(false); });
+          if (backEditBtn) backEditBtn.addEventListener("click", function () { location.hash = "#/base/" + editingBase; });
 
           // ---------- popups: drag the head to move / pull the corner grip to resize ----------
           var frontZ = 96;
@@ -3388,6 +3516,270 @@
           makeMovable(pop);
           makeMovable(partsPop);
           makeMovable(sitesPop);
+          makeMovable(gxPop);
+
+          // ---------- toolbar itself is draggable (伝える道具は、邪魔にならない場所へ動かせる) ----------
+          if (toolsEl && toolsHandle) {
+            toolsHandle.addEventListener("pointerdown", function (e) {
+              var r = toolsEl.getBoundingClientRect();
+              toolsEl.style.left = r.left + "px";
+              toolsEl.style.top = r.top + "px";
+              toolsEl.style.bottom = "auto";
+              toolsEl.style.right = "auto";
+              var dx = e.clientX - r.left, dy = e.clientY - r.top;
+              try { toolsHandle.setPointerCapture(e.pointerId); } catch (err) {}
+              function mv(ev) {
+                var x = Math.max(0, Math.min(ev.clientX - dx, window.innerWidth - 70));
+                var y = Math.max(0, Math.min(ev.clientY - dy, window.innerHeight - 44));
+                toolsEl.style.left = x + "px";
+                toolsEl.style.top = y + "px";
+              }
+              function up() {
+                toolsHandle.removeEventListener("pointermove", mv);
+                toolsHandle.removeEventListener("pointerup", up);
+                toolsHandle.removeEventListener("pointercancel", up);
+              }
+              toolsHandle.addEventListener("pointermove", mv);
+              toolsHandle.addEventListener("pointerup", up);
+              toolsHandle.addEventListener("pointercancel", up);
+              e.preventDefault();
+            });
+          }
+
+          // ---------- site list: 「表示中」 marker follows the currently open Base ----------
+          function refreshSitesNow() {
+            if (!sitesList) return;
+            Array.prototype.forEach.call(sitesList.querySelectorAll(".cf-site"), function (row) {
+              var a = row.querySelector(".links a");
+              var nw = row.querySelector(".now");
+              if (!a || !nw) return;
+              var m = (a.getAttribute("href") || "").match(/#\/base\/([a-z]+)/);
+              nw.style.display = m && m[1] === currentBaseKey ? "" : "none";
+            });
+          }
+
+          // ---------- generic color preview: works on every Base (参照モード／カフェ以外の編集) ----------
+          var gxWheel = document.getElementById("gxWheel");
+          var gxHandle = document.getElementById("gxWheelHandle");
+          var gxSw = document.getElementById("gxWheelSw");
+          var gxNm = document.getElementById("gxWheelName");
+          var gxHx = document.getElementById("gxWheelHex");
+          var gxChips = Array.prototype.slice.call(document.querySelectorAll("[data-gxhue]"));
+          var gxModeAllBtn = document.getElementById("gxModeAll");
+          var gxModePartBtn = document.getElementById("gxModePart");
+          var gxNote = document.getElementById("gxModeNote");
+          var GX_DEFAULT = 30;
+          var gxMode = "all";
+          var gxHue = GX_DEFAULT;
+          var gxAllImgs = null;
+          var gxPartEl = null, gxPartOrig = null, gxPartDesc = "";
+          function gxView() { return views[currentBaseKey] || null; }
+          function gxHexOf(h, s, l) {
+            s /= 100; l /= 100;
+            var a = s * Math.min(l, 1 - l);
+            function f(n) { var k = (n + h / 30) % 12; return l - a * Math.max(-1, Math.min(k - 3, Math.min(9 - k, 1))); }
+            function c(x) { var v = Math.round(255 * x).toString(16); return v.length < 2 ? "0" + v : v; }
+            return ("#" + c(f(0)) + c(f(8)) + c(f(4))).toUpperCase();
+          }
+          function gxNameOf(h) {
+            if (h < 15 || h >= 345) return "赤・ワイン系";
+            if (h < 45) return "ブラウン・オレンジ系";
+            if (h < 70) return "黄色・オーカー系";
+            if (h < 100) return "黄緑・抹茶系";
+            if (h < 160) return "緑系";
+            if (h < 195) return "青緑・ミント系";
+            if (h < 250) return "青・ネイビー系";
+            if (h < 290) return "青紫・ラベンダー系";
+            if (h < 320) return "紫系";
+            return "ピンク・マゼンタ系";
+          }
+          function gxPaintCore(h) {
+            if (!gxWheel) return;
+            gxHandle.style.transform = "rotate(" + h + "deg)";
+            var hex = gxHexOf(h, 52, 36);
+            gxSw.style.background = hex;
+            gxNm.textContent = gxNameOf(h);
+            gxHx.textContent = hex;
+            gxWheel.setAttribute("aria-valuenow", String(h));
+            gxWheel.setAttribute("aria-valuetext", gxNameOf(h));
+            gxChips.forEach(function (c) { c.setAttribute("aria-pressed", parseInt(c.getAttribute("data-gxhue"), 10) === h ? "true" : "false"); });
+          }
+          function gxApplyAll(h) {
+            var v = gxView();
+            if (!v) return;
+            if (!gxAllImgs) {
+              gxAllImgs = [];
+              Array.prototype.forEach.call(v.querySelectorAll("img"), function (im) { gxAllImgs.push({ el: im, f: im.style.filter || "" }); });
+            }
+            var rot = (((h - GX_DEFAULT) % 360) + 360) % 360;
+            if (rot > 180) rot -= 360;
+            gxAllImgs.forEach(function (r) { r.el.style.filter = "sepia(.38) saturate(2.1) hue-rotate(" + rot + "deg)"; });
+          }
+          function gxClearAll() {
+            if (gxAllImgs) { gxAllImgs.forEach(function (r) { r.el.style.filter = r.f; }); gxAllImgs = null; }
+          }
+          function gxRestorePart() {
+            if (gxPartEl && gxPartOrig) {
+              var el = gxPartEl, og = gxPartOrig;
+              el.style.backgroundColor = og.backgroundColor;
+              el.style.color = og.color;
+              el.style.filter = og.filter;
+              el.style.outline = og.outline;
+              el.style.outlineOffset = og.outlineOffset;
+            }
+            gxPartEl = null; gxPartOrig = null; gxPartDesc = "";
+          }
+          function gxApplyPart(h) {
+            var el = gxPartEl;
+            if (!el) return;
+            el.style.outline = "3px solid " + gxHexOf(h, 52, 36);
+            el.style.outlineOffset = "2px";
+            if (el.tagName === "IMG") {
+              var rot = (((h - 38) % 360) + 360) % 360;
+              el.style.filter = "sepia(.45) saturate(2.4) hue-rotate(" + rot + "deg)";
+            } else {
+              el.style.backgroundColor = "hsl(" + h + " 58% 84%)";
+              el.style.color = "hsl(" + h + " 32% 18%)";
+            }
+          }
+          function gxDescribe(el) {
+            if (!el) return "";
+            if (el.tagName === "IMG") { var alt = el.getAttribute("alt") || ""; return "写真" + (alt ? "（" + alt.slice(0, 18) + "）" : ""); }
+            var t = (el.textContent || "").replace(/\s+/g, " ").trim();
+            return t ? "「" + t.slice(0, 20) + (t.length > 20 ? "…" : "") + "」" : el.tagName;
+          }
+          function gxPickTarget(t) {
+            var v = gxView();
+            if (!v || !t || t.nodeType !== 1) return null;
+            var el = t, depth = 0;
+            while (el && el !== v && depth < 7) {
+              if (el.nodeType === 1) {
+                var r = el.getBoundingClientRect();
+                var tag = el.tagName;
+                if (tag === "IMG") return el;
+                if (tag === "FIGURE") { var fim = el.querySelector("img"); return fim || el; }
+                if (tag === "SECTION" || tag === "ARTICLE" || tag === "LI" || tag === "TABLE" || tag === "H1" || tag === "H2" || tag === "H3") return el;
+                if ((tag === "P" || tag === "A") && r.height >= 18) return el;
+                if (r.width >= 120 && r.height >= 44 && tag !== "SPAN") return el;
+              }
+              el = el.parentElement; depth++;
+            }
+            return t;
+          }
+          function gxSelectPart(el) {
+            if (!el) { gxRestorePart(); gxRefreshNote(); return; }
+            if (gxPartEl !== el) {
+              gxRestorePart();
+              gxPartEl = el;
+              var og = {};
+              ["backgroundColor", "color", "filter", "outline", "outlineOffset"].forEach(function (p) { og[p] = el.style[p] || ""; });
+              gxPartOrig = og;
+              gxPartDesc = gxDescribe(el);
+            }
+            gxApplyPart(gxHue);
+            gxRefreshNote();
+          }
+          function gxRefreshNote() {
+            if (gxModeAllBtn) gxModeAllBtn.setAttribute("aria-pressed", gxMode === "all" ? "true" : "false");
+            if (gxModePartBtn) gxModePartBtn.setAttribute("aria-pressed", gxMode === "part" ? "true" : "false");
+            document.body.classList.toggle("gx-picking", gxMode === "part" && gxPop && !gxPop.hidden);
+            if (!gxNote) return;
+            var ref = document.body.classList.contains("ref-mode");
+            if (gxMode === "part") {
+              gxNote.textContent = gxPartEl
+                ? "部分指定：選択中の素材 " + gxDescribe(gxPartEl) + " だけに色が付いています。別の素材をタップすると切り替わります。" + (ref ? "このBaseは参照中なので、パレットを閉じると元に戻ります。" : "「プレビューを元に戻す」で戻せます。")
+                : "部分指定：パレットを開いたまま、ページ上の素材（写真・見出し・カードなど）をタップして選んでください。選んだ部分だけに色が付きます。";
+            } else {
+              gxNote.textContent = "全体の色味：ホイールで選んだ色相に、ページの写真の色味ごとプレビューが寄ります。" + (ref ? "このBaseは参照中なので、パレットを閉じると元に戻ります。" : "気に入らなければ「プレビューを元に戻す」で戻せます。");
+            }
+          }
+          function gxApply(h) {
+            gxHue = ((Math.round(h) % 360) + 360) % 360;
+            gxPaintCore(gxHue);
+            if (gxMode === "part") gxApplyPart(gxHue);
+            else gxApplyAll(gxHue);
+          }
+          function gxResetPreview() {
+            gxClearAll();
+            gxRestorePart();
+            gxHue = GX_DEFAULT;
+            if (gxWheel) gxPaintCore(GX_DEFAULT);
+            gxRefreshNote();
+          }
+          function gxOnPopOpen() {
+            if (gxPopLead) {
+              gxPopLead.textContent = document.body.classList.contains("ref-mode")
+                ? "このBaseは「参照中」です。ここでの色変更は、AIに「この部分を、この色に」と伝えるためのプレビューだけ。保存はされず、パレットを閉じると元の色に戻ります。実際に変えるのはAIです。パレットは見出しをドラッグで移動、右下の角でリサイズできます。"
+                : "このBaseをベースに編集中です。色プレビューで「この部分を、この色に」を見せられます。プレビューは「プレビューを元に戻す」でいつでも戻せます。実際に変えるのはAIです。パレットは見出しをドラッグで移動、右下の角でリサイズできます。";
+            }
+            gxRefreshNote();
+          }
+          function gxOnPopClose() {
+            // 参照中は保存できない：閉じたら必ず元に戻す
+            if (document.body.classList.contains("ref-mode")) gxResetPreview();
+            document.body.classList.remove("gx-picking");
+          }
+          if (gxModeAllBtn) gxModeAllBtn.addEventListener("click", function () { gxMode = "all"; gxRestorePart(); gxRefreshNote(); });
+          if (gxModePartBtn) gxModePartBtn.addEventListener("click", function () { gxMode = "part"; gxClearAll(); gxRefreshNote(); });
+          var gxResetBtn = document.getElementById("gxWheelReset");
+          if (gxResetBtn) gxResetBtn.addEventListener("click", function () { gxResetPreview(); });
+          gxChips.forEach(function (c) { c.addEventListener("click", function () { gxApply(parseInt(c.getAttribute("data-gxhue"), 10)); }); });
+          if (gxWheel) {
+            var gxDragging = false;
+            function gxHueFromEvent(e) {
+              var r = gxWheel.getBoundingClientRect();
+              var dx = e.clientX - (r.left + r.width / 2);
+              var dy = e.clientY - (r.top + r.height / 2);
+              return (Math.atan2(dx, -dy) * 180 / Math.PI + 360) % 360;
+            }
+            gxWheel.addEventListener("pointerdown", function (e) { gxDragging = true; try { gxWheel.setPointerCapture(e.pointerId); } catch (err) {} gxApply(gxHueFromEvent(e)); e.preventDefault(); });
+            gxWheel.addEventListener("pointermove", function (e) { if (gxDragging) gxApply(gxHueFromEvent(e)); });
+            gxWheel.addEventListener("pointerup", function () { gxDragging = false; });
+            gxWheel.addEventListener("pointercancel", function () { gxDragging = false; });
+            var gxTDrag = false;
+            function gxTouchHue(e) {
+              var t = e.touches[0];
+              if (!t) return null;
+              var r = gxWheel.getBoundingClientRect();
+              var dx = t.clientX - (r.left + r.width / 2);
+              var dy = t.clientY - (r.top + r.height / 2);
+              return (Math.atan2(dx, -dy) * 180 / Math.PI + 360) % 360;
+            }
+            gxWheel.addEventListener("touchstart", function (e) { var h = gxTouchHue(e); if (h === null) return; gxTDrag = true; gxApply(h); e.preventDefault(); }, { passive: false });
+            gxWheel.addEventListener("touchmove", function (e) { if (!gxTDrag) return; var h = gxTouchHue(e); if (h !== null) gxApply(h); e.preventDefault(); }, { passive: false });
+            gxWheel.addEventListener("touchend", function () { gxTDrag = false; });
+            gxWheel.addEventListener("touchcancel", function () { gxTDrag = false; });
+            gxWheel.addEventListener("keydown", function (e) {
+              if (e.key === "ArrowRight" || e.key === "ArrowUp") { gxApply(gxHue + 3); e.preventDefault(); }
+              else if (e.key === "ArrowLeft" || e.key === "ArrowDown") { gxApply(gxHue - 3); e.preventDefault(); }
+            });
+          }
+          document.addEventListener("click", function (e) {
+            if (gxMode !== "part" || !gxPop || gxPop.hidden) return;
+            var v = gxView();
+            if (!v || !v.contains(e.target)) return;
+            if (e.target.closest && e.target.closest(".cf-pop, .cf-tools, .cf-sel-layer, .cf-pick-hint, .backbar, .bnav, .legal-bar")) return;
+            var el = gxPickTarget(e.target);
+            if (!el) return;
+            e.preventDefault();
+            e.stopPropagation();
+            gxSelectPart(el);
+          }, true);
+
+          // ---------- route change: transient tools always reset (ヒントバーが残り続けないように) ----------
+          cfRouteReset = function (key) {
+            closeAllPops();
+            if (!layer.hidden) setSelMode(false);
+            if (cfShared.restorePart) cfShared.restorePart();
+            if (cfShared.mode !== "all") { cfShared.mode = "all"; if (cfShared.onSel) cfShared.onSel(); }
+            if (pickHint) pickHint.hidden = true;
+            gxResetPreview();
+            document.body.classList.remove("gx-picking");
+            var ref = key !== "index" && key !== editingBase;
+            if (modeBadge) modeBadge.textContent = key === "index" ? "伝える道具" : (ref ? "参照中：" + (BASE_NAMES[key] || "") : "編集中：" + editingName);
+            if (backEditBtn) backEditBtn.hidden = !ref;
+            refreshSitesNow();
+          };
 
           // ---------- parts library: the named "how to show it" parts ----------
           function copyText(text, btn) {
@@ -3476,12 +3868,11 @@
               tx.className = "tx";
               var b = document.createElement("b");
               b.textContent = st.name;
-              if (st.now) {
-                var nw = document.createElement("span");
-                nw.className = "now";
-                nw.textContent = "表示中";
-                b.appendChild(nw);
-              }
+              var nw = document.createElement("span");
+              nw.className = "now";
+              nw.textContent = "表示中";
+              if (!st.now) nw.style.display = "none";
+              b.appendChild(nw);
               var g = document.createElement("span");
               g.className = "genre";
               g.textContent = st.genre;
@@ -3540,9 +3931,10 @@
           });
           if (doneBtn) doneBtn.addEventListener("click", function () { setSelMode(false); });
           document.addEventListener("keydown", function (e) {
-            if (e.key !== "Escape" || view.hidden) return;
+            if (e.key !== "Escape" || !document.body.classList.contains("base-open")) return;
             if (!layer.hidden) setSelMode(false);
             else if (!pop.hidden) setPop(false);
+            else if (gxPop && !gxPop.hidden) setGxPop(false);
             else if (partsPop && !partsPop.hidden) setPartsPop(false);
             else if (sitesPop && !sitesPop.hidden) setSitesPop(false);
           });
