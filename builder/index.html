@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-MV2Q72HJ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DX-taro じぶんでサイト作成｜話すだけで、サイトができる</title>
+<meta name="description" content="編集画面はありません。AIと話すだけで、制作会社レベルのサイトが作れる「DX-taro じぶんでサイト作成」。見本（Base）と見せ方部品を眺めて、言葉で伝えるだけ。近日リリース！">
+<meta property="og:title" content="DX-taro じぶんでサイト作成｜話すだけで、サイトができる">
+<meta property="og:description" content="編集画面なし。AIと話して、プレビューを見ながら言葉で直す。派手な動きのあるサイトまで自分で作れる。近日リリース！">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://dx-taro.com/builder/">
+<style>
+:root{--navy:#0a1a30;--navy2:#0f2740;--org:#ff6a00;--org2:#ffa41f;--org-grad:linear-gradient(92deg,#ffa41f,#ff6a00);--ink:#eef3fa;--mut:#9db2cc;--card:#10283f;--line:#1e3a5c}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif;background:var(--navy);color:var(--ink);line-height:1.85;overflow-x:clip}
+a{color:inherit}
+header{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:14px 5vw;background:rgba(10,26,48,.82);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.wordmark{font-weight:900;font-size:22px;letter-spacing:.02em;text-decoration:none}
+.wordmark .dot{color:var(--org)}
+nav a{margin-left:20px;text-decoration:none;font-size:13px;color:var(--mut)}
+nav a:hover{color:var(--ink)}
+.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:130px 5vw 90px;overflow:hidden}
+.rings{position:absolute;right:-16vw;top:50%;transform:translateY(-50%);width:64vw;height:64vw;max-width:820px;max-height:820px;pointer-events:none;opacity:.85}
+.rings i{position:absolute;inset:0;border:1.5px solid rgba(255,164,31,.35);border-radius:50%;animation:spin 46s linear infinite}
+.rings i:nth-child(2){inset:11%;border-color:rgba(255,106,0,.5);animation-duration:32s;animation-direction:reverse;border-style:dashed}
+.rings i:nth-child(3){inset:23%;border-color:rgba(157,178,204,.35);animation-duration:58s}
+.rings i:nth-child(4){inset:36%;border-color:rgba(255,164,31,.65);animation-duration:24s;animation-direction:reverse}
+.rings b{position:absolute;inset:47.5%;background:var(--org-grad);border-radius:50%;box-shadow:0 0 60px rgba(255,106,0,.75);animation:pulse 3.2s ease-in-out infinite}
+@keyframes spin{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.18)}}
+.hero .tag{display:inline-block;background:var(--org-grad);color:#fff;font-weight:800;font-size:13px;letter-spacing:.22em;padding:7px 16px;border-radius:99em;width:max-content}
+.hero h1{margin-top:30px;font-size:clamp(44px,8.6vw,104px);line-height:1.22;font-weight:900;letter-spacing:.01em}
+.hero h1 .accent{background:var(--org-grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .lead{margin-top:28px;max-width:640px;font-size:clamp(15px,2vw,19px);color:var(--mut)}
+.hero .soon{margin-top:20px;display:inline-block;border:1.5px solid var(--org);color:var(--org2);font-weight:800;letter-spacing:.14em;padding:8px 20px;border-radius:99em;font-size:15px}
+.cta-row{display:flex;gap:14px;flex-wrap:wrap;margin-top:36px}
+.btn{display:inline-block;text-decoration:none;font-weight:800;padding:16px 34px;border-radius:99em;font-size:16px;transition:transform .25s}
+.btn:hover{transform:translateY(-2px)}
+.btn-org{background:var(--org-grad);color:#fff;box-shadow:0 10px 34px rgba(255,110,0,.4)}
+.btn-ghost{border:1.5px solid var(--line);color:var(--ink);background:rgba(16,40,63,.5)}
+.tape{background:var(--org-grad);color:#fff;overflow:hidden;transform:rotate(-1.6deg) scale(1.02);padding:10px 0;font-weight:900;letter-spacing:.18em;white-space:nowrap}
+.tape div{display:inline-block;animation:flow 26s linear infinite}
+@keyframes flow{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+section.blk{padding:110px 5vw}
+.wrap{max-width:1080px;margin:0 auto}
+.sec-tag{color:var(--org2);font-weight:800;letter-spacing:.3em;font-size:12px}
+h2.big{font-size:clamp(30px,5.4vw,58px);line-height:1.4;font-weight:900;margin-top:14px}
+h2.big .accent{color:var(--org2)}
+.blk p.body{margin-top:22px;color:var(--mut);max-width:720px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px;margin-top:44px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:28px 26px}
+.card h3{font-size:20px;font-weight:900}
+.card p{margin-top:10px;color:var(--mut);font-size:14.5px}
+.card .no{font-size:34px;font-weight:900;background:var(--org-grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.card a.more{display:inline-block;margin-top:14px;color:var(--org2);font-weight:800;text-decoration:none}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin-top:44px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+.chips span{border:1px solid var(--line);background:rgba(16,40,63,.55);padding:8px 16px;border-radius:99em;font-size:14px}
+.vs{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px;margin-top:44px}
+.vs .bad{opacity:.75}
+.vs .mark{font-size:26px;font-weight:900}
+.faq{margin-top:40px;border-top:1px solid var(--line)}
+.faq div{padding:22px 4px;border-bottom:1px solid var(--line)}
+.faq h3{font-size:17px}
+.faq p{color:var(--mut);font-size:14.5px;margin-top:6px}
+.cta-box{background:linear-gradient(140deg,#123258,#0f2740);border:1px solid var(--line);border-radius:22px;padding:56px 6vw;text-align:center}
+.cta-box h2{font-size:clamp(28px,4.6vw,46px);font-weight:900;line-height:1.45}
+.cta-box p{color:var(--mut);margin-top:16px}
+footer{padding:44px 5vw;border-top:1px solid var(--line);display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px;color:var(--mut);font-size:13px}
+footer a{text-decoration:none;margin-left:16px}
+.rv{opacity:0;transform:translateY(36px);transition:opacity 1s cubic-bezier(.215,.61,.355,1),transform 1s cubic-bezier(.215,.61,.355,1)}
+.rv.on{opacity:1;transform:none}
+</style></head>
+<body>
+<header>
+<a class="wordmark" href="/">DX-taro<span class="dot">.</span></a>
+<nav><a href="/base/">サンプルサイト</a><a href="/parts/">部品カタログ</a><a href="/">DX-taro トップ</a></nav>
+</header>
+
+<div class="hero">
+<div class="rings" aria-hidden="true"><i></i><i></i><i></i><i></i><b></b></div>
+<span class="tag">WEB BUILDER</span>
+<h1>話すだけで、<br><span class="accent">サイトができる。</span></h1>
+<p class="lead">「DX-taro じぶんでサイト作成」には、編集画面がありません。作りたいサイトをAIと話して決め、プレビューを見ながら言葉で直していく。制作会社に頼まないと作れなかったレベルのサイトが、自分で作れる仕組みです。</p>
+<span class="soon">近日リリース！</span>
+<div class="cta-row">
+<a class="btn btn-org" href="/base/">サンプルサイトを見る</a>
+<a class="btn btn-ghost" href="mailto:admin@agent-partners.space">リリース案内を希望する</a>
+</div>
+</div>
+
+<div class="tape" aria-hidden="true"><div>AIと話すだけ ・ 編集画面なし ・ プレビュー共有 ・ 範囲を選んで「ここ直して」 ・ 公開ボタンひとつ ・ AIと話すだけ ・ 編集画面なし ・ プレビュー共有 ・ 範囲を選んで「ここ直して」 ・ 公開ボタンひとつ ・&nbsp;</div></div>
+
+<section class="blk">
+<div class="wrap">
+<p class="sec-tag rv">NO EDITOR</p>
+<h2 class="big rv">編集画面が、<span class="accent">ありません。</span></h2>
+<p class="body rv">従来の「自分で作れる」ツールは、ボタンと設定だらけの編集画面を渡して終わりでした。結局わからなくて、制作会社に頼む——よくある話です。じぶんでサイト作成は真逆です。画面はまっさら。機能は裏側に全部入っていて、あなたはAIに話すだけ。</p>
+<div class="vs">
+<div class="card bad rv"><div class="mark">✕ 従来のDIYツール</div><p>編集画面と格闘すること1ヶ月。ボタンだらけ、設定だらけ。結局、自分では上手く作れず、制作会社に頼む羽目に。</p></div>
+<div class="card rv"><div class="mark" style="color:var(--org2)">◎ じぶんでサイト作成</div><p>機能を入れるところは、ありません。AIに話すと、裏側で全部やってくれる。「こんなサイト、ほんとに作れる」のです。</p></div>
+</div>
+</div>
+</section>
+
+<section class="blk" style="background:#0c2140">
+<div class="wrap">
+<p class="sec-tag rv">HOW IT WORKS</p>
+<h2 class="big rv">作り方は、<span class="accent">3ステップ。</span></h2>
+<div class="steps">
+<div class="card rv"><div class="no">01</div><h3>話す</h3><p>どんなサイトを作りたいか、AIと話します。業種、入れたい内容、予約や販売が要るかどうか。イメージは会話の中で固まっていきます。</p></div>
+<div class="card rv"><div class="no">02</div><h3>イメージを固める</h3><p>プレビューはあなたとAIで共有。直したい場所を囲んで「ここ直して」、色はパレットで。見本（Base）と部品から「このやつ」と指すのも手です。</p></div>
+<div class="card rv"><div class="no">03</div><h3>材料を渡して公開</h3><p>写真や資料はAIに渡すだけ。今のサイトがあれば、AIが読みに行きます。できたら公開ボタンひとつ。版の履歴も残るので、いつでも戻せます。</p></div>
+</div>
+</div>
+</section>
+
+<section class="blk">
+<div class="wrap">
+<p class="sec-tag rv">SAMPLES &amp; PARTS</p>
+<h2 class="big rv">まず、<span class="accent">見本を眺めて</span>ください。</h2>
+<p class="body rv">普通の人は、見本が無いと作れません。だから見本（Base）と、見せ方の部品をどんどん貯めています。気に入った見本は、そのまま土台に。写真も、そのまま使えます。</p>
+<div class="cards">
+<div class="card rv"><h3>サンプルサイト（Base一覧）</h3><p>フェス、美容室、エステ、カフェ、会社、クリニック、旅館、料亭、フレンチ、居酒屋、マルシェ——業種ごとの完成見本集。クリックすると実物のページが開きます。</p><a class="more" href="/base/">Base一覧を見る →</a></div>
+<div class="card rv"><h3>見せ方部品カタログ</h3><p>スクラブヒーロー、固定背景のぞき見、画像テープ、文字テープ——名前のついた見せ方の部品が12種。「P-01入れて」の一言で指定できます。</p><a class="more" href="/parts/">部品カタログを見る →</a></div>
+</div>
+<div class="chips rv"><span>フェス</span><span>美容室</span><span>エステ</span><span>カフェ</span><span>会社・製造業</span><span>クリニック</span><span>旅館・料亭</span><span>フレンチ</span><span>ダイナー</span><span>イタリアン</span><span>居酒屋</span><span>マルシェ</span><span>B2B・卸</span></div>
+</div>
+</section>
+
+<section class="blk" style="background:#0c2140">
+<div class="wrap">
+<p class="sec-tag rv">AGNOSTIC AI</p>
+<h2 class="big rv">使うAIは、<span class="accent">お使いのAIで。</span></h2>
+<p class="body rv">じぶんでサイト作成は、特定のAIに縛られません（AGNOSTIC AI）。あなたが普段使っているAIをつなぐだけ。AIが進化すれば、作れるサイトもそのまま進化します。仕組みの主役は、あなたのAIです。</p>
+<div class="faq rv">
+<div><h3>料金は？</h3><p>近日公開します。リリース案内をご希望の方は、メールでご連絡ください。</p></div>
+<div><h3>スマホだけで作れますか？</h3><p>作る作業はPCがおすすめです（プレビューや部品はPC前提）。完成したサイトは、見る人のスマホに最適化されます。</p></div>
+<div><h3>独自ドメインは使えますか？</h3><p>使えます。ドメインを買って、2か所に書く——それで完了の形を予定しています。</p></div>
+<div><h3>今のメールはそのまま使えますか？</h3><p>使えます。今のメールをIMAPでつなげば、そのまま。HTMLメールが欲しくなったら、姉妹製品のHTMLメールと連携もできます。</p></div>
+</div>
+</div>
+</section>
+
+<section class="blk">
+<div class="wrap">
+<div class="cta-box rv">
+<h2>近日リリース！<br>まず見本から、どうぞ。</h2>
+<p>DX-taro じぶんでサイト作成は、近日リリースに向けて開発中です。<br>サンプルサイトと部品カタログは、もう公開しています。</p>
+<div class="cta-row" style="justify-content:center">
+<a class="btn btn-org" href="/base/">サンプルサイトを見る</a>
+<a class="btn btn-ghost" href="https://www.instagram.com/dx_taro_com/" target="_blank" rel="noopener">Instagram @dx_taro_com</a>
+<a class="btn btn-ghost" href="mailto:admin@agent-partners.space">メールで問い合わせる</a>
+</div>
+</div>
+</div>
+</section>
+
+<footer>
+<span>DX-taro. ― Everyone's合同会社</span>
+<span><a href="/">トップ</a><a href="/base/">サンプルサイト</a><a href="/parts/">部品カタログ</a></span>
+</footer>
+<script>
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target);}})},{threshold:.12});
+document.querySelectorAll('.rv').forEach(function(el){io.observe(el);});
+</script>
+</body>
+</html>
