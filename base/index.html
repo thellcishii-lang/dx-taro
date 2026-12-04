@@ -898,9 +898,24 @@
       }
       .cf-pick-hint button{ flex:none; border:0; border-radius:999px; background:var(--cf-acc,#8a5a2b); color:#fff; font-weight:800; font-size:.84rem; padding:7px 16px; cursor:pointer; font-family:inherit; }
       .cf-pick-hint[hidden]{ display:none; }
-      .theme-cafe.cf-picking, .theme-cafe.cf-picking a, .theme-cafe.cf-picking button{ cursor:crosshair; }
+      .theme-cafe.cf-picking, .theme-cafe.cf-picking *{ cursor:crosshair !important; }
       @media (max-width:640px){ .cf-pick-hint{ bottom:250px; border-radius:16px; flex-wrap:wrap; justify-content:center; text-align:center; padding:12px 14px; } }
       .cf-pop .cftry-box{ margin-top:16px; padding:20px 18px; gap:20px; }
+      /* ---------- cafe popups: drag the head to move / pull the corner grip to resize ---------- */
+      .cf-pop{ display:flex; flex-direction:column; overflow:visible; }
+      .cf-pop[hidden]{ display:none; }
+      .cf-pop-scroll{ overflow:auto; overscroll-behavior:contain; min-height:0; }
+      .cf-pop-head{ position:sticky; top:0; z-index:2; background:var(--cf-bg,#faf5ec); padding-bottom:6px; cursor:grab; touch-action:none; user-select:none; -webkit-user-select:none; }
+      .cf-pop-head:active{ cursor:grabbing; }
+      .cf-pop-head .cf-pop-x{ cursor:pointer; }
+      .cf-pop-grip{
+        position:absolute; right:5px; bottom:5px; width:20px; height:20px; z-index:5;
+        cursor:nwse-resize; touch-action:none; opacity:.55;
+        clip-path:polygon(100% 0, 100% 100%, 0 100%);
+        background:repeating-linear-gradient(45deg, transparent 0 3px, var(--cf-ghost,#c9ae83) 3px 5px, transparent 5px 8px);
+      }
+      .cf-pop-grip:hover{ opacity:1; }
+      .cf-pop.cf-dragging{ user-select:none; -webkit-user-select:none; }
       /* ---------- cafe preview tools: parts library + site list popups ---------- */
       .cf-tool .ic-parts{ width:30px; height:30px; flex:none; box-sizing:border-box; display:grid; grid-template-columns:1fr 1fr; gap:3px; padding:5px; }
       .cf-tool .ic-parts i{ border-radius:3px; background:rgba(255,255,255,.38); }
@@ -2283,7 +2298,7 @@
           <h3>色は、丸いパレットで選べます</h3>
           <button type="button" class="cf-pop-x" id="cfPopClose" aria-label="カラーパレットを閉じる">×</button>
         </div>
-        <p class="cf-pop-lead">本番の共有プレビューと同じカラーパレットです。効かせ方は2通り。「全体」なら、選んだ1色を基準にページ全体の配色を組み直します。「部分指定」なら、ページ上の素材をタップして選んだ、その部分だけに色を付けられます。</p>
+        <p class="cf-pop-lead">本番の共有プレビューと同じカラーパレットです。効かせ方は2通り。「全体」なら、選んだ1色を基準にページ全体の配色を組み直します。「部分指定」なら、ページ上の素材をタップして選んだ、その部分だけに色を付けられます。このパレット自体も、見出しをドラッグすれば画面の好きな場所へ動かせて、右下の角を引っ張ると大きさも変えられます。ページが隠れるときは、脇へどけてください。</p>
         <div class="cf-mode" role="group" aria-label="色の効かせ方">
           <button type="button" id="cfModeAll" aria-pressed="true">全体</button>
           <button type="button" id="cfModePart" aria-pressed="false">部分指定（素材をタップ）</button>
@@ -3015,6 +3030,7 @@
             }
             cfShared.partEl = null;
             cfShared.partOrig = null;
+            cfShared.partDesc = "";
           }
           function applyPart(h) {
             var el = cfShared.partEl;
@@ -3037,32 +3053,62 @@
             var orig = {};
             ["backgroundColor", "color", "filter", "outline", "outlineOffset"].forEach(function (p) { orig[p] = el.style[p] || ""; });
             cfShared.partOrig = orig;
+            cfShared.partDesc = describeEl(el);
             applyPart(parseInt(wheel.getAttribute("aria-valuenow"), 10) || DEFAULT_HUE);
             refreshMode();
           }
           function pickTarget(t) {
+            if (!t || t.nodeType !== 1) return null;
+            // ヒーローは、文字の載る帯ではなく写真そのものを選ぶ
+            if (t.closest) {
+              var hero = t.closest(".cafe-hero");
+              if (hero) { var him = hero.querySelector("img"); if (him) return him; }
+            }
             var el = t, depth = 0;
             while (el && el !== view && depth < 7) {
               if (el.nodeType === 1) {
                 var r = el.getBoundingClientRect();
                 var tag = el.tagName;
-                if (tag === "IMG" || tag === "FIGURE" || tag === "SECTION" || tag === "ARTICLE" || tag === "LI" || tag === "TABLE" || tag === "H1" || tag === "H2" || tag === "H3") return el;
+                if (tag === "IMG") return el;
+                if (tag === "FIGURE") { var fim = el.querySelector("img"); return fim || el; }
+                if (tag === "SECTION" || tag === "ARTICLE" || tag === "LI" || tag === "TABLE" || tag === "H1" || tag === "H2" || tag === "H3") return el;
                 if ((tag === "P" || tag === "A") && r.height >= 18) return el;
                 if (r.width >= 120 && r.height >= 44 && tag !== "SPAN") return el;
               }
               el = el.parentElement; depth++;
             }
-            return (t && t.nodeType === 1) ? t : null;
+            return t;
           }
           view.addEventListener("click", function (e) {
             if (cfShared.mode !== "part") return;
-            if (e.target.closest(".cf-pop, .cf-tools, .cf-sel-layer, .cf-pick-hint, .backbar, .bnav, .legal-bar")) return;
+            if (e.target.closest && e.target.closest(".cf-pop, .cf-tools, .cf-sel-layer, .cf-pick-hint, .backbar, .bnav, .legal-bar")) return;
             var el = pickTarget(e.target);
             if (!el) return;
             e.preventDefault();
             e.stopPropagation();
             selectPart(el);
           }, true);
+          // タップ判定：click が届きにくいタッチ端末でも、指のタップで確実に選べるように
+          var tapStart = null;
+          view.addEventListener("touchstart", function (e) {
+            if (cfShared.mode !== "part" || e.touches.length !== 1) { tapStart = null; return; }
+            var t = e.touches[0];
+            tapStart = { x: t.clientX, y: t.clientY, at: Date.now() };
+          }, { passive: true });
+          view.addEventListener("touchend", function (e) {
+            if (!tapStart || cfShared.mode !== "part") { tapStart = null; return; }
+            var t = e.changedTouches[0];
+            var dx = t.clientX - tapStart.x, dy = t.clientY - tapStart.y;
+            var quick = Date.now() - tapStart.at < 700;
+            tapStart = null;
+            if (!quick || dx * dx + dy * dy > 144) return; // スクロールやドラッグはタップとみなさない
+            var target = document.elementFromPoint(t.clientX, t.clientY);
+            if (!target || (target.closest && target.closest(".cf-pop, .cf-tools, .cf-sel-layer, .cf-pick-hint, .backbar, .bnav, .legal-bar"))) return;
+            var el = pickTarget(target);
+            if (!el) return;
+            e.preventDefault(); // 直後の click で二重に処理しない
+            selectPart(el);
+          }, { passive: false });
           function apply(h) {
             h = ((Math.round(h) % 360) + 360) % 360;
             if (cfShared.mode === "part") {
@@ -3218,8 +3264,16 @@
 
           var pickHint = document.getElementById("cfPickHint");
           var pickOpen = document.getElementById("cfPickOpen");
+          var pickHintText = pickHint ? pickHint.querySelector("span") : null;
           function syncHint() {
-            if (pickHint) pickHint.hidden = !(cfShared.mode === "part" && pop.hidden && (!partsPop || partsPop.hidden) && (!sitesPop || sitesPop.hidden));
+            if (!pickHint) return;
+            var show = cfShared.mode === "part" && pop.hidden && (!partsPop || partsPop.hidden) && (!sitesPop || sitesPop.hidden);
+            pickHint.hidden = !show;
+            if (show && pickHintText) {
+              pickHintText.textContent = cfShared.partEl
+                ? "選択中：" + (cfShared.partDesc || "素材") + " — 「色を選ぶ」から、この部分だけの色を変えられます"
+                : "部分指定モード：色を付けたい素材（写真・見出し・カードなど）をタップしてください";
+            }
           }
           cfShared.syncHint = syncHint;
           function setPop(open) {
@@ -3248,6 +3302,92 @@
           if (partsClose) partsClose.addEventListener("click", function () { setPartsPop(false); });
           if (sitesBtn && sitesPop) sitesBtn.addEventListener("click", function () { var open = sitesPop.hidden; closeAllPops(); if (open) setSitesPop(true); });
           if (sitesClose) sitesClose.addEventListener("click", function () { setSitesPop(false); });
+
+          // ---------- popups: drag the head to move / pull the corner grip to resize ----------
+          var frontZ = 96;
+          function makeMovable(popEl) {
+            if (!popEl) return;
+            // 中身をスクロール専用の内側に寄せ、角グリップがスクロールで流れないようにする
+            var inner = document.createElement("div");
+            inner.className = "cf-pop-scroll";
+            while (popEl.firstChild) inner.appendChild(popEl.firstChild);
+            popEl.appendChild(inner);
+            var grip = document.createElement("i");
+            grip.className = "cf-pop-grip";
+            grip.setAttribute("aria-hidden", "true");
+            popEl.appendChild(grip);
+            var head = popEl.querySelector(".cf-pop-head");
+            popEl.addEventListener("pointerdown", function () { popEl.style.zIndex = String(++frontZ); });
+            function anchor() {
+              var r = popEl.getBoundingClientRect();
+              popEl.style.left = r.left + "px";
+              popEl.style.top = r.top + "px";
+              popEl.style.bottom = "auto";
+              popEl.style.right = "auto";
+              return r;
+            }
+            if (head) {
+              head.addEventListener("pointerdown", function (e) {
+                if (e.target.closest && e.target.closest("button")) return;
+                var r = anchor();
+                popEl.style.maxHeight = Math.max(170, window.innerHeight - r.top - 10) + "px";
+                var dx = e.clientX - r.left, dy = e.clientY - r.top;
+                try { head.setPointerCapture(e.pointerId); } catch (err) {}
+                popEl.classList.add("cf-dragging");
+                function mv(ev) {
+                  var w = popEl.offsetWidth;
+                  var x = Math.max(-(w - 90), Math.min(ev.clientX - dx, window.innerWidth - 90));
+                  var y = Math.max(0, Math.min(ev.clientY - dy, window.innerHeight - 48));
+                  popEl.style.left = x + "px";
+                  popEl.style.top = y + "px";
+                  popEl.style.maxHeight = Math.max(170, window.innerHeight - y - 10) + "px";
+                }
+                function up() {
+                  head.removeEventListener("pointermove", mv);
+                  head.removeEventListener("pointerup", up);
+                  head.removeEventListener("pointercancel", up);
+                  popEl.classList.remove("cf-dragging");
+                }
+                head.addEventListener("pointermove", mv);
+                head.addEventListener("pointerup", up);
+                head.addEventListener("pointercancel", up);
+                e.preventDefault();
+              });
+            }
+            grip.addEventListener("pointerdown", function (e) {
+              var r = anchor();
+              popEl.style.maxHeight = "none";
+              var sx = e.clientX, sy = e.clientY;
+              try { grip.setPointerCapture(e.pointerId); } catch (err) {}
+              popEl.classList.add("cf-dragging");
+              function mv(ev) {
+                var w = Math.max(272, Math.min(r.width + (ev.clientX - sx), window.innerWidth - r.left - 6));
+                var h = Math.max(180, Math.min(r.height + (ev.clientY - sy), window.innerHeight - r.top - 6));
+                popEl.style.width = w + "px";
+                popEl.style.height = h + "px";
+              }
+              function up() {
+                grip.removeEventListener("pointermove", mv);
+                grip.removeEventListener("pointerup", up);
+                grip.removeEventListener("pointercancel", up);
+                popEl.classList.remove("cf-dragging");
+              }
+              grip.addEventListener("pointermove", mv);
+              grip.addEventListener("pointerup", up);
+              grip.addEventListener("pointercancel", up);
+              e.preventDefault();
+              e.stopPropagation();
+            });
+            window.addEventListener("resize", function () {
+              if (popEl.hidden || !popEl.style.top) return;
+              var r = popEl.getBoundingClientRect();
+              popEl.style.left = Math.max(0, Math.min(r.left, window.innerWidth - Math.min(r.width, 120))) + "px";
+              popEl.style.top = Math.max(0, Math.min(r.top, window.innerHeight - 56)) + "px";
+            });
+          }
+          makeMovable(pop);
+          makeMovable(partsPop);
+          makeMovable(sitesPop);
 
           // ---------- parts library: the named "how to show it" parts ----------
           function copyText(text, btn) {
