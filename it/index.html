@@ -434,6 +434,10 @@
         animation:badge-pulse 2.2s ease-in-out infinite}
       @keyframes badge-pulse{0%,100%{box-shadow:0 6px 24px rgba(255,110,0,.4)}50%{box-shadow:0 6px 38px rgba(255,110,0,.75)}}
       .product .price .tbd{font-weight:900;color:var(--org2);font-size:1.05rem}
+      .product.wide{grid-column:1/-1}
+      .edition-btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px;position:relative;z-index:2}
+      .edition-btns a{display:inline-flex;align-items:center;min-height:2.75rem;padding:10px 18px;border:1px solid var(--line-org);border-radius:999px;color:var(--org2);font-weight:700;font-size:.92rem;text-decoration:none;transition:background .18s ease,color .18s ease,transform .18s ease}
+      .edition-btns a:hover{background:var(--org-grad);color:#fff;transform:translateY(-2px)}
       @media(max-width:860px){.products{grid-template-columns:1fr}}
 
       /* site-builder teaser */
@@ -814,6 +818,20 @@
                 <a class="btn btn-org" href="/builder/it/">Vai alla pagina di じぶんでサイト作成 →</a>
               </div>
               <p style="margin-top:14px"><a href="/base/" style="color:#ffa41f;font-weight:700;text-decoration:none">Vedi i siti di esempio →</a></p>
+            </article>
+            <article class="product wide shine rv">
+              <span class="p-tag">PUSH NOTIFICATION</span>
+              <h3>push-taro<span style="color:#ff3b30" aria-hidden="true">.</span></h3>
+              <p class="p-sub">Notifiche push per il tuo negozio</p>
+              <p class="desc">Un'app per inviare notifiche push dal tuo negozio ai telefoni dei clienti — coupon, timbri e chat inclusi. Edizioni per la rivitalizzazione locale, eventi e Capodanno: hackerare l'intera città.</p>
+              <div class="edition-btns">
+                <a href="https://push-taro.com/" target="_blank" rel="noopener">Principale →</a>
+                <a href="https://push-taro.com/machiokoshi" target="_blank" rel="noopener">町おこし (Città) →</a>
+                <a href="https://push-taro.com/stamprally" target="_blank" rel="noopener">Stamp Rally →</a>
+                <a href="https://push-taro.com/event" target="_blank" rel="noopener">EVENT →</a>
+                <a href="https://push-taro.com/fes" target="_blank" rel="noopener">FES →</a>
+                <a href="https://push-taro.com/event/newyear" target="_blank" rel="noopener">初詣 (Capodanno) →</a>
+              </div>
             </article>
           </div>
         </div>
