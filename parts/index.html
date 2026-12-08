@@ -433,6 +433,39 @@
         .fall-grid .fall-item { opacity: 1; transform: none; }
         .fall-grid.play .fall-item { animation: none; }
       }
+    
+      /* ---------- 動きを見る動画ポップアップ ---------- */
+      .videobtn {
+        flex: none; border: 1.5px solid var(--accent); background: var(--accent); color: #fff;
+        border-radius: 10px; padding: 8px 18px; font-weight: 700; font-size: 13.5px;
+      }
+      .videobtn:hover { filter: brightness(1.08); }
+      .vmodal {
+        position: fixed; inset: 0; z-index: 200; display: none;
+        align-items: center; justify-content: center; padding: 18px;
+        background: rgba(10, 8, 6, .72); backdrop-filter: blur(4px);
+      }
+      .vmodal.open { display: flex; }
+      .vmodal-card {
+        width: min(880px, 100%); max-height: calc(100dvh - 36px); overflow-y: auto;
+        background: var(--panel); color: var(--ink);
+        border: 1px solid var(--line); border-radius: 18px; overflow: hidden;
+        box-shadow: 0 24px 60px rgba(0,0,0,.45);
+      }
+      .vmodal-head {
+        display: flex; align-items: center; justify-content: space-between; gap: 12px;
+        padding: 14px 18px 12px;
+      }
+      .vmodal-title { font-weight: 900; font-size: 16px; letter-spacing: .04em; }
+      .vmodal-title .vno { color: var(--accent); margin-right: 10px; }
+      .vmodal-close {
+        flex: none; width: 38px; height: 38px; min-height: 38px; border-radius: 999px;
+        border: 1.5px solid var(--line); background: transparent; color: var(--ink);
+        font-size: 17px; line-height: 1;
+      }
+      .vmodal video { display: block; width: 100%; height: auto; max-height: calc(100dvh - 190px); object-fit: contain; background: #0d0b09; }
+      @media (max-width: 560px) { .vmodal-title { font-size: 14px; } }
+      .vmodal-note { padding: 10px 18px 16px; font-size: 12.5px; color: var(--muted); }
     </style>
   </head>
   <body>
@@ -494,6 +527,7 @@
         <div class="order">
           <div class="phrase">トップは「スクラブヒーロー」で。全画面、語りかけ文を挟んで、最後に店名と予約ボタン</div>
           <button type="button" class="copybtn">指定例をコピー</button>
+          <button type="button" class="videobtn" data-video="assets/p01.mp4" data-no="P-01" data-name="スクラブヒーロー">▶ 動きを見る</button>
         </div>
         <div class="scrub-spacer" id="scrubSpacer">
           <div class="scrub-sticky">
@@ -549,6 +583,7 @@
         <div class="order">
           <div class="phrase">トップは「寄り続けるヒーロー」で、静かに寄せて</div>
           <button type="button" class="copybtn">指定例をコピー</button>
+          <button type="button" class="videobtn" data-video="assets/p02.mp4" data-no="P-02" data-name="寄り続けるヒーロー">▶ 動きを見る</button>
         </div>
         <div class="stage">
           <div class="frame kb-frame">
@@ -575,6 +610,7 @@
         <div class="order">
           <div class="phrase">コース紹介は「コース・シーケンス」で。全体から一品ずつアップに</div>
           <button type="button" class="copybtn">指定例をコピー</button>
+          <button type="button" class="videobtn" data-video="assets/p03.mp4" data-no="P-03" data-name="コース・シーケンス">▶ 動きを見る</button>
         </div>
         <div class="stage">
           <div class="frame seq-frame" id="seqFrame">
@@ -613,6 +649,7 @@
         <div class="order">
           <div class="phrase">焼き物の写真は「寄り続けるアップ」でシズル感を出して</div>
           <button type="button" class="copybtn">指定例をコピー</button>
+          <button type="button" class="videobtn" data-video="assets/p04.mp4" data-no="P-04" data-name="寄り続けるアップ">▶ 動きを見る</button>
         </div>
         <div class="stage">
           <div class="frame sz-frame">
@@ -636,6 +673,7 @@
         <div class="order">
           <div class="phrase">デザートは「クロスフェード切替」で、品名と価格も一緒に</div>
           <button type="button" class="copybtn">指定例をコピー</button>
+          <button type="button" class="videobtn" data-video="assets/p05.mp4" data-no="P-05" data-name="クロスフェード切替">▶ 動きを見る</button>
         </div>
         <div class="stage">
           <div class="frame xf-frame" id="xfFrame">
@@ -664,6 +702,7 @@
         <div class="order">
           <div class="phrase">途中の写真は「スクロールで寄るズーム」にして</div>
           <button type="button" class="copybtn">指定例をコピー</button>
+          <button type="button" class="videobtn" data-video="assets/p06.mp4" data-no="P-06" data-name="スクロールで寄るズーム">▶ 動きを見る</button>
         </div>
         <div class="stage">
           <div class="frame zoom-frame" id="zoomFrame">
@@ -687,6 +726,7 @@
         <div class="order">
           <div class="phrase">店内の紹介は「速度差パララックス」で。背景はゆっくり、文字は速く</div>
           <button type="button" class="copybtn">指定例をコピー</button>
+          <button type="button" class="videobtn" data-video="assets/p07.mp4" data-no="P-07" data-name="速度差パララックス">▶ 動きを見る</button>
         </div>
         <div class="stage">
           <div class="frame plx-frame" id="plxFrame">
@@ -715,6 +755,7 @@
         <div class="order">
           <div class="phrase">ページ全体は「固定背景のぞき見」で。背景に店内を敷いて</div>
           <button type="button" class="copybtn">指定例をコピー</button>
+          <button type="button" class="videobtn" data-video="assets/p08.mp4" data-no="P-08" data-name="固定背景のぞき見">▶ 動きを見る</button>
         </div>
         <div class="peek-wrap" style="margin-top:22px;">
           <div class="peek-bg">
@@ -757,6 +798,7 @@
         <div class="order">
           <div class="phrase">区切りに「画像テープ」を2段、逆向きで流して</div>
           <button type="button" class="copybtn">指定例をコピー</button>
+          <button type="button" class="videobtn" data-video="assets/p09.mp4" data-no="P-09" data-name="画像テープ">▶ 動きを見る</button>
         </div>
         <div class="stage">
           <div class="tape">
@@ -794,6 +836,7 @@
         <div class="order">
           <div class="phrase">区切りは「文字テープ」で。店名を斜めに流して</div>
           <button type="button" class="copybtn">指定例をコピー</button>
+          <button type="button" class="videobtn" data-video="assets/p10.mp4" data-no="P-10" data-name="文字テープ">▶ 動きを見る</button>
         </div>
         <div class="stage">
           <div class="ttape">
@@ -817,6 +860,7 @@
         <div class="order">
           <div class="phrase">写真の一覧は「斜めギャラリー」で並べて</div>
           <button type="button" class="copybtn">指定例をコピー</button>
+          <button type="button" class="videobtn" data-video="assets/p11.mp4" data-no="P-11" data-name="斜めギャラリー">▶ 動きを見る</button>
         </div>
         <div class="stage">
           <div class="diag">
@@ -842,6 +886,7 @@
         <div class="order">
           <div class="phrase">ギャラリーは「上から落ちてくる」で入れて</div>
           <button type="button" class="copybtn">指定例をコピー</button>
+          <button type="button" class="videobtn" data-video="assets/p12.mp4" data-no="P-12" data-name="上から落ちてくる">▶ 動きを見る</button>
         </div>
         <div class="stage fall-stage">
           <div class="fall-grid" id="fallGrid">
@@ -869,6 +914,7 @@
         <div class="order">
           <div class="phrase">メニューは「真ん中が大きくなる横スライド」で。真ん中に来たのを大きめに</div>
           <button type="button" class="copybtn">指定例をコピー</button>
+          <button type="button" class="videobtn" data-video="assets/p13.mp4" data-no="P-13" data-name="真ん中が大きくなる横スライド">▶ 動きを見る</button>
         </div>
         <div class="stage">
           <div class="cslide" id="cslide">
@@ -898,6 +944,7 @@
         <div class="order">
           <div class="phrase">工程の紹介は「横スクラブ」で。スクロールで横に進むように</div>
           <button type="button" class="copybtn">指定例をコピー</button>
+          <button type="button" class="videobtn" data-video="assets/p14.mp4" data-no="P-14" data-name="横スクラブ">▶ 動きを見る</button>
         </div>
         <div class="hscrub-spacer" id="hscrubSpacer">
           <div class="hscrub-sticky">
@@ -925,6 +972,7 @@
         <div class="order">
           <div class="phrase">スクラブの途中に「右下・左下から交互に入る挿入」で訴求を挟んで</div>
           <button type="button" class="copybtn">指定例をコピー</button>
+          <button type="button" class="videobtn" data-video="assets/p15.mp4" data-no="P-15" data-name="右下・左下から交互に入る挿入">▶ 動きを見る</button>
         </div>
         <div class="alt-spacer" id="altSpacer">
           <div class="alt-sticky">
@@ -1262,6 +1310,55 @@
           window.addEventListener("resize", altUpdate);
           altUpdate();
         }
+      })();
+    </script>
+  
+    <div class="vmodal" id="vmodal" role="dialog" aria-modal="true" aria-hidden="true">
+      <div class="vmodal-card">
+        <div class="vmodal-head">
+          <div class="vmodal-title"><span class="vno" id="vmodalNo"></span><span id="vmodalName"></span></div>
+          <button type="button" class="vmodal-close" id="vmodalClose" aria-label="閉じる">✕</button>
+        </div>
+        <video id="vmodalVideo" muted loop playsinline controls preload="none"></video>
+        <div class="vmodal-note">この部品の動きの見本動画です。下の実演デモでも同じ動きを触れます。</div>
+      </div>
+    </div>
+    <script>
+      (function () {
+        var modal = document.getElementById("vmodal");
+        var video = document.getElementById("vmodalVideo");
+        var noEl = document.getElementById("vmodalNo");
+        var nameEl = document.getElementById("vmodalName");
+        var lastFocus = null;
+        function open(btn) {
+          lastFocus = btn;
+          noEl.textContent = btn.dataset.no || "";
+          nameEl.textContent = btn.dataset.name || "";
+          video.src = btn.dataset.video;
+          modal.classList.add("open");
+          modal.setAttribute("aria-hidden", "false");
+          document.body.style.overflow = "hidden";
+          var p = video.play();
+          if (p && p.catch) p.catch(function () {});
+          document.getElementById("vmodalClose").focus();
+        }
+        function close() {
+          modal.classList.remove("open");
+          modal.setAttribute("aria-hidden", "true");
+          document.body.style.overflow = "";
+          video.pause();
+          video.removeAttribute("src");
+          video.load();
+          if (lastFocus) lastFocus.focus();
+        }
+        document.querySelectorAll(".videobtn").forEach(function (btn) {
+          btn.addEventListener("click", function () { open(btn); });
+        });
+        document.getElementById("vmodalClose").addEventListener("click", close);
+        modal.addEventListener("click", function (e) { if (e.target === modal) close(); });
+        document.addEventListener("keydown", function (e) {
+          if (e.key === "Escape" && modal.classList.contains("open")) close();
+        });
       })();
     </script>
   </body>
