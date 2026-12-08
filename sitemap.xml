@@ -1,6 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 <url><loc>https://dx-taro.com/</loc></url>
+<url><loc>https://dx-taro.com/en/</loc></url>
+<url><loc>https://dx-taro.com/fr/</loc></url>
+<url><loc>https://dx-taro.com/de/</loc></url>
+<url><loc>https://dx-taro.com/it/</loc></url>
+<url><loc>https://dx-taro.com/zh/</loc></url>
+<url><loc>https://dx-taro.com/ko/</loc></url>
 <url><loc>https://dx-taro.com/pref/aichi/</loc></url>
 <url><loc>https://dx-taro.com/pref/akita/</loc></url>
 <url><loc>https://dx-taro.com/pref/aomori/</loc></url>

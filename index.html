@@ -13,6 +13,14 @@
     <meta name="description" content="DX-taroは、業務のDX化をAIで加速させる仕組みです。見積・請求、メール、サイト構築まで。お使いのAIをつなぐAGNOSTIC AIの窓口で、使った瞬間に「これだよ！これ！」と感じるDXを届けます。" />
     <link rel="icon" href="data:," />
     <title>DX-taro.｜業務のDX化を、AIで加速させる</title>
+    <link rel="alternate" hreflang="ja" href="https://dx-taro.com/" />
+    <link rel="alternate" hreflang="en" href="https://dx-taro.com/en/" />
+    <link rel="alternate" hreflang="fr" href="https://dx-taro.com/fr/" />
+    <link rel="alternate" hreflang="de" href="https://dx-taro.com/de/" />
+    <link rel="alternate" hreflang="it" href="https://dx-taro.com/it/" />
+    <link rel="alternate" hreflang="zh-Hans" href="https://dx-taro.com/zh/" />
+    <link rel="alternate" hreflang="ko" href="https://dx-taro.com/ko/" />
+    <link rel="alternate" hreflang="x-default" href="https://dx-taro.com/" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet" />
@@ -93,6 +101,18 @@
       nav.main a:hover{color:var(--txt);background:var(--panel2)}
       .head-cta{margin-left:8px}
       @media(max-width:820px){nav.main{display:none}}
+      /* ---------- language switcher ---------- */
+      .lang{position:relative;margin-left:10px}
+      .lang summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:6px;color:var(--txt);font-size:.85rem;font-weight:700;padding:9px 13px;border:1px solid var(--line);border-radius:999px;background:rgba(120,180,255,.06);min-height:44px;white-space:nowrap}
+      .lang summary::-webkit-details-marker{display:none}
+      .lang summary:hover{border-color:var(--line-org)}
+      header.site:has(details.lang[open]){clip-path:none}
+      .lang-menu{position:absolute;right:0;top:calc(100% + 8px);min-width:160px;padding:6px;border:1px solid var(--line);border-radius:12px;background:#0a1a2c;box-shadow:0 14px 40px rgba(0,0,0,.5);display:flex;flex-direction:column;z-index:60}
+      .lang-menu a{color:var(--mut);text-decoration:none;font-size:.88rem;font-weight:700;padding:9px 12px;border-radius:8px;min-height:0}
+      .lang-menu a:hover{color:var(--txt);background:var(--panel2)}
+      .lang-menu a.on{color:var(--org)}
+      @media(max-width:820px){.lang .lang-cur{display:none}}
+
 
       .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;position:relative;overflow:hidden;
         text-decoration:none;font-weight:900;border-radius:12px;padding:13px 24px;
@@ -498,6 +518,18 @@
           <a href="#sitebuilder">サイト作成</a>
         </nav>
         <a class="btn btn-org btn-sm head-cta" href="mailto:admin@agent-partners.space">お問い合わせ</a>
+    <details class="lang">
+      <summary><span aria-hidden="true">🌐</span> <span class="lang-cur">日本語</span></summary>
+      <div class="lang-menu">
+      <a href="/" lang="ja" class="on" aria-current="page">日本語</a>
+      <a href="/en/" lang="en">English</a>
+      <a href="/fr/" lang="fr">Français</a>
+      <a href="/de/" lang="de">Deutsch</a>
+      <a href="/it/" lang="it">Italiano</a>
+      <a href="/zh/" lang="zh-Hans">中文</a>
+      <a href="/ko/" lang="ko">한국어</a>
+      </div>
+    </details>
       </div>
     </header>
 
@@ -1024,6 +1056,15 @@
           revealAll();
         }
       })();
+    </script>
+  
+    <script>
+      /* close the language menu when clicking elsewhere */
+      document.addEventListener('click', function (e) {
+        document.querySelectorAll('details.lang[open]').forEach(function (d) {
+          if (!d.contains(e.target)) d.removeAttribute('open');
+        });
+      });
     </script>
   </body>
 </html>
