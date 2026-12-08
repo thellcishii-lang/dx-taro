@@ -343,6 +343,54 @@
         background: #c8501a; color: #fff; border: none; border-radius: 999px; padding: 10px 28px; font-weight: 700; font-size: 14px;
       }
 
+      /* P-13 center-focus slide */
+      .cslide { overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding: 34px 0 40px; }
+      .cslide::-webkit-scrollbar { display: none; }
+      .cslide-row { display: flex; gap: 18px; width: max-content; padding: 0 calc(50% - 130px); }
+      .cslide-card {
+        flex: none; width: 260px; aspect-ratio: 4/4.6; border-radius: 16px; position: relative; overflow: hidden;
+        scroll-snap-align: center; will-change: transform, opacity; color: #f7efdd;
+        display: flex; flex-direction: column; justify-content: flex-end; padding: 20px;
+        box-shadow: 0 16px 40px rgba(0,0,0,.4);
+      }
+      @media (max-width: 640px) {
+        .cslide-row { padding: 0 calc(50% - 105px); }
+        .cslide-card { width: 210px; }
+      }
+      .cslide-card .k { font-size: 11px; letter-spacing: .34em; font-weight: 700; color: #e8b34b; margin: 0 0 6px; }
+      .cslide-card .t { font-family: "Shippori Mincho B1", serif; font-weight: 800; font-size: 25px; margin: 0; line-height: 1.4; }
+      .cslide-card .s { margin: 6px 0 0; font-size: 13px; opacity: .88; }
+      .cslide-card.c1 { background: linear-gradient(160deg, #7a3b1e, #3d1d0e); }
+      .cslide-card.c2 { background: linear-gradient(160deg, #27536b, #122a38); }
+      .cslide-card.c3 { background: linear-gradient(160deg, #5c6e2f, #2c3717); }
+      .cslide-card.c4 { background: linear-gradient(160deg, #7a2434, #3d1119); }
+      .cslide-card.c5 { background: linear-gradient(160deg, #8a6a1f, #45350e); }
+      .cslide-card.c6 { background: linear-gradient(160deg, #4a3a6b, #241b38); }
+
+      /* P-14 horizontal scrub */
+      .hscrub-spacer { height: 280vh; position: relative; }
+      .hscrub-sticky { position: sticky; top: 8vh; height: 72vh; border-radius: 18px; overflow: hidden; background: var(--stage); }
+      .hscrub-track { display: flex; gap: 22px; height: 100%; width: max-content; align-items: center; padding: 0 8vw; will-change: transform; }
+      .hscrub-panel {
+        flex: none; width: min(520px, 78vw); height: 78%; border-radius: 16px; position: relative; overflow: hidden;
+        color: #f7efdd; display: flex; flex-direction: column; justify-content: flex-end; padding: 26px;
+        box-shadow: 0 16px 40px rgba(0,0,0,.4);
+      }
+      .hscrub-panel .k { font-size: 11px; letter-spacing: .34em; font-weight: 700; color: #e8b34b; margin: 0 0 6px; }
+      .hscrub-panel .t { font-family: "Shippori Mincho B1", serif; font-weight: 800; font-size: clamp(24px, 4.6vw, 36px); margin: 0; line-height: 1.4; }
+      .hscrub-panel .s { margin: 8px 0 0; font-size: 14px; opacity: .88; max-width: 26em; }
+      .hscrub-panel.h1 { background: linear-gradient(150deg, #27536b, #0f2431); }
+      .hscrub-panel.h2 { background: linear-gradient(150deg, #7a3b1e, #381b0c); }
+      .hscrub-panel.h3 { background: linear-gradient(150deg, #5c6e2f, #28331a); }
+      .hscrub-panel.h4 { background: linear-gradient(150deg, #7a2434, #380f18); }
+      .hscrub-hint {
+        position: absolute; top: 14px; left: 50%; transform: translateX(-50%); z-index: 4; color: #f3ead8;
+        font-size: 11.5px; letter-spacing: .2em; font-weight: 700; background: rgba(10,8,6,.55); padding: 5px 14px; border-radius: 999px;
+        white-space: nowrap; max-width: 92%;
+      }
+      .hscrub-bar { position: absolute; left: 16px; right: 16px; bottom: 14px; height: 3px; background: rgba(255,255,255,.25); border-radius: 2px; z-index: 4; }
+      .hscrub-bar i { display: block; height: 100%; background: #e8b34b; border-radius: 2px; transform-origin: left; transform: scaleX(0); }
+
       footer { padding: 44px 0 60px; color: var(--muted); font-size: 13.5px; }
       footer .names { font-weight: 700; color: var(--ink); line-height: 2; }
       .hidden-part { display: none !important; }
@@ -393,6 +441,8 @@
           <a href="#p10" data-jump="p10"><b>P-10</b> 文字テープ</a>
           <a href="#p11" data-jump="p11"><b>P-11</b> 斜めギャラリー</a>
           <a href="#p12" data-jump="p12"><b>P-12</b> 上から落ちてくる</a>
+          <a href="#p13" data-jump="p13"><b>P-13</b> 真ん中が大きくなる横スライド</a>
+          <a href="#p14" data-jump="p14"><b>P-14</b> 横スクラブ</a>
         </nav>
       </div>
     </div>
@@ -773,11 +823,67 @@
           <span class="cap">実演中 ― 画面に入ると落ちてきます</span>
         </div>
       </section>
+      <!-- P-13 真ん中が大きくなる横スライド -->
+      <section class="part" id="p13" data-scene="tape">
+        <div class="part-head">
+          <span class="pno">P-13</span>
+          <div class="titles">
+            <h2 class="pname serif">真ん中が大きくなる横スライド<span class="en">CENTER-FOCUS SLIDE</span></h2>
+          </div>
+          <span class="scene">場面：メニュー・商品・コースの紹介</span>
+        </div>
+        <p class="pdesc">横にスライドすると、<b>真ん中に来たものだけが大きめに表示</b>され、両脇は少し小さく沈む部品。スクラブはトップの主役に置いて、ページ側はこの横スライドにすると<b>動きが出て、主役が次々に交代</b>します。実装は、横スクロール＋スナップで真ん中に止め、中心からの距離で拡大率を変えるだけ（真ん中は約1.08倍、脇は約0.84倍まで）。指でもマウスでもそのまま滑らせられます。</p>
+        <div class="order">
+          <div class="phrase">メニューは「真ん中が大きくなる横スライド」で。真ん中に来たのを大きめに</div>
+          <button type="button" class="copybtn">指定例をコピー</button>
+        </div>
+        <div class="stage">
+          <div class="cslide" id="cslide">
+            <div class="cslide-row">
+              <div class="cslide-card c1"><p class="k">MENU 01</p><p class="t">前菜の盛り合わせ</p><p class="s">季節の小鉢を三種</p></div>
+              <div class="cslide-card c2"><p class="k">MENU 02</p><p class="t">旬のお造り</p><p class="s">朝獲れを厚めに</p></div>
+              <div class="cslide-card c3"><p class="k">MENU 03</p><p class="t">炭火の焼き物</p><p class="s">備長炭でじっくり</p></div>
+              <div class="cslide-card c4"><p class="k">MENU 04</p><p class="t">煮物の椀</p><p class="s">出汁の香りが立つ</p></div>
+              <div class="cslide-card c5"><p class="k">MENU 05</p><p class="t">土鍋ご飯</p><p class="s">炊き上がりをそのまま</p></div>
+              <div class="cslide-card c6"><p class="k">MENU 06</p><p class="t">甘味</p><p class="s">自家製のデザート</p></div>
+            </div>
+          </div>
+          <span class="cap">実演中 ― 横に滑らせると真ん中が大きくなります</span>
+        </div>
+      </section>
+
+      <!-- P-14 横スクラブ -->
+      <section class="part" id="p14" data-scene="scroll tape">
+        <div class="part-head">
+          <span class="pno">P-14</span>
+          <div class="titles">
+            <h2 class="pname serif">横スクラブ<span class="en">HORIZONTAL SCRUB</span></h2>
+          </div>
+          <span class="scene">場面：物語・工程・商品の流れ</span>
+        </div>
+        <p class="pdesc">縦にスクロールする量に連動して、画面が<b>横方向にパンしていく</b>部品。スクラブヒーローが「画の切り替え」なら、こちらは<b>横に長い一枚絵をなぞる</b>動きで、工程や物語、商品の並びを順に見せるのに向きます。実装は、縦に長い余白（画面の2.5〜3倍）の中で舞台を固定し、スクロールの進み具合を横移動量に換算するだけ。終わるとそのまま下のページへ続きます。下の見本は、このまま下へスクロールすると横に進みます。</p>
+        <div class="order">
+          <div class="phrase">工程の紹介は「横スクラブ」で。スクロールで横に進むように</div>
+          <button type="button" class="copybtn">指定例をコピー</button>
+        </div>
+        <div class="hscrub-spacer" id="hscrubSpacer">
+          <div class="hscrub-sticky">
+            <div class="hscrub-hint">SCROLL — スクロールで横に進みます</div>
+            <div class="hscrub-track" id="hscrubTrack">
+              <div class="hscrub-panel h1"><p class="k">STEP 01</p><p class="t">朝、仕入れから</p><p class="s">その日の一番良い素材を選ぶところから始まります。</p></div>
+              <div class="hscrub-panel h2"><p class="k">STEP 02</p><p class="t">火を育てる</p><p class="s">炭の火加減を整え、焼きの準備をします。</p></div>
+              <div class="hscrub-panel h3"><p class="k">STEP 03</p><p class="t">一品ずつ仕上げる</p><p class="s">注文を受けてから、一皿ごとに仕上げます。</p></div>
+              <div class="hscrub-panel h4"><p class="k">STEP 04</p><p class="t">お渡しする</p><p class="s">一番美味しい瞬間に、席へ運びます。</p></div>
+            </div>
+            <div class="hscrub-bar"><i id="hscrubBar"></i></div>
+          </div>
+        </div>
+      </section>
     </main>
 
     <footer>
       <div class="wrap">
-        <p class="names">P-01 スクラブヒーロー／P-02 寄り続けるヒーロー／P-03 コース・シーケンス／P-04 寄り続けるアップ／P-05 クロスフェード切替／P-06 スクロールで寄るズーム／P-07 速度差パララックス／P-08 固定背景のぞき見／P-09 画像テープ／P-10 文字テープ／P-11 斜めギャラリー／P-12 上から落ちてくる</p>
+        <p class="names">P-01 スクラブヒーロー／P-02 寄り続けるヒーロー／P-03 コース・シーケンス／P-04 寄り続けるアップ／P-05 クロスフェード切替／P-06 スクロールで寄るズーム／P-07 速度差パララックス／P-08 固定背景のぞき見／P-09 画像テープ／P-10 文字テープ／P-11 斜めギャラリー／P-12 上から落ちてくる／P-13 真ん中が大きくなる横スライド／P-14 横スクラブ</p>
         <p>部品は、新しい見せ方を作るたびにここへ増えていきます。見本には、会席・フレンチ・店内といった題材の写真を使っています。</p>
       </div>
     </footer>
@@ -1001,6 +1107,67 @@
             void fallGrid.offsetWidth;
             fallGrid.classList.add("play");
           });
+        }
+        /* ---------- P-13 center-focus slide ---------- */
+        var cslide = document.getElementById("cslide");
+        if (cslide) {
+          var ccards = cslide.querySelectorAll(".cslide-card");
+          var cTick = false;
+          function cUpdate() {
+            cTick = false;
+            var mid = cslide.scrollLeft + cslide.clientWidth / 2;
+            ccards.forEach(function (card) {
+              var c = card.offsetLeft + card.offsetWidth / 2;
+              var d = Math.min(1, Math.abs(mid - c) / (card.offsetWidth * 1.15));
+              var scale = 1.08 - d * 0.24;
+              card.style.transform = "scale(" + scale.toFixed(3) + ")";
+              card.style.opacity = (1 - d * 0.38).toFixed(3);
+              card.style.zIndex = String(10 - Math.round(d * 10));
+            });
+          }
+          cslide.addEventListener("scroll", function () {
+            if (!cTick) { cTick = true; requestAnimationFrame(cUpdate); }
+          }, { passive: true });
+          window.addEventListener("resize", cUpdate);
+          cUpdate();
+          if (!reduced) {
+            var cIdx = 0, cPauseUntil = 0;
+            ["pointerdown", "wheel", "touchstart"].forEach(function (ev) {
+              cslide.addEventListener(ev, function () { cPauseUntil = Date.now() + 6000; }, { passive: true });
+            });
+            var cIO = new IntersectionObserver(function (es) {
+              es.forEach(function (e) { cslide.dataset.visible = e.isIntersecting ? "1" : ""; });
+            }, { threshold: 0.35 });
+            cIO.observe(cslide);
+            setInterval(function () {
+              if (!cslide.dataset.visible || Date.now() < cPauseUntil) return;
+              cIdx = (cIdx + 1) % ccards.length;
+              var card = ccards[cIdx];
+              cslide.scrollTo({ left: card.offsetLeft + card.offsetWidth / 2 - cslide.clientWidth / 2, behavior: "smooth" });
+            }, 2800);
+          }
+        }
+
+        /* ---------- P-14 horizontal scrub ---------- */
+        var hSpacer = document.getElementById("hscrubSpacer");
+        var hTrack = document.getElementById("hscrubTrack");
+        var hBar = document.getElementById("hscrubBar");
+        if (hSpacer && hTrack) {
+          var hTick = false;
+          function hUpdate() {
+            hTick = false;
+            var rect = hSpacer.getBoundingClientRect();
+            var total = hSpacer.offsetHeight - window.innerHeight;
+            var p = total > 0 ? Math.min(1, Math.max(0, -rect.top / total)) : 0;
+            var maxX = Math.max(0, hTrack.scrollWidth - hSpacer.clientWidth);
+            hTrack.style.transform = "translateX(" + (-p * maxX).toFixed(1) + "px)";
+            if (hBar) hBar.style.transform = "scaleX(" + p.toFixed(3) + ")";
+          }
+          window.addEventListener("scroll", function () {
+            if (!hTick) { hTick = true; requestAnimationFrame(hUpdate); }
+          }, { passive: true });
+          window.addEventListener("resize", hUpdate);
+          hUpdate();
         }
       })();
     </script>
