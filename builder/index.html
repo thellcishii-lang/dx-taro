@@ -13,6 +13,14 @@
     <meta name="color-scheme" content="dark" />
     <link rel="icon" href="data:," />
     <title>DX-taro じぶんでサイト作成 — 編集画面、ゼロ。話すだけでサイトができる</title>
+    <link rel="alternate" hreflang="ja" href="https://dx-taro.com/builder/" />
+    <link rel="alternate" hreflang="en" href="https://dx-taro.com/builder/en/" />
+    <link rel="alternate" hreflang="fr" href="https://dx-taro.com/builder/fr/" />
+    <link rel="alternate" hreflang="de" href="https://dx-taro.com/builder/de/" />
+    <link rel="alternate" hreflang="it" href="https://dx-taro.com/builder/it/" />
+    <link rel="alternate" hreflang="zh" href="https://dx-taro.com/builder/zh/" />
+    <link rel="alternate" hreflang="ko" href="https://dx-taro.com/builder/ko/" />
+    <link rel="alternate" hreflang="x-default" href="https://dx-taro.com/builder/" />
     <meta name="description" content="編集画面のないサイト作成。お使いのAIに話しかけるだけで、制作会社レベルのサイトが公開まで進む。DX-taro じぶんでサイト作成、近日リリース。" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -359,6 +367,12 @@
         .rv, .rvt{ opacity:1; transform:none; }
         .hero h1 .row > span{ transform:none; }
       }
+    
+      .langsw{ display:flex; flex-wrap:wrap; gap:4px 16px; justify-content:flex-end; font-size:12px; font-weight:700; letter-spacing:.06em; padding:12px 0 0; }
+      .langsw a{ color:var(--mut); text-decoration:none; padding:4px 2px; }
+      .langsw a:hover{ color:var(--paper); }
+      .langsw a[aria-current="page"]{ color:var(--orange); }
+      .langsw--foot{ justify-content:flex-start; width:100%; padding:0; }
     </style>
   </head>
   <body>
@@ -370,6 +384,7 @@
       </div>
 
       <div class="hero-inner wrap">
+      <nav class="langsw" aria-label="Language"><a href="/builder/" lang="ja" aria-current="page">日本語</a><a href="/builder/en/" lang="en">English</a><a href="/builder/fr/" lang="fr">Français</a><a href="/builder/de/" lang="de">Deutsch</a><a href="/builder/it/" lang="it">Italiano</a><a href="/builder/zh/" lang="zh">中文</a><a href="/builder/ko/" lang="ko">한국어</a></nav>
         <div class="hero-top">
           <div class="brandmark">DX-taro<span class="dot">.</span>
             <small>じぶんでサイト作成</small>
@@ -699,6 +714,7 @@
           <a href="https://dx-taro.com/privacy/" target="_blank" rel="noopener">プライバシーポリシー</a>
           <a href="https://dx-taro.com/tokushoho/" target="_blank" rel="noopener">特定商取引法に基づく表記</a>
         </nav>
+        <nav class="langsw langsw--foot" aria-label="Language"><a href="/builder/" lang="ja" aria-current="page">日本語</a><a href="/builder/en/" lang="en">English</a><a href="/builder/fr/" lang="fr">Français</a><a href="/builder/de/" lang="de">Deutsch</a><a href="/builder/it/" lang="it">Italiano</a><a href="/builder/zh/" lang="zh">中文</a><a href="/builder/ko/" lang="ko">한국어</a></nav>
         <div>© Everyone's 合同会社</div>
       </div>
     </footer>
