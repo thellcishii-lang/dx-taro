@@ -68,6 +68,22 @@
       .rvt.in{ transform:none; }
       .rv.d1{ transition-delay:.08s; } .rv.d2{ transition-delay:.16s; } .rv.d3{ transition-delay:.24s; }
 
+
+      /* ---------- security ---------- */
+      .sec-panel{ background:#fff8ef; color:#1c2430; border-radius:24px; padding:clamp(28px,5vw,52px); margin-top:44px; }
+      .sec-panel .kicker{ color:#ff6a00; font-weight:900; letter-spacing:.18em; font-size:13px; }
+      .sec-panel h3{ font-size:clamp(26px,4vw,38px); line-height:1.4; margin:10px 0 14px; font-weight:900; }
+      .sec-panel h3 em{ font-style:normal; color:#ff6a00; }
+      .sec-panel .lead{ font-size:16px; max-width:820px; color:#1c2430; }
+      .sec-panel .lead b{ background:linear-gradient(transparent 62%,#ffd9bd 62%); color:#1c2430; }
+      .sec-cards{ display:grid; grid-template-columns:1fr 1fr; gap:18px; margin-top:32px; }
+      .sec-card{ background:#fff; border:2px solid #1c2430; border-radius:18px; padding:26px; box-shadow:6px 6px 0 #ff6a00; }
+      .sec-card .no{ font-weight:900; color:#ff6a00; font-size:13px; letter-spacing:.15em; }
+      .sec-card h4{ font-size:20px; margin:6px 0 8px; line-height:1.5; font-weight:900; }
+      .sec-card p{ font-size:15px; color:#3d4756; }
+      .sec-more{ margin-top:34px; }
+      @media(max-width:720px){ .sec-cards{ grid-template-columns:1fr; } }
+
       /* ---------- hero ---------- */
       .hero{
         position:relative; min-height:100svh;
@@ -673,10 +689,33 @@
       </div>
     </section>
 
+
+    <!-- ================= SECURITY ================= -->
+    <section class="sec" style="padding-top:0">
+      <div class="wrap">
+        <div class="sec-head rv"><span class="sec-no">07</span><span class="sec-tag">セキュリティ</span></div>
+        <h2 class="big rv">お使いのAIで、セキュリティは<br /><span class="org">本当に大丈夫なの？</span></h2>
+        <div class="sec-panel rv">
+          <div class="kicker">SECURITY</div>
+          <h3>セキュリティについて。<br />AIには、<em>情報を渡さない</em>作りです。</h3>
+          <p class="lead">じぶんでサイト作成は、<b>AGNOSTIC AI</b>——お使いのAIを繋いで使う作りです。だからこそ、<b>AIに、何を渡すか</b>を最初から切り分けて設計してあります。ホームページは公開するもの。お客様の情報は、公開しないもの。その境目を、仕組みで守ります。</p>
+          <div class="sec-cards">
+            <div class="sec-card"><div class="no">01 / 選んだAIだけ</div><h4>繋がるのは、あなたが選んだAIだけ</h4><p>接続はAPIキーで管理します。キーは発行も無効化もいつでもできて、権限の範囲も決められます。権限を読み取りだけにしたら、サイトは作れなくなります。知らないAIが勝手に入ってくることはありません。</p></div>
+            <div class="sec-card"><div class="no">02 / 窓口は溜めない</div><h4>AIの窓口は、情報を溜めません</h4><p>連携の窓口は、AIとあなたのサイトの間を取り持つだけ。読み書きした内容を、窓口側に貯め込む作りにはしていません。あなたのサイトのデータは、あなたの場所にあります。</p></div>
+            <div class="sec-card"><div class="no">03 / 連絡先は渡さない</div><h4>お客様の連絡先は、AIに渡しません</h4><p>メールと連携しても、AIに見えるのは名前だけ。電話・メールアドレス・住所は伏せてあり、送信先はサーバー側で解決します。AIから任意のアドレスへ送ることもできません。返信と、登録済みの宛先だけです。</p></div>
+            <div class="sec-card"><div class="no">04 / 運用はAPI経由</div><h4>運用は、API経由のAIがおすすめです</h4><p>日常の更新やお問い合わせ対応などの運用は、安定して作法どおりに動き、キーの管理もできるAPI経由のAIをご使用ください。現在、情報を出したくない方向けに、AI-taroも準備中です。</p></div>
+          </div>
+          <div class="sec-more">
+            <a class="btn btn-org" href="/builder/security/">詳しくはこちら <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- ================= FAQ ================= -->
     <section class="sec" style="padding-top:0">
       <div class="wrap">
-        <div class="sec-head rv"><span class="sec-no">07</span><span class="sec-tag">よくある質問</span></div>
+        <div class="sec-head rv"><span class="sec-no">08</span><span class="sec-tag">よくある質問</span></div>
         <div class="faq rvt">
           <details>
             <summary>どのAIでも使えますか？<span class="pl" aria-hidden="true">+</span></summary>
