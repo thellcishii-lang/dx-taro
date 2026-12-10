@@ -15243,5 +15243,194 @@ if (!reduceMotion) scrubUpdate();
         route();
       })();
     </script>
+    <script>
+      /* コンソール埋め込み連携（Base書庫をサイトのままフルで出す用）。
+         単体で開いたときは何もしない（見た目・動きは公開サイトのまま）。
+         埋め込まれたときだけ:
+         - Base内リンクのクリックで行き先を親へ送る（タブ同期用）
+         - 場所指定（pick-mode）・試し色（appearance）・選択解除を親から受ける
+         - 外部リンクでは遷移せず、親へ知らせる（プレビューで飛ばない） */
+      (function () {
+        if (window.parent === window) return;
+        var ALLOWED = ["https://dx-taro.web.app", "https://api.dx-taro.com",
+          "https://dx-taro-builder.vercel.app", "http://localhost:5000", "http://127.0.0.1:5000"];
+        var pickMode = false, picked = [], prevStyles = new WeakMap();
+        function post(msg) { window.parent.postMessage(msg, "*"); }
+        function elPath(el) {
+          var parts = [], node = el;
+          while (node && node.nodeType === 1 && node !== document.documentElement) {
+            var tag = node.tagName.toLowerCase(), parent = node.parentElement;
+            if (parent) {
+              var same = Array.prototype.filter.call(parent.children, function (c) { return c.tagName === node.tagName; });
+              if (same.length > 1) tag += ":nth-of-type(" + (same.indexOf(node) + 1) + ")";
+            }
+            parts.unshift(tag); node = parent;
+          }
+          return "html > " + parts.join(" > ");
+        }
+        function describe(el) {
+          var r = el.getBoundingClientRect();
+          var cls = (typeof el.className === "string" ? el.className.trim().split(/\s+/).filter(Boolean).slice(0, 3) : []);
+          var text = (el.innerText || el.textContent || "").trim().replace(/\s+/g, " ").slice(0, 40);
+          return {
+            label: el.tagName.toLowerCase() + (el.id ? "#" + el.id : "") + (cls.length ? "." + cls.join(".") : ""),
+            tag: el.tagName.toLowerCase(), id: el.id || "", classes: cls, text: text,
+            path: elPath(el),
+            x: Math.round(r.left / innerWidth * 100), y: Math.round(r.top / innerHeight * 100),
+            w: Math.round(r.width / innerWidth * 100), h: Math.round(r.height / innerHeight * 100)
+          };
+        }
+        function highlight(el, on) {
+          if (on) {
+            if (!prevStyles.has(el)) prevStyles.set(el, { outline: el.style.outline, outlineOffset: el.style.outlineOffset });
+            el.style.outline = "3px solid #ff7a1a"; el.style.outlineOffset = "-3px";
+          } else {
+            var p = prevStyles.get(el);
+            if (p) { el.style.outline = p.outline; el.style.outlineOffset = p.outlineOffset; }
+          }
+        }
+        function clearPicked() { picked.forEach(function (el) { highlight(el, false); }); picked = []; }
+        function sendPicked(cleared) {
+          post({ type: "dx-taro-preview-elements", elements: picked.map(describe), cleared: !!cleared });
+        }
+        /* ---- 試しの色（表示だけ。保存しない） ---- */
+        var trialOriginals = new WeakMap(), themeSnapshot = null;
+        function parseRgb(v) {
+          var m = String(v || "").match(/rgba?\(([^)]+)\)/);
+          if (!m) return null;
+          var p = m[1].split(",").map(function (x) { return parseFloat(x); });
+          return { r: p[0], g: p[1], b: p[2], a: p.length > 3 ? p[3] : 1 };
+        }
+        function rgbToHsl(r, g, b) {
+          r /= 255; g /= 255; b /= 255;
+          var max = Math.max(r, g, b), min = Math.min(r, g, b), l = (max + min) / 2, d = max - min, h = 0;
+          var s = d === 0 ? 0 : d / (1 - Math.abs(2 * l - 1));
+          if (d !== 0) {
+            if (max === r) h = 60 * (((g - b) / d) % 6);
+            else if (max === g) h = 60 * ((b - r) / d + 2);
+            else h = 60 * ((r - g) / d + 4);
+          }
+          return { h: (h + 360) % 360, s: s * 100, l: l * 100 };
+        }
+        function hslCss(h, s, l, a) {
+          var hue = ((h % 360) + 360) % 360;
+          return (a === undefined || a >= 1)
+            ? "hsl(" + hue + "," + s + "%," + l + "%)"
+            : "hsla(" + hue + "," + s + "%," + l + "%," + a + ")";
+        }
+        var THEME_PROPS = ["backgroundColor", "color", "borderTopColor", "borderRightColor", "borderBottomColor", "borderLeftColor"];
+        function snapshotTheme() {
+          themeSnapshot = [];
+          var els = [document.documentElement, document.body];
+          Array.prototype.forEach.call(document.body.querySelectorAll("*"), function (el) { els.push(el); });
+          els.forEach(function (el) {
+            if (!el) return;
+            var cs = getComputedStyle(el), props = {}, any = false;
+            THEME_PROPS.forEach(function (prop) {
+              var c = parseRgb(cs[prop]);
+              if (c && c.a > 0) { props[prop] = { inline: el.style[prop] || "", computed: cs[prop] }; any = true; }
+            });
+            if (any) themeSnapshot.push({ el: el, props: props });
+          });
+        }
+        function restoreTheme() {
+          if (!themeSnapshot) return;
+          themeSnapshot.forEach(function (rec) {
+            Object.keys(rec.props).forEach(function (prop) { rec.el.style[prop] = rec.props[prop].inline; });
+          });
+        }
+        function applyTheme(hex) {
+          restoreTheme();
+          if (!hex) return;
+          var m = String(hex).match(/^#([0-9a-f]{6})$/i);
+          if (!m) return;
+          if (!themeSnapshot) snapshotTheme();
+          var t = rgbToHsl(parseInt(m[1].slice(0, 2), 16), parseInt(m[1].slice(2, 4), 16), parseInt(m[1].slice(4, 6), 16));
+          /* 基調色からの色相差を保って全体を回す */
+          var BASE_HUE = 24;
+          themeSnapshot.forEach(function (rec) {
+            Object.keys(rec.props).forEach(function (prop) {
+              var c = parseRgb(rec.props[prop].computed);
+              if (!c || c.a === 0) return;
+              var hsl = rgbToHsl(c.r, c.g, c.b);
+              if (hsl.s < 10) return; /* 無彩色はそのまま */
+              var hue = t.h + (hsl.h - BASE_HUE) * 0.35;
+              var sat = Math.min(90, Math.max(hsl.s * Math.min(1, 0.25 + t.s / 60), 18 * Math.min(1, t.s / 45)));
+              rec.el.style[prop] = hslCss(hue, sat, hsl.l, c.a);
+            });
+          });
+        }
+        function applyTrials(trials) {
+          document.querySelectorAll("[data-dx-trial]").forEach(function (el) {
+            var o = trialOriginals.get(el);
+            if (o) { el.style.backgroundColor = o.bg; el.style.color = o.color; el.style.borderColor = o.border; }
+            trialOriginals.delete(el); el.removeAttribute("data-dx-trial");
+          });
+          (trials || []).forEach(function (t) {
+            if (!t.path || !t.color) return;
+            var el = null;
+            try { el = document.querySelector(t.path); } catch (_) {}
+            if (!el) return;
+            if (!trialOriginals.has(el)) {
+              trialOriginals.set(el, { bg: el.style.backgroundColor || "", color: el.style.color || "", border: el.style.borderColor || "" });
+            }
+            el.setAttribute("data-dx-trial", "1");
+            var cs = getComputedStyle(el), bg = parseRgb(cs.backgroundColor), tag = el.tagName.toLowerCase();
+            if (tag === "button" || tag === "a" || tag === "input" || (bg && bg.a > 0)) {
+              el.style.backgroundColor = t.color;
+              if (parseFloat(cs.borderTopWidth) > 0) el.style.borderColor = t.color;
+            } else el.style.color = t.color;
+          });
+        }
+        window.addEventListener("message", function (e) {
+          if (ALLOWED.indexOf(e.origin) < 0) return;
+          var d = e.data || {};
+          if (d.type === "dx-taro-preview-pick-mode") pickMode = !!d.enabled;
+          if (d.type === "dx-taro-preview-clear-selection") { clearPicked(); sendPicked(!d.keepRange); }
+          if (d.type === "dx-taro-preview-appearance") {
+            applyTrials([]);
+            applyTheme(d.themeColor || null);
+            applyTrials(d.trials || []);
+            picked.forEach(function (el) { highlight(el, true); });
+          }
+          if (d.type === "dx-taro-preview-pause-media") {
+            document.querySelectorAll("video").forEach(function (v) { try { v.pause(); } catch (_) {} });
+          }
+        });
+        document.addEventListener("click", function (e) {
+          if (pickMode) {
+            e.preventDefault(); e.stopPropagation();
+            var el = e.target;
+            if (!el || el.nodeType !== 1) return;
+            var multi = e.metaKey || e.shiftKey || e.ctrlKey;
+            if (!multi && (el === document.body || el === document.documentElement)) {
+              clearPicked(); sendPicked(true); return;
+            }
+            var idx = picked.indexOf(el);
+            if (multi) {
+              if (idx >= 0) { picked.splice(idx, 1); highlight(el, false); }
+              else { picked.push(el); highlight(el, true); }
+              sendPicked(picked.length === 0);
+            } else if (idx >= 0 && picked.length === 1) {
+              clearPicked(); sendPicked(true);
+            } else {
+              clearPicked(); picked = [el]; highlight(el, true); sendPicked();
+            }
+            return;
+          }
+          var a = e.target.closest ? e.target.closest("a[href]") : null;
+          if (!a) return;
+          var href = a.getAttribute("href") || "";
+          if (href.charAt(0) === "#") {
+            /* Base内の移動はサイトのルーティングに任せ、親へだけ知らせる */
+            post({ type: "dx-taro-base-nav", href: href });
+            return;
+          }
+          e.preventDefault(); e.stopPropagation();
+          post({ type: "dx-taro-preview-nav", href: href });
+        }, true);
+        document.addEventListener("selectstart", function (e) { if (pickMode) e.preventDefault(); }, true);
+      })();
+    </script>
 </body>
 </html>
