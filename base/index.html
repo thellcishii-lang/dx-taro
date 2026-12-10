@@ -3690,6 +3690,11 @@ background: var(--soba-indigo-deep); color: #cfc7ae; padding: 40px 16px 34px; ma
 @keyframes dxf-jarvis-flicker{0%,100%{opacity:.48}3%{opacity:.95}6%{opacity:.55}9%{opacity:.95}13%{opacity:.5}
         37%{opacity:.6}40%{opacity:.95}44%{opacity:.64}63%{opacity:.68}66%{opacity:.95}70%{opacity:.48}88%{opacity:.88}92%{opacity:.54}}
 @media(max-width:960px){#view-dxtaro .dxfull .bg-jarvis{left:50%;width:138vmin}}
+/* 背景の丸（bg-jarvis等）を.dxfull背景より前・本文より後ろに出す */
+#view-dxtaro .dxfull{position:relative}
+#view-dxtaro .dxfull .bg-fx,#view-dxtaro .dxfull .bg-jarvis,#view-dxtaro .dxfull .bg-grid{z-index:0}
+#view-dxtaro .dxfull main,#view-dxtaro .dxfull footer.site{position:relative;z-index:1}
+
 #view-dxtaro .dxfull .side-line{position:fixed;top:0;right:0;height:100svh;width:34px;z-index:40;overflow:hidden;pointer-events:none;
         border-left:1px solid rgba(120,180,255,.13);background:rgba(5,13,23,.38)}
 #view-dxtaro .dxfull .side-track{writing-mode:vertical-rl;display:flex;align-items:center;width:100%;
@@ -5725,6 +5730,28 @@ background: var(--soba-indigo-deep); color: #cfc7ae; padding: 40px 16px 34px; ma
       </div>
       <nav class="bnav" aria-label="DX-taro サイト内メニュー"><div class="bnav-in"><span class="logo">DX<span style="color:#ff6a00;">-</span>taro<span style="color:#ff6a00;font-weight:900;">.</span></span><a class="nl" data-gnav="top" href="#/base/dxtaro">トップ</a><a class="nl" data-gnav="products" href="#/base/dxtaro/products">製品ページ</a><a class="nl" data-gnav="contract" href="#/base/dxtaro/contract">契約方法</a><a class="nl" data-gnav="applications" href="#/base/dxtaro/applications">申し込み一覧</a><a class="book" data-gnav="applications" href="#/base/dxtaro/applications">申し込む</a></div></nav><div class="gpage" data-gpage="top">
 <div class="dxfull">
+<div class="bg-fx"></div>
+    <div class="bg-jarvis" aria-hidden="true">
+      <div class="bgj-spin">
+        <svg class="rings" viewBox="0 0 600 600" fill="none">
+          <g class="ring-a">
+            <circle cx="300" cy="300" r="288" stroke="rgba(87,200,255,.8)" stroke-width="2" stroke-dasharray="4 14" />
+            <circle cx="300" cy="300" r="288" stroke="rgba(255,164,31,.9)" stroke-width="3" stroke-dasharray="70 1738" stroke-linecap="round" />
+          </g>
+          <g class="ring-b">
+            <circle cx="300" cy="300" r="258" stroke="rgba(255,150,40,.8)" stroke-width="10" stroke-dasharray="26 42 90 42" />
+            <circle cx="300" cy="300" r="244" stroke="rgba(140,200,255,.55)" stroke-width="2" stroke-dasharray="2 9" />
+          </g>
+          <g class="ring-c">
+            <circle cx="300" cy="300" r="196" stroke="rgba(255,164,31,.9)" stroke-width="3" stroke-dasharray="150 60 30 60" />
+          </g>
+        </svg>
+      </div>
+      <div class="pulse-ring"></div>
+      <div class="pulse-ring c"></div>
+      <div class="core-glow"></div>
+    </div>
+    <div class="bg-grid"></div>
 <main id="dxf-top">
       <!-- ================= HERO : JARVIS STAGE ================= -->
       <section class="hero">
