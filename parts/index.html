@@ -1596,6 +1596,16 @@
           e.preventDefault(); e.stopPropagation();
           post({ type: "dx-taro-preview-nav", href: href });
         }, true);
+        /* 中を下へスクロールしたら親の詳細バーを仕舞えるよう位置を知らせる */
+        var scrollTick = false;
+        window.addEventListener("scroll", function () {
+          if (scrollTick) return;
+          scrollTick = true;
+          requestAnimationFrame(function () {
+            scrollTick = false;
+            post({ type: "dx-taro-preview-scroll", x: window.scrollX, y: window.scrollY });
+          });
+        }, { passive: true });
         document.addEventListener("selectstart", function (e) { if (pickMode) e.preventDefault(); }, true);
       })();
     </script>
