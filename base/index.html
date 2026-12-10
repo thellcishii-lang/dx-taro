@@ -15398,14 +15398,27 @@ if (!reduceMotion) scrubUpdate();
             document.querySelectorAll("video").forEach(function (v) { try { v.pause(); } catch (_) {} });
           }
         });
-        /* リンク以外のJSでハッシュが変わっても、開いたページから動かさない */
-        var initialHash = location.hash;
+        /* ページ切り替えはコンソール側のタブだけ。
+           親から dx-taro-embedded-navigate で指示されたハッシュだけ許可し、
+           リンクやページ内JSでハッシュが変わったら許可済みページへ戻す。
+           （タブで src のハッシュだけ変えても、ここで戻してしまうと
+             どのタブを押してもトップが出るバグになる） */
+        var allowedHash = location.hash;
         var revertingHash = false;
+        window.addEventListener("message", function (e) {
+          if (ALLOWED.indexOf(e.origin) < 0) return;
+          var d = e.data || {};
+          if (d.type === "dx-taro-embedded-navigate" && typeof d.hash === "string" &&
+              /^#\/base\/[a-z]+(-scrub)?(\/[\w-]+)?$/.test(d.hash)) {
+            allowedHash = d.hash;
+            if (location.hash !== d.hash) location.hash = d.hash;
+          }
+        });
         window.addEventListener("hashchange", function () {
           if (revertingHash) { revertingHash = false; return; }
-          if (location.hash === initialHash) return;
+          if (location.hash === allowedHash) return;
           revertingHash = true;
-          location.hash = initialHash;
+          location.hash = allowedHash;
           post({ type: "dx-taro-preview-nav", href: location.hash });
         });
         document.addEventListener("click", function (e) {

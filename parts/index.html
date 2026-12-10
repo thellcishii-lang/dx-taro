@@ -10,6 +10,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
+    <script>if (window.parent !== window) document.documentElement.classList.add("embedded");</script>
     <link rel="icon" type="image/svg+xml" href="/parts/favicon.svg" />
 <link rel="icon" type="image/png" sizes="32x32" href="/parts/favicon-32.png" />
 <link rel="apple-touch-icon" href="/parts/apple-touch-icon.png" />
@@ -104,6 +105,19 @@
       }
       /* スクラブ中はヘッダーが消え、終わると戻ってくる */
       body.scrubbing .indexbar { transform: translateY(-100%); opacity: 0; pointer-events: none; }
+      /* コンソール埋め込み時は目次バーを固定しない。
+         ポップアップの狭い高さで sticky の目次が上から被さり、
+         部品の中身が見えなくなるため。部品名一覧は畳んでおく。 */
+      html.embedded .indexbar { position: static; backdrop-filter: none; -webkit-backdrop-filter: none; }
+      html.embedded body.scrubbing .indexbar { transform: none; opacity: 1; pointer-events: auto; }
+      html.embedded .namelist { display: none; }
+      html.embedded .namelist.open { display: flex; }
+      .namelist-toggle { display: none; }
+      html.embedded .namelist-toggle {
+        display: inline-flex; align-items: center; min-height: 2.5rem; margin-bottom: 8px;
+        border: 1.5px solid var(--line); background: var(--panel); color: var(--ink);
+        border-radius: 999px; padding: 6px 16px; font-weight: 700; font-size: 13.5px; cursor: pointer;
+      }
       .indexbar .wrap { padding-top: 10px; padding-bottom: 10px; }
       .filters { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
       .filters button {
@@ -1375,6 +1389,22 @@
          - 外部リンクでは遷移せず、親へ知らせる（プレビューで飛ばない） */
       (function () {
         if (window.parent === window) return;
+        document.documentElement.classList.add("embedded");
+        /* 部品名一覧は畳んでおき、ボタンで開閉する（中身を隠さないため） */
+        var namelist = document.querySelector(".namelist");
+        if (namelist) {
+          var toggle = document.createElement("button");
+          toggle.type = "button";
+          toggle.className = "namelist-toggle";
+          toggle.textContent = "部品一覧を開く";
+          toggle.setAttribute("aria-expanded", "false");
+          namelist.parentNode.insertBefore(toggle, namelist);
+          toggle.addEventListener("click", function () {
+            var open = namelist.classList.toggle("open");
+            toggle.textContent = open ? "部品一覧を閉じる" : "部品一覧を開く";
+            toggle.setAttribute("aria-expanded", open ? "true" : "false");
+          });
+        }
         var ALLOWED = ["https://dx-taro.web.app", "https://api.dx-taro.com",
           "https://dx-taro-builder.vercel.app", "http://localhost:5000", "http://127.0.0.1:5000"];
         var pickMode = false, picked = [], prevStyles = new WeakMap();
