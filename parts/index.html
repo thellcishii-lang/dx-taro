@@ -1562,7 +1562,7 @@
           var a = e.target.closest ? e.target.closest("a[href]") : null;
           if (!a) return;
           var href = a.getAttribute("href") || "";
-          if (href.charAt(0) === "#") return; /* ページ内ジャンプはそのまま */
+          /* 埋め込みプレビューではリンクで移動しない（部品選択は上で通知済み） */
           e.preventDefault(); e.stopPropagation();
           post({ type: "dx-taro-preview-nav", href: href });
         }, true);

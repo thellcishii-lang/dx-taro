@@ -15247,9 +15247,10 @@ if (!reduceMotion) scrubUpdate();
       /* コンソール埋め込み連携（Base書庫をサイトのままフルで出す用）。
          単体で開いたときは何もしない（見た目・動きは公開サイトのまま）。
          埋め込まれたときだけ:
-         - Base内リンクのクリックで行き先を親へ送る（タブ同期用）
+         - リンクは内部・外部とも遷移させず、親へ知らせるだけ
+           （ページ切り替えはコンソール側のタブだけ）
          - 場所指定（pick-mode）・試し色（appearance）・選択解除を親から受ける
-         - 外部リンクでは遷移せず、親へ知らせる（プレビューで飛ばない） */
+         - ハッシュが変わっても開いたページへ戻す */
       (function () {
         if (window.parent === window) return;
         var ALLOWED = ["https://dx-taro.web.app", "https://api.dx-taro.com",
@@ -15397,6 +15398,16 @@ if (!reduceMotion) scrubUpdate();
             document.querySelectorAll("video").forEach(function (v) { try { v.pause(); } catch (_) {} });
           }
         });
+        /* リンク以外のJSでハッシュが変わっても、開いたページから動かさない */
+        var initialHash = location.hash;
+        var revertingHash = false;
+        window.addEventListener("hashchange", function () {
+          if (revertingHash) { revertingHash = false; return; }
+          if (location.hash === initialHash) return;
+          revertingHash = true;
+          location.hash = initialHash;
+          post({ type: "dx-taro-preview-nav", href: location.hash });
+        });
         document.addEventListener("click", function (e) {
           if (pickMode) {
             e.preventDefault(); e.stopPropagation();
@@ -15421,11 +15432,8 @@ if (!reduceMotion) scrubUpdate();
           var a = e.target.closest ? e.target.closest("a[href]") : null;
           if (!a) return;
           var href = a.getAttribute("href") || "";
-          if (href.charAt(0) === "#") {
-            /* Base内の移動はサイトのルーティングに任せ、親へだけ知らせる */
-            post({ type: "dx-taro-base-nav", href: href });
-            return;
-          }
+          /* 埋め込みプレビューではリンクでページを切り替えない。
+             ページ切り替えはコンソール側のタブだけ。 */
           e.preventDefault(); e.stopPropagation();
           post({ type: "dx-taro-preview-nav", href: href });
         }, true);
