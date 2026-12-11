@@ -3967,20 +3967,20 @@ background: var(--soba-indigo-deep); color: #cfc7ae; padding: 40px 16px 34px; ma
             </div>
           </article>
 
-          <!-- 03 ESTHE -->
+          <!-- 09 RYOKAN -->
           <article class="card" data-cat="shop">
             <div class="thumb">
-              <img src="assets/aaf5ab2309a5178b.webp" alt="エステサロン Clair の施術風景" loading="lazy" />
+              <img src="assets/be58ab5707102cb9.jpg" alt="月待庵の庭園と宿の佇まい" loading="lazy" />
               <span class="no">BASE 03</span>
             </div>
             <div class="body">
-              <div class="tags"><span class="tag hot">エステサロン</span><span class="tag">上品</span><span class="tag">白基調</span></div>
-              <h2>Clair（クレール）</h2>
-              <p class="catch">「肌とからだに、静かなご褒美を。」</p>
-              <p class="desc">エステサロンのBase。コースごとに詳細ページを持つ厚い構成で、初回価格と通常価格、施術内容まで検索から読める形にした見本です。</p>
-              <p class="meta"><b>向いている人：</b>エステ・リラクゼーション ／ <b>構成：</b>複数ページ型（契約・申し込み一覧・規約ページ付き）</p>
-              <a class="open-btn" href="#/base/esthe">通常版を開く →</a>
-              <a class="open-btn ghost" href="#/base/esthe-scrub">動画スクラブ版を開く →</a>
+              <div class="tags"><span class="tag hot">旅館・温泉宿</span><span class="tag">静か</span><span class="tag">料亭の懐石</span></div>
+              <h2>料亭旅館 月待庵</h2>
+              <p class="catch">「月あかりと、旬の香りにほどかれる宿。」</p>
+              <p class="desc">旅館のBase。料亭の月替わり懐石、お部屋、源泉かけ流しの温泉、館内と過ごし方、プラン・料金まで。元の見本は、料理・部屋・温泉をページに分けた複数ページ構成です。</p>
+              <p class="meta"><b>向いている人：</b>旅館・温泉宿・料亭 ／ <b>構成：</b>複数ページ型（ご予約・申し込み一覧・規約ページ付き）</p>
+              <a class="open-btn" href="#/base/ryokan">通常版を開く →</a>
+              <a class="open-btn ghost" href="#/base/ryokan-scrub">動画スクラブ版を開く →</a>
               <a class="open-btn ghost contact" href="mailto:admin@agent-partners.space">お問い合わせ →</a>
             </div>
           </article>
@@ -4071,18 +4071,18 @@ background: var(--soba-indigo-deep); color: #cfc7ae; padding: 40px 16px 34px; ma
               <a class="open-btn ghost contact" href="mailto:admin@agent-partners.space">お問い合わせ →</a>
             </div>
           </article>
-          <!-- 09 RYOKAN -->
+          <!-- 03 ESTHE -->
           <article class="card" data-cat="shop">
             <div class="thumb">
-              <img src="assets/be58ab5707102cb9.jpg" alt="月待庵の庭園と宿の佇まい" loading="lazy" />
+              <img src="assets/aaf5ab2309a5178b.webp" alt="エステサロン Clair の施術風景" loading="lazy" />
               <span class="no">BASE 09</span>
             </div>
             <div class="body">
-              <div class="tags"><span class="tag hot">旅館・温泉宿</span><span class="tag">静か</span><span class="tag">料亭の懐石</span></div>
-              <h2>料亭旅館 月待庵</h2>
-              <p class="catch">「月あかりと、旬の香りにほどかれる宿。」</p>
-              <p class="desc">旅館のBase。料亭の月替わり懐石、お部屋、源泉かけ流しの温泉、館内と過ごし方、プラン・料金まで。元の見本は、料理・部屋・温泉をページに分けた複数ページ構成です。</p>
-              <p class="meta"><b>向いている人：</b>旅館・温泉宿・料亭 ／ <b>構成：</b>複数ページ型（ご予約・申し込み一覧・規約ページ付き）</p>
+              <div class="tags"><span class="tag hot">エステサロン</span><span class="tag">上品</span><span class="tag">白基調</span></div>
+              <h2>Clair（クレール）</h2>
+              <p class="catch">「肌とからだに、静かなご褒美を。」</p>
+              <p class="desc">エステサロンのBase。コースごとに詳細ページを持つ厚い構成で、初回価格と通常価格、施術内容まで検索から読める形にした見本です。</p>
+              <p class="meta"><b>向いている人：</b>エステ・リラクゼーション ／ <b>構成：</b>複数ページ型（契約・申し込み一覧・規約ページ付き）</p>
               <span class="open-btn ghost" aria-disabled="true">契約後に開けます</span>
               <span class="open-btn ghost" aria-disabled="true">契約後に開けます</span>
               <a class="open-btn ghost contact" href="mailto:admin@agent-partners.space">お問い合わせ →</a>
@@ -14286,7 +14286,7 @@ if (!reduceMotion) scrubUpdate();
           var hash = location.hash || "#/";
           var m = hash.match(/^#\/base\/([a-z]+)(-scrub)?/);
           var key = m && views[m[1]] ? m[1] : "index";
-          var PUBLIC_OPEN = { festival:1, salon:1, esthe:1, cafe:1, company:1, dxtaro:1 };
+          var PUBLIC_OPEN = { festival:1, salon:1, ryokan:1, cafe:1, company:1, dxtaro:1 };
           if (key !== "index" && !PUBLIC_OPEN[key] && location.search.indexOf("embed=1") < 0) key = "index";
           var scrub = !!(m && m[2] && key !== "index" && key !== "festival" && key !== "dxtaro");
           indexView.hidden = key !== "index";
