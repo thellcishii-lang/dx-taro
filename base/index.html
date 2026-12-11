@@ -4082,8 +4082,8 @@ background: var(--soba-indigo-deep); color: #cfc7ae; padding: 40px 16px 34px; ma
               <p class="catch">「おはよう。今日も丘の上に、小さな市場が開くよ。」</p>
               <p class="desc">マルシェ（市場イベント）のBase。開催情報、出店者紹介、1日の流れ、アクセスと出店募集まで。元の見本は、スクロールで朝から夕方へ、市場の1日を歩いていく構成です。</p>
               <p class="meta"><b>向いている人：</b>マルシェ・朝市・イベント主催者 ／ <b>構成：</b>LP型＋出店申し込み・規約ページ</p>
-              <span class="open-btn ghost" aria-disabled="true">契約後に開けます</span>
-              <span class="open-btn ghost" aria-disabled="true">契約後に開けます</span>
+              <a class="open-btn" href="#/base/marche">通常版を開く →</a>
+              <a class="open-btn ghost" href="#/base/marche-scrub">動画スクラブ版を開く →</a>
               <a class="open-btn ghost contact" href="mailto:admin@agent-partners.space">お問い合わせ →</a>
             </div>
           </article>
@@ -14324,7 +14324,7 @@ if (!reduceMotion) scrubUpdate();
           var hash = location.hash || "#/";
           var m = hash.match(/^#\/base\/([a-z]+)(-scrub)?/);
           var key = m && views[m[1]] ? m[1] : "index";
-          var PUBLIC_OPEN = { festival:1, salon:1, ryokan:1, cafe:1, company:1, dxtaro:1 };
+          var PUBLIC_OPEN = { festival:1, salon:1, ryokan:1, cafe:1, company:1, dxtaro:1, marche:1 };
           if (key !== "index" && !PUBLIC_OPEN[key] && location.search.indexOf("embed=1") < 0) key = "index";
           var scrub = !!(m && m[2] && key !== "index" && key !== "festival" && key !== "dxtaro");
           indexView.hidden = key !== "index";
