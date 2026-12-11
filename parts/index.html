@@ -441,13 +441,163 @@
         white-space: nowrap; max-width: 92%;
       }
 
+      /* P-16 combo section — 部品同士をくっつけた横幅いっぱいのセクション */
+      .combo3 {
+        display: grid; grid-template-columns: 1fr 1fr; gap: 0;
+        width: 100vw; margin-left: calc(50% - 50vw); margin-top: 22px;
+        height: min(86vh, 760px); min-height: 520px; background: #0d0b09;
+      }
+      .cb-left, .cb-zoom, .cb-cross { position: relative; overflow: hidden; background: #0d0b09; }
+      .cb-right { display: grid; grid-template-rows: 1fr 1fr; gap: 0; }
+      .cb-shot, .cb-x { position: absolute; inset: 0; opacity: 0; transition: opacity .9s ease; }
+      .cb-shot.on, .cb-x.on { opacity: 1; }
+      .cb-shot img, .cb-x img, .cb-zoom img { width: 100%; height: 100%; object-fit: cover; display: block; }
+      .cb-shot img { animation: cbzoom 4.2s ease forwards; }
+      @keyframes cbzoom { from { transform: scale(1.02); } to { transform: scale(1.13); } }
+      .cb-zoom img { animation: cbzoom2 14s ease-in-out infinite alternate; }
+      @keyframes cbzoom2 { from { transform: scale(1); } to { transform: scale(1.28); } }
+      .cb-label { position: absolute; left: 20px; bottom: 20px; z-index: 3; color: #f7efdd; text-shadow: 0 2px 14px rgba(0,0,0,.7); }
+      .cb-label p { margin: 0; letter-spacing: .3em; font-size: 11px; color: #e8b34b; font-weight: 700; }
+      .cb-label h3 { margin: 4px 0 0; font-family: "Shippori Mincho B1", serif; font-weight: 800; font-size: clamp(20px, 3vw, 30px); }
+      .cb-zoom span, .cb-cross span {
+        position: absolute; left: 16px; bottom: 14px; z-index: 3; color: #fff;
+        letter-spacing: .25em; font-size: 11px; font-weight: 700; text-shadow: 0 2px 10px rgba(0,0,0,.8);
+      }
+      @media (max-width: 700px) {
+        .combo3 { grid-template-columns: 1fr; height: auto; min-height: 0; }
+        .cb-left { height: 52vh; }
+        .cb-right { height: 52vh; }
+      }
+
+      /* P-17〜P-28 実務部品 */
+      .util-stage { padding: 26px; }
+      @media (max-width: 640px) { .util-stage { padding: 16px; } }
+      /* P-17 before/after */
+      .ba-frame { position: relative; aspect-ratio: 16/9; overflow: hidden; background: #0d0b09; }
+      .ba-frame img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+      .ba-before { filter: grayscale(1) brightness(.72); }
+      .ba-after-wrap { position: absolute; inset: 0; overflow: hidden; }
+      .ba-after-wrap img { width: 100%; height: 100%; }
+      .ba-line { position: absolute; top: 0; bottom: 0; width: 3px; background: #e8b34b; z-index: 3; transform: translateX(-50%); }
+      .ba-line::after { content: "◂ ▸"; position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); background: #e8b34b; color: #241c11; font-size: 12px; font-weight: 900; padding: 7px 10px; border-radius: 999px; white-space: nowrap; }
+      .ba-tag { position: absolute; top: 14px; z-index: 3; font-size: 11px; font-weight: 900; letter-spacing: .2em; background: rgba(10,8,6,.62); color: #f3ead8; padding: 4px 12px; border-radius: 999px; }
+      .ba-range { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: ew-resize; z-index: 4; margin: 0; }
+      /* P-18 tabs */
+      .tab-btns { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
+      .tab-btns button { border: 1.5px solid rgba(232,179,75,.55); background: transparent; color: #f3ead8; border-radius: 999px; padding: 8px 20px; font-weight: 700; font-size: 14px; cursor: pointer; }
+      .tab-btns button.on { background: #e8b34b; color: #241c11; border-color: #e8b34b; }
+      .tab-panel { display: none; }
+      .tab-panel.on { display: block; }
+      .menu-row { display: flex; align-items: baseline; gap: 12px; padding: 11px 2px; border-bottom: 1px dashed rgba(243,234,216,.25); }
+      .menu-row .nm { font-family: "Shippori Mincho B1", serif; font-weight: 800; font-size: 17px; }
+      .menu-row .ds { font-size: 12.5px; opacity: .75; }
+      .menu-row .pr { margin-left: auto; color: #e8b34b; font-weight: 900; white-space: nowrap; }
+      /* P-19 faq */
+      .faq-item { border: 1px solid rgba(232,179,75,.4); border-radius: 14px; margin-bottom: 10px; overflow: hidden; background: rgba(255,255,255,.04); }
+      .faq-q { width: 100%; text-align: left; background: none; border: 0; color: #f3ead8; font-weight: 800; font-size: 15.5px; padding: 16px 18px; cursor: pointer; display: flex; gap: 12px; align-items: center; }
+      .faq-q .qm { color: #e8b34b; font-family: "Shippori Mincho B1", serif; }
+      .faq-q .ar { margin-left: auto; transition: transform .3s; color: #e8b34b; }
+      .faq-item.open .faq-q .ar { transform: rotate(180deg); }
+      .faq-a { max-height: 0; overflow: hidden; transition: max-height .35s ease; }
+      .faq-a p { margin: 0; padding: 0 18px 16px 44px; font-size: 14px; opacity: .88; }
+      /* P-20 voice */
+      .voice-frame { position: relative; min-height: 240px; }
+      .voice-card { position: absolute; inset: 0; opacity: 0; transition: opacity .7s ease; display: flex; flex-direction: column; justify-content: center; padding: 8px 6px 34px; pointer-events: none; }
+      .voice-card.on { opacity: 1; pointer-events: auto; }
+      .voice-card .stars { color: #e8b34b; letter-spacing: .3em; margin: 0 0 10px; }
+      .voice-card .tx { font-family: "Shippori Mincho B1", serif; font-weight: 800; font-size: clamp(18px, 3.4vw, 25px); line-height: 1.65; margin: 0; }
+      .voice-card .who { margin: 14px 0 0; font-size: 13px; opacity: .8; }
+      .voice-dots { position: absolute; left: 6px; bottom: 4px; display: flex; gap: 7px; z-index: 3; }
+      .voice-dots button { width: 9px; height: 9px; border-radius: 50%; border: 0; background: rgba(243,234,216,.35); cursor: pointer; padding: 0; }
+      .voice-dots button.on { background: #e8b34b; }
+      /* P-21 staff */
+      .staff-track { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 10px; scrollbar-width: none; }
+      .staff-track::-webkit-scrollbar { display: none; }
+      .staff-card { flex: 0 0 min(240px, 72vw); scroll-snap-align: start; background: rgba(255,255,255,.05); border: 1px solid rgba(232,179,75,.35); border-radius: 16px; overflow: hidden; }
+      .staff-card img { width: 100%; height: 170px; object-fit: cover; display: block; }
+      .staff-card .bd { padding: 14px 16px 16px; }
+      .staff-card .role { margin: 0; font-size: 11px; letter-spacing: .25em; color: #e8b34b; font-weight: 900; }
+      .staff-card h3 { margin: 3px 0 6px; font-family: "Shippori Mincho B1", serif; font-size: 19px; }
+      .staff-card p { margin: 0; font-size: 13px; opacity: .85; }
+      /* P-22 news */
+      .news-row { display: flex; gap: 14px; align-items: center; padding: 14px 4px; border-bottom: 1px solid rgba(243,234,216,.16); color: #f3ead8; text-decoration: none; }
+      .news-row time { font-size: 13px; opacity: .75; white-space: nowrap; font-variant-numeric: tabular-nums; }
+      .news-row .tag { flex: none; font-size: 11px; font-weight: 900; letter-spacing: .12em; border: 1px solid #e8b34b; color: #e8b34b; border-radius: 999px; padding: 2px 11px; }
+      .news-row .ttl { font-weight: 700; font-size: 15px; }
+      .news-row .ar { margin-left: auto; color: #e8b34b; }
+      /* P-23 calendar */
+      .cal-head { display: flex; align-items: baseline; gap: 14px; margin-bottom: 14px; flex-wrap: wrap; }
+      .cal-head .ym { font-family: "Shippori Mincho B1", serif; font-weight: 800; font-size: 22px; }
+      .cal-legend { font-size: 12px; opacity: .85; }
+      .cal-legend b { color: #e8b34b; }
+      .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
+      .cal-grid .dow { text-align: center; font-size: 11.5px; font-weight: 900; letter-spacing: .15em; opacity: .7; padding: 4px 0; }
+      .cal-day { border: 1px solid rgba(243,234,216,.18); background: rgba(255,255,255,.04); color: #f3ead8; border-radius: 10px; padding: 7px 0 5px; cursor: pointer; font: inherit; }
+      .cal-day .d { display: block; font-weight: 800; font-size: 15px; line-height: 1.2; }
+      .cal-day .m { display: block; font-size: 12px; color: #e8b34b; line-height: 1.3; }
+      .cal-day.full { opacity: .38; cursor: default; }
+      .cal-day.full .m { color: inherit; }
+      .cal-day.sel { background: #e8b34b; color: #241c11; border-color: #e8b34b; }
+      .cal-day.sel .m { color: #241c11; }
+      .cal-msg { margin: 14px 0 0; font-size: 14px; }
+      .cal-msg b { color: #e8b34b; }
+      /* P-24 map */
+      .map-wrap { display: grid; grid-template-columns: 1.35fr 1fr; gap: 0; }
+      @media (max-width: 700px) { .map-wrap { grid-template-columns: 1fr; } }
+      .map-svg { display: block; width: 100%; height: 100%; min-height: 300px; }
+      .map-info { padding: 24px; }
+      .map-info h3 { margin: 0 0 10px; font-family: "Shippori Mincho B1", serif; font-size: 20px; }
+      .map-info p { margin: 0 0 8px; font-size: 14px; opacity: .9; }
+      .map-info .route { display: inline-block; margin-top: 10px; background: #e8b34b; color: #241c11; font-weight: 900; font-size: 13.5px; padding: 9px 20px; border-radius: 999px; text-decoration: none; }
+      /* P-25 lightbox */
+      .lb-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+      @media (max-width: 640px) { .lb-grid { grid-template-columns: repeat(2, 1fr); } }
+      .lb-grid button { border: 0; padding: 0; border-radius: 12px; overflow: hidden; cursor: zoom-in; background: #0d0b09; }
+      .lb-grid img { width: 100%; height: 150px; object-fit: cover; display: block; transition: transform .4s; }
+      .lb-grid button:hover img { transform: scale(1.06); }
+      .lb-overlay { position: fixed; inset: 0; z-index: 150; display: none; align-items: center; justify-content: center; background: rgba(8,6,4,.92); padding: 20px; }
+      .lb-overlay.open { display: flex; }
+      .lb-overlay img { max-width: min(920px, 100%); max-height: 84dvh; border-radius: 14px; }
+      .lb-close { position: absolute; top: 16px; right: 16px; width: 42px; height: 42px; border-radius: 50%; border: 1.5px solid rgba(243,234,216,.5); background: transparent; color: #f3ead8; font-size: 18px; cursor: pointer; }
+      .lb-cap { position: absolute; bottom: 18px; left: 0; right: 0; text-align: center; color: #f3ead8; font-size: 13.5px; letter-spacing: .1em; }
+      /* P-26 coupon */
+      .coupon { display: flex; border: 2px dashed #e8b34b; border-radius: 18px; overflow: hidden; background: linear-gradient(140deg, rgba(232,179,75,.16), rgba(255,255,255,.03)); }
+      .coupon .main { flex: 1; padding: 22px 24px; }
+      .coupon .k { margin: 0; font-size: 11px; letter-spacing: .35em; color: #e8b34b; font-weight: 900; }
+      .coupon .off { margin: 4px 0 2px; font-family: "Shippori Mincho B1", serif; font-weight: 800; font-size: clamp(28px, 5vw, 40px); }
+      .coupon .cond { margin: 0; font-size: 13px; opacity: .85; }
+      .coupon .stub { flex: none; width: 150px; border-left: 2px dashed rgba(232,179,75,.6); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 9px; padding: 18px 12px; text-align: center; }
+      .coupon .code { font-weight: 900; letter-spacing: .18em; font-size: 16px; }
+      .coupon .use { border: 0; background: #e8b34b; color: #241c11; font-weight: 900; border-radius: 999px; padding: 8px 18px; cursor: pointer; font-size: 13px; }
+      @media (max-width: 560px) { .coupon { flex-direction: column; } .coupon .stub { width: auto; border-left: 0; border-top: 2px dashed rgba(232,179,75,.6); } }
+      /* P-27 countdown */
+      .cd-wrap { text-align: center; padding: 10px 0 4px; }
+      .cd-k { margin: 0 0 6px; letter-spacing: .4em; font-size: 11.5px; color: #e8b34b; font-weight: 900; }
+      .cd-t { margin: 0 0 20px; font-family: "Shippori Mincho B1", serif; font-weight: 800; font-size: clamp(22px, 4.4vw, 32px); }
+      .cd-nums { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
+      .cd-cell { min-width: 82px; background: rgba(255,255,255,.05); border: 1px solid rgba(232,179,75,.45); border-radius: 14px; padding: 12px 8px 9px; }
+      .cd-cell .n { display: block; font-size: 34px; font-weight: 900; line-height: 1.1; font-variant-numeric: tabular-nums; }
+      .cd-cell .u { display: block; font-size: 11px; letter-spacing: .3em; opacity: .75; margin-top: 3px; }
+      /* P-28 fixed buttons */
+      .fx-frame { position: relative; height: 380px; overflow: hidden; background: #0d0b09; }
+      .fx-scroll { height: 100%; overflow-y: auto; padding-bottom: 92px; scrollbar-width: none; }
+      .fx-scroll::-webkit-scrollbar { display: none; }
+      .fx-hero { position: relative; height: 300px; }
+      .fx-hero img { width: 100%; height: 100%; object-fit: cover; display: block; }
+      .fx-hero .t { position: absolute; left: 20px; bottom: 18px; color: #f7efdd; font-family: "Shippori Mincho B1", serif; font-weight: 800; font-size: 26px; text-shadow: 0 2px 14px rgba(0,0,0,.75); margin: 0; }
+      .fx-body { padding: 20px 22px; font-size: 14.5px; line-height: 1.9; }
+      .fx-bar { position: absolute; left: 0; right: 0; bottom: 0; z-index: 5; display: flex; gap: 10px; padding: 12px 14px calc(12px + env(safe-area-inset-bottom)); background: linear-gradient(to top, rgba(10,8,6,.92), rgba(10,8,6,.55)); }
+      .fx-bar a { flex: 1; text-align: center; text-decoration: none; font-weight: 900; font-size: 15px; padding: 14px 8px; border-radius: 999px; }
+      .fx-bar .reserve { background: #c8501a; color: #fff; }
+      .fx-bar .tel { background: #f3ead8; color: #241c11; }
+
       footer { padding: 44px 0 60px; color: var(--muted); font-size: 13.5px; }
       footer .names { font-weight: 700; color: var(--ink); line-height: 2; }
       .hidden-part { display: none !important; }
 
       @media (prefers-reduced-motion: reduce) {
         html { scroll-behavior: auto; }
-        .kb-frame img.ph, .sz-frame img.ph, .tape-row, .tape-row.rev, .ttape-band.a, .ttape-band.b { animation: none !important; }
+        .kb-frame img.ph, .sz-frame img.ph, .tape-row, .tape-row.rev, .ttape-band.a, .ttape-band.b, .cb-shot img, .cb-zoom img { animation: none !important; }
         .fall-grid .fall-item { opacity: 1; transform: none; }
         .fall-grid.play .fall-item { animation: none; }
       }
@@ -528,6 +678,19 @@
           <a href="#p13" data-jump="p13"><b>P-13</b> 真ん中が大きくなる横スライド</a>
           <a href="#p14" data-jump="p14"><b>P-14</b> 横スクラブ</a>
           <a href="#p15" data-jump="p15"><b>P-15</b> 右下・左下から交互に入る挿入</a>
+          <a href="#p16" data-jump="p16"><b>P-16</b> 組み合わせ部品</a>
+          <a href="#p17" data-jump="p17"><b>P-17</b> ビフォーアフター比較スライダー</a>
+          <a href="#p18" data-jump="p18"><b>P-18</b> メニュー・料金タブ切替</a>
+          <a href="#p19" data-jump="p19"><b>P-19</b> FAQアコーディオン</a>
+          <a href="#p20" data-jump="p20"><b>P-20</b> お客様の声スライド</a>
+          <a href="#p21" data-jump="p21"><b>P-21</b> スタッフ紹介</a>
+          <a href="#p22" data-jump="p22"><b>P-22</b> お知らせ一覧</a>
+          <a href="#p23" data-jump="p23"><b>P-23</b> 予約カレンダー・空き状況</a>
+          <a href="#p24" data-jump="p24"><b>P-24</b> 地図・アクセス</a>
+          <a href="#p25" data-jump="p25"><b>P-25</b> 写真拡大ライトボックス</a>
+          <a href="#p26" data-jump="p26"><b>P-26</b> クーポン表示</a>
+          <a href="#p27" data-jump="p27"><b>P-27</b> カウントダウン</a>
+          <a href="#p28" data-jump="p28"><b>P-28</b> 固定の予約・電話ボタン</a>
         </nav>
       </div>
     </div>
@@ -1007,11 +1170,293 @@
           </div>
         </div>
       </section>
+      <!-- P-16 組み合わせ部品 -->
+      <section class="part" id="p16" data-scene="food space">
+        <div class="part-head">
+          <span class="pno">P-16</span>
+          <div class="titles">
+            <h2 class="pname serif">組み合わせ部品<span class="en">COMBO SECTION</span></h2>
+          </div>
+          <span class="scene">場面：主役を見せるセクション全体</span>
+        </div>
+        <p class="pdesc">部品は、ひとつずつ使うだけではありません。<b>このように部品同士を選んでくっつけて、ひとつのセクションとしても使えます。</b>下の見本は画面の横幅いっぱいに、左へ「コース・シーケンス」（P-03）、右上へ「寄り続けるアップ」（P-04）、右下へ「クロスフェード切替」（P-05）を隙間なく貼り合わせたもの。画像同士をくっつけて白い線を消すと、3つの動きがひとつの画として流れます。速度もずらしてあって、左は4.2秒、右下のクロスフェードは少し速い2.6秒。右上はずっと寄り続けます。組み合わせは自由です。気に入った部品を並べて「この3つをくっつけて」と言うだけで、セクションごと作れます。</p>
+        <div class="order">
+          <div class="phrase">このセクションは「組み合わせ部品」で。左にコース・シーケンス、右上に寄り続けるアップ、右下にクロスフェードをくっつけて</div>
+          <button type="button" class="copybtn">指定例をコピー</button>
+          <button type="button" class="videobtn" data-video="assets/p16.mp4" data-no="P-16" data-name="組み合わせ部品">▶ 動きを見る</button>
+        </div>
+        <div class="combo3" id="combo3">
+          <div class="cb-left"><div class="cb-shot on"><img src="../base/assets/be58ab5707102cb9.jpg" alt="" /></div><div class="cb-shot"><img src="../base/assets/9a86ae387aa1413e.jpg" alt="" /></div><div class="cb-shot"><img src="../base/assets/b2e4b2276df76f35.jpg" alt="" /></div><div class="cb-shot"><img src="../base/assets/f6287dd7aa8be022.jpg" alt="" /></div><div class="cb-label"><p>コース・シーケンス</p><h3 id="cbName">膳の全体から始まる</h3></div></div>
+          <div class="cb-right">
+            <div class="cb-zoom"><img src="../base/assets/9a86ae387aa1413e.jpg" alt="" /><span>寄り続けるアップ</span></div>
+            <div class="cb-cross"><div class="cb-x on"><img src="../base/assets/9a86ae387aa1413e.jpg" alt="" /></div><div class="cb-x"><img src="../base/assets/b2e4b2276df76f35.jpg" alt="" /></div><div class="cb-x"><img src="../base/assets/f6287dd7aa8be022.jpg" alt="" /></div><div class="cb-x"><img src="../base/assets/be58ab5707102cb9.jpg" alt="" /></div><span>クロスフェード切替</span></div>
+          </div>
+        </div>
+      </section>
+      <!-- P-17 ビフォーアフター比較スライダー -->
+      <section class="part" id="p17" data-scene="space">
+        <div class="part-head">
+          <span class="pno">P-17</span>
+          <div class="titles">
+            <h2 class="pname serif">ビフォーアフター比較スライダー<span class="en">BEFORE / AFTER SLIDER</span></h2>
+          </div>
+          <span class="scene">場面：施工・リフォーム・美容の変化</span>
+        </div>
+        <p class="pdesc">真ん中の線を左右に動かすと、<b>施工前と施工後がその場で比べられる</b>部品。写真2枚を重ねて、線の位置で切り分けるだけ。言葉で「きれいになりました」と言うより、指で動かして見せる方が一瞬で伝わります。リフォーム、クリーニング、美容、庭の手入れなど、変化が売りの仕事に。下の見本は、線をドラッグしてみてください。</p>
+        <div class="order">
+          <div class="phrase">施工事例は「ビフォーアフター比較スライダー」で。線を動かして比べられるように</div>
+          <button type="button" class="copybtn">指定例をコピー</button>
+          <button type="button" class="videobtn" data-video="assets/p17.mp4" data-no="P-17" data-name="ビフォーアフター比較スライダー">▶ 動きを見る</button>
+        </div>
+        <div class="stage"><div class="ba-frame" id="baFrame"><img class="ba-before" src="../base/assets/b2e4b2276df76f35.jpg" alt="施工前" /><div class="ba-after-wrap" id="baAfter"><img src="../base/assets/b2e4b2276df76f35.jpg" alt="施工後" /></div><span class="ba-tag" style="left:14px">BEFORE</span><span class="ba-tag" style="right:14px">AFTER</span><div class="ba-line" id="baLine"></div><input class="ba-range" id="baRange" type="range" min="0" max="100" value="50" aria-label="ビフォーアフターの境目" /></div></div>
+      </section>
+      <!-- P-18 メニュー・料金タブ切替 -->
+      <section class="part" id="p18" data-scene="food">
+        <div class="part-head">
+          <span class="pno">P-18</span>
+          <div class="titles">
+            <h2 class="pname serif">メニュー・料金タブ切替<span class="en">MENU / PRICE TABS</span></h2>
+          </div>
+          <span class="scene">場面：メニュー・料金表</span>
+        </div>
+        <p class="pdesc">コース、ランチ、料金のように<b>種類の多い一覧を、タブで切り替えて見せる</b>部品。全部を縦に並べると長くなって読まれませんが、タブなら見たい種類だけが開きます。飲食のメニュー、サロンの料金、プラン比較に。下の見本は、タブを押すと中身が替わります。</p>
+        <div class="order">
+          <div class="phrase">メニューは「メニュー・料金タブ切替」で。コースとランチと料金を分けて</div>
+          <button type="button" class="copybtn">指定例をコピー</button>
+          <button type="button" class="videobtn" data-video="assets/p18.mp4" data-no="P-18" data-name="メニュー・料金タブ切替">▶ 動きを見る</button>
+        </div>
+        <div class="stage util-stage"><div class="tab-btns" id="tabBtns"><button type="button" class="on" data-tab="0">コース</button><button type="button" data-tab="1">ランチ</button><button type="button" data-tab="2">料金・プラン</button></div>
+        <div class="tab-panel on"><div class="menu-row"><span class="nm">師走の懐石「冬隣」</span><span class="ds">全8品・個室</span><span class="pr">¥16,500</span></div><div class="menu-row"><span class="nm">特選懐石「朧月」</span><span class="ds">全10品・料理長おまかせ</span><span class="pr">¥22,000</span></div><div class="menu-row"><span class="nm">お子様膳</span><span class="ds">小学生以下</span><span class="pr">¥5,500</span></div></div>
+        <div class="tab-panel"><div class="menu-row"><span class="nm">昼の懐石</span><span class="ds">平日限定・全6品</span><span class="pr">¥6,600</span></div><div class="menu-row"><span class="nm">天ぷら御膳</span><span class="ds">揚げたて・ご飯おかわり可</span><span class="pr">¥3,300</span></div><div class="menu-row"><span class="nm">蕎麦と小鉢の膳</span><span class="ds">自家製粉・十割</span><span class="pr">¥2,200</span></div></div>
+        <div class="tab-panel"><div class="menu-row"><span class="nm">基本プラン「月待」</span><span class="ds">1泊2食・平日</span><span class="pr">¥29,700</span></div><div class="menu-row"><span class="nm">庭向きプラン「花筏」</span><span class="ds">1泊2食・内風呂付き</span><span class="pr">¥38,500</span></div><div class="menu-row"><span class="nm">特別室プラン「朧月」</span><span class="ds">1泊2食・露天風呂付き</span><span class="pr">¥52,800</span></div></div></div>
+      </section>
+      <!-- P-19 FAQアコーディオン -->
+      <section class="part" id="p19" data-scene="space">
+        <div class="part-head">
+          <span class="pno">P-19</span>
+          <div class="titles">
+            <h2 class="pname serif">FAQアコーディオン<span class="en">FAQ ACCORDION</span></h2>
+          </div>
+          <span class="scene">場面：よくある質問</span>
+        </div>
+        <p class="pdesc">質問を押すと答えが開く、<b>よくある質問の定番の形</b>。全部開いて並べると長くなりますが、アコーディオンなら質問の一覧だけがまず見えて、気になるものだけ読めます。予約前の不安を先に潰しておくと、問い合わせの電話が減ります。下の見本は、質問を押してみてください。</p>
+        <div class="order">
+          <div class="phrase">よくある質問は「FAQアコーディオン」で。押すと答えが開く形に</div>
+          <button type="button" class="copybtn">指定例をコピー</button>
+          <button type="button" class="videobtn" data-video="assets/p19.mp4" data-no="P-19" data-name="FAQアコーディオン">▶ 動きを見る</button>
+        </div>
+        <div class="stage util-stage" id="faqBox">
+        <div class="faq-item"><button type="button" class="faq-q"><span class="qm">Q</span>チェックインは何時からですか？<span class="ar">▾</span></button><div class="faq-a"><p>15時から承ります。お部屋の準備が整い次第、早めのご案内も可能です。夕食は17時半または18時半開始です。</p></div></div>
+        <div class="faq-item"><button type="button" class="faq-q"><span class="qm">Q</span>苦手な食材があるのですが？<span class="ar">▾</span></button><div class="faq-a"><p>ご予約時にお知らせください。アレルギー対応も含め、献立を組み替えてご用意します。</p></div></div>
+        <div class="faq-item"><button type="button" class="faq-q"><span class="qm">Q</span>キャンセル料はかかりますか？<span class="ar">▾</span></button><div class="faq-a"><p>7日前まで無料です。それ以降は宿泊料金の割合で頂戴します。詳しくは予約ページをご覧ください。</p></div></div>
+        <div class="faq-item"><button type="button" class="faq-q"><span class="qm">Q</span>駐車場はありますか？<span class="ar">▾</span></button><div class="faq-a"><p>敷地内に8台分ございます。ご予約時に台数をお知らせください。</p></div></div></div>
+      </section>
+      <!-- P-20 お客様の声スライド -->
+      <section class="part" id="p20" data-scene="tape">
+        <div class="part-head">
+          <span class="pno">P-20</span>
+          <div class="titles">
+            <h2 class="pname serif">お客様の声スライド<span class="en">CUSTOMER VOICES</span></h2>
+          </div>
+          <span class="scene">場面：口コミ・感想</span>
+        </div>
+        <p class="pdesc">お客様の感想が<b>数秒ごとに自動で切り替わる</b>部品。星の数と一言、そして「どなたの声か」まで添えると、作り話でない感じが出ます。自分で言うより、お客様に言ってもらう方が強い。下の見本は自動で流れ、下の点でも切り替えられます。</p>
+        <div class="order">
+          <div class="phrase">お客様の声は「お客様の声スライド」で。自動で切り替わるように</div>
+          <button type="button" class="copybtn">指定例をコピー</button>
+          <button type="button" class="videobtn" data-video="assets/p20.mp4" data-no="P-20" data-name="お客様の声スライド">▶ 動きを見る</button>
+        </div>
+        <div class="stage util-stage"><div class="voice-frame" id="voiceFrame">
+        <div class="voice-card on"><p class="stars">★★★★★</p><p class="tx">「料理がとにかく美味しい。個室でゆっくり、記念日にぴったりでした。」</p><p class="who">40代・ご夫婦（記念日旅行）</p></div>
+        <div class="voice-card"><p class="stars">★★★★★</p><p class="tx">「露天風呂から月が見えて、時間を忘れました。また来ます。」</p><p class="who">30代・女性2名（女子旅）</p></div>
+        <div class="voice-card"><p class="stars">★★★★☆</p><p class="tx">「スタッフの気配りが細やか。子連れでも安心して泊まれました。」</p><p class="who">30代・ご家族（お子様2名）</p></div>
+        <div class="voice-dots" id="voiceDots"></div></div></div>
+      </section>
+      <!-- P-21 スタッフ紹介 -->
+      <section class="part" id="p21" data-scene="tape">
+        <div class="part-head">
+          <span class="pno">P-21</span>
+          <div class="titles">
+            <h2 class="pname serif">スタッフ紹介<span class="en">STAFF CARDS</span></h2>
+          </div>
+          <span class="scene">場面：人を見せる</span>
+        </div>
+        <p class="pdesc">顔と名前と一言を並べる、<b>スタッフ紹介のカード</b>。横に流せるので、人数が増えても場所を取りません。店は人で選ばれる時代です。料理長、女将、担当者——誰が迎えてくれるかが見えると、初めての予約の敷居が下がります。下の見本は横にスクロールできます。</p>
+        <div class="order">
+          <div class="phrase">スタッフ紹介を付けて。横に流れるカードで</div>
+          <button type="button" class="copybtn">指定例をコピー</button>
+          <button type="button" class="videobtn" data-video="assets/p21.mp4" data-no="P-21" data-name="スタッフ紹介">▶ 動きを見る</button>
+        </div>
+        <div class="stage util-stage"><div class="staff-track" id="staffTrack">
+        <article class="staff-card"><img src="../base/assets/9a86ae387aa1413e.jpg" alt="" /><div class="bd"><p class="role">料理長</p><h3>三代目・月待 健一</h3><p>月ごとに献立を組み替えます。旬の魚は日本海から直送。</p></div></article>
+        <article class="staff-card"><img src="../base/assets/f6287dd7aa8be022.jpg" alt="" /><div class="bd"><p class="role">女将</p><h3>月待 さくら</h3><p>お迎えからお見送りまで。庭の手入れも担当しています。</p></div></article>
+        <article class="staff-card"><img src="../base/assets/b2e4b2276df76f35.jpg" alt="" /><div class="bd"><p class="role">湯守</p><h3>源泉担当・佐藤</h3><p>源泉かけ流しの湯加減を、毎日欠かさず見ています。</p></div></article>
+        <article class="staff-card"><img src="../base/assets/be58ab5707102cb9.jpg" alt="" /><div class="bd"><p class="role">フロント</p><h3>受付・高橋</h3><p>ご予約とご相談の窓口です。お気軽にどうぞ。</p></div></article></div></div>
+      </section>
+      <!-- P-22 お知らせ一覧 -->
+      <section class="part" id="p22" data-scene="space">
+        <div class="part-head">
+          <span class="pno">P-22</span>
+          <div class="titles">
+            <h2 class="pname serif">お知らせ一覧<span class="en">NEWS LIST</span></h2>
+          </div>
+          <span class="scene">場面：お知らせ・更新情報</span>
+        </div>
+        <p class="pdesc">日付と分類と見出しを並べる、<b>お知らせの一覧</b>。新しいものが上にあるだけで「今も動いている店だ」と伝わります。休業日、季節の献立、イベント——更新が止まって見えるのが一番もったいない。下の見本のように、分類の札を付けると読みやすくなります。</p>
+        <div class="order">
+          <div class="phrase">お知らせ一覧を付けて。日付と分類の札付きで</div>
+          <button type="button" class="copybtn">指定例をコピー</button>
+          <button type="button" class="videobtn" data-video="assets/p22.mp4" data-no="P-22" data-name="お知らせ一覧">▶ 動きを見る</button>
+        </div>
+        <div class="stage util-stage" id="newsBox">
+        <a class="news-row" href="#p22"><time>2026.12.10</time><span class="tag">献立</span><span class="ttl">師走の懐石「冬隣」が始まりました</span><span class="ar">›</span></a>
+        <a class="news-row" href="#p22"><time>2026.12.01</time><span class="tag">お知らせ</span><span class="ttl">年末年始の営業とご予約について</span><span class="ar">›</span></a>
+        <a class="news-row" href="#p22"><time>2026.11.20</time><span class="tag">イベント</span><span class="ttl">庭の紅葉ライトアップを開催します</span><span class="ar">›</span></a>
+        <a class="news-row" href="#p22"><time>2026.11.05</time><span class="tag">休業日</span><span class="ttl">11月の定休日のお知らせ</span><span class="ar">›</span></a></div>
+      </section>
+      <!-- P-23 予約カレンダー・空き状況 -->
+      <section class="part" id="p23" data-scene="space">
+        <div class="part-head">
+          <span class="pno">P-23</span>
+          <div class="titles">
+            <h2 class="pname serif">予約カレンダー・空き状況<span class="en">BOOKING CALENDAR</span></h2>
+          </div>
+          <span class="scene">場面：予約の空き確認</span>
+        </div>
+        <p class="pdesc">日付ごとに<b>○△×で空きが見えるカレンダー</b>。電話で「空いてますか」と聞かれる前に、画面で答えておく部品です。日付を押すと、その日の状況が出ます。満室の日が見えると、逆に「人気なんだな」とも伝わります。下の見本は、日付を押してみてください。</p>
+        <div class="order">
+          <div class="phrase">予約カレンダーを付けて。○△×で空きが見えるように</div>
+          <button type="button" class="copybtn">指定例をコピー</button>
+          <button type="button" class="videobtn" data-video="assets/p23.mp4" data-no="P-23" data-name="予約カレンダー・空き状況">▶ 動きを見る</button>
+        </div>
+        <div class="stage util-stage"><div class="cal-head"><span class="ym" id="calYm"></span><span class="cal-legend"><b>○</b> 空きあり　<b>△</b> 残りわずか　× 満室</span></div><div class="cal-grid" id="calGrid"></div><p class="cal-msg" id="calMsg">日付を押すと、その日の空き状況が出ます。</p></div>
+      </section>
+      <!-- P-24 地図・アクセス -->
+      <section class="part" id="p24" data-scene="space">
+        <div class="part-head">
+          <span class="pno">P-24</span>
+          <div class="titles">
+            <h2 class="pname serif">地図・アクセス<span class="en">MAP / ACCESS</span></h2>
+          </div>
+          <span class="scene">場面：場所の案内</span>
+        </div>
+        <p class="pdesc">地図と、住所・最寄り駅・駐車場をひとまとめにした<b>アクセスのセクション</b>。場所が分かりにくいと、それだけで来店を諦められます。地図は見本の絵図ですが、本番ではGoogleマップの埋め込みや経路ボタンに繋げられます。下の見本は、地図と案内を左右に並べた形です。</p>
+        <div class="order">
+          <div class="phrase">地図・アクセスを付けて。経路ボタン付きで</div>
+          <button type="button" class="copybtn">指定例をコピー</button>
+          <button type="button" class="videobtn" data-video="assets/p24.mp4" data-no="P-24" data-name="地図・アクセス">▶ 動きを見る</button>
+        </div>
+        <div class="stage"><div class="map-wrap">
+        <svg class="map-svg" viewBox="0 0 520 340" role="img" aria-label="周辺地図の見本">
+          <rect width="520" height="340" fill="#e9e2cf"/>
+          <path d="M0 250 C120 220 200 290 330 260 C420 240 470 270 520 255 L520 340 L0 340 Z" fill="#b9d2c0"/>
+          <path d="M0 90 L520 60" stroke="#fff" stroke-width="26"/>
+          <path d="M90 0 L150 340" stroke="#fff" stroke-width="20"/>
+          <path d="M0 190 L520 175" stroke="#fff" stroke-width="16"/>
+          <path d="M330 0 L300 340" stroke="#f6d9a0" stroke-width="12"/>
+          <circle cx="118" cy="82" r="9" fill="#241c11"/>
+          <text x="136" y="88" font-size="15" font-weight="bold" fill="#241c11">月待駅</text>
+          <text x="30" y="300" font-size="14" fill="#4a6b52">月待川</text>
+          <text x="380" y="150" font-size="13" fill="#71644f">国道沿い・駐車場8台</text>
+          <g transform="translate(305,168)"><path d="M0 0 C-16 -22 -16 -44 0 -44 C16 -44 16 -22 0 0" fill="#c8501a"/><circle cy="-30" r="7" fill="#fff"/></g>
+          <text x="322" y="162" font-size="16" font-weight="bold" fill="#241c11">月待庵</text>
+        </svg>
+        <div class="map-info"><h3>料亭旅館 月待庵</h3>
+        <p>〒399-0000 長野県大町市 月待温泉 1234-5</p>
+        <p>JR大糸線「月待駅」から車で5分（送迎あり）</p>
+        <p>駐車場8台・無料／チェックイン15時〜</p>
+        <a class="route" href="#p24">経路を調べる →</a></div></div></div>
+      </section>
+      <!-- P-25 写真拡大ライトボックス -->
+      <section class="part" id="p25" data-scene="tape">
+        <div class="part-head">
+          <span class="pno">P-25</span>
+          <div class="titles">
+            <h2 class="pname serif">写真拡大ライトボックス<span class="en">LIGHTBOX GALLERY</span></h2>
+          </div>
+          <span class="scene">場面：写真ギャラリー</span>
+        </div>
+        <p class="pdesc">写真を押すと<b>画面いっぱいに大きく開く</b>部品。一覧では小さく並べて場所を取らず、気になった写真だけ大きく見せられます。料理、部屋、店内、施工事例——写真が売りの場面に。下の見本は、写真を押してみてください。</p>
+        <div class="order">
+          <div class="phrase">写真は「写真拡大ライトボックス」で。押すと大きく開くように</div>
+          <button type="button" class="copybtn">指定例をコピー</button>
+          <button type="button" class="videobtn" data-video="assets/p25.mp4" data-no="P-25" data-name="写真拡大ライトボックス">▶ 動きを見る</button>
+        </div>
+        <div class="stage util-stage"><div class="lb-grid" id="lbGrid">
+        <button type="button" data-cap="夕暮れの玄関"><img src="../base/assets/be58ab5707102cb9.jpg" alt="夕暮れの玄関" /></button>
+        <button type="button" data-cap="師走の懐石"><img src="../base/assets/9a86ae387aa1413e.jpg" alt="師走の懐石" /></button>
+        <button type="button" data-cap="源泉かけ流しの露天風呂"><img src="../base/assets/b2e4b2276df76f35.jpg" alt="源泉かけ流しの露天風呂" /></button>
+        <button type="button" data-cap="回遊式庭園"><img src="../base/assets/f6287dd7aa8be022.jpg" alt="回遊式庭園" /></button></div></div>
+        <div class="lb-overlay" id="lbOverlay"><button type="button" class="lb-close" id="lbClose" aria-label="閉じる">✕</button><img id="lbImg" alt="" /><p class="lb-cap" id="lbCap"></p></div>
+      </section>
+      <!-- P-26 クーポン表示 -->
+      <section class="part" id="p26" data-scene="enter">
+        <div class="part-head">
+          <span class="pno">P-26</span>
+          <div class="titles">
+            <h2 class="pname serif">クーポン表示<span class="en">COUPON TICKET</span></h2>
+          </div>
+          <span class="scene">場面：特典・割引の案内</span>
+        </div>
+        <p class="pdesc">切り取り線の付いた<b>クーポンの見た目そのまま</b>の部品。コードをコピーするボタン付きで、予約や注文のときに使ってもらえます。「10%OFF」と文章で書くより、券の形をしている方が「使わないと損」と感じてもらえます。下の見本は、コードをコピーできます。</p>
+        <div class="order">
+          <div class="phrase">クーポン表示を付けて。コードをコピーできる券の形で</div>
+          <button type="button" class="copybtn">指定例をコピー</button>
+          <button type="button" class="videobtn" data-video="assets/p26.mp4" data-no="P-26" data-name="クーポン表示">▶ 動きを見る</button>
+        </div>
+        <div class="stage util-stage"><div class="coupon">
+        <div class="main"><p class="k">COUPON</p><p class="off">宿泊料金 10% OFF</p><p class="cond">平日限定・公式サイトからのご予約で利用可／2027年2月末まで</p></div>
+        <div class="stub"><span class="code" id="couponCode">TSUKI10</span><button type="button" class="use" id="couponCopy">コードをコピー</button></div></div></div>
+      </section>
+      <!-- P-27 カウントダウン -->
+      <section class="part" id="p27" data-scene="hero">
+        <div class="part-head">
+          <span class="pno">P-27</span>
+          <div class="titles">
+            <h2 class="pname serif">カウントダウン<span class="en">COUNTDOWN</span></h2>
+          </div>
+          <span class="scene">場面：イベント・締切・開店</span>
+        </div>
+        <p class="pdesc">残り時間を<b>日・時・分・秒で刻み続ける</b>部品。イベント開始、予約締切、開店日、セール終了——期限があるものは、残りが見えると行動が早くなります。数字が動いているだけで、画面に「今」の感じが出ます。下の見本は、実際に刻んでいます。</p>
+        <div class="order">
+          <div class="phrase">イベントまで「カウントダウン」を付けて。残り日数が刻まれるように</div>
+          <button type="button" class="copybtn">指定例をコピー</button>
+          <button type="button" class="videobtn" data-video="assets/p27.mp4" data-no="P-27" data-name="カウントダウン">▶ 動きを見る</button>
+        </div>
+        <div class="stage util-stage"><div class="cd-wrap">
+        <p class="cd-k">COUNTDOWN</p><p class="cd-t">新春・初詣プラン受付開始まで</p>
+        <div class="cd-nums">
+          <div class="cd-cell"><span class="n" id="cdD">0</span><span class="u">DAYS</span></div>
+          <div class="cd-cell"><span class="n" id="cdH">00</span><span class="u">HOURS</span></div>
+          <div class="cd-cell"><span class="n" id="cdM">00</span><span class="u">MIN</span></div>
+          <div class="cd-cell"><span class="n" id="cdS">00</span><span class="u">SEC</span></div>
+        </div></div></div>
+      </section>
+      <!-- P-28 固定の予約・電話ボタン -->
+      <section class="part" id="p28" data-scene="enter">
+        <div class="part-head">
+          <span class="pno">P-28</span>
+          <div class="titles">
+            <h2 class="pname serif">固定の予約・電話ボタン<span class="en">FIXED CTA BAR</span></h2>
+          </div>
+          <span class="scene">場面：スマホの予約導線</span>
+        </div>
+        <p class="pdesc">スクロールしても<b>画面の下に残り続ける、予約と電話のボタン</b>。スマホで見ている人は、ページのどこにいてもその場で予約できます。ボタンが上にしかないと、戻る手間がそのまま離脱になります。下の見本は、中をスクロールしてもボタンが残ります。</p>
+        <div class="order">
+          <div class="phrase">スマホ用に「固定の予約・電話ボタン」を付けて。下に残る形で</div>
+          <button type="button" class="copybtn">指定例をコピー</button>
+          <button type="button" class="videobtn" data-video="assets/p28.mp4" data-no="P-28" data-name="固定の予約・電話ボタン">▶ 動きを見る</button>
+        </div>
+        <div class="stage"><div class="fx-frame"><div class="fx-scroll" id="fxScroll">
+        <div class="fx-hero"><img src="../base/assets/be58ab5707102cb9.jpg" alt="" /><p class="t">料亭のある宿、という贅沢</p></div>
+        <div class="fx-body"><p>泉の奥座敷に佇む、全八室の料亭旅館。併設の料亭「月待」で供する四季の懐石と、源泉かけ流しの湯に身をゆだねる、静かな一夜をお届けします。</p><p>ご夕食は全室、料亭の個室またはお部屋で。板場の包丁の音と出汁の香りが廊下に届く距離で、四季の恵みを一皿ずつお持ちします。</p><p>この中をスクロールしても、下の予約・電話ボタンは残り続けます。</p></div></div>
+        <div class="fx-bar"><a class="reserve" href="#p28">予約する</a><a class="tel" href="#p28">電話する</a></div></div></div>
+      </section>
     </main>
 
     <footer>
       <div class="wrap">
-        <p class="names">P-01 スクラブヒーロー／P-02 寄り続けるヒーロー／P-03 コース・シーケンス／P-04 寄り続けるアップ／P-05 クロスフェード切替／P-06 スクロールで寄るズーム／P-07 速度差パララックス／P-08 固定背景のぞき見／P-09 画像テープ／P-10 文字テープ／P-11 斜めギャラリー／P-12 上から落ちてくる／P-13 真ん中が大きくなる横スライド／P-14 横スクラブ／P-15 右下・左下から交互に入る挿入</p>
+        <p class="names">P-01 スクラブヒーロー／P-02 寄り続けるヒーロー／P-03 コース・シーケンス／P-04 寄り続けるアップ／P-05 クロスフェード切替／P-06 スクロールで寄るズーム／P-07 速度差パララックス／P-08 固定背景のぞき見／P-09 画像テープ／P-10 文字テープ／P-11 斜めギャラリー／P-12 上から落ちてくる／P-13 真ん中が大きくなる横スライド／P-14 横スクラブ／P-15 右下・左下から交互に入る挿入／P-16 組み合わせ部品／P-17 ビフォーアフター比較スライダー／P-18 メニュー・料金タブ切替／P-19 FAQアコーディオン／P-20 お客様の声スライド／P-21 スタッフ紹介／P-22 お知らせ一覧／P-23 予約カレンダー・空き状況／P-24 地図・アクセス／P-25 写真拡大ライトボックス／P-26 クーポン表示／P-27 カウントダウン／P-28 固定の予約・電話ボタン</p>
         <p>部品は、新しい見せ方を作るたびにここへ増えていきます。見本には、会席・フレンチ・店内といった題材の写真を使っています。</p>
       </div>
     </footer>
@@ -1378,6 +1823,168 @@
         document.addEventListener("keydown", function (e) {
           if (e.key === "Escape" && modal.classList.contains("open")) close();
         });
+
+        /* ---------- P-16 combo section ---------- */
+                var combo3 = document.getElementById("combo3");
+                if (combo3 && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+                  var cbNames = ["膳の全体から始まる", "一品へ、斜めから寄る", "回り込みながら近付く", "最後は断面まで"];
+                  var cbShots = combo3.querySelectorAll(".cb-shot");
+                  var cbXs = combo3.querySelectorAll(".cb-x");
+                  var cbName = document.getElementById("cbName");
+                  var cbI = 0, cbJ = 0, cbStarted = false;
+                  function cbStart() {
+                    if (cbStarted) return;
+                    cbStarted = true;
+                    setInterval(function () {
+                      cbI = (cbI + 1) % cbShots.length;
+                      cbShots.forEach(function (sh, k) {
+                        sh.classList.toggle("on", k === cbI);
+                        var img = sh.querySelector("img");
+                        img.style.animation = "none";
+                        void img.offsetWidth;
+                        img.style.animation = "";
+                      });
+                      if (cbName) cbName.textContent = cbNames[cbI];
+                    }, 4200);
+                    setInterval(function () {
+                      cbJ = (cbJ + 1) % cbXs.length;
+                      cbXs.forEach(function (x, k) { x.classList.toggle("on", k === cbJ); });
+                    }, 2600);
+                  }
+                  var cbIO = new IntersectionObserver(function (es) {
+                    es.forEach(function (e) { if (e.isIntersecting) cbStart(); });
+                  }, { threshold: 0.15 });
+                  cbIO.observe(combo3);
+                }
+      })();
+    </script>
+
+    <script>
+      /* P-17〜P-28 実務部品 */
+      (function () {
+        var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        /* P-17 before/after */
+        var baRange = document.getElementById("baRange");
+        if (baRange) {
+          var baAfter = document.getElementById("baAfter"), baLine = document.getElementById("baLine");
+          var baSet = function () {
+            var v = baRange.value;
+            baAfter.style.clipPath = "inset(0 0 0 " + v + "%)";
+            baLine.style.left = v + "%";
+          };
+          baRange.addEventListener("input", baSet); baSet();
+        }
+        /* P-18 tabs */
+        var tabBtns = document.getElementById("tabBtns");
+        if (tabBtns) {
+          var panels = tabBtns.parentElement.querySelectorAll(".tab-panel");
+          tabBtns.querySelectorAll("button").forEach(function (btn) {
+            btn.addEventListener("click", function () {
+              tabBtns.querySelectorAll("button").forEach(function (b) { b.classList.toggle("on", b === btn); });
+              panels.forEach(function (pn, i) { pn.classList.toggle("on", i === Number(btn.dataset.tab)); });
+            });
+          });
+        }
+        /* P-19 faq */
+        document.querySelectorAll("#faqBox .faq-item").forEach(function (item) {
+          var q = item.querySelector(".faq-q"), a = item.querySelector(".faq-a");
+          q.addEventListener("click", function () {
+            var open = item.classList.toggle("open");
+            a.style.maxHeight = open ? a.scrollHeight + "px" : "0";
+          });
+        });
+        /* P-20 voice */
+        var voiceFrame = document.getElementById("voiceFrame");
+        if (voiceFrame) {
+          var cards = voiceFrame.querySelectorAll(".voice-card");
+          var dotsBox = document.getElementById("voiceDots"), vi = 0, vTimer = null;
+          cards.forEach(function (_, i) {
+            var d = document.createElement("button");
+            d.type = "button"; d.setAttribute("aria-label", (i + 1) + "件目");
+            if (i === 0) d.className = "on";
+            d.addEventListener("click", function () { vShow(i); vAuto(); });
+            dotsBox.appendChild(d);
+          });
+          var dots = dotsBox.querySelectorAll("button");
+          function vShow(i) {
+            vi = i;
+            cards.forEach(function (c, k) { c.classList.toggle("on", k === i); });
+            dots.forEach(function (d, k) { d.classList.toggle("on", k === i); });
+          }
+          function vAuto() {
+            clearInterval(vTimer);
+            if (!reduced) vTimer = setInterval(function () { vShow((vi + 1) % cards.length); }, 4200);
+          }
+          vAuto();
+        }
+        /* P-23 calendar */
+        var calGrid = document.getElementById("calGrid");
+        if (calGrid) {
+          var now = new Date(), y = now.getFullYear(), mo = now.getMonth();
+          document.getElementById("calYm").textContent = y + "年" + (mo + 1) + "月";
+          ["日","月","火","水","木","金","土"].forEach(function (d) {
+            var el = document.createElement("div"); el.className = "dow"; el.textContent = d; calGrid.appendChild(el);
+          });
+          var first = new Date(y, mo, 1).getDay(), days = new Date(y, mo + 1, 0).getDate();
+          for (var b = 0; b < first; b++) calGrid.appendChild(document.createElement("div"));
+          var msg = document.getElementById("calMsg");
+          for (var d = 1; d <= days; d++) {
+            (function (day) {
+              var mark = (day * 7 + mo) % 5 === 0 ? "×" : ((day * 3 + mo) % 4 === 0 ? "△" : "○");
+              var btn = document.createElement("button");
+              btn.type = "button"; btn.className = "cal-day" + (mark === "×" ? " full" : "");
+              btn.innerHTML = '<span class="d">' + day + '</span><span class="m">' + mark + "</span>";
+              btn.addEventListener("click", function () {
+                calGrid.querySelectorAll(".cal-day").forEach(function (x) { x.classList.remove("sel"); });
+                btn.classList.add("sel");
+                msg.innerHTML = "<b>" + (mo + 1) + "月" + day + "日</b>：" +
+                  (mark === "○" ? "空きがあります。そのままご予約いただけます。" :
+                   mark === "△" ? "残りわずかです。お早めにご予約ください。" : "満室です。別の日をご検討ください。");
+              });
+              calGrid.appendChild(btn);
+            })(d);
+          }
+        }
+        /* P-25 lightbox */
+        var lbOverlay = document.getElementById("lbOverlay");
+        if (lbOverlay) {
+          var lbImg = document.getElementById("lbImg"), lbCap = document.getElementById("lbCap");
+          document.querySelectorAll("#lbGrid button").forEach(function (btn) {
+            btn.addEventListener("click", function () {
+              lbImg.src = btn.querySelector("img").src;
+              lbCap.textContent = btn.dataset.cap || "";
+              lbOverlay.classList.add("open");
+            });
+          });
+          var lbClose = function () { lbOverlay.classList.remove("open"); };
+          document.getElementById("lbClose").addEventListener("click", lbClose);
+          lbOverlay.addEventListener("click", function (e) { if (e.target === lbOverlay) lbClose(); });
+          document.addEventListener("keydown", function (e) { if (e.key === "Escape") lbClose(); });
+        }
+        /* P-26 coupon copy */
+        var couponCopy = document.getElementById("couponCopy");
+        if (couponCopy) {
+          couponCopy.addEventListener("click", function () {
+            var code = document.getElementById("couponCode").textContent;
+            if (navigator.clipboard) navigator.clipboard.writeText(code);
+            couponCopy.textContent = "コピーしました";
+            setTimeout(function () { couponCopy.textContent = "コードをコピー"; }, 1800);
+          });
+        }
+        /* P-27 countdown */
+        var cdD = document.getElementById("cdD");
+        if (cdD) {
+          var target = Date.now() + ((2 * 24 + 14) * 3600 + 32 * 60) * 1000;
+          var pad = function (n) { return String(n).padStart(2, "0"); };
+          var tick = function () {
+            var left = Math.max(0, target - Date.now());
+            cdD.textContent = Math.floor(left / 86400000);
+            document.getElementById("cdH").textContent = pad(Math.floor(left / 3600000) % 24);
+            document.getElementById("cdM").textContent = pad(Math.floor(left / 60000) % 60);
+            document.getElementById("cdS").textContent = pad(Math.floor(left / 1000) % 60);
+          };
+          tick(); setInterval(tick, 1000);
+        }
       })();
     </script>
     <script>
@@ -1388,6 +1995,7 @@
          - 場所指定（pick-mode）・試し色（appearance）・選択解除を親から受ける
          - 外部リンクでは遷移せず、親へ知らせる（プレビューで飛ばない） */
       (function () {
+
         if (window.parent === window) return;
         document.documentElement.classList.add("embedded");
         /* 部品名一覧は畳んでおき、ボタンで開閉する（中身を隠さないため） */
@@ -1462,6 +2070,7 @@
         function sendPicked(cleared) {
           post({ type: "dx-taro-preview-elements", elements: picked.map(describe), cleared: !!cleared });
         }
+
         /* ---- 試しの色（表示だけ。保存しない） ---- */
         var trialOriginals = new WeakMap(), themeSnapshot = null;
         function parseRgb(v) {
