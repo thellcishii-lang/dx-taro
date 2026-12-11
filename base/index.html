@@ -428,6 +428,17 @@
       .theme-company .kv th{ background:#eef3f8; }
       .theme-company .duo p,.theme-company .sec p.lead{ color:#5a6b7c; }
       .theme-company .base-cta{ background:#0f2740; color:#fff; }
+      .theme-company .hero{ position:relative; overflow:hidden; }
+      .theme-company .hero img{ animation:companyZoom 18s ease-in-out infinite alternate; }
+      @keyframes companyZoom{ from{ transform:scale(1); } to{ transform:scale(1.08); } }
+      .theme-company .hero::after{ content:""; position:absolute; left:0; right:0; height:2px; background:linear-gradient(90deg,transparent,#37b6ff,transparent); animation:companyScan 4.5s ease-in-out infinite; pointer-events:none; }
+      @keyframes companyScan{ 0%{ top:6%; opacity:0; } 15%{ opacity:1; } 85%{ opacity:1; } 100%{ top:94%; opacity:0; } }
+      .theme-company .mini-card{ transition:transform .4s ease,border-color .4s ease; }
+      .theme-company .mini-card:hover{ transform:translateY(-6px); border-color:#37b6ff; }
+      .theme-company .sec h2{ animation:companyRise 1s ease both; }
+      @keyframes companyRise{ from{ opacity:0; transform:translateX(-22px); } to{ opacity:1; transform:none; } }
+      .theme-company img{ transition:transform .6s ease; }
+      .theme-company img:hover{ transform:scale(1.04); }
       .theme-company .base-cta p{ color:#c3d3e2; }
       .btn-company{ background:#14508c; color:#fff; }
       .btn-ghost-company{ border:1.5px solid #7fa8cc; color:#fff; }
