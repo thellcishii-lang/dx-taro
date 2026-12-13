@@ -579,7 +579,16 @@
       .cd-cell { min-width: 82px; background: rgba(255,255,255,.05); border: 1px solid rgba(232,179,75,.45); border-radius: 14px; padding: 12px 8px 9px; }
       .cd-cell .n { display: block; font-size: 34px; font-weight: 900; line-height: 1.1; font-variant-numeric: tabular-nums; }
       .cd-cell .u { display: block; font-size: 11px; letter-spacing: .3em; opacity: .75; margin-top: 3px; }
-      /* P-28 fixed buttons */
+      /* P-28 various buttons */
+      .btns-wrap { padding: 26px 22px 8px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+      .btns-wrap a { text-decoration: none; font-weight: 900; font-size: 15px; padding: 14px 26px; border-radius: 999px; }
+      .btns-wrap .b-reserve { background: #c8501a; color: #fff; }
+      .btns-wrap .b-tel { background: #f3ead8; color: #241c11; }
+      .btns-wrap .b-line { background: #06c755; color: #fff; }
+      .btns-wrap .b-map { background: transparent; color: #f7efdd; border: 1.5px solid rgba(247,239,221,.65); }
+      .btns-wrap .b-coupon { background: #e8b34b; color: #241c11; }
+      .btns-wrap .b-order { background: #2f6f4e; color: #fff; border-radius: 12px; }
+      .btns-note { padding: 0 22px 22px; font-size: 13.5px; line-height: 1.9; opacity: .85; }
       .fx-frame { position: relative; height: 380px; overflow: hidden; background: #0d0b09; }
       .fx-scroll { height: 100%; overflow-y: auto; padding-bottom: 92px; scrollbar-width: none; }
       .fx-scroll::-webkit-scrollbar { display: none; }
@@ -691,7 +700,7 @@
           <a href="#p25" data-jump="p25"><b>P-25</b> 写真拡大ライトボックス</a>
           <a href="#p26" data-jump="p26"><b>P-26</b> クーポン表示</a>
           <a href="#p27" data-jump="p27"><b>P-27</b> カウントダウン</a>
-          <a href="#p28" data-jump="p28"><b>P-28</b> 固定の予約・電話ボタン</a>
+          <a href="#p28" data-jump="p28"><b>P-28</b> 各種ボタン</a>
         </nav>
       </div>
     </div>
@@ -1433,31 +1442,42 @@
           <div class="cd-cell"><span class="n" id="cdS">00</span><span class="u">SEC</span></div>
         </div></div></div>
       </section>
-      <!-- P-28 固定の予約・電話ボタン -->
+      <!-- P-28 各種ボタン -->
       <section class="part" id="p28" data-scene="enter">
         <div class="part-head">
           <span class="pno">P-28</span>
           <div class="titles">
-            <h2 class="pname serif">固定の予約・電話ボタン<span class="en">FIXED CTA BAR</span></h2>
+            <h2 class="pname serif">各種ボタン<span class="en">VARIOUS BUTTONS</span></h2>
           </div>
-          <span class="scene">場面：スマホの予約導線</span>
+          <span class="scene">場面：予約・電話・問い合わせの導線</span>
         </div>
-        <p class="pdesc">スクロールしても<b>画面の下に残り続ける、予約と電話のボタン</b>。スマホで見ている人は、ページのどこにいてもその場で予約できます。ボタンが上にしかないと、戻る手間がそのまま離脱になります。下の見本は、中をスクロールしてもボタンが残ります。</p>
+        <p class="pdesc"><b>色んなボタンを並べて</b>見せる部品です。予約・電話・LINE・地図・クーポン・注文など、お店に合ったものを選んで並べられます。電話ボタンには<b>電話番号を入れられます</b>。スマホでは画面の下に固定して、スクロールしても残り続ける形にもできます。</p>
         <div class="order">
-          <div class="phrase">スマホ用に「固定の予約・電話ボタン」を付けて。下に残る形で</div>
+          <div class="phrase">「各種ボタン」を付けて。予約と電話（番号入り）とLINEを並べて</div>
           <button type="button" class="copybtn">指定例をコピー</button>
-          <button type="button" class="videobtn" data-video="assets/p28.mp4" data-no="P-28" data-name="固定の予約・電話ボタン">▶ 動きを見る</button>
+          <button type="button" class="videobtn" data-video="assets/p28.mp4" data-no="P-28" data-name="各種ボタン">▶ 動きを見る</button>
         </div>
-        <div class="stage"><div class="fx-frame"><div class="fx-scroll" id="fxScroll">
-        <div class="fx-hero"><img src="../base/assets/be58ab5707102cb9.jpg" alt="" /><p class="t">料亭のある宿、という贅沢</p></div>
-        <div class="fx-body"><p>泉の奥座敷に佇む、全八室の料亭旅館。併設の料亭「月待」で供する四季の懐石と、源泉かけ流しの湯に身をゆだねる、静かな一夜をお届けします。</p><p>ご夕食は全室、料亭の個室またはお部屋で。板場の包丁の音と出汁の香りが廊下に届く距離で、四季の恵みを一皿ずつお持ちします。</p><p>この中をスクロールしても、下の予約・電話ボタンは残り続けます。</p></div></div>
-        <div class="fx-bar"><a class="reserve" href="#p28">予約する</a><a class="tel" href="#p28">電話する</a></div></div></div>
+        <div class="stage">
+          <div class="btns-wrap">
+            <a class="b-reserve" href="#p28">予約する</a>
+            <a class="b-tel" href="tel:05000000000">電話する 050-0000-0000</a>
+            <a class="b-line" href="#p28">LINEで問い合わせ</a>
+            <a class="b-map" href="#p28">地図を見る</a>
+            <a class="b-coupon" href="#p28">クーポン</a>
+            <a class="b-order" href="#p28">注文する</a>
+          </div>
+          <p class="btns-note">電話ボタンは番号入りで、押すとそのまま電話がかかります。下はスマホで画面の下に固定した例で、中をスクロールしてもボタンが残ります。</p>
+          <div class="fx-frame"><div class="fx-scroll" id="fxScroll">
+          <div class="fx-hero"><img src="../base/assets/be58ab5707102cb9.jpg" alt="" /><p class="t">料亭のある宿、という贅沢</p></div>
+          <div class="fx-body"><p>泉の奥座敷に佇む、全八室の料亭旅館。併設の料亭「月待」で供する四季の懐石と、源泉かけ流しの湯に身をゆだねる、静かな一夜をお届けします。</p><p>ご夕食は全室、料亭の個室またはお部屋で。板場の包丁の音と出汁の香りが廊下に届く距離で、四季の恵みを一皿ずつお持ちします。</p><p>この中をスクロールしても、下のボタンは残り続けます。</p></div></div>
+          <div class="fx-bar"><a class="reserve" href="#p28">予約する</a><a class="tel" href="tel:05000000000">電話 050-0000-0000</a></div></div>
+        </div>
       </section>
     </main>
 
     <footer>
       <div class="wrap">
-        <p class="names">P-01 スクラブヒーロー／P-02 寄り続けるヒーロー／P-03 コース・シーケンス／P-04 寄り続けるアップ／P-05 クロスフェード切替／P-06 スクロールで寄るズーム／P-07 速度差パララックス／P-08 固定背景のぞき見／P-09 画像テープ／P-10 文字テープ／P-11 斜めギャラリー／P-12 上から落ちてくる／P-13 真ん中が大きくなる横スライド／P-14 横スクラブ／P-15 右下・左下から交互に入る挿入／P-16 組み合わせ部品／P-17 ビフォーアフター比較スライダー／P-18 メニュー・料金タブ切替／P-19 FAQアコーディオン／P-20 お客様の声スライド／P-21 横スライドカード／P-22 お知らせ一覧／P-23 予約カレンダー・空き状況／P-24 地図・アクセス／P-25 写真拡大ライトボックス／P-26 クーポン表示／P-27 カウントダウン／P-28 固定の予約・電話ボタン</p>
+        <p class="names">P-01 スクラブヒーロー／P-02 寄り続けるヒーロー／P-03 コース・シーケンス／P-04 寄り続けるアップ／P-05 クロスフェード切替／P-06 スクロールで寄るズーム／P-07 速度差パララックス／P-08 固定背景のぞき見／P-09 画像テープ／P-10 文字テープ／P-11 斜めギャラリー／P-12 上から落ちてくる／P-13 真ん中が大きくなる横スライド／P-14 横スクラブ／P-15 右下・左下から交互に入る挿入／P-16 組み合わせ部品／P-17 ビフォーアフター比較スライダー／P-18 メニュー・料金タブ切替／P-19 FAQアコーディオン／P-20 お客様の声スライド／P-21 横スライドカード／P-22 お知らせ一覧／P-23 予約カレンダー・空き状況／P-24 地図・アクセス／P-25 写真拡大ライトボックス／P-26 クーポン表示／P-27 カウントダウン／P-28 各種ボタン</p>
         <p>部品は、新しい見せ方を作るたびにここへ増えていきます。見本には、会席・フレンチ・店内といった題材の写真を使っています。</p>
       </div>
     </footer>
