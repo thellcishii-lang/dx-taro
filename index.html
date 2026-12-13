@@ -549,7 +549,7 @@
           <a href="#products">製品</a>
           <a href="#sitebuilder">サイト作成</a>
         </nav>
-        <a class="btn btn-org btn-sm head-cta" href="mailto:admin@agent-partners.space">お問い合わせ</a>
+        <button class="btn btn-org btn-sm head-cta" type="button" data-contact-open style="border:0;cursor:pointer;font-family:var(--font-jp)">お問い合わせ</button>
     <details class="lang">
       <summary><span aria-hidden="true">🌐</span> <span class="lang-cur">日本語</span></summary>
       <div class="lang-menu">
@@ -894,7 +894,7 @@
             <h2>まずは、使った瞬間の<br />「これだよ！これ！」を。</h2>
             <p>DXは、説明を聞くものではなく体で感じるものです。見積・請求の効率化から、代理店管理、サイト作成まで——気になる仕組みがあれば、メールでお気軽にご相談ください。</p>
             <div class="cta-btns">
-              <button class="btn btn-org" type="button" id="contactOpen" style="border:0;cursor:pointer;font-family:var(--font-jp)">メールで問い合わせる</button>
+              <button class="btn btn-org" type="button" data-contact-open style="border:0;cursor:pointer;font-family:var(--font-jp)">メールで問い合わせる</button>
               <a class="btn btn-ghost" href="https://www.instagram.com/dx_taro_com/" target="_blank" rel="noopener">Instagram @dx_taro_com</a>
             </div>
           </div>
@@ -1139,10 +1139,12 @@
       (function () {
         var form = document.getElementById("contactForm");
         var modal = document.getElementById("contactModal");
-        var openBtn = document.getElementById("contactOpen");
+        var openBtns = document.querySelectorAll("[data-contact-open]");
+        var lastOpenBtn = null;
         var closeBtn = document.getElementById("contactClose");
         if (!form || !modal) return;
         function openModal() {
+          lastOpenBtn = this;
           modal.hidden = false;
           modal.classList.add("open");
           document.body.style.overflow = "hidden";
@@ -1153,9 +1155,9 @@
           modal.classList.remove("open");
           modal.hidden = true;
           document.body.style.overflow = "";
-          if (openBtn) openBtn.focus();
+          if (lastOpenBtn) lastOpenBtn.focus();
         }
-        if (openBtn) openBtn.addEventListener("click", openModal);
+        openBtns.forEach(function (b) { b.addEventListener("click", openModal); });
         if (closeBtn) closeBtn.addEventListener("click", closeModal);
         modal.addEventListener("click", function (e) {
           if (e.target === modal) closeModal();
