@@ -470,10 +470,16 @@
       .cta-box p{color:var(--mut);margin:0 auto 30px;max-width:620px}
       .cta-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
 
-      /* contact form */
-      .contact-form{max-width:640px;margin:44px auto 0;text-align:left;
+      /* contact form (modal, opened separately) */
+      .contact-modal{position:fixed;inset:0;z-index:200;display:none;align-items:center;justify-content:center;
+        padding:20px;background:rgba(3,9,17,.72);backdrop-filter:blur(6px)}
+      .contact-modal.open{display:flex}
+      .contact-form{position:relative;width:100%;max-width:640px;max-height:calc(100vh - 40px);overflow-y:auto;text-align:left;
         border:1px solid var(--line);border-radius:24px;padding:36px;
         background:var(--panel)}
+      .contact-close{position:absolute;top:14px;right:14px;width:40px;height:40px;border:1px solid var(--line);
+        border-radius:50%;background:transparent;color:var(--txt);font-size:1.2rem;line-height:1;cursor:pointer}
+      .contact-close:hover{border-color:var(--org2);color:var(--org2)}
       .contact-form h3{font-size:1.3rem;font-weight:900;margin:0 0 8px;text-align:center}
       .contact-form .contact-lead{color:var(--mut);margin:0 0 26px;text-align:center;font-size:.95rem}
       .contact-form label{display:block;font-weight:700;font-size:.95rem;margin-bottom:22px}
@@ -888,12 +894,18 @@
             <h2>まずは、使った瞬間の<br />「これだよ！これ！」を。</h2>
             <p>DXは、説明を聞くものではなく体で感じるものです。見積・請求の効率化から、代理店管理、サイト作成まで——気になる仕組みがあれば、メールでお気軽にご相談ください。</p>
             <div class="cta-btns">
-              <a class="btn btn-org" href="mailto:admin@agent-partners.space">メールで問い合わせる</a>
+              <button class="btn btn-org" type="button" id="contactOpen" style="border:0;cursor:pointer;font-family:var(--font-jp)">メールで問い合わせる</button>
               <a class="btn btn-ghost" href="https://www.instagram.com/dx_taro_com/" target="_blank" rel="noopener">Instagram @dx_taro_com</a>
             </div>
           </div>
-          <form class="contact-form rv" id="contactForm">
-            <h3>お問い合わせ</h3>
+        </div>
+      </section>
+
+      <!-- お問い合わせフォーム: ボタンで別に開く -->
+      <div class="contact-modal" id="contactModal" role="dialog" aria-modal="true" aria-labelledby="contactTitle" hidden>
+          <form class="contact-form" id="contactForm">
+            <button class="contact-close" type="button" id="contactClose" aria-label="閉じる">×</button>
+            <h3 id="contactTitle">お問い合わせ</h3>
             <p class="contact-lead">分からないこと、相談したいことは、ここからどうぞ。</p>
             <label>お名前
               <input type="text" name="name" required autocomplete="name" placeholder="例：山田 花子" />
@@ -907,8 +919,7 @@
             <button class="btn btn-org" type="submit">メールで送る</button>
             <p class="contact-note">押すとメールアプリが開きます。そのまま送信してください。</p>
           </form>
-        </div>
-      </section>
+      </div>
     </main>
 
     <footer class="site">
@@ -1126,7 +1137,31 @@
       /* お問い合わせフォーム: 入力内容を入れたメールを info@dx-taro.com 宛てに開く */
       (function () {
         var form = document.getElementById("contactForm");
-        if (!form) return;
+        var modal = document.getElementById("contactModal");
+        var openBtn = document.getElementById("contactOpen");
+        var closeBtn = document.getElementById("contactClose");
+        if (!form || !modal) return;
+        function openModal() {
+          modal.hidden = false;
+          modal.classList.add("open");
+          document.body.style.overflow = "hidden";
+          var first = form.elements.name;
+          if (first) first.focus();
+        }
+        function closeModal() {
+          modal.classList.remove("open");
+          modal.hidden = true;
+          document.body.style.overflow = "";
+          if (openBtn) openBtn.focus();
+        }
+        if (openBtn) openBtn.addEventListener("click", openModal);
+        if (closeBtn) closeBtn.addEventListener("click", closeModal);
+        modal.addEventListener("click", function (e) {
+          if (e.target === modal) closeModal();
+        });
+        document.addEventListener("keydown", function (e) {
+          if (e.key === "Escape" && modal.classList.contains("open")) closeModal();
+        });
         form.addEventListener("submit", function (e) {
           e.preventDefault();
           var name = form.elements.name.value.trim();
