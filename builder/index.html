@@ -1899,10 +1899,14 @@
         var modal = document.getElementById("contactModal");
         var openBtns = document.querySelectorAll("[data-contact-open]");
         var closeBtn = document.getElementById("contactClose");
+        var closeTimer = null;
         var lastOpener = null;
         if (!form || !modal) return;
         function openModal() {
           lastOpener = this;
+          if (closeTimer) { clearTimeout(closeTimer); closeTimer = null; }
+          var status = document.getElementById("contactStatus");
+          if (status) status.textContent = "";
           modal.hidden = false;
           modal.classList.add("open");
           document.body.style.overflow = "hidden";
@@ -1910,6 +1914,7 @@
           if (first) first.focus();
         }
         function closeModal() {
+          if (closeTimer) { clearTimeout(closeTimer); closeTimer = null; }
           modal.classList.remove("open");
           modal.hidden = true;
           document.body.style.overflow = "";
@@ -1947,6 +1952,7 @@
               if (!res.ok) throw new Error((data.messages && data.messages[0]) || data.message || "送信に失敗しました。時間をおいてもう一度お試しください。");
               form.reset();
               if (status) status.textContent = "送信しました。ありがとうございます。返信はメールでお送りします。";
+              closeTimer = setTimeout(closeModal, 1800);
             });
           }).catch(function (err) {
             if (status) status.textContent = err.message || "送信に失敗しました。時間をおいてもう一度お試しください。";
