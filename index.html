@@ -503,6 +503,8 @@
       footer.site a:hover{color:var(--txt)}
       .foot-links{display:flex;gap:22px;flex-wrap:wrap}
       .foot-links a{min-height:36px;display:inline-flex;align-items:center}
+      .foot-links button{min-height:36px;display:inline-flex;align-items:center;background:none;border:0;padding:0;cursor:pointer;color:var(--mut);font:inherit}
+      .foot-links button:hover{color:var(--txt)}
 
       @media (prefers-reduced-motion: reduce){
         *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}
@@ -927,7 +929,7 @@
       <div class="wrap foot-in">
         <span>DX-taro<span class="taro-dot" aria-hidden="true">.</span> ― Everyone's合同会社</span>
         <div class="foot-links">
-          <a href="mailto:info@dx-taro.com">info@dx-taro.com</a>
+          <button type="button" data-contact-open>info@dx-taro.com</button>
           <a href="https://www.instagram.com/dx_taro_com/" target="_blank" rel="noopener">Instagram</a>
           <a href="https://www.instagram.com/push_taro/" target="_blank" rel="noopener">姉妹ブランド Push-taro</a>
           <a href="/terms/">利用規約</a>
