@@ -103,13 +103,14 @@
         border-bottom: 1px solid var(--line); margin-top: 26px;
         transition: transform .45s ease, opacity .45s ease;
       }
-      /* スクラブ中はヘッダーが消え、終わると戻ってくる */
-      body.scrubbing .indexbar { transform: translateY(-100%); opacity: 0; pointer-events: none; }
+      /* スクラブ中はヘッダーが消え、終わると戻ってくる。
+         下へスクロールした時も目次バーは上にしまわれ、1番上付近に戻ると出る */
+      body.scrubbing .indexbar, body.scrolled-down .indexbar { transform: translateY(-100%); opacity: 0; pointer-events: none; }
       /* コンソール埋め込み時は目次バーを固定しない。
          ポップアップの狭い高さで sticky の目次が上から被さり、
          部品の中身が見えなくなるため。部品名一覧は畳んでおく。 */
       html.embedded .indexbar { position: static; backdrop-filter: none; -webkit-backdrop-filter: none; }
-      html.embedded body.scrubbing .indexbar { transform: none; opacity: 1; pointer-events: auto; }
+      html.embedded body.scrubbing .indexbar, html.embedded body.scrolled-down .indexbar { transform: none; opacity: 1; pointer-events: auto; }
       html.embedded .namelist { display: none; }
       html.embedded .namelist.open { display: flex; }
       .namelist-toggle { display: none; }
@@ -1582,12 +1583,19 @@
           plxCard.style.transform = "translateY(" + (c * 34).toFixed(1) + "px)";
         }
 
+        /* ---------- 目次バー: 下がると上にしまわれ、1番上付近で出る ---------- */
+        var topHeader = document.querySelector("header.top");
+        function updateIndexbar() {
+          var limit = topHeader ? topHeader.offsetHeight : 0;
+          document.body.classList.toggle("scrolled-down", window.scrollY > limit);
+        }
+
         var ticking = false;
         function onScroll() {
           if (ticking) return;
           ticking = true;
           requestAnimationFrame(function () {
-            updateScrub(); updateZoom(); updatePlx();
+            updateScrub(); updateZoom(); updatePlx(); updateIndexbar();
             ticking = false;
           });
         }
