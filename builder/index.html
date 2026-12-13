@@ -1740,8 +1740,9 @@
           <label>内容
             <textarea name="message" required placeholder="お問い合わせの内容を書いてください"></textarea>
           </label>
-          <button class="btn btn-primary" type="submit">メールで送る</button>
-          <p class="contact-note">押すとメールアプリが開きます。そのまま送信してください。</p>
+          <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0" />
+          <button class="btn btn-primary" type="submit">送信する</button>
+          <p class="contact-note" id="contactStatus" role="status"></p>
         </form>
     </div>
 
@@ -1907,7 +1908,7 @@
       })();
     </script>
     <script>
-      /* お問い合わせフォーム: 入力内容を入れたメールを info@dx-taro.com 宛てに開く */
+      /* お問い合わせフォーム: そのまま送信して info@dx-taro.com へ届ける（mailtoは開かない） */
       (function () {
         var form = document.getElementById("contactForm");
         var modal = document.getElementById("contactModal");
@@ -1941,14 +1942,32 @@
         });
         form.addEventListener("submit", function (e) {
           e.preventDefault();
-          var name = form.elements.name.value.trim();
-          var email = form.elements.email.value.trim();
-          var message = form.elements.message.value.trim();
-          var subject = "じぶんでサイト作成　お問い合わせ";
-          var body = "お名前：" + name + "\nメールアドレス：" + email + "\n\n" + message;
-          window.location.href = "mailto:info@dx-taro.com"
-            + "?subject=" + encodeURIComponent(subject)
-            + "&body=" + encodeURIComponent(body);
+          var status = document.getElementById("contactStatus");
+          var btn = form.querySelector('button[type="submit"]');
+          var payload = {
+            source: "builder",
+            name: form.elements.name.value.trim(),
+            email: form.elements.email.value.trim(),
+            message: form.elements.message.value.trim(),
+            website: form.elements.website ? form.elements.website.value : ""
+          };
+          if (btn) btn.disabled = true;
+          if (status) status.textContent = "送信しています…";
+          fetch("https://dx-taro.web.app/api/v1/public/site-contact", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload)
+          }).then(function (res) {
+            return res.json().catch(function () { return {}; }).then(function (data) {
+              if (!res.ok) throw new Error((data.messages && data.messages[0]) || data.message || "送信に失敗しました。時間をおいてもう一度お試しください。");
+              form.reset();
+              if (status) status.textContent = "送信しました。ありがとうございます。返信はメールでお送りします。";
+            });
+          }).catch(function (err) {
+            if (status) status.textContent = err.message || "送信に失敗しました。時間をおいてもう一度お試しください。";
+          }).then(function () {
+            if (btn) btn.disabled = false;
+          });
         });
       })();
     </script>
