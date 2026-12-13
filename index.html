@@ -470,6 +470,25 @@
       .cta-box p{color:var(--mut);margin:0 auto 30px;max-width:620px}
       .cta-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
 
+      /* contact form */
+      .contact-form{max-width:640px;margin:44px auto 0;text-align:left;
+        border:1px solid var(--line);border-radius:24px;padding:36px;
+        background:var(--panel)}
+      .contact-form h3{font-size:1.3rem;font-weight:900;margin:0 0 8px;text-align:center}
+      .contact-form .contact-lead{color:var(--mut);margin:0 0 26px;text-align:center;font-size:.95rem}
+      .contact-form label{display:block;font-weight:700;font-size:.95rem;margin-bottom:22px}
+      .contact-form input,.contact-form textarea{
+        display:block;width:100%;margin-top:8px;padding:13px 16px;
+        border:1.5px solid var(--line);border-radius:12px;background:rgba(5,13,23,.55);
+        font-family:var(--font-jp);font-size:1rem;font-weight:500;color:var(--txt);line-height:1.6;
+      }
+      .contact-form input::placeholder,.contact-form textarea::placeholder{color:var(--dim)}
+      .contact-form textarea{min-height:150px;resize:vertical}
+      .contact-form input:focus,.contact-form textarea:focus{outline:none;border-color:var(--org2)}
+      .contact-form .btn{width:100%;justify-content:center;border:0;cursor:pointer;font-family:var(--font-jp)}
+      .contact-note{margin-top:16px;font-size:.85rem;color:var(--dim);text-align:center}
+      @media (max-width:640px){.contact-form{padding:26px 20px}}
+
       footer.site{border-top:1px solid var(--line);padding:44px 0 54px;color:var(--dim);font-size:.88rem;position:relative}
       footer.site::before{content:"";position:absolute;top:-1px;left:0;right:0;height:1px;
         background:linear-gradient(90deg,transparent,rgba(255,150,40,.55),transparent)}
@@ -873,6 +892,21 @@
               <a class="btn btn-ghost" href="https://www.instagram.com/dx_taro_com/" target="_blank" rel="noopener">Instagram @dx_taro_com</a>
             </div>
           </div>
+          <form class="contact-form rv" id="contactForm">
+            <h3>お問い合わせ</h3>
+            <p class="contact-lead">分からないこと、相談したいことは、ここからどうぞ。</p>
+            <label>お名前
+              <input type="text" name="name" required autocomplete="name" placeholder="例：山田 花子" />
+            </label>
+            <label>メールアドレス
+              <input type="email" name="email" required autocomplete="email" placeholder="例：hanako@example.jp" />
+            </label>
+            <label>内容
+              <textarea name="message" required placeholder="お問い合わせの内容を書いてください"></textarea>
+            </label>
+            <button class="btn btn-org" type="submit">メールで送る</button>
+            <p class="contact-note">押すとメールアプリが開きます。そのまま送信してください。</p>
+          </form>
         </div>
       </section>
     </main>
@@ -1087,6 +1121,24 @@
           if (!d.contains(e.target)) d.removeAttribute('open');
         });
       });
+    </script>
+    <script>
+      /* お問い合わせフォーム: 入力内容を入れたメールを info@dx-taro.com 宛てに開く */
+      (function () {
+        var form = document.getElementById("contactForm");
+        if (!form) return;
+        form.addEventListener("submit", function (e) {
+          e.preventDefault();
+          var name = form.elements.name.value.trim();
+          var email = form.elements.email.value.trim();
+          var message = form.elements.message.value.trim();
+          var subject = "DX-taro　お問い合わせ";
+          var body = "お名前：" + name + "\nメールアドレス：" + email + "\n\n" + message;
+          window.location.href = "mailto:info@dx-taro.com"
+            + "?subject=" + encodeURIComponent(subject)
+            + "&body=" + encodeURIComponent(body);
+        });
+      })();
     </script>
   </body>
 </html>
