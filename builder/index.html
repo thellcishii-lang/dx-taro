@@ -319,6 +319,7 @@
       /* shop feature cards */
       .shop-cards{ display:grid; grid-template-columns:repeat(3,1fr); gap:18px; margin-top:44px; }
       .shop-card{ border:1px solid var(--line); border-radius:20px; background:var(--ink2); padding:clamp(24px,3vw,36px); }
+      .shop-card.wide{ grid-column:1 / -1; }
       .shop-card .en{ font-family:var(--anton); font-size:13px; letter-spacing:.3em; color:var(--orange); }
       .shop-card h3{ margin:8px 0 0; font-weight:900; line-height:1.35; font-size:clamp(22px,2.6vw,30px); }
       .shop-card p{ margin:12px 0 0; color:var(--mut); font-size:15px; }
@@ -676,6 +677,12 @@
             <span class="en">PAYMENT</span>
             <h3>カード決済機能</h3>
             <p>会計でカード決済が付けられます。決済手数料は3.6%。登録したらその日からカード決済が使えるようになります。</p>
+            <span class="tag">全プラン入り</span>
+          </div>
+          <div class="shop-card wide rv">
+            <span class="en">IMAGE</span>
+            <h3>画像編集機能</h3>
+            <p>画像を選んで範囲を囲み、色調を回すと、見ながらその場で変わります。範囲を囲んでAIに「ここを」と指定すれば、「彩度上げて」「背景切り抜いて」といった変更はAIがやります。保存も上書きもできて、上書きは <b>A-5 → A-5-1</b> と枝番が付きます。</p>
             <span class="tag">全プラン入り</span>
           </div>
         </div>
