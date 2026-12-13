@@ -773,6 +773,21 @@
       .pay-direct p{font-size:.92rem;line-height:1.75;color:#b9e8e1}
       .pay-notes{margin-top:16px;font-size:.78rem;color:var(--ink-3);line-height:1.7;text-align:center}
 
+      /* ---------- pro plan ---------- */
+      .pro-plan-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+      .pro-plan-card{
+        background:#fff;border:1px solid var(--line);border-radius:24px;padding:30px 28px;
+      }
+      .pro-plan-card h3{margin-bottom:12px}
+      .pro-plan-card p{color:var(--ink-2);font-size:.94rem;line-height:1.85}
+      .pro-plan-note{
+        margin-top:26px;background:var(--bg-tint);border-radius:24px;padding:28px 32px;
+        display:flex;gap:24px;align-items:center;justify-content:space-between;flex-wrap:wrap;
+      }
+      .pro-plan-note p{color:var(--ink-2);line-height:1.85;flex:1;min-width:260px}
+      .pro-plan-note b{color:var(--ink)}
+      @media (max-width:900px){.pro-plan-grid{grid-template-columns:1fr}}
+
       /* ---------- pricing ---------- */
       .pricing{background:var(--bg-soft)}
       .price-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;align-items:stretch}
@@ -1609,6 +1624,34 @@
         </div>
 
         <p class="pay-notes">※ 手数料には消費税がかかる場合があります。　※ 料率は変わることがあります。</p>
+      </div>
+    </section>
+
+    <!-- ================= PRO PLAN ================= -->
+    <section id="pro-plan">
+      <div class="wrap">
+        <div class="sec-head center">
+          <h2>サイト制作を仕事にしている方へ</h2>
+          <p class="lead">これは、初めての方だけの道具ではありません。サイト制作を生業としている方にも、充分に活用いただけるものです。今までのサイト構築のお仕事を、時短し、加速するために使えます。プロでも満足できるはずです。</p>
+        </div>
+        <div class="pro-plan-grid">
+          <div class="pro-plan-card">
+            <h3>構築の手間を、言葉で回す</h3>
+            <p>完成見本（Base）と見せ方部品カタログを使い、初稿・構成・修正をプレビューを見ながら言葉で進められます。作って、見せて、直す。その往復が速くなります。</p>
+          </div>
+          <div class="pro-plan-card">
+            <h3>複数案件を、並行して進める</h3>
+            <p>プロは5サイト・200ページ・試作3個、プロマックスは25サイト・1,000ページ・試作5個。案件ごとに試作を作って比べ、MY書庫にしまっておくこともできます。</p>
+          </div>
+          <div class="pro-plan-card">
+            <h3>納品後の仕事まで、同じ土台で</h3>
+            <p>更新だけでなく、予約・モバイルオーダー・POSレジ・カード決済・AI分析まで同じ土台に入っています。納品して終わりではなく、保守や追加提案の仕事にもつながります。</p>
+          </div>
+        </div>
+        <div class="pro-plan-note">
+          <p><b>機能は全プラン同じです。違うのは数だけ。</b>制作の仕事で使うなら、案件数に合わせてプロ／プロマックスからどうぞ。</p>
+          <a class="btn btn-primary" href="#pricing">プロ／プロマックスを見る</a>
+        </div>
       </div>
     </section>
 
