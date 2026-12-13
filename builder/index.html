@@ -88,7 +88,36 @@
       .pos-foot{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
       .pos-foot span{background:#fff;border:1px solid #dde3ec;border-radius:10px;padding:9px 13px;font-weight:800;font-size:12.5px}
       .pos-foot .staff{background:#ff5a00;color:#fff;border-color:#ff5a00}
-      @media(max-width:640px){.scr-res,.pos-grid,.scr-pos .pos-grid{grid-template-columns:1fr}}
+      @media(max-width:640px){
+        .scr-res{grid-template-columns:1fr}
+        /* スマホでも画面モックの比率を保つ: POSはタブレット横向きのまま縮小、モバイルオーダーはスマホ枠を細く低く */
+        .shop-fig{padding:16px}
+        .shop-media{padding:10px}
+        .scr-phone{max-width:300px;border-width:8px;border-radius:32px}
+        .scr-phone .scr-bar{padding:10px 13px}
+        .scr-phone .scr-body{padding:10px}
+        .scr-phone .menu-grid{gap:8px}
+        .scr-phone .menu-item{padding:8px}
+        .scr-phone .menu-img{height:46px;margin-bottom:6px}
+        .scr-phone .menu-item .nm{font-size:12px}
+        .scr-phone .qty i{width:23px;height:23px}
+        .scr-phone .scr-total{padding:10px 12px;margin-top:10px}
+        .scr-pos{border-width:8px;border-radius:20px}
+        .scr-pos .scr-bar{padding:9px 12px;gap:7px}
+        .scr-pos .scr-bar b{font-size:14px}
+        .scr-pos .scr-bar .sub{font-size:11px}
+        .scr-pos .scr-body{padding:8px}
+        .scr-pos .pos-grid{grid-template-columns:repeat(3,1fr);gap:6px}
+        .scr-pos .seat{padding:7px;border-radius:9px}
+        .scr-pos .seat .hd b{font-size:11px}
+        .scr-pos .seat .amt{font-size:12px}
+        .scr-pos .seat .item{gap:5px;margin:5px 0;font-size:9.5px;line-height:1.35}
+        .scr-pos .seat .item img{width:22px;height:22px;border-radius:6px}
+        .scr-pos .seat .acts{gap:4px}
+        .scr-pos .seat .acts span{padding:4px 6px;font-size:9.5px;border-radius:6px}
+        .scr-pos .pos-foot{gap:6px;margin-top:8px}
+        .scr-pos .pos-foot span{padding:6px 8px;font-size:10.5px;border-radius:8px}
+      }
       /* ---------- analytics screen ---------- */
       .ana{background:#f4f6fa;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow-sm);overflow:hidden;text-align:left}
       .ana-bar{background:#0b1e3a;color:#fff;padding:13px 18px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
