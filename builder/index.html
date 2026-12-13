@@ -818,6 +818,21 @@
       details.faq[open ] summary::after{transform:translateY(-30%) rotate(225deg)}
       details.faq .a{padding:0 24px 22px;color:var(--ink-2);font-size:.94rem}
 
+      /* ---------- contact form ---------- */
+      #contact{background:var(--bg-soft)}
+      .contact-form{max-width:640px;margin:0 auto;background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow-sm);padding:36px;text-align:left}
+      .contact-form label{display:block;font-weight:700;font-size:.95rem;margin-bottom:22px}
+      .contact-form input,.contact-form textarea{
+        display:block;width:100%;margin-top:8px;padding:13px 16px;
+        border:1.5px solid var(--line);border-radius:12px;background:#fff;
+        font-family:var(--font);font-size:1rem;font-weight:500;color:var(--ink);line-height:1.6;
+      }
+      .contact-form textarea{min-height:150px;resize:vertical}
+      .contact-form input:focus,.contact-form textarea:focus{outline:none;border-color:var(--teal)}
+      .contact-form .btn{width:100%}
+      .contact-note{margin-top:16px;font-size:.85rem;color:var(--ink-3);text-align:center}
+      @media (max-width:640px){.contact-form{padding:26px 20px}}
+
       /* ---------- final cta / footer ---------- */
       .final{
         background:var(--teal-deep);color:#e6fffb;text-align:center;
@@ -1688,6 +1703,29 @@
       </div>
     </section>
 
+    <!-- ================= CONTACT ================= -->
+    <section id="contact">
+      <div class="wrap">
+        <div class="sec-head center">
+          <h2>お問い合わせ</h2>
+          <p class="lead">分からないこと、相談したいことは、ここからどうぞ。</p>
+        </div>
+        <form class="contact-form" id="contactForm">
+          <label>お名前
+            <input type="text" name="name" required autocomplete="name" placeholder="例：山田 花子" />
+          </label>
+          <label>メールアドレス
+            <input type="email" name="email" required autocomplete="email" placeholder="例：hanako@example.jp" />
+          </label>
+          <label>内容
+            <textarea name="message" required placeholder="お問い合わせの内容を書いてください"></textarea>
+          </label>
+          <button class="btn btn-primary" type="submit">メールで送る</button>
+          <p class="contact-note">押すとメールアプリが開きます。そのまま送信してください。</p>
+        </form>
+      </div>
+    </section>
+
     <footer>
       <div class="wrap foot-in">
         <div>
@@ -1847,6 +1885,24 @@
         } else {
           scenes.forEach(function (s) { s.classList.add("on"); });
         }
+      })();
+    </script>
+    <script>
+      /* お問い合わせフォーム: 入力内容を入れたメールを info@dx-taro.com 宛てに開く */
+      (function () {
+        var form = document.getElementById("contactForm");
+        if (!form) return;
+        form.addEventListener("submit", function (e) {
+          e.preventDefault();
+          var name = form.elements.name.value.trim();
+          var email = form.elements.email.value.trim();
+          var message = form.elements.message.value.trim();
+          var subject = "じぶんでサイト作成　お問い合わせ";
+          var body = "お名前：" + name + "\nメールアドレス：" + email + "\n\n" + message;
+          window.location.href = "mailto:info@dx-taro.com"
+            + "?subject=" + encodeURIComponent(subject)
+            + "&body=" + encodeURIComponent(body);
+        });
       })();
     </script>
   </body>
