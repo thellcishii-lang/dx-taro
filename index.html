@@ -1141,13 +1141,12 @@
       (function () {
         var form = document.getElementById("contactForm");
         var modal = document.getElementById("contactModal");
-        var openBtns = document.querySelectorAll("[data-contact-open]");
         var lastOpenBtn = null;
         var closeBtn = document.getElementById("contactClose");
         var closeTimer = null;
         if (!form || !modal) return;
-        function openModal() {
-          lastOpenBtn = this;
+        function openModal(btn) {
+          lastOpenBtn = btn || null;
           if (closeTimer) { clearTimeout(closeTimer); closeTimer = null; }
           var status = document.getElementById("contactStatus");
           if (status) status.textContent = "";
@@ -1164,7 +1163,10 @@
           document.body.style.overflow = "";
           if (lastOpenBtn) lastOpenBtn.focus();
         }
-        openBtns.forEach(function (b) { b.addEventListener("click", openModal); });
+        document.addEventListener("click", function (e) {
+          var b = e.target.closest ? e.target.closest("[data-contact-open]") : null;
+          if (b) openModal(b);
+        });
         if (closeBtn) closeBtn.addEventListener("click", closeModal);
         modal.addEventListener("click", function (e) {
           if (e.target === modal) closeModal();
