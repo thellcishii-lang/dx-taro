@@ -1708,7 +1708,7 @@
       <div class="wrap">
         <h2>思いついたら、話すだけ。</h2>
         <p>あなたのサイトは、あなたの言葉から生まれます。</p>
-        <a class="btn" href="mailto:admin@agent-partners.space?subject=%E3%81%98%E3%81%B6%E3%82%93%E3%81%A7%E3%82%B5%E3%82%A4%E3%83%88%E4%BD%9C%E6%88%90%E3%80%80%E7%94%B3%E3%81%97%E8%BE%BC%E3%81%BF%E3%83%BB%E7%9B%B8%E8%AB%87">メールで申し込む・相談する</a>
+        <button class="btn" type="button" data-contact-open>メールで申し込む・相談する</button>
       </div>
     </section>
 
@@ -1720,7 +1720,7 @@
           <p class="lead">分からないこと、相談したいことは、ここからどうぞ。</p>
         </div>
         <p class="contact-open">
-          <button class="btn btn-primary" type="button" id="contactOpen">メールで問い合わせる</button>
+          <button class="btn btn-primary" type="button" id="contactOpen" data-contact-open>メールで問い合わせる</button>
         </p>
       </div>
     </section>
@@ -1911,10 +1911,12 @@
       (function () {
         var form = document.getElementById("contactForm");
         var modal = document.getElementById("contactModal");
-        var openBtn = document.getElementById("contactOpen");
+        var openBtns = document.querySelectorAll("[data-contact-open]");
         var closeBtn = document.getElementById("contactClose");
+        var lastOpener = null;
         if (!form || !modal) return;
         function openModal() {
+          lastOpener = this;
           modal.hidden = false;
           modal.classList.add("open");
           document.body.style.overflow = "hidden";
@@ -1925,9 +1927,11 @@
           modal.classList.remove("open");
           modal.hidden = true;
           document.body.style.overflow = "";
-          if (openBtn) openBtn.focus();
+          if (lastOpener) lastOpener.focus();
         }
-        if (openBtn) openBtn.addEventListener("click", openModal);
+        openBtns.forEach(function (btn) {
+          btn.addEventListener("click", openModal);
+        });
         if (closeBtn) closeBtn.addEventListener("click", closeModal);
         modal.addEventListener("click", function (e) {
           if (e.target === modal) closeModal();
