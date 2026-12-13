@@ -666,7 +666,8 @@
       @media(max-width:820px){.menu-sheet{grid-template-columns:1fr}.ms-cols{grid-template-columns:1fr}}
 
       /* ---------- ai analysis ---------- */
-      .analysis{background:var(--bg-soft)}
+      .analysis{background:#fff}
+      #shop{background:var(--bg-soft)}
       .analysis-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:start}
       .analysis-copy p{color:var(--ink-2);font-size:clamp(1rem,2vw,1.13rem);line-height:1.9}
       .analysis-copy p + p{margin-top:20px}
@@ -1342,78 +1343,6 @@
       </div>
     </section>
 
-    <!-- ================= AI ANALYSIS ================= -->
-    <section class="analysis" id="ai-analysis">
-      <div class="wrap analysis-grid">
-        <div>
-          <div class="sec-head" style="margin-bottom:28px">
-            <h2>知りたい時に繋げば、<br />売上データを元に分析。</h2>
-          </div>
-          <div class="analysis-copy">
-            <p>お店の売上データは、そのまま溜まっていきます。知りたい時にAIにつなげば、そのデータを元に分析してくれます。</p>
-            <p><strong>力を入れないといけない商品、人気商品など、知りたい事を聞けば全て出てくる。</strong>数字の表を眺めて悩むのではなく、聞きたいことをそのまま聞くだけです。</p>
-          </div>
-          <ul class="analysis-points">
-            <li>
-              <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M23 6l-9.5 9.5-5-5L1 18"/><polyline points="17 6 23 6 23 12"/></svg></span>
-              <div><b>人気商品がひと目で分かる</b><span>よく売れている商品、伸びている商品が、売上データからそのまま分かります。</span></div>
-            </li>
-            <li>
-              <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></span>
-              <div><b>力を入れるべき商品が見える</b><span>もっと推したい商品、見せ方を変えた方がいい商品など、次の一手のヒントが出てきます。</span></div>
-            </li>
-            <li>
-              <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></span>
-              <div><b>分析が画面に残る</b><span>AIに聞いた分析はAI分析画面に保存されて、後から見返せます。月次・前年同月比・年次の折れ線まで見られます。</span></div>
-            </li>
-          </ul>
-        </div>
-        <div class="ana">
-          <div class="ana-bar"><b>AI分析</b><span class="sub">売上・予約・カード決済の集計（サンプル表示）</span></div>
-          <div class="ana-in">
-            <div class="ana-tabs"><span>今日</span><span class="on">今週</span><span>今月</span><span>月次</span><span>年次</span></div>
-            <div class="ana-kpis">
-              <div class="ana-kpi"><small>売上</small><b>¥486,200</b><span class="up">前の7日より +12%</span></div>
-              <div class="ana-kpi"><small>客単価</small><b>¥2,272</b><span class="up">会計 214件</span></div>
-              <div class="ana-kpi"><small>カード決済</small><b>¥198,400</b><span class="up">売上の41%</span></div>
-            </div>
-            <div class="ana-panel"><h4>日別売上</h4>
-              <div class="ana-bars">
-                <div><i style="height:52%"></i><span>月</span></div>
-                <div><i style="height:48%"></i><span>火</span></div>
-                <div><i style="height:61%"></i><span>水</span></div>
-                <div><i style="height:59%"></i><span>木</span></div>
-                <div><i style="height:84%"></i><span>金</span></div>
-                <div><i style="height:100%"></i><span>土</span></div>
-                <div class="today"><i style="height:79%"></i><span>今日</span></div>
-              </div>
-            </div>
-            <div class="ana-panel"><h4>月次売上と前年同月比</h4>
-              <table>
-                <tr><th>月</th><th class="r">今年</th><th class="r">前年</th><th class="r">前年同月比</th></tr>
-                <tr><td>10月</td><td class="r">¥2,086,000</td><td class="r">¥1,998,000</td><td class="r"><span class="up2">+4.4%</span></td></tr>
-                <tr><td>11月</td><td class="r">¥1,994,000</td><td class="r">¥1,876,000</td><td class="r"><span class="up2">+6.3%</span></td></tr>
-                <tr><td>1〜11月 合計</td><td class="r"><b>¥22,230,000</b></td><td class="r">¥21,130,000</td><td class="r"><span class="up2">+5.2%</span></td></tr>
-              </table>
-            </div>
-            <div class="ana-panel"><h4>年次推移（折れ線グラフ）</h4>
-              <svg viewBox="0 0 720 240" style="width:100%;height:auto;display:block" role="img" aria-label="年次推移の折れ線グラフ">
-                <g stroke="#e5eaf2"><line x1="40" y1="30" x2="700" y2="30"/><line x1="40" y1="100" x2="700" y2="100"/><line x1="40" y1="170" x2="700" y2="170"/></g>
-                <polyline fill="none" stroke="#0b1e3a" stroke-width="3" stroke-linejoin="round" points="60,150 150,168 240,104 330,108 420,86 510,94 600,77 690,67"/>
-                <polyline fill="none" stroke="#ff5a00" stroke-width="4" stroke-linejoin="round" points="60,119 150,145 240,81 330,95 420,63 510,109 600,46 690,20"/>
-                <g font-size="15" fill="#5a6a7a"><text x="60" y="215">1月</text><text x="330" y="215">6月</text><text x="600" y="215">10月</text><text x="660" y="215">12月</text></g>
-              </svg>
-              <p style="margin:6px 0 0;font-size:12px;color:#5a6a7a">オレンジが今年、紺が前年。同じ月同士を比べられます。</p>
-            </div>
-            <div class="ana-ai"><h4>AIの分析</h4>
-              <p>今週は前の7日より12%増え、土曜と19時台が一番強いです。弱いのは火曜と17時台。火曜限定のクーポンと、17時台の来店ガチャで底上げがおすすめです。</p>
-            </div>
-            <p class="ana-note">AIに「今週の売上を分析して保存して」と言うと、ここに分析が残ります。</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
     <!-- ================= SHOP ================= -->
     <section id="shop">
       <div class="wrap">
@@ -1501,6 +1430,78 @@
           </figure>
         </div>
         <p class="shop-note">画面は架空のお店のデモです。</p>
+      </div>
+    </section>
+
+    <!-- ================= AI ANALYSIS ================= -->
+    <section class="analysis" id="ai-analysis">
+      <div class="wrap analysis-grid">
+        <div>
+          <div class="sec-head" style="margin-bottom:28px">
+            <h2>知りたい時に繋げば、<br />売上データを元に分析。</h2>
+          </div>
+          <div class="analysis-copy">
+            <p>お店の売上データは、そのまま溜まっていきます。知りたい時にAIにつなげば、そのデータを元に分析してくれます。</p>
+            <p><strong>力を入れないといけない商品、人気商品など、知りたい事を聞けば全て出てくる。</strong>数字の表を眺めて悩むのではなく、聞きたいことをそのまま聞くだけです。</p>
+          </div>
+          <ul class="analysis-points">
+            <li>
+              <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M23 6l-9.5 9.5-5-5L1 18"/><polyline points="17 6 23 6 23 12"/></svg></span>
+              <div><b>人気商品がひと目で分かる</b><span>よく売れている商品、伸びている商品が、売上データからそのまま分かります。</span></div>
+            </li>
+            <li>
+              <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></span>
+              <div><b>力を入れるべき商品が見える</b><span>もっと推したい商品、見せ方を変えた方がいい商品など、次の一手のヒントが出てきます。</span></div>
+            </li>
+            <li>
+              <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></span>
+              <div><b>分析が画面に残る</b><span>AIに聞いた分析はAI分析画面に保存されて、後から見返せます。月次・前年同月比・年次の折れ線まで見られます。</span></div>
+            </li>
+          </ul>
+        </div>
+        <div class="ana">
+          <div class="ana-bar"><b>AI分析</b><span class="sub">売上・予約・カード決済の集計（サンプル表示）</span></div>
+          <div class="ana-in">
+            <div class="ana-tabs"><span>今日</span><span class="on">今週</span><span>今月</span><span>月次</span><span>年次</span></div>
+            <div class="ana-kpis">
+              <div class="ana-kpi"><small>売上</small><b>¥486,200</b><span class="up">前の7日より +12%</span></div>
+              <div class="ana-kpi"><small>客単価</small><b>¥2,272</b><span class="up">会計 214件</span></div>
+              <div class="ana-kpi"><small>カード決済</small><b>¥198,400</b><span class="up">売上の41%</span></div>
+            </div>
+            <div class="ana-panel"><h4>日別売上</h4>
+              <div class="ana-bars">
+                <div><i style="height:52%"></i><span>月</span></div>
+                <div><i style="height:48%"></i><span>火</span></div>
+                <div><i style="height:61%"></i><span>水</span></div>
+                <div><i style="height:59%"></i><span>木</span></div>
+                <div><i style="height:84%"></i><span>金</span></div>
+                <div><i style="height:100%"></i><span>土</span></div>
+                <div class="today"><i style="height:79%"></i><span>今日</span></div>
+              </div>
+            </div>
+            <div class="ana-panel"><h4>月次売上と前年同月比</h4>
+              <table>
+                <tr><th>月</th><th class="r">今年</th><th class="r">前年</th><th class="r">前年同月比</th></tr>
+                <tr><td>10月</td><td class="r">¥2,086,000</td><td class="r">¥1,998,000</td><td class="r"><span class="up2">+4.4%</span></td></tr>
+                <tr><td>11月</td><td class="r">¥1,994,000</td><td class="r">¥1,876,000</td><td class="r"><span class="up2">+6.3%</span></td></tr>
+                <tr><td>1〜11月 合計</td><td class="r"><b>¥22,230,000</b></td><td class="r">¥21,130,000</td><td class="r"><span class="up2">+5.2%</span></td></tr>
+              </table>
+            </div>
+            <div class="ana-panel"><h4>年次推移（折れ線グラフ）</h4>
+              <svg viewBox="0 0 720 240" style="width:100%;height:auto;display:block" role="img" aria-label="年次推移の折れ線グラフ">
+                <g stroke="#e5eaf2"><line x1="40" y1="30" x2="700" y2="30"/><line x1="40" y1="100" x2="700" y2="100"/><line x1="40" y1="170" x2="700" y2="170"/></g>
+                <polyline fill="none" stroke="#0b1e3a" stroke-width="3" stroke-linejoin="round" points="60,150 150,168 240,104 330,108 420,86 510,94 600,77 690,67"/>
+                <polyline fill="none" stroke="#ff5a00" stroke-width="4" stroke-linejoin="round" points="60,119 150,145 240,81 330,95 420,63 510,109 600,46 690,20"/>
+                <g font-size="15" fill="#5a6a7a"><text x="60" y="215">1月</text><text x="330" y="215">6月</text><text x="600" y="215">10月</text><text x="660" y="215">12月</text></g>
+              </svg>
+              <p style="margin:6px 0 0;font-size:12px;color:#5a6a7a">オレンジが今年、紺が前年。同じ月同士を比べられます。</p>
+            </div>
+            <div class="ana-ai"><h4>AIの分析</h4>
+              <p>今週は前の7日より12%増え、土曜と19時台が一番強いです。弱いのは火曜と17時台。火曜限定のクーポンと、17時台の来店ガチャで底上げがおすすめです。</p>
+            </div>
+            <p class="ana-note">AIに「今週の売上を分析して保存して」と言うと、ここに分析が残ります。</p>
+          </div>
+        </div>
       </div>
     </section>
 
