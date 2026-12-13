@@ -316,6 +316,18 @@
       .opt .price{ font-family:var(--anton); font-size:clamp(26px,4vw,44px); white-space:nowrap; }
       .opt .price small{ font-family:var(--jp); font-weight:700; font-size:.36em; color:var(--mut); }
 
+      /* shop feature cards */
+      .shop-cards{ display:grid; grid-template-columns:repeat(3,1fr); gap:18px; margin-top:44px; }
+      .shop-card{ border:1px solid var(--line); border-radius:20px; background:var(--ink2); padding:clamp(24px,3vw,36px); }
+      .shop-card .en{ font-family:var(--anton); font-size:13px; letter-spacing:.3em; color:var(--orange); }
+      .shop-card h3{ margin:8px 0 0; font-weight:900; line-height:1.35; font-size:clamp(22px,2.6vw,30px); }
+      .shop-card p{ margin:12px 0 0; color:var(--mut); font-size:15px; }
+      .shop-card p b{ color:var(--paper); }
+      .shop-card .tag{ display:inline-block; margin-top:18px; border:1.5px solid var(--lime); color:var(--lime); border-radius:999px; padding:4px 14px; font-size:12.5px; font-weight:900; letter-spacing:.06em; }
+      .shop-note{ margin-top:22px; color:var(--mut); font-size:13.5px; }
+      @media(max-width:900px){ .shop-cards{ grid-template-columns:1fr 1fr; } }
+      @media(max-width:600px){ .shop-cards{ grid-template-columns:1fr; } }
+
       /* price */
       .plans{ display:grid; grid-template-columns:repeat(4,1fr); gap:18px; }
       .plan{ border:1px solid var(--line); border-radius:20px; padding:clamp(28px,4vw,44px); background:var(--ink2); }
@@ -626,18 +638,48 @@
     <section class="sec" style="padding-top:0">
       <div class="wrap">
         <div class="sec-head rv"><span class="sec-no">05</span><span class="sec-tag">付けられるもの</span></div>
-        <h2 class="big rv">土台に、<span class="org">モジュール</span>を足す。</h2>
-        <p class="lead rv">オプションは<b>サイト単位</b>。5サイトを友人の会社と分け合うような使い方でも、付けるサイトだけに付けられます。</p>
+        <h2 class="big rv">店舗機能も<span class="org">満載！</span><br />全てのプランに<span class="lime">標準装備</span></h2>
+        <p class="lead rv">美容室・飲食店など、予約が商売の中心の店向けの機能まで、全てのプランに標準装備でついてます。業種を選んで、業務に合った機能を使うことが可能です。</p>
 
-        <div class="opts" style="margin-top:40px">
-          <div class="opt rv">
-            <div>
-              <h3><span class="anton">BOOK</span>予約・POSレジ・モバイルオーダー</h3>
-              <p>美容室・飲食など、予約が商売の中心の店向けの機能です。予約・POSレジ・モバイルオーダーは全プランに入っています。業種を選ぶと、その業種の機能が出ます。</p>
-            </div>
-            <div class="price">全プラン入り</div>
+        <div class="shop-cards">
+          <div class="shop-card rv">
+            <span class="en">BOOK</span>
+            <h3>予約</h3>
+            <p>席と時間で受ける予約を、そのままサイトに。空きを見てお客さんが自分で入れます。予約一覧は<b>日ごと・期間ごと</b>に印刷もできます。</p>
+            <span class="tag">全プラン入り</span>
+          </div>
+          <div class="shop-card rv">
+            <span class="en">POS</span>
+            <h3>POSレジ機能</h3>
+            <p>タブレットがそのままレジに。席ごとの注文と会計、領収書・レシートまで。画面の色と配置はAIで自在カスタマイズ可能！</p>
+            <span class="tag">全プラン入り</span>
+          </div>
+          <div class="shop-card rv">
+            <span class="en">ORDER</span>
+            <h3>モバイルオーダー機能</h3>
+            <p>席のQRを読んで、お客さんのスマホから注文。色やスタイルも選べ、更なるカスタマイズもAIに頼めます。ガチャやクーポンも付けられます。</p>
+            <span class="tag">全プラン入り</span>
+          </div>
+          <div class="shop-card rv">
+            <span class="en">ANALYTICS</span>
+            <h3>AI分析機能</h3>
+            <p>売上・人気メニュー・時間帯の動きを集計。AIに聞けば、今日・今週・今月の様子欲しいデータを読み取って集計・分析して保存できます。</p>
+            <span class="tag">全プラン入り</span>
+          </div>
+          <div class="shop-card rv">
+            <span class="en">MENU</span>
+            <h3>メニュー表作成機能</h3>
+            <p>登録した商品と写真を使い、カテゴリごとに並んだメニュー表をAIで自在にデザイン作成。そのまま印刷・PDFで出せます。</p>
+            <span class="tag">全プラン入り</span>
+          </div>
+          <div class="shop-card rv">
+            <span class="en">PAYMENT</span>
+            <h3>カード決済機能</h3>
+            <p>会計でカード決済が付けられます。決済手数料は3.6%。登録したらその日からカード決済が使えるようになります。</p>
+            <span class="tag">全プラン入り</span>
           </div>
         </div>
+        <p class="shop-note rv">※ カード決済の手数料は決済額の3.6%です。別途、決済事業者の本人確認などの登録が必要になります。</p>
       </div>
     </section>
 
