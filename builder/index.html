@@ -800,64 +800,7 @@
       .pro-lead{margin:0;font-size:16px;line-height:2;color:#5b6b66}
       .pro-lead strong{color:var(--ink);font-weight:700}
       .pro-lead .hl{color:var(--teal-deep);font-weight:700}
-      .pro-flow{
-        margin-top:44px;padding:22px 26px;
-        border:1px solid var(--line);border-radius:18px;
-        background:rgba(255,255,255,.75);
-        display:flex;align-items:stretch;gap:6px;
-      }
-      .pro-step{flex:1;min-width:0}
-      .pro-step .verb{font-size:19px;font-weight:900;color:var(--ink);display:flex;align-items:baseline;gap:8px}
-      .pro-step .verb i{font-family:Archivo,sans-serif;font-style:normal;font-size:11px;font-weight:800;letter-spacing:.12em;color:var(--teal)}
-      .pro-step p{margin:6px 0 0;font-size:12.5px;line-height:1.75;color:#5b6b66}
-      .pro-arrow{align-self:center;color:#ff5a00;font-weight:900;font-size:16px;padding:0 2px;flex:none}
-      .pro-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:18px}
-      .pro-card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:28px 26px 26px}
-      .pro-card .num{font-family:Archivo,sans-serif;font-weight:800;font-size:13px;letter-spacing:.2em;color:#ff5a00}
-      .pro-card h3{margin:12px 0 0;font-size:21px;font-weight:900;line-height:1.5;color:var(--ink)}
-      .pro-card p{margin:12px 0 0;font-size:14px;line-height:1.95;color:#5b6b66}
-      .pro-card p b{color:var(--ink);font-weight:700}
-      .pro-tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:16px}
-      .pro-tag{
-        font-size:12px;font-weight:700;color:var(--teal-deep);
-        background:var(--bg-tint);
-        border:1px solid var(--teal-soft);border-radius:999px;padding:4px 11px;
-      }
-      .pro-features{
-        margin-top:18px;border:1px solid var(--line);border-radius:20px;
-        background:rgba(255,255,255,.75);padding:32px 30px 28px;
-      }
-      .pro-fhead{display:flex;align-items:center;gap:24px;flex-wrap:wrap}
-      .pro-features h3{margin:0;font-size:clamp(24px,3vw,32px);font-weight:900;color:var(--ink);line-height:1.45}
-      .pro-features h3 .accent{color:var(--teal)}
-      .pro-quote{
-        margin:0 0 0 auto;position:relative;
-        background:#ff5a00;color:#fff;font-weight:900;font-size:15px;line-height:1.6;
-        padding:12px 20px;border-radius:14px;transform:rotate(-1.2deg);
-        box-shadow:0 12px 26px -10px rgba(255,90,0,.7);
-      }
-      .pro-quote::after{
-        content:"";position:absolute;left:34px;bottom:-7px;width:14px;height:14px;
-        background:#ff5a00;transform:rotate(45deg);border-radius:2px;
-      }
-      .pro-frow{
-        display:grid;grid-template-columns:230px 1fr;gap:22px;align-items:start;
-        padding:20px 0;border-top:1px dashed var(--line);
-      }
-      .pro-frow:first-of-type{margin-top:24px}
-      .pro-frow:last-child{padding-bottom:4px}
-      .pro-pain{font-size:13.5px;line-height:1.8;color:#5b6b66}
-      .pro-pain b{display:block;font-size:15.5px;color:var(--ink);font-weight:900;margin-bottom:2px}
-      .pro-pain .arr{color:#ff5a00;font-weight:900}
-      .pro-chips{display:flex;flex-wrap:wrap;gap:9px}
-      .pro-chip{
-        font-size:14px;font-weight:700;color:var(--ink);
-        background:#fff;border:1px solid var(--line);
-        border-radius:999px;padding:9px 16px;line-height:1.35;
-      }
-      .pro-chip.hot{color:var(--teal-deep);background:var(--teal-soft);border-color:var(--teal-soft);font-weight:900}
-      .pro-chip small{font-weight:500;opacity:.75;font-size:12px}
-      .pro-plans{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px}
+      .pro-plans{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:36px}
       .pro-plan-card{
         border:1px solid var(--line);
         border-radius:20px;padding:30px 30px 28px;
@@ -903,13 +846,7 @@
       .pro-cta .arr{font-family:Archivo,sans-serif;font-weight:800}
       @media (max-width:900px){
         .pro-head{grid-template-columns:1fr;gap:20px;align-items:start}
-        .pro-cards{grid-template-columns:1fr}
-        .pro-frow{grid-template-columns:1fr;gap:12px}
-        .pro-quote{margin-left:0}
         .pro-plans{grid-template-columns:1fr}
-        .pro-flow{display:grid;grid-template-columns:1fr 1fr;gap:20px 18px;padding:22px}
-        .pro-arrow{display:none}
-        .pro-step p{max-width:520px}
       }
       @media (max-width:560px){
         .pro-panel{border-radius:22px;padding:40px 22px 36px}
@@ -1777,98 +1714,6 @@
             <p class="pro-lead">
               これは、初めての方だけの道具ではありません。サイト制作を生業としている方にも、充分に活用いただけるものです。今までのサイト構築のお仕事を、<span class="hl">時短し、加速する</span>ために使えます。<strong>プロでも満足できるはずです。</strong>
             </p>
-          </div>
-
-          <div class="pro-flow" aria-label="仕事の流れ">
-            <div class="pro-step"><div class="verb"><i>01</i>作る</div><p>完成見本Baseから初稿を言葉で</p></div>
-            <div class="pro-arrow" aria-hidden="true">→</div>
-            <div class="pro-step"><div class="verb"><i>02</i>見せる</div><p>プレビューをそのままお客様へ</p></div>
-            <div class="pro-arrow" aria-hidden="true">→</div>
-            <div class="pro-step"><div class="verb"><i>03</i>直す</div><p>修正も、話しながらその場で</p></div>
-            <div class="pro-arrow" aria-hidden="true">→</div>
-            <div class="pro-step"><div class="verb"><i>04</i>納品</div><p>公開まで同じ土台で完結</p></div>
-            <div class="pro-arrow" aria-hidden="true">→</div>
-            <div class="pro-step"><div class="verb"><i>05</i>保守</div><p>更新も追加提案も続けて</p></div>
-          </div>
-
-          <div class="pro-cards">
-            <article class="pro-card">
-              <div class="num">01</div>
-              <h3>構築の手間を、<br>言葉で回す</h3>
-              <p><b>完成見本Base</b>と<b>見せ方部品カタログ</b>が土台にあります。初稿・構成・修正は、プレビューを見ながら言葉で進めるだけ。ゼロから組み立てる時間を、本来の提案と仕上げに回せます。</p>
-            </article>
-
-            <article class="pro-card">
-              <div class="num">02</div>
-              <h3>複数案件を、<br>並行して進める</h3>
-              <p>案件ごとにサイトを分け、試作で案を比べながら進められます。よく使う部品や型は<b>MY書庫</b>に溜めて、次の案件へそのまま持ち越せます。</p>
-              <div class="pro-tags"><span class="pro-tag">MY書庫</span><span class="pro-tag">試作で比較</span><span class="pro-tag">案件ごとに分離</span></div>
-            </article>
-
-            <article class="pro-card">
-              <div class="num">03</div>
-              <h3>納品後の仕事まで、<br>同じ土台で</h3>
-              <p>更新はもちろん、<b>予約・モバイルオーダー・POSレジ・カード決済・AI分析</b>まで同じ土台にあります。納品で終わらず、保守や追加提案の仕事に繋げられます。</p>
-            </article>
-          </div>
-
-          <div class="pro-features">
-            <div class="pro-fhead">
-              <h3>プロが欲しかった機能が、<span class="accent">満載。</span></h3>
-              <p class="pro-quote">「これだよこれ！<br>これが欲しかったんだよ」</p>
-            </div>
-
-            <div class="pro-frow">
-              <div class="pro-pain"><b>「ここを、こうして」が伝わらない</b><span class="arr">→</span> 指して、話すだけ</div>
-              <div class="pro-chips">
-                <span class="pro-chip hot">場所指定・範囲指定</span>
-                <span class="pro-chip hot">カラー試し</span>
-                <span class="pro-chip">プレビューを見ながら言葉で修正</span>
-                <span class="pro-chip">端末プレビュー切替</span>
-              </div>
-            </div>
-
-            <div class="pro-frow">
-              <div class="pro-pain"><b>初稿と案出しに時間がかかる</b><span class="arr">→</span> 土台と部品から始める</div>
-              <div class="pro-chips">
-                <span class="pro-chip hot">完成見本Base</span>
-                <span class="pro-chip">見せ方部品カタログ</span>
-                <span class="pro-chip">試作で案比べ</span>
-                <span class="pro-chip">MY書庫 <small>型を次の案件へ</small></span>
-              </div>
-            </div>
-
-            <div class="pro-frow">
-              <div class="pro-pain"><b>素材が散らかって探せない</b><span class="arr">→</span> 案件ごとに、きちんと棚に</div>
-              <div class="pro-chips">
-                <span class="pro-chip hot">画像・動画・PDF管理フォルダ</span>
-                <span class="pro-chip">サイトごと＋店舗側別</span>
-                <span class="pro-chip">画像編集</span>
-                <span class="pro-chip">動画編集</span>
-              </div>
-            </div>
-
-            <div class="pro-frow">
-              <div class="pro-pain"><b>納品後の追加提案が作れない</b><span class="arr">→</span> 店舗の仕事まで同じ土台で</div>
-              <div class="pro-chips">
-                <span class="pro-chip">予約</span>
-                <span class="pro-chip">モバイルオーダー</span>
-                <span class="pro-chip">店員用オーダー</span>
-                <span class="pro-chip">POSレジ</span>
-                <span class="pro-chip">カード決済</span>
-                <span class="pro-chip">メニュー表作成</span>
-                <span class="pro-chip">問い合わせフォーム</span>
-                <span class="pro-chip">AI分析</span>
-              </div>
-            </div>
-
-            <div class="pro-frow">
-              <div class="pro-pain"><b>ドメイン周りで手間取る</b><span class="arr">→</span> 特典でそのまま</div>
-              <div class="pro-chips">
-                <span class="pro-chip hot">独自ドメイン特典</span>
-                <span class="pro-chip">公開・更新も同じ画面で</span>
-              </div>
-            </div>
           </div>
 
           <div class="pro-plans">
