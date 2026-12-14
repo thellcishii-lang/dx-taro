@@ -93,30 +93,40 @@
         /* スマホでも画面モックの比率を保つ: POSはタブレット横向きのまま縮小、モバイルオーダーはスマホ枠を細く低く */
         .shop-fig{padding:16px}
         .shop-media{padding:10px}
-        .scr-phone{max-width:300px;border-width:8px;border-radius:32px}
-        .scr-phone .scr-bar{padding:10px 13px}
-        .scr-phone .scr-body{padding:10px}
-        .scr-phone .menu-grid{gap:8px}
-        .scr-phone .menu-item{padding:8px}
-        .scr-phone .menu-img{height:46px;margin-bottom:6px}
-        .scr-phone .menu-item .nm{font-size:12px}
-        .scr-phone .qty i{width:23px;height:23px}
-        .scr-phone .scr-total{padding:10px 12px;margin-top:10px}
-        .scr-pos{border-width:8px;border-radius:20px}
-        .scr-pos .scr-bar{padding:9px 12px;gap:7px}
-        .scr-pos .scr-bar b{font-size:14px}
-        .scr-pos .scr-bar .sub{font-size:11px}
+        .scr-phone{max-width:300px;border-width:7px;border-radius:30px}
+        .scr-phone .scr-bar{padding:8px 12px;gap:4px 8px}
+        .scr-phone .scr-bar b{font-size:15px;white-space:nowrap}
+        .scr-phone .scr-bar .sub{font-size:11.5px;white-space:nowrap}
+        .scr-phone .scr-body{padding:8px}
+        .scr-phone .menu-grid{gap:7px}
+        /* スマホではモバイルオーダーの商品を4品だけ見せて短くする */
+        .scr-phone .menu-item:nth-child(n+5){display:none}
+        .scr-phone .menu-item{padding:7px}
+        .scr-phone .menu-img{height:38px;margin-bottom:5px}
+        .scr-phone .menu-item .nm{font-size:12px;line-height:1.35}
+        .scr-phone .menu-item .pr{margin:2px 0 5px}
+        .scr-phone .qty{gap:7px}
+        .scr-phone .qty i{width:21px;height:21px}
+        .scr-phone .scr-total{padding:8px 10px;margin-top:8px}
+        .scr-phone .scr-btn{padding:7px 14px}
+        .scr-pos{border-width:6px;border-radius:20px;width:100%}
+        .scr-pos .scr-bar{padding:10px 12px;gap:6px 8px}
+        .scr-pos .scr-bar b{font-size:15px;white-space:nowrap}
+        .scr-pos .scr-bar .sub{font-size:11.5px;white-space:nowrap}
         .scr-pos .scr-body{padding:8px}
-        .scr-pos .pos-grid{grid-template-columns:repeat(3,1fr);gap:6px}
-        .scr-pos .seat{padding:7px;border-radius:9px}
-        .scr-pos .seat .hd b{font-size:11px}
-        .scr-pos .seat .amt{font-size:12px}
-        .scr-pos .seat .item{gap:5px;margin:5px 0;font-size:9.5px;line-height:1.35}
-        .scr-pos .seat .item img{width:22px;height:22px;border-radius:6px}
-        .scr-pos .seat .acts{gap:4px}
-        .scr-pos .seat .acts span{padding:4px 6px;font-size:9.5px;border-radius:6px}
-        .scr-pos .pos-foot{gap:6px;margin-top:8px}
-        .scr-pos .pos-foot span{padding:6px 8px;font-size:10.5px;border-radius:8px}
+        /* スマホでは3列だと席カードが細すぎて文字が縦に割れるため2列にする */
+        .scr-pos .pos-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+        .scr-pos .seat{padding:10px;border-radius:10px;min-width:0}
+        .scr-pos .seat .hd{gap:6px}
+        .scr-pos .seat .hd b{font-size:13px;white-space:nowrap}
+        .scr-pos .seat .amt{font-size:14px;white-space:nowrap}
+        .scr-pos .seat .item{gap:7px;margin:7px 0;font-size:11px;line-height:1.45;min-width:0}
+        .scr-pos .seat .item span{min-width:0;overflow-wrap:anywhere}
+        .scr-pos .seat .item img{width:30px;height:30px;border-radius:7px}
+        .scr-pos .seat .acts{gap:5px}
+        .scr-pos .seat .acts span{padding:6px 8px;font-size:11px;border-radius:7px;white-space:nowrap}
+        .scr-pos .pos-foot{gap:6px;margin-top:9px}
+        .scr-pos .pos-foot span{padding:7px 9px;font-size:11px;border-radius:8px;white-space:nowrap}
       }
       /* ---------- analytics screen ---------- */
       .ana{background:#f4f6fa;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow-sm);overflow:hidden;text-align:left}
