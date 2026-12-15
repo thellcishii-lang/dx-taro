@@ -7,7 +7,8 @@ gyoza/index.html（都道府県一覧）、gyoza/<pref-slug>/index.html、
 sitemap.xml の gyoza エントリを更新する。
 店名は「世界の餃子〇〇店」（〇〇は市町村名）。
 本文テンプレートは tools/gyoza-template.html（見本「世界の餃子川越店」由来）、
-共有CSS/JS/画像は gyoza/assets/。
+共有CSS/JS/画像の原本は tools/gyoza-assets/（生成時に gyoza/assets/ へコピー）。
+2026-12-15: testo点検完了まで全国版は公開停止中。再公開はこのスクリプト実行→commit→push。
 町ごとに中身が変わるよう、リード文・店の場所・営業時間・定休日・席数を
 市町村コードで決定的に変える。
 """
@@ -16,6 +17,7 @@ import hashlib
 import html
 import os
 import re
+import shutil
 import urllib.parse
 from collections import OrderedDict
 
@@ -191,6 +193,12 @@ def index_page(prefs, total):
 
 
 def main():
+    assets_src = os.path.join(ROOT, "tools", "gyoza-assets")
+    assets_dst = os.path.join(OUT, "assets")
+    if os.path.isdir(assets_dst):
+        shutil.rmtree(assets_dst)
+    shutil.copytree(assets_src, assets_dst)
+
     rows = list(csv.DictReader(open(CSV_PATH, encoding="utf-8")))
     assert len(rows) == 1741, len(rows)
     prefs = OrderedDict()
