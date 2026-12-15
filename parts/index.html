@@ -204,8 +204,15 @@
       .scrub-dots { position: absolute; right: 16px; top: 50%; transform: translateY(-50%); z-index: 4; display: grid; gap: 8px; }
       .scrub-dots i { width: 8px; height: 8px; border-radius: 50%; background: rgba(255,255,255,.35); display: block; }
       .scrub-dots i.on { background: #e8b34b; }
-      /* P-01 斜めバリエーション: 上下の境界を斜めカット。--scrub-cut が角度の強さ（AIに言葉で変えられる） */
+      /* P-01 斜めバリエーション: 上下の境界を斜めカット。--scrub-cut が角度の強さ（AIに言葉で変えられる）。
+         余白を出さないため、斜め時は舞台を上下にカット分だけ伸ばして斜め境界を画面外へ逃がし
+         （貼り付き中は全画面が画で埋まる）、下は次セクションにカット分重ねて斜めに食い込ませる */
       .scrub-spacer { --scrub-cut: 7vh; }
+      .scrub-spacer[class*="diag-"] { margin-bottom: calc(-1 * var(--scrub-cut)); }
+      .scrub-spacer[class*="diag-"] .scrub-sticky {
+        top: calc(-1 * var(--scrub-cut));
+        height: calc(100svh + 2 * var(--scrub-cut));
+      }
       .scrub-spacer.diag-left-high .scrub-stage {
         clip-path: polygon(0 0, 100% var(--scrub-cut), 100% 100%, 0 calc(100% - var(--scrub-cut)));
       }
@@ -864,7 +871,7 @@
           </div>
           <span class="scene">場面：トップの第一印象</span>
         </div>
-        <p class="pdesc">スクラブヒーローの<b>標準形</b>。まず<b>全画面</b>で始まり、スクロールに合わせて画が<b>4〜7枚</b>切り替わります。途中は店名を出さず、<b>語りかけるような文言が一文ずつ</b>現れて、<b>最後の画で初めて店名と予約ボタン（ヒーロー文言）が現れます</b>。終わるとそのまま下のページへ続きます。スクラブの間は<b>ヘッダーまで消えて</b>没入感を守り、終わると戻ってきます。下の見本は、このまま下へスクロールすると進みます。<b>斜めにもできます。</b>上下の境界を斜めにカットし、画の切り替わりも斜めの境界が横へ進む形です。「スクラブを斜めにして」「左を高く／低く」「角度をもっと強く／弱く」とAIに言うと、角度と向きを変えられます。下のボタンで試せます。</p>
+        <p class="pdesc">スクラブヒーローの<b>標準形</b>。まず<b>全画面</b>で始まり、スクロールに合わせて画が<b>4〜7枚</b>切り替わります。途中は店名を出さず、<b>語りかけるような文言が一文ずつ</b>現れて、<b>最後の画で初めて店名と予約ボタン（ヒーロー文言）が現れます</b>。終わるとそのまま下のページへ続きます。スクラブの間は<b>ヘッダーまで消えて</b>没入感を守り、終わると戻ってきます。下の見本は、このまま下へスクロールすると進みます。<b>斜めにもできます。</b>上下の境界を斜めにカットし、画の切り替わりも斜めの境界が横へ進む形です。斜めの境界は余白を出さず、前後のセクションにそのまま食い込みます。「スクラブを斜めにして」「左を高く／低く」「角度をもっと強く／弱く」とAIに言うと、角度と向きを変えられます。下のボタンで試せます。</p>
         <div class="order">
           <div class="phrase">トップは「スクラブヒーロー」で。全画面、語りかけ文を挟んで、最後に店名と予約ボタン。スクラブは斜めにして、左を高く</div>
           <button type="button" class="copybtn">指定例をコピー</button>
@@ -1806,7 +1813,9 @@
           /* スクラブ中（全画面ステージが貼り付いている間）はヘッダーを消す */
           var engaged = spacer.offsetHeight > 0 && r.top <= 1 && r.bottom > window.innerHeight + 1;
           document.body.classList.toggle("scrubbing", engaged);
-          var total = spacer.offsetHeight - window.innerHeight;
+          var diagOn = spacer.classList.contains("diag-left-high") || spacer.classList.contains("diag-left-low");
+          var cutPx = diagOn ? (parseFloat(getComputedStyle(spacer).getPropertyValue("--scrub-cut")) || 0) * window.innerHeight / 100 : 0;
+          var total = spacer.offsetHeight - window.innerHeight - 2 * cutPx;
           var p = total > 0 ? Math.min(1, Math.max(0, -r.top / total)) : 0;
           var n = shots.length;
           var pos = p * n;
