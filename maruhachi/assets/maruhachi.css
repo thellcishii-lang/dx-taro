@@ -74,7 +74,8 @@ body{overflow-x:clip}
 
 /* 先着1店・URL引き継ぎ */
 .claim{background:#174c2c;color:#f7f3e8;border-radius:24px;padding:clamp(24px,4vw,44px);margin-top:16px}
-.claim-kick{display:inline-block;background:#ff5a00;color:#fff;font-weight:900;padding:4px 14px;border-radius:999px;margin:0 0 14px}
+.claim-kick{display:inline-block;background:#ff5a00;color:#fff;font-weight:900;font-size:clamp(20px,3.4vw,30px);letter-spacing:.08em;padding:8px 26px;border-radius:999px;margin:0 0 18px;box-shadow:0 4px 18px rgba(255,90,0,.45)}
+.claim-first{color:#ffb02e;font-size:1.35em;font-weight:900;white-space:nowrap}
 .claim h2{font-size:clamp(24px,4vw,38px);line-height:1.4;margin:0 0 16px;color:#fff}
 .claim p{line-height:1.9}
 .claim-price{font-size:clamp(18px,2.6vw,24px);font-weight:900;color:#ffb02e}
@@ -121,3 +122,20 @@ body{overflow-x:clip}
 .mekiki{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:10px}
 .mekiki li{display:flex;gap:10px;align-items:flex-start;font-size:15px}
 .mekiki .k{flex:0 0 auto;background:#e86a17;color:#fff;font-weight:900;font-size:12px;padding:3px 10px;border-radius:999px;margin-top:2px}
+
+/* カードの動き: ホバーで大きく、スクロールでふわっと出る */
+.gcard,.deal,.card{transition:transform .35s cubic-bezier(.2,.8,.25,1.2),box-shadow .35s ease,opacity .6s ease;will-change:transform}
+.gcard img,.deal img{transition:transform .5s ease}
+@media(hover:hover){
+.gcard:hover,.deal:hover,.card:hover{transform:translateY(-6px) scale(1.045);box-shadow:0 16px 34px rgba(23,76,44,.22);position:relative;z-index:3}
+.gcard:hover img,.deal:hover img{transform:scale(1.09)}
+}
+.gcard:active,.deal:active,.card:active{transform:scale(.98)}
+.rv{opacity:0;transform:translateY(18px) scale(.97)}
+.rv.in{opacity:1;transform:none}
+@media(hover:hover){.rv.in:hover{transform:translateY(-6px) scale(1.045)}}
+@media(prefers-reduced-motion:reduce){
+.gcard,.deal,.card,.gcard img,.deal img{transition:none}
+.rv{opacity:1;transform:none}
+.gcard:hover,.deal:hover,.card:hover,.rv.in:hover{transform:none}
+}

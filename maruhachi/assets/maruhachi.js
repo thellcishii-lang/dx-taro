@@ -29,3 +29,18 @@
   addEventListener("scroll",function(){requestAnimationFrame(render);},{passive:true});
   addEventListener("resize",render);render();
 })();
+
+/* カードがスクロールでふわっと出る */
+(function(){
+  var cards=document.querySelectorAll(".gcard,.deal,.card");
+  if(!cards.length)return;
+  if(!("IntersectionObserver" in window)||matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+  cards.forEach(function(c,i){c.classList.add("rv");c.style.transitionDelay=((i%4)*70)+"ms";});
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);
+        setTimeout(function(){e.target.style.transitionDelay="0ms";},900);}
+    });
+  },{threshold:.12,rootMargin:"0px 0px -6% 0px"});
+  cards.forEach(function(c){io.observe(c);});
+})();

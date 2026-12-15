@@ -474,8 +474,8 @@ def store_page(row, neighbors):
 <div class="claim">
 <p class="claim-kick">先着1店だけ</p>
 <h2>この{esc(city)}の八百屋ページ、<br>あなたのお店に引き継げます。</h2>
-<p>「{esc(city)}　八百屋」で検索して、このページが出てきましたか。このページは、DX-taroのサイト見本「八百屋 まる八」をもとに作られた架空の店舗ページです。{esc(pref)}{esc(city)}で八百屋を営む方、{esc(city)}でお店を始めたい方は、先着1店だけ、このページを引き継げます。毎月3,800円で、検索に出てくる広告枠を持ちながら、編集は自在です。</p>
-<p class="claim-price">ライトプラン月額3,800円（税別）込み。引き継ぎの追加料金はありません。</p>
+<p>「{esc(city)}　八百屋」で検索して、このページが出てきましたか。このページは、DX-taroのサイト見本「八百屋 まる八」をもとに作られた架空の店舗ページです。今ご覧になられたということは検索で目に入ったということかと思います。このように「じぶんでサイト作成」でサイトを作るとドメインパワーでSEO対策が簡単に万全にすることが可能です。また、{esc(pref)}{esc(city)}で八百屋を営む方、{esc(city)}でお店を始めたい方は、<strong class="claim-first">先着1店だけ</strong>、このページを引き継げます。毎月3,800円で、検索に出てくる広告枠を持ちながら、編集は自在です。</p>
+<p class="claim-price">ライトプラン月額3,800円（税別）で、引き継ぎの追加料金はありません。</p>
 <ol class="claim-steps">
 <li>申し込みのときに、このURLを書いてください（下のボタンで自動で入ります）</li>
 <li>契約後、このURLをあなたのお店のページのURLとしてご利用頂けます。</li>
@@ -483,7 +483,7 @@ def store_page(row, neighbors):
 </ol>
 <p class="claim-url">{canonical}</p>
 <p><a class="btn btn-red" href="https://dx-taro.web.app/signup?claim={urllib.parse.quote(canonical, safe='')}">このURLで申し込む</a> <a class="btn claim-btn2" href="/maruhachi/domain-power/">ドメインパワーとは？</a></p>
-<p class="claim-note">※ {esc(city)}で営業している、または開業予定のお店が対象です。1つの市町村につき1店だけです。検索順位を保証するものではありません。</p>
+<p class="claim-note">※ {esc(city)}で営業している、または開業予定のお店が対象です。1つの{esc(row["type"])}につき1店だけです。検索順位を保証するものではありません。</p>
 </div></section>
 <section>
 <div class="sec-head"><span class="no">NEARBY</span><h2>{esc(pref)}のまる八</h2></div>
@@ -531,7 +531,7 @@ def index_page(prefs, total):
 {items}</ul></section>
 <section><div class="note">
 <h2 style="font-size:22px">まる八について</h2>
-<p>この全国展開は、DX-taro「じぶんでサイト作成」の見本（Base）である八百屋まる八を、全国の市町村に広げたものです。各市町村のページは、先着1店だけ、そのURLのまま本物のお店のページに引き継げます。ライトプラン月額3,800円（税別）込みで、引き継ぎの追加料金はありません。申し込みのときに、引き継ぎたいページのURLを書いてください。</p>
+<p>この全国展開は、DX-taro「じぶんでサイト作成」の見本（Base）である八百屋まる八を、全国の市町村に広げたものです。各市町村のページは、先着1店だけ、そのURLのまま本物のお店のページに引き継げます。ライトプラン月額3,800円（税別）で、引き継ぎの追加料金はありません。申し込みのときに、引き継ぎたいページのURLを書いてください。</p>
 <p><a class="btn btn-red" href="/maruhachi/domain-power/">URL引き継ぎとドメインパワーについて</a> <a class="btn" style="border:2px solid var(--green);color:var(--green)" href="/builder/">じぶんでサイト作成を見る</a></p>
 </div></section>
 </main>
