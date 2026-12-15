@@ -3058,6 +3058,7 @@ background: var(--soba-indigo-deep); color: #cfc7ae; padding: 40px 16px 34px; ma
     font-size:15px;letter-spacing:.2em;
   }
   #view-curry .curry-root .curry-sec-head h2 {font-size:clamp(25px,4.4vw,34px);font-weight:900;margin-top:2px}
+  #view-curry .curry-root .curry-roux-date {display:inline-block;font-size:14px;font-weight:800;letter-spacing:.08em;color:var(--curry-tomato);background:var(--curry-tomato-soft);border-radius:999px;padding:3px 12px;margin-left:10px;vertical-align:6px;white-space:nowrap}
   #view-curry .curry-root .curry-sec-head p {color:var(--curry-ink2);margin:8px 0 0;max-width:640px;font-weight:500}
 
   #view-curry .curry-root /* concept */
@@ -13282,7 +13283,7 @@ render();
     <div class="curry-wrap">
       <div class="curry-sec-head curry-reveal">
         <div class="curry-no">TODAY'S ROUX</div>
-        <h2>今日のルー</h2>
+        <h2>今日のルー<span class="curry-roux-date" id="curry-rouxDate"></span></h2>
         <p>ルーは曜日ごとに決まっています。でもたまに、お母さんの気まぐれで変わります。最終確認は店頭の看板で。看板が正解です。</p>
       </div>
       <div class="curry-reveal" style="overflow-x:auto">
@@ -13634,35 +13635,41 @@ var ROUX = {
 5:{name:"とろけるカレー", note:"中辛 ― なめらか優しい金曜日。1週間おつかれさま", stamp:"中辛"},
 6:{name:"バーモントカレー", note:"土曜は2鍋の日 ― 甘口と中辛、選べます。お子様連れ歓迎", stamp:"甘口・中辛"}
 };
+var DOW_JA = ["日","月","火","水","木","金","土"];
+var lastDateKey = "";
+function updateTodayRoux(){
 var now = new Date();
+var dateKey = now.getFullYear() + "-" + (now.getMonth()+1) + "-" + now.getDate();
+if (dateKey === lastDateKey) return;
+lastDateKey = dateKey;
 var dow = now.getDay();
 var today = ROUX[dow];
-var DOW_JA = ["日","月","火","水","木","金","土"];
 var dateStr = now.getFullYear() + "年" + (now.getMonth()+1) + "月" + now.getDate() + "日（" + DOW_JA[dow] + "）";
 document.getElementById("curry-sbDate").textContent = dateStr;
+var rouxDate = document.getElementById("curry-rouxDate");
+if (rouxDate) rouxDate.textContent = dateStr;
 document.getElementById("curry-sbRoux").textContent = today.name;
 document.getElementById("curry-sbNote").textContent = today.note;
 document.getElementById("curry-sbStamp").textContent = today.stamp;
-if (today.closed) {
-view.querySelector(".curry-sb-label").textContent = "看板からのお知らせ";
-}
+view.querySelector(".curry-sb-label").textContent = today.closed ? "看板からのお知らせ" : "今日のルーは";
 var rows = view.querySelectorAll("#curry-weekBody tr");
 rows.forEach(function(tr){
-if (parseInt(tr.getAttribute("data-dow"),10) === dow) {
-tr.classList.add("curry-is-today");
+var isToday = parseInt(tr.getAttribute("data-dow"),10) === dow;
+tr.classList.toggle("curry-is-today", isToday);
 var nm = tr.querySelector(".curry-roux-name");
-if (nm &&!today.closed) {
+if (!nm) return;
+var old = nm.querySelector(".curry-today-chip");
+if (old) old.remove();
+if (isToday) {
 var chip = document.createElement("span");
-chip.className = "curry-today-chip"; chip.textContent = "今日はこれ";
+chip.className = "curry-today-chip"; chip.textContent = today.closed ? "今日" : "今日はこれ";
 nm.appendChild(chip);
 }
-if (nm && today.closed) {
-var chip2 = document.createElement("span");
-chip2.className = "curry-today-chip"; chip2.textContent = "今日";
-nm.appendChild(chip2);
-}
-}
 });
+}
+updateTodayRoux();
+/* 開きっぱなしでも、日付が変われば看板と今日のルーが勝手に切り替わる */
+setInterval(updateTodayRoux, 60000);
 
 /* --- トッピング・シミュレーター --- */
 var BASE = 500;
