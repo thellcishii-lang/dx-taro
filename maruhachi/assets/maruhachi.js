@@ -40,18 +40,42 @@
     "main .gcard,main .deal,main .card,"+
     ".dx-in>*");
   if(!els.length)return;
-  if(!("IntersectionObserver" in window)||matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
   els.forEach(function(el){el.classList.add("rv");});
-  var io=new IntersectionObserver(function(es){
-    var n=0;
-    es.forEach(function(e){
-      if(!e.isIntersecting)return;
-      var el=e.target;
-      /* 同時に出てくるものは少しずつ遅らせて、流れるように */
-      el.style.transitionDelay=(Math.min(n,6)*70)+"ms";n++;
-      el.classList.add("in");io.unobserve(el);
-      setTimeout(function(){el.style.transitionDelay="0ms";},1400);
+  var pending=Array.prototype.slice.call(els);
+  function reveal(el,n){
+    /* 同時に出てくるものは少しずつ遅らせて、流れるように */
+    el.style.transitionDelay=(Math.min(n||0,6)*70)+"ms";
+    el.classList.add("in");
+    setTimeout(function(){el.style.transitionDelay="0ms";},1400);
+  }
+  /* IntersectionObserverだけに頼らない。プレビュー（iframe）やiPhoneでは
+     発火が不安定なことがあるため、スクロール位置でも判定して必ず出す。
+     画面より上へ通り過ぎたものも、見えないまま残さず出す。 */
+  var ticking=false;
+  function sweep(){
+    ticking=false;
+    var limit=innerHeight*0.92,n=0;
+    pending=pending.filter(function(el){
+      if(el.getBoundingClientRect().top<limit){reveal(el,n++);return false;}
+      return true;
     });
-  },{threshold:0,rootMargin:"0px 0px -8% 0px"});
-  els.forEach(function(el){io.observe(el);});
+  }
+  function queue(){if(!ticking){ticking=true;requestAnimationFrame(sweep);}}
+  addEventListener("scroll",queue,{passive:true});
+  addEventListener("resize",queue);
+  addEventListener("load",queue);
+  if("IntersectionObserver" in window){
+    var io=new IntersectionObserver(function(es){
+      var n=0;
+      es.forEach(function(e){
+        if(!e.isIntersecting)return;
+        reveal(e.target,n++);io.unobserve(e.target);
+        pending=pending.filter(function(el){return el!==e.target;});
+      });
+    },{threshold:0,rootMargin:"0px 0px -8% 0px"});
+    els.forEach(function(el){io.observe(el);});
+  }
+  /* 最初の表示でも、隠れた状態を一度描いてから出す（ふわっと見えるように） */
+  requestAnimationFrame(function(){requestAnimationFrame(sweep);});
 })();
