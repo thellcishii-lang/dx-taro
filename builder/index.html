@@ -999,6 +999,30 @@
       footer p{font-size:.85rem;color:var(--ink-3)}
       footer a{font-weight:700}
 
+      /* ---------- cards: hover lift + repeat reveal ---------- */
+      body .lift-card,
+      body .reveal{
+        transition:
+          transform .25s ease,
+          box-shadow .25s ease,
+          opacity .85s cubic-bezier(.22,.61,.36,1),
+          translate .85s cubic-bezier(.22,.61,.36,1),
+          scale .85s cubic-bezier(.22,.61,.36,1);
+        transition-delay:0s,0s,var(--reveal-delay,0s),var(--reveal-delay,0s),var(--reveal-delay,0s);
+      }
+      body .reveal{opacity:0;translate:0 34px;scale:.985}
+      body .reveal.is-in{opacity:1;translate:0 0;scale:1}
+      .ai-chip{--lift:-3px}
+      @media (hover:hover) and (pointer:fine){
+        body .lift-card:hover{
+          transform:translateY(var(--lift,-6px));
+          box-shadow:0 24px 54px rgba(13,60,54,.16);
+        }
+      }
+      @media (hover:none){
+        body .lift-card:active{transform:translateY(-2px) scale(.995)}
+      }
+
       /* ---------- responsive ---------- */
       @media (max-width:960px){
         section{padding:76px 0}
@@ -1041,6 +1065,9 @@
       @media (prefers-reduced-motion: reduce){
         html{scroll-behavior:auto}
         .slide,.dev-btn,.device-frame,.scene,.cap{transition:none}
+        body .lift-card,body .reveal{transition:none}
+        body .reveal{opacity:1;translate:none;scale:none}
+        body .lift-card:hover,body .lift-card:active{transform:none}
         .scene.on .range-rect,.scene.on .range-tag,.scene.on .finger{animation:none}
         .range-rect{width:52%;height:56%;opacity:1}
         .range-tag,.finger{opacity:1}
@@ -1944,6 +1971,84 @@
       </div>
     </footer>
 
+    <script>
+      /* カードはマウスを当てると浮き、下からふわっと出る。画面外へ出たら戻して、往復のたびにまた出す */
+      (function () {
+        var liftSelector = [
+          ".hero .browser", ".chat-float", ".ai-chip", ".flow-card",
+          ".talk-card", ".vs", ".device-demo", ".share-card",
+          ".role-card", ".feat", ".showcase-fig", ".menu-sheet", ".shop-fig",
+          ".analysis-points li", ".ana", ".pay-use", ".pay-board",
+          ".pay-direct", ".pay-terminal", ".pro-plan-card", ".plan",
+          ".options", "details.faq"
+        ].join(",");
+        var revealSelector = [
+          ".hero-grid > div:first-child", ".hero-stage", ".sec-head",
+          ".ai-chip", ".flow-card", ".talk-card", ".vs", ".device-demo",
+          ".share-card", ".concierge-copy", ".role-card", ".feat",
+          "#features .wrap > p", ".showcase-fig", ".showcase-note",
+          ".menu-sheet", ".shop-fig",
+          "#shop .wrap > p", ".shop-note", ".analysis-copy",
+          ".analysis-points li", ".ana", ".pay-use", ".pay-board",
+          ".pay-direct", ".pay-terminal", ".pay-notes", ".pro-panel",
+          ".plan", ".options", ".price-note", "details.faq",
+          ".final .wrap", ".foot-in"
+        ].join(",");
+
+        document.querySelectorAll(liftSelector).forEach(function (el) {
+          el.classList.add("lift-card");
+        });
+
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+        var targets = Array.prototype.slice.call(document.querySelectorAll(revealSelector));
+        targets.forEach(function (el) { el.classList.add("reveal"); });
+
+        var ticking = false;
+        function check() {
+          ticking = false;
+          var vh = window.innerHeight || document.documentElement.clientHeight;
+          var entering = [];
+
+          targets.forEach(function (el) {
+            var rect = el.getBoundingClientRect();
+            if (el.classList.contains("is-in")) {
+              if (rect.bottom < -48 || rect.top > vh + 48) {
+                el.style.setProperty("--reveal-delay", "0ms");
+                el.classList.remove("is-in");
+              }
+            } else if (rect.top < vh * 0.88 && rect.bottom > vh * 0.06) {
+              entering.push(el);
+            }
+          });
+
+          entering.forEach(function (el, i) {
+            var delay = Math.min(i, 8) * 70;
+            el.style.setProperty("--reveal-delay", delay + "ms");
+            el.classList.add("is-in");
+            window.setTimeout(function () {
+              if (el.classList.contains("is-in")) {
+                el.style.setProperty("--reveal-delay", "0ms");
+              }
+            }, delay + 900);
+          });
+        }
+        function requestCheck() {
+          if (!ticking) {
+            ticking = true;
+            window.requestAnimationFrame(check);
+          }
+        }
+
+        /* 隠れた状態を一度描いてから出すので、最初に見えている所もふわっと出る */
+        void document.body.offsetHeight;
+        window.requestAnimationFrame(check);
+        window.addEventListener("scroll", requestCheck, { passive: true });
+        window.addEventListener("resize", requestCheck);
+        window.addEventListener("orientationchange", requestCheck);
+        window.setInterval(requestCheck, 700);
+      })();
+    </script>
     <script>
       (function () {
         var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
