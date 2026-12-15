@@ -505,7 +505,7 @@ def store_page(row, neighbors):
 <li>導入後はAIと話して、店名も品揃えも自由に編集できます。</li>
 </ol>
 <p class="claim-url">{canonical}</p>
-<p><a class="btn btn-red" href="https://dx-taro.web.app/signup?claim={urllib.parse.quote(canonical, safe='')}">このURLで申し込む</a> <a class="btn claim-btn2" href="/maruhachi/domain-power/">ドメインパワーとは？</a></p>
+<p><a class="btn btn-red" href="https://dx-taro.web.app/signup?claim={urllib.parse.quote(canonical, safe='')}">このURLで申し込む</a></p>
 <p class="claim-note">※ {esc(city)}で営業している、または開業予定のお店が対象です。1つの{esc(row["type"])}につき1店だけです。検索順位を保証するものではありません。申し込みだけでは反映されません。仮置きもされませんので、後から申し込んだ方が先に決済された場合、取れない場合がございますので、申し込み後に速やかに決済される事をおすすめ致します。</p>
 </div></section>
 <section>
