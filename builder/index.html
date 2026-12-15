@@ -319,6 +319,17 @@
       }
       .ai-chip.on{border-color:var(--teal);color:var(--teal-deep);background:#fff}
       .ai-note{font-size:.85rem;color:var(--ink-3);margin-top:8px}
+      .ai-free-note{
+        margin-top:24px;padding:20px 22px;border:2px solid #ffb37a;border-radius:18px;
+        background:linear-gradient(135deg,#fff7ed 0%,#ffffff 72%);
+        box-shadow:0 14px 34px rgba(234,88,12,.12);
+      }
+      .ai-free-note strong{
+        display:block;font-family:var(--font-round);font-size:clamp(1.45rem,3vw,1.9rem);
+        line-height:1.35;color:#c2410c;margin-bottom:6px;
+      }
+      .ai-free-note p{color:var(--ink-2);font-size:.98rem;line-height:1.75}
+      .ai-free-note .ai-free-note-sub{font-size:.82rem;color:var(--ink-3);margin-top:6px}
       .agnostic-links{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
       .flow-card{
         background:#fff;border:1px solid var(--line);border-radius:var(--radius);
@@ -1154,8 +1165,14 @@
             <span class="ai-chip">これからのAIにも</span>
           </div>
           <p class="ai-note">※ 接続できるのは対応AIのみです。対応状況はお問い合わせください。</p>
+          <div class="ai-free-note">
+            <strong>AI利用料も気にせず編集</strong>
+            <p>無料枠の多いAIなら、サイト作りのほとんどの作業を無料枠で進められます。</p>
+            <p class="ai-free-note-sub">※ 無料枠の範囲や条件は、お使いのAIサービスによって異なります。</p>
+          </div>
           <div class="agnostic-links">
             <a class="btn btn-ghost agnostic-link" href="/builder/features/agnostic-ai/">AGNOSTIC AIとは・繋がるAIを見る →</a>
+            <a class="btn btn-ghost agnostic-link" href="/builder/security/">セキュリティについて →</a>
           </div>
         </div>
         <div class="flow-card">
@@ -1979,7 +1996,7 @@
       /* カードはマウスを当てると浮き、下からふわっと出る。画面外へ出たら戻して、往復のたびにまた出す */
       (function () {
         var liftSelector = [
-          ".hero .browser", ".chat-float", ".ai-chip", ".agnostic-link", ".flow-card",
+          ".hero .browser", ".chat-float", ".ai-chip", ".ai-free-note", ".agnostic-link", ".flow-card",
           ".talk-card", ".vs", ".device-demo", ".share-card",
           ".role-card", ".feat", ".showcase-fig", ".menu-sheet", ".shop-fig",
           ".analysis-points li", ".ana", ".pay-use", ".pay-board",
@@ -1988,7 +2005,7 @@
         ].join(",");
         var revealSelector = [
           ".hero-grid > div:first-child", ".hero-stage", ".sec-head",
-          ".ai-chip", ".agnostic-link", ".flow-card", ".talk-card", ".vs", ".device-demo",
+          ".ai-chip", ".ai-free-note", ".agnostic-link", ".flow-card", ".talk-card", ".vs", ".device-demo",
           ".share-card", ".concierge-copy", ".role-card", ".feat",
           "#features .wrap > p", ".showcase-fig", ".showcase-note",
           ".menu-sheet", ".shop-fig",
