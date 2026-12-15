@@ -141,6 +141,76 @@ FRAMES = [
     ("3bd6b0a02062d0c6.jpg", "色とりどりの野菜が並ぶ、まる八の店先", "", "", ""),
 ]
 
+# ---- ここから大きな帯（IMA_SEC）までは、まる八Base（base/index.html の
+#      BASE 28 八百屋まる八）のまんま。文言・品目・価格はBase原文どおり。
+#      店名・市町村名など市町村ページとして必要な置換だけを行う。
+BASE_DEALS = [
+    ("完熟トマト（静岡県産）", "樹で赤くなってから採った本物の完熟。皮が薄くて、かじると甘みが広がります。",
+     "f9b681d25bfb4072.jpg", "真っ赤に熟したトマトの山", 380, 298, "4個入り"),
+    ("春キャベツ（千葉県産）", "巻きがふんわり、葉がやわらかい今だけの味。生で千切りが一番です。",
+     "696cff01db3d2ace.jpg", "ずっしり重い春キャベツ", 250, 178, "1玉"),
+    ("いちご「とちあいか」（栃木県産）", "酸味が少なくて甘さが濃い。お子さんのおやつに、そのままどうぞ。",
+     "d3181ffc082c9e69.jpg", "艶のある真っ赤ないちご", 680, 498, "1パック"),
+    ("葉付き大根（練馬区産）", "近郊農家さんから直送。葉はごま油で炒めると絶品です。捨てるところなし。",
+     "b4768029f711fdb1.jpg", "葉付きの立派な大根", 220, 150, "1本"),
+]
+# (画像, alt, 産地, 品名, タグ, タグ種別, 説明, 価格, 単位)
+BASE_YASAI = [
+    ("f9b681d25bfb4072.jpg", "完熟トマト", "静岡県産", "完熟トマト", "店主おすすめ", "osusume", "サラダにも煮込みにも。ヘタの緑が濃いものが新鮮な証拠。", "¥298", "4個入り"),
+    ("696cff01db3d2ace.jpg", "春キャベツ", "千葉県産", "春キャベツ", "", "", "やわらかくて甘い。とんかつ横の千切りが化けます。", "¥178", "1玉"),
+    ("10e69f4004d6362a.jpg", "色の濃いにんじん", "徳島県産", "にんじん", "", "", "色が濃く、芯まで甘い。きんぴら・しりしり・カレーに。", "¥158", "3本入り"),
+    ("b4768029f711fdb1.jpg", "葉付き大根", "練馬区産", "葉付き大根", "朝採れ", "new", "上はサラダ、下は煮物。部位で味が変わる一本二役。", "¥150", "1本"),
+    ("759d1969e654645f.jpg", "青々としたほうれん草", "埼玉県産", "ほうれん草", "", "", "根の赤い部分が甘い。おひたしは根元まで使ってください。", "¥198", "1束"),
+    ("c93fdd08e7525d4b.jpg", "艶のあるなす", "高知県産", "なす", "", "", "ハリと艶で選んでいます。焼きなす、揚げ浸しに最適。", "¥248", "4本入り"),
+    ("85f343c7638b5f06.jpg", "ブロッコリー", "愛知県産", "ブロッコリー", "", "", "つぼみの締まった濃い緑。茎も甘いので捨てずにどうぞ。", "¥218", "1株"),
+    ("577365b079a6a56f.jpg", "きゅうりの山", "宮崎県産", "きゅうり", "", "", "イボがチクチクするのが新鮮な証。板ずりして浅漬けに。", "¥168", "3本入り"),
+    ("c65bc17ddf839061.jpg", "じゃがいもの山", "北海道産", "じゃがいも（男爵）", "", "", "ホクホク系の王様。コロッケと肉じゃがはこれで決まり。", "¥298", "1袋 約1kg"),
+    ("5c4f1de1590de14f.jpg", "玉ねぎ", "淡路島産", "玉ねぎ", "", "", "甘みが強くて生でも辛くない。サラダに薄くスライスして。", "¥328", "ネット入り 約1kg"),
+    ("93c729e5367308a2.jpg", "色とりどりのパプリカとピーマン", "茨城県産ほか", "パプリカ 3色", "", "", "赤・黄・オレンジの彩りセット。炒め物が一気に華やかに。", "¥358", "3個入り"),
+    ("311c7ec904af3309.jpg", "店先に並ぶそのほかの野菜いろいろ", "店主にお声がけを", "季節の野菜いろいろ", "", "", "れんこん、里芋、ねぎ、きのこ類…店頭に並びきらない分は奥にあります。気軽に聞いてください。", "時価", "入荷次第"),
+]
+BASE_KUDAMONO = [
+    ("d3181ffc082c9e69.jpg", "いちご とちあいか", "栃木県産", "いちご「とちあいか」", "店主おすすめ", "osusume", "甘さ濃厚、酸味控えめ。ヘタ側まで赤いのが完熟の印。", "¥498", "1パック"),
+    ("f55a912b9704ff76.jpg", "温州みかん", "愛媛県産", "温州みかん", "", "", "皮が薄くて房がやわらかい。こたつのお供に箱買いもどうぞ。", "¥580", "ネット入り 約1kg"),
+    ("7622743e18559e0e.jpg", "真っ赤なりんご", "青森県産", "りんご「サンふじ」", "", "", "蜜入りの見分け方は店主が教えます。シャキッと甘い。", "¥198", "1個"),
+    ("75f97af384df3b4b.jpg", "色とりどりのぶどう", "山梨県産", "ぶどう食べ比べ", "", "", "巨峰・シャインマスカットなど、その日の良い房を店頭で。", "¥780〜", "1房"),
+    ("bae670ed9b29d149.jpg", "バナナの房", "フィリピン産", "バナナ", "", "", "シュガースポットが出るまで待つと甘さ倍増。朝食に。", "¥158", "1房"),
+    ("222bccc1cef4fdb5.jpg", "季節の果物が並ぶ店先", "旬の便り", "季節の果物いろいろ", "", "", "梨、柿、キウイ、メロン…旬は短いです。入荷したらお知らせに載せます。", "時価", "入荷次第"),
+]
+
+
+def base_grid(items):
+    out = ""
+    for img, alt, origin, nm, tag, tag_kind, ds, yen, unit in items:
+        tag_html = f'<span class="gtag gtag-{tag_kind}">{esc(tag)}</span>' if tag else ""
+        out += (f'<article class="gcard"><img src="/base/assets/{img}" alt="{esc(alt)}" loading="lazy">'
+                f'<div class="body"><div class="origin">{esc(origin)}</div>'
+                f'<div class="nm">{esc(nm)}{tag_html}</div><p class="ds">{esc(ds)}</p>'
+                f'<div class="pr"><span class="yen">{esc(yen)}</span><span class="unit">{esc(unit)}</span></div>'
+                f'</div></article>\n')
+    return out
+
+
+# 店主のおすすめ・目利きの話（Base原文どおり。大きな帯の直後に置く）
+MEKIKI_SEC = """<section id="tenshu">
+<div class="sec-head"><span class="no">MEKIKI</span><h2>店主のおすすめ・目利きの話</h2></div>
+<p class="sec-lead">「いらっしゃい！今日はね——」が口癖の三代目店主。威勢の良さと目利きには、商店街でちょっとした評判があります。</p>
+<div class="owner">
+<div class="photo"><img src="/base/assets/222bccc1cef4fdb5.jpg" alt="色とりどりの野菜と果物が並ぶ、まる八の売り場" loading="lazy"></div>
+<div class="voice">
+<div class="who">三代目店主 丸山 八郎<small>まるやま はちろう／市場歴30年・毎朝5時に仕入れ</small></div>
+<blockquote><p>「八百屋はね、野菜を売ってるんじゃないんですよ。『今夜なに作ろう』っていう楽しみを売ってるんです。だから僕は、買ってくれた人の食卓まで想像して声をかけます。『その大根、葉っぱも食べてね』って。」</p></blockquote>
+<ul class="mekiki">
+<li><span class="k">目利き</span><span><strong>トマトはヘタを見る。</strong>緑が濃くてピンと立っているものほど、樹で長く育った証拠です。</span></li>
+<li><span class="k">目利き</span><span><strong>キャベツは重さより「ふんわり感」。</strong>春キャベツは軽くてやわらかいものが甘い。冬は逆に、ずっしり重いものを。</span></li>
+<li><span class="k">目利き</span><span><strong>大根は葉で選ぶ。</strong>葉がシャキッとしている大根は、掘りたてで水分がたっぷりです。</span></li>
+<li><span class="k">約束</span><span><strong>食べておいしくなかったら、言ってください。</strong>次はもっと良いものを選ぶ目安になります。それが三代続いた理由だと思っています。</span></li>
+</ul>
+</div>
+</div>
+</section>
+"""
+
 
 def h_int(key, salt=""):
     return int(hashlib.sha256((key + salt).encode()).hexdigest()[:8], 16)
@@ -190,7 +260,7 @@ def head(title, desc, canonical):
 """
 
 
-IMA_SEC = """<section class="ima-sec"><p class="ima-kick">八百屋は毎日が新線が売り！<br>情報も毎日が新鮮に！</p><h2>お店のサイトが、広告になる！</h2><p class="ima-lead">今日の入荷も、特売も、オススメだって、その日の朝にサイトへ掲載！</p><p style="margin:36px 0 0"><a href="https://dx-taro.com/builder/" target="_blank" rel="noopener" style="display:inline-block;background:#ff5a00;color:#fff;font-weight:900;font-size:clamp(17px,2.4vw,22px);padding:18px 38px;border-radius:999px;text-decoration:none;box-shadow:0 10px 30px rgba(0,0,0,.35)">DX-taro じぶんでサイト作成で作ってみる →</a></p></section>"""
+IMA_SEC = """<section class="ima-sec"><p class="ima-kick">八百屋は毎日が新鮮が売り！<br>情報も毎日が新鮮に！</p><h2>お店のサイトが、広告になる！</h2><p class="ima-lead">今日の入荷も、特売も、オススメだって、その日の朝にサイトへ掲載！</p><p style="margin:36px 0 0"><a href="https://dx-taro.com/builder/" target="_blank" rel="noopener" style="display:inline-block;background:#ff5a00;color:#fff;font-weight:900;font-size:clamp(17px,2.4vw,22px);padding:18px 38px;border-radius:999px;text-decoration:none;box-shadow:0 10px 30px rgba(0,0,0,.35)">DX-taro じぶんでサイト作成で作ってみる →</a></p></section>"""
 
 
 FOOTER = """<footer class="dxfoot"><div class="dx-tape"><div>AGNOSTIC AI ◆ DX-TARO. ◆ 業務のDX化を、AIで加速させる ◆ AIに頼むだけ ◆ AI-DXシステム ◆ AGNOSTIC AI ◆ DX-TARO. ◆ 業務のDX化を、AIで加速させる ◆ AIに頼むだけ ◆ AI-DXシステム ◆ AGNOSTIC AI ◆ DX-TARO. ◆ 業務のDX化を、AIで加速させる ◆ AIに頼むだけ ◆ AI-DXシステム ◆ AGNOSTIC AI ◆ DX-TARO. ◆ 業務のDX化を、AIで加速させる ◆ AIに頼むだけ ◆ AI-DXシステム ◆ </div></div><div class="dx-vtape">AGNOSTIC AI ◆ DX-TARO. ◆ AI-DX SYSTEM ◆ 業務のDX化を、AIで加速させる ◆ AGNOSTIC AI ◆ DX-TARO. ◆ AI-DX SYSTEM ◆ 業務のDX化を、AIで加速させる ◆ AGNOSTIC AI ◆ DX-TARO. ◆ AI-DX SYSTEM ◆ 業務のDX化を、AIで加速させる ◆ AGNOSTIC AI ◆ DX-TARO. ◆ AI-DX SYSTEM ◆ 業務のDX化を、AIで加速させる ◆ </div><div class="dxf-rings" aria-hidden="true">
@@ -289,19 +359,16 @@ def store_page(row, neighbors):
     close_hour = ["19:00", "19:30", "18:30", "20:00"][h_int(key, "close") % 4]
     holiday = ["日曜日", "水曜日", "日曜・祝日", "不定休（市場休みに準じます）"][h_int(key, "holiday") % 4]
 
+    # 本日の特売はBaseのまんま（品目・文言・価格ともBase原文どおり）
     deals = ""
-    deal_order = DEALS[h_int(key, "dealrot") % len(DEALS):] + DEALS[:h_int(key, "dealrot") % len(DEALS)]
-    for i, (name, ds, img, alt, base, unit) in enumerate(deal_order):
-        now = price(base, key, "deal" + str(i))
-        was = now + 60 + (h_int(key, "was" + str(i)) % 5) * 20
+    for name, ds, img, alt, was, now, unit in BASE_DEALS:
         deals += f"""<article class="deal"><span class="flag">目玉！</span>
 <img src="/base/assets/{img}" alt="{esc(alt)}" loading="lazy">
 <div class="body"><div class="nm">{esc(name)}</div><div class="ds">{esc(ds)}</div>
 <div class="pr"><span class="was">通常 ¥{was}</span><span class="now">¥{now}</span> <span class="tax">/ {unit} 税込</span></div></div></article>\n"""
 
     ticker_items = "".join(
-        f"<span>● 本日の特売：{esc(deal_order[i][0])} ¥{price(deal_order[i][4], key, 'deal' + str(i))}</span>"
-        for i in range(len(deal_order)))
+        f"<span>● 本日の特売：{esc(d[0])} ¥{d[5]}</span>" for d in BASE_DEALS)
     ticker_items += f"<span>● {esc(city)}店、今日も旬が揃ってます</span><span>● 配達は¥2,000以上で無料</span>"
 
     neighbor_links = "".join(
@@ -323,7 +390,7 @@ def store_page(row, neighbors):
 <div class="mark">八</div>
 <div><div class="name">八百屋 まる八 {esc(city)}店</div><div class="sub">{esc(pref)}{esc(city)} ― 毎朝5時、市場から</div></div>
 <nav class="main" aria-label="メインメニュー">
-<a href="#tokubai">本日の特売</a><a href="#shiire">今朝の仕入れ</a><a href="#shina">品揃え</a><a href="#local">地元の旬</a><a href="#haitatsu">配達</a><a href="#info">店舗情報</a>
+<a href="#tokubai">本日の特売</a><a href="#yasai">野菜</a><a href="#kudamono">果物</a><a href="#tenshu">店主の目利き</a><a href="#haitatsu">配達</a><a href="#info">店舗情報</a>
 </nav></div></header>
 <div class="ticker" aria-hidden="true"><div class="ticker-in">{ticker_items}{ticker_items}</div></div>
 <main>
@@ -334,10 +401,21 @@ def store_page(row, neighbors):
 {morning_items}</ul></div></section>
 <section id="tokubai">
 <div class="sec-head"><span class="no">TOKUBAI</span><h2>本日の特売</h2></div>
-<p class="sec-lead">値札は毎朝、店主の手書き。{esc(city)}店の今日の目玉はこの4品。価格は税込です。</p>
+<p class="sec-lead">値札は毎朝、店主の手書き。今日の目玉はこの4品——どれも「今夜の食卓にちょうどいい」ものばかりです。価格は税込です。</p>
 <div class="deals">
 {deals}</div></section>
-<section id="local">
+<section id="yasai">
+<div class="sec-head"><span class="no">YASAI</span><h2>野菜</h2></div>
+<p class="sec-lead">定番から旬の走りまで、今日の店先に並んでいる野菜です。価格は税込・店頭価格です（市場の入荷で日々変わります）。</p>
+<div class="grid">
+{base_grid(BASE_YASAI)}</div></section>
+<section id="kudamono">
+<div class="sec-head"><span class="no">KUDAMONO</span><h2>果物</h2></div>
+<p class="sec-lead">果物は「食べごろ」で仕入れます。今日買って、今日明日が一番おいしいものだけ。贈答用の箱詰めも承ります。</p>
+<div class="grid">
+{base_grid(BASE_KUDAMONO)}</div></section>
+{IMA_SEC}
+{MEKIKI_SEC}<section id="local">
 <div class="sec-head"><span class="no">LOCAL</span><h2>{esc(city)}の旬、地元の味</h2></div>
 <p class="sec-lead">{esc(local)}</p>
 <div class="cards">
@@ -361,7 +439,6 @@ def store_page(row, neighbors):
 <p style="margin:12px 0 0;color:var(--soft);font-size:14px">材料は全部、今日の店先に揃っています。「献立に迷ったら、まる八に聞く」それで大丈夫です。</p></div>
 <div class="cards">
 {tip_cards}</div></section>
-{IMA_SEC}
 <section id="haitatsu">
 <div class="sec-head"><span class="no">DELIVERY</span><h2>配達のご案内</h2></div>
 <div class="cards">
