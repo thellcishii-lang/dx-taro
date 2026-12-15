@@ -601,13 +601,133 @@
       .fx-bar .reserve { background: #c8501a; color: #fff; }
       .fx-bar .tel { background: #f3ead8; color: #241c11; }
 
+      /* P-29 horizontal flowing image band
+         AIへの指定で変えられる値:
+         --flowband-width（帯の幅）/ --flowband-angle（角度。例: -2degで斜め）
+         --flowband-image-width / --flowband-image-height（写真の大きさ）
+         --flowband-gap（写真の間隔）/ --flowband-speed（1周の時間） */
+      .flowband {
+        --flowband-width: 100%;
+        --flowband-angle: 0deg;
+        --flowband-image-width: 210px;
+        --flowband-image-height: 138px;
+        --flowband-gap: 14px;
+        --flowband-speed: 38s;
+        width: var(--flowband-width); margin-inline: auto;
+        padding: 30px 0; overflow: hidden;
+      }
+      .flowband-band {
+        width: calc(100% + 12%);
+        margin-left: -6%;
+        transform: rotate(var(--flowband-angle));
+        background: #123524; overflow: hidden; padding: 16px 0;
+        box-shadow: 0 14px 34px rgba(0,0,0,.28);
+      }
+      .flowband-track {
+        display: flex; width: max-content; will-change: transform;
+        animation: flowbandMove var(--flowband-speed) linear infinite;
+      }
+      .flowband-track img {
+        width: var(--flowband-image-width); height: var(--flowband-image-height);
+        object-fit: cover; border-radius: 14px;
+        flex: 0 0 auto; margin-right: var(--flowband-gap);
+      }
+      @media (hover: hover) {
+        .flowband:hover .flowband-track { animation-play-state: paused; }
+      }
+      @media (max-width: 700px) {
+        .flowband {
+          --flowband-image-width: 150px;
+          --flowband-image-height: 104px;
+          padding: 22px 0;
+        }
+      }
+      @keyframes flowbandMove {
+        from { transform: translateX(0); }
+        to { transform: translateX(-50%); }
+      }
+
+      /* P-30 vertical flowing image band
+         AIへの指定で変えられる値:
+         --vflow-width（全体の幅）/ --vflow-height（帯の高さ）
+         --vflow-image-height（写真の高さ）/ --vflow-gap（写真と列の間隔）
+         --vflow-speed（1周の時間。列ごとの速さはここから少しずつ変える） */
+      .vflow {
+        --vflow-width: 100%;
+        --vflow-height: 520px;
+        --vflow-image-height: 168px;
+        --vflow-gap: 14px;
+        --vflow-speed: 36s;
+        width: var(--vflow-width); margin-inline: auto;
+        display: grid; grid-template-columns: minmax(230px, .82fr) 1.18fr;
+        min-height: var(--vflow-height);
+      }
+      .vflow-copy {
+        display: flex; flex-direction: column; justify-content: center;
+        padding: 44px 38px;
+      }
+      .vflow-copy .k {
+        margin: 0 0 10px; font-size: 11.5px; font-weight: 900;
+        letter-spacing: .34em; color: #e8b34b;
+      }
+      .vflow-copy h3 {
+        margin: 0 0 14px; font-family: "Shippori Mincho B1", serif;
+        font-size: clamp(26px, 4vw, 40px); line-height: 1.45;
+      }
+      .vflow-copy p { margin: 0; font-size: 14.5px; line-height: 1.95; opacity: .86; }
+      .vflow-cols {
+        display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--vflow-gap);
+        height: var(--vflow-height); padding: 18px; overflow: hidden;
+        background: linear-gradient(180deg, rgba(232,179,75,.12), rgba(18,53,36,.34));
+      }
+      .vflow-col {
+        overflow: hidden;
+        -webkit-mask-image: linear-gradient(to bottom, transparent, #000 9%, #000 91%, transparent);
+        mask-image: linear-gradient(to bottom, transparent, #000 9%, #000 91%, transparent);
+      }
+      .vflow-track {
+        display: flex; flex-direction: column; will-change: transform;
+        animation: vflowMove var(--vflow-speed) linear infinite;
+      }
+      .vflow-col:nth-child(2) .vflow-track {
+        animation: vflowMoveR calc(var(--vflow-speed) * 1.22) linear infinite;
+      }
+      .vflow-col:nth-child(3) .vflow-track {
+        animation-duration: calc(var(--vflow-speed) * 1.11);
+      }
+      .vflow-track img {
+        width: 100%; height: var(--vflow-image-height); object-fit: cover; border-radius: 14px;
+        flex: 0 0 auto; margin-bottom: var(--vflow-gap);
+      }
+      @media (hover: hover) {
+        .vflow:hover .vflow-track { animation-play-state: paused; }
+      }
+      @media (max-width: 700px) {
+        .vflow {
+          --vflow-height: 430px;
+          --vflow-image-height: 132px;
+          --vflow-gap: 10px;
+          grid-template-columns: 1fr; min-height: 0;
+        }
+        .vflow-copy { padding: 30px 24px 8px; }
+        .vflow-cols { padding: 14px; }
+      }
+      @keyframes vflowMove {
+        from { transform: translateY(0); }
+        to { transform: translateY(-50%); }
+      }
+      @keyframes vflowMoveR {
+        from { transform: translateY(-50%); }
+        to { transform: translateY(0); }
+      }
+
       footer { padding: 44px 0 60px; color: var(--muted); font-size: 13.5px; }
       footer .names { font-weight: 700; color: var(--ink); line-height: 2; }
       .hidden-part { display: none !important; }
 
       @media (prefers-reduced-motion: reduce) {
         html { scroll-behavior: auto; }
-        .kb-frame img.ph, .sz-frame img.ph, .tape-row, .tape-row.rev, .ttape-band.a, .ttape-band.b, .cb-shot img, .cb-zoom img { animation: none !important; }
+        .kb-frame img.ph, .sz-frame img.ph, .tape-row, .tape-row.rev, .ttape-band.a, .ttape-band.b, .cb-shot img, .cb-zoom img, .flowband-track, .vflow-track { animation: none !important; }
         .fall-grid .fall-item { opacity: 1; transform: none; }
         .fall-grid.play .fall-item { animation: none; }
       }
@@ -656,7 +776,7 @@
         <p class="lead">場面ごとの「見せ方」を、名前のついた部品として並べた見本帳です。どの部品も<b>実物がその場で動きます</b>。気に入った見せ方は、名前を言うだけで次のサイト作りにそのまま指定できます。</p>
         <div class="howto">
           <span class="tag">指定のしかた</span>
-          <p>作りたい場面に合う部品を名前で伝えるだけ。例：<code>トップは「スクラブヒーロー」で</code> <code>コースは「コース・シーケンス」で</code> <code>店内は「速度差パララックス」で</code>。各部品の下に、そのまま使える指定例とコピーボタンを付けています。</p>
+          <p>作りたい場面に合う部品を名前で伝えるだけ。例：<code>トップは「スクラブヒーロー」で</code> <code>コースは「コース・シーケンス」で</code> <code>店内は「速度差パララックス」で</code>。各部品の下に、そのまま使える指定例とコピーボタンを付けています。<b>幅・大きさ・速さ・角度などは、AIに言うと変えられます。</b>例えば横に流れる画像帯は、「角度つけて」と言うと斜めにもなります。</p>
         </div>
       </div>
     </header>
@@ -701,6 +821,8 @@
           <a href="#p26" data-jump="p26"><b>P-26</b> クーポン表示</a>
           <a href="#p27" data-jump="p27"><b>P-27</b> カウントダウン</a>
           <a href="#p28" data-jump="p28"><b>P-28</b> 各種ボタン</a>
+          <a href="#p29" data-jump="p29"><b>P-29</b> 横に流れる画像帯</a>
+          <a href="#p30" data-jump="p30"><b>P-30</b> 縦に流れる画像帯</a>
         </nav>
       </div>
     </div>
@@ -1473,11 +1595,110 @@
           <div class="fx-bar"><a class="reserve" href="#p28">予約する</a><a class="tel" href="tel:05000000000">電話 050-0000-0000</a></div></div>
         </div>
       </section>
+
+      <!-- P-29 横に流れる画像帯 -->
+      <section class="part" id="p29" data-scene="tape">
+        <div class="part-head">
+          <span class="pno">P-29</span>
+          <div class="titles">
+            <h2 class="pname serif">横に流れる画像帯<span class="en">FLOWING IMAGE BAND</span></h2>
+          </div>
+          <span class="scene">場面：区切り／品揃え・にぎわい</span>
+        </div>
+        <p class="pdesc">写真が<b>1段の帯になって横へ流れ続ける</b>部品。案内や説明の前に置くと、品揃えとにぎわいが先に伝わります。2段で逆向きに流すP-09「画像テープ」より静かで、<b>マウスを当てると止まる</b>ので、気になる写真をゆっくり見てもらえます。流れる向きと速さも変えられます。<b>帯の幅や写真の大きさはAIに言うと変えられ、「角度つけて」と言うと帯全体を斜めにして流すこともできます。</b></p>
+        <div class="order">
+          <div class="phrase">区切りに「横に流れる画像帯」を1段、角度つけて斜めに流して。幅は画面いっぱいで、マウスを当てると止まるように</div>
+          <button type="button" class="copybtn">指定例をコピー</button>
+          <button type="button" class="videobtn" data-video="assets/p29.mp4" data-no="P-29" data-name="横に流れる画像帯">▶ 動きを見る</button>
+        </div>
+        <div class="stage">
+          <div class="flowband">
+            <div class="flowband-band"><div class="flowband-track">
+              <img src="../base/assets/36f458abdc30542c.jpg" alt="色鮮やかな野菜" loading="lazy" />
+              <img src="../base/assets/c410619adb66dea4.webp" alt="りんごと柑橘が並ぶ果物売り場" loading="lazy" />
+              <img src="../base/assets/be5a49adaa569671.jpg" alt="朝採れ野菜と手書きの値札" loading="lazy" />
+              <img src="../base/assets/d5cc5629fcbc9fc3.jpg" alt="真っ赤に熟したトマト" loading="lazy" />
+              <img src="../base/assets/eed8fb5609b89655.jpg" alt="青果売り場に並ぶ野菜" loading="lazy" />
+              <img src="../base/assets/3bd6b0a02062d0c6.jpg" alt="色とりどりの野菜が並ぶ店先" loading="lazy" />
+              <img src="../base/assets/70dfcd984b2afb98.jpg" alt="薪窯で焼き上げたマルゲリータピッツァ" loading="lazy" />
+              <img src="../base/assets/97046e5d224d4ec7.webp" alt="ベリーとホイップクリームのパンケーキ" loading="lazy" />
+              <img src="../base/assets/36f458abdc30542c.jpg" alt="" loading="lazy" aria-hidden="true" />
+              <img src="../base/assets/c410619adb66dea4.webp" alt="" loading="lazy" aria-hidden="true" />
+              <img src="../base/assets/be5a49adaa569671.jpg" alt="" loading="lazy" aria-hidden="true" />
+              <img src="../base/assets/d5cc5629fcbc9fc3.jpg" alt="" loading="lazy" aria-hidden="true" />
+              <img src="../base/assets/eed8fb5609b89655.jpg" alt="" loading="lazy" aria-hidden="true" />
+              <img src="../base/assets/3bd6b0a02062d0c6.jpg" alt="" loading="lazy" aria-hidden="true" />
+              <img src="../base/assets/70dfcd984b2afb98.jpg" alt="" loading="lazy" aria-hidden="true" />
+              <img src="../base/assets/97046e5d224d4ec7.webp" alt="" loading="lazy" aria-hidden="true" />
+            </div></div>
+          </div>
+          <span class="cap">実演中 ― 横へ流れ続けます</span>
+        </div>
+      </section>
+
+      <!-- P-30 縦に流れる画像帯 -->
+      <section class="part" id="p30" data-scene="tape space">
+        <div class="part-head">
+          <span class="pno">P-30</span>
+          <div class="titles">
+            <h2 class="pname serif">縦に流れる画像帯<span class="en">VERTICAL IMAGE BAND</span></h2>
+          </div>
+          <span class="scene">場面：文章の横／空間・作例の見せ方</span>
+        </div>
+        <p class="pdesc">写真が<b>縦の列になって流れ続ける</b>部品。ページのスクロールとは関係なく動くので、文章を読んでいる間も、店内や商品、作例の写真が静かに入れ替わり続けます。列ごとに<b>向きと速さを変える</b>と、止まっている文章の横に奥行きが出ます。下の見本は、スクロールしなくても流れ続けます。<b>帯の幅・高さ・写真の大きさ・列数・速さは、AIに言うと変えられます。</b></p>
+        <div class="order">
+          <div class="phrase">文章の横に「縦に流れる画像帯」を置いて。幅は画面の半分くらいで、ページをスクロールしても関係なく流れ続けるように</div>
+          <button type="button" class="copybtn">指定例をコピー</button>
+          <button type="button" class="videobtn" data-video="assets/p30.mp4" data-no="P-30" data-name="縦に流れる画像帯">▶ 動きを見る</button>
+        </div>
+        <div class="stage">
+          <div class="vflow">
+            <div class="vflow-copy">
+              <p class="k">VERTICAL FLOW</p>
+              <h3>読んでいる横で、<br />写真は流れ続ける。</h3>
+              <p>スクロールに合わせる動きではありません。ページを止めて読んでいても、写真の列だけが自分の速さで流れ続けます。</p>
+            </div>
+            <div class="vflow-cols">
+            <div class="vflow-col"><div class="vflow-track">
+              <img src="../base/assets/36f458abdc30542c.jpg" alt="色鮮やかな野菜" loading="lazy" />
+              <img src="../base/assets/c410619adb66dea4.webp" alt="りんごと柑橘が並ぶ果物売り場" loading="lazy" />
+              <img src="../base/assets/d5cc5629fcbc9fc3.jpg" alt="真っ赤に熟したトマト" loading="lazy" />
+              <img src="../base/assets/97046e5d224d4ec7.webp" alt="ベリーとホイップクリームのパンケーキ" loading="lazy" />
+              <img src="../base/assets/36f458abdc30542c.jpg" alt="" loading="lazy" aria-hidden="true" />
+              <img src="../base/assets/c410619adb66dea4.webp" alt="" loading="lazy" aria-hidden="true" />
+              <img src="../base/assets/d5cc5629fcbc9fc3.jpg" alt="" loading="lazy" aria-hidden="true" />
+              <img src="../base/assets/97046e5d224d4ec7.webp" alt="" loading="lazy" aria-hidden="true" />
+            </div></div>
+            <div class="vflow-col"><div class="vflow-track">
+              <img src="../base/assets/7978cd6f0f7c1774.webp" alt="ショーケースに並ぶ色とりどりのケーキ" loading="lazy" />
+              <img src="../base/assets/70dfcd984b2afb98.jpg" alt="薪窯で焼き上げたマルゲリータピッツァ" loading="lazy" />
+              <img src="../base/assets/e3584e87646f544e.jpg" alt="ハートのラテアートが描かれたカフェラテ" loading="lazy" />
+              <img src="../base/assets/be5a49adaa569671.jpg" alt="朝採れ野菜と手書きの値札" loading="lazy" />
+              <img src="../base/assets/7978cd6f0f7c1774.webp" alt="" loading="lazy" aria-hidden="true" />
+              <img src="../base/assets/70dfcd984b2afb98.jpg" alt="" loading="lazy" aria-hidden="true" />
+              <img src="../base/assets/e3584e87646f544e.jpg" alt="" loading="lazy" aria-hidden="true" />
+              <img src="../base/assets/be5a49adaa569671.jpg" alt="" loading="lazy" aria-hidden="true" />
+            </div></div>
+            <div class="vflow-col"><div class="vflow-track">
+              <img src="../base/assets/635f1a2e6e43dad9.jpg" alt="市場に並ぶテントとガーランド" loading="lazy" />
+              <img src="../base/assets/eed8fb5609b89655.jpg" alt="青果売り場に並ぶ野菜" loading="lazy" />
+              <img src="../base/assets/edf4f151ead513f4.jpg" alt="カフェの店内" loading="lazy" />
+              <img src="../base/assets/3bd6b0a02062d0c6.jpg" alt="色とりどりの野菜が並ぶ店先" loading="lazy" />
+              <img src="../base/assets/635f1a2e6e43dad9.jpg" alt="" loading="lazy" aria-hidden="true" />
+              <img src="../base/assets/eed8fb5609b89655.jpg" alt="" loading="lazy" aria-hidden="true" />
+              <img src="../base/assets/edf4f151ead513f4.jpg" alt="" loading="lazy" aria-hidden="true" />
+              <img src="../base/assets/3bd6b0a02062d0c6.jpg" alt="" loading="lazy" aria-hidden="true" />
+            </div></div>
+            </div>
+          </div>
+          <span class="cap">実演中 ― スクロールとは関係なく流れます</span>
+        </div>
+      </section>
     </main>
 
     <footer>
       <div class="wrap">
-        <p class="names">P-01 スクラブヒーロー／P-02 寄り続けるヒーロー／P-03 コース・シーケンス／P-04 寄り続けるアップ／P-05 クロスフェード切替／P-06 スクロールで寄るズーム／P-07 速度差パララックス／P-08 固定背景のぞき見／P-09 画像テープ／P-10 文字テープ／P-11 斜めギャラリー／P-12 上から落ちてくる／P-13 真ん中が大きくなる横スライド／P-14 横スクラブ／P-15 右下・左下から交互に入る挿入／P-16 組み合わせ部品／P-17 ビフォーアフター比較スライダー／P-18 メニュー・料金タブ切替／P-19 FAQアコーディオン／P-20 お客様の声スライド／P-21 横スライドカード／P-22 お知らせ一覧／P-23 予約カレンダー・空き状況／P-24 地図・アクセス／P-25 写真拡大ライトボックス／P-26 クーポン表示／P-27 カウントダウン／P-28 各種ボタン</p>
+        <p class="names">P-01 スクラブヒーロー／P-02 寄り続けるヒーロー／P-03 コース・シーケンス／P-04 寄り続けるアップ／P-05 クロスフェード切替／P-06 スクロールで寄るズーム／P-07 速度差パララックス／P-08 固定背景のぞき見／P-09 画像テープ／P-10 文字テープ／P-11 斜めギャラリー／P-12 上から落ちてくる／P-13 真ん中が大きくなる横スライド／P-14 横スクラブ／P-15 右下・左下から交互に入る挿入／P-16 組み合わせ部品／P-17 ビフォーアフター比較スライダー／P-18 メニュー・料金タブ切替／P-19 FAQアコーディオン／P-20 お客様の声スライド／P-21 横スライドカード／P-22 お知らせ一覧／P-23 予約カレンダー・空き状況／P-24 地図・アクセス／P-25 写真拡大ライトボックス／P-26 クーポン表示／P-27 カウントダウン／P-28 各種ボタン／P-29 横に流れる画像帯／P-30 縦に流れる画像帯</p>
         <p>部品は、新しい見せ方を作るたびにここへ増えていきます。見本には、会席・フレンチ・店内といった題材の写真を使っています。</p>
       </div>
     </footer>
