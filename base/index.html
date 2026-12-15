@@ -3300,6 +3300,49 @@ background: var(--soba-indigo-deep); color: #cfc7ae; padding: 40px 16px 34px; ma
   #view-curry .curry-root .curry-foot-small {margin-top:22px;padding-top:16px;border-top:1px solid rgba(255,243,214,.25);font-size:12px;opacity:.85}
   #view-curry .curry-root .curry-reveal {opacity:1;transform:none}
 
+  /* ---------- 磨き: ふわっと出現（往復するたび）・カードの動き・流れる帯・寄り続け ---------- */
+  #view-curry .curry-root .curry-reveal.rv{opacity:0;transform:translateY(42px) scale(.94);transition:opacity 1s ease,transform 1s cubic-bezier(.22,.61,.36,1)}
+  #view-curry .curry-root .curry-reveal.rv.in{opacity:1;transform:none}
+  #view-curry .curry-root .curry-concept-card,#view-curry .curry-root .curry-roux-card,#view-curry .curry-root .curry-good,#view-curry .curry-root .curry-mom,#view-curry .curry-root .curry-voice-card{transition:transform .35s ease,box-shadow .35s ease}
+  #view-curry .curry-root .curry-concept-card:hover,#view-curry .curry-root .curry-roux-card:hover,#view-curry .curry-root .curry-good:hover,#view-curry .curry-root .curry-mom:hover,#view-curry .curry-root .curry-voice-card:hover{transform:translateY(-6px) scale(1.03);box-shadow:0 18px 36px rgba(94,48,6,.22)}
+  #view-curry .curry-root .curry-concept-card:active,#view-curry .curry-root .curry-roux-card:active,#view-curry .curry-root .curry-good:active,#view-curry .curry-root .curry-mom:active{transform:scale(.98)}
+  /* 角度をつけて流れる文字帯 */
+  #view-curry .curry-root .curry-tape-wrap{overflow:hidden;padding:34px 0 10px;margin:6px 0 -6px}
+  #view-curry .curry-root .curry-tape{width:112vw;margin-left:-6vw;transform:rotate(-2deg);background:var(--curry-tomato);color:#FFF3D6;box-shadow:0 12px 28px rgba(94,48,6,.25);overflow:hidden;white-space:nowrap}
+  #view-curry .curry-root .curry-tape-in{display:inline-block;padding:14px 0;font-family:"Zen Maru Gothic",sans-serif;font-weight:900;font-size:clamp(17px,2.6vw,24px);letter-spacing:.06em;animation:curry-tape 30s linear infinite}
+  #view-curry .curry-root .curry-tape-in b{color:#FFD166}
+  @keyframes curry-tape{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+  /* 画像だけ大きく流れる横帯（左を高く） */
+  #view-curry .curry-root .curry-flow-wrap{overflow:hidden;padding:52px 0 48px}
+  #view-curry .curry-root .curry-flow{width:112vw;margin-left:-6vw;transform:rotate(2deg);overflow:hidden}
+  #view-curry .curry-root .curry-flow-in{display:flex;gap:18px;width:max-content;animation:curry-flow 46s linear infinite}
+  #view-curry .curry-root .curry-flow:hover .curry-flow-in{animation-play-state:paused}
+  #view-curry .curry-root .curry-flow img{width:380px;height:260px;object-fit:cover;border-radius:20px;flex:none}
+  @media (max-width:640px){#view-curry .curry-root .curry-flow img{width:280px;height:196px}}
+  @keyframes curry-flow{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+  /* 寄り続ける画像 */
+  #view-curry .curry-root .curry-zoom{overflow:hidden;border-radius:var(--curry-radius)}
+  #view-curry .curry-root .curry-zoom img{animation:curry-zoom 22s ease-in-out infinite alternate;transform-origin:50% 40%}
+  @keyframes curry-zoom{from{transform:scale(1.02)}to{transform:scale(1.2)}}
+  /* お客さんの声・FAQ */
+  #view-curry .curry-root .curry-voice-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  @media (max-width:860px){#view-curry .curry-root .curry-voice-grid{grid-template-columns:1fr}}
+  #view-curry .curry-root .curry-voice-card{background:var(--curry-surface);border:2px solid var(--curry-line);border-radius:var(--curry-radius);padding:20px;box-shadow:var(--curry-shadow)}
+  #view-curry .curry-root .curry-voice-card .curry-v-who{font-size:12.5px;font-weight:900;color:var(--curry-tomato);letter-spacing:.06em}
+  #view-curry .curry-root .curry-voice-card p{margin:8px 0 0;font-size:14.5px;color:var(--curry-ink2)}
+  #view-curry .curry-root .curry-faq details{background:var(--curry-surface);border:2px solid var(--curry-line);border-radius:14px;padding:16px 20px;margin-bottom:12px}
+  #view-curry .curry-root .curry-faq summary{font-weight:900;cursor:pointer;font-family:"Zen Maru Gothic",sans-serif}
+  #view-curry .curry-root .curry-faq details p{margin:10px 0 0;color:var(--curry-ink2);font-size:14.5px}
+  /* 引き継ぎ帯 */
+  #view-curry .curry-root .curry-claim{margin:64px 0 0;background:linear-gradient(135deg,#5E3006,#8A4B12);color:#FFF3D6;border-radius:26px;padding:clamp(26px,5vw,48px);box-shadow:var(--curry-shadow)}
+  #view-curry .curry-root .curry-claim-badge{display:inline-block;background:#E8641C;color:#fff;font-family:"Zen Maru Gothic",sans-serif;font-weight:900;font-size:clamp(20px,3.4vw,30px);letter-spacing:.12em;padding:10px 26px;border-radius:999px;box-shadow:0 10px 24px rgba(0,0,0,.3);transform:rotate(-2deg)}
+  #view-curry .curry-root .curry-claim h2{font-size:clamp(24px,4vw,36px);margin:20px 0 12px;color:#FFF3D6}
+  #view-curry .curry-root .curry-claim p{margin:0 0 14px;font-size:15.5px;line-height:1.9}
+  #view-curry .curry-root .curry-claim .curry-claim-price{font-weight:900;font-size:clamp(17px,2.6vw,21px);color:#FFD166}
+  #view-curry .curry-root .curry-claim ol{margin:0 0 18px;padding-left:1.4em;line-height:2}
+  #view-curry .curry-root .curry-claim .curry-claim-btn{display:inline-block;background:#E8641C;color:#fff;text-decoration:none;font-weight:900;font-size:17px;padding:16px 34px;border-radius:999px;box-shadow:0 12px 26px rgba(0,0,0,.3)}
+  #view-curry .curry-root .curry-claim .curry-claim-note{font-size:12.5px;opacity:.88;margin-top:16px}
+
   #view-curry .curry-root /* ---------- hero mode toggle ---------- */
   header.curry-site {transition:transform .45s ease}
   #view-curry.curry-is-scrubbing .curry-root header.curry-site {transform:translateY(-110%)}
@@ -13232,6 +13275,8 @@ render();
     </div>
   </section>
 
+  <div class="curry-tape-wrap curry-reveal" aria-hidden="true"><div class="curry-tape"><div class="curry-tape-in">普通のカレーを、普通に作って、<b>ワンコイン。</b> ◆ ルーは日替わり、看板で発表 ◆ 麦茶は無料・おかわり自由 ◆ 今日のルー、そのまま買えます ◆ 普通のカレーを、普通に作って、<b>ワンコイン。</b> ◆ ルーは日替わり、看板で発表 ◆ 麦茶は無料・おかわり自由 ◆ 今日のルー、そのまま買えます ◆ </div></div></div>
+
   <!-- ===== TODAY'S ROUX ===== -->
   <section class="curry-block" id="curry-roux">
     <div class="curry-wrap">
@@ -13343,6 +13388,8 @@ render();
 </div>
 </section>
 
+<div class="curry-flow-wrap curry-reveal" aria-hidden="true"><div class="curry-flow"><div class="curry-flow-in"><img src="assets/4030f83a8797b23a.webp" alt="" loading="lazy" /><img src="assets/9d8560c63c40a243.webp" alt="" loading="lazy" /><img src="assets/5c4112928f31b7fd.webp" alt="" loading="lazy" /><img src="assets/1d93c0e0be506b7f.webp" alt="" loading="lazy" /><img src="assets/70eabf6f381c0252.webp" alt="" loading="lazy" /><img src="assets/3acd9457e246a5fb.webp" alt="" loading="lazy" /><img src="assets/f30981352a42a6b7.webp" alt="" loading="lazy" /><img src="assets/eaff22c01b78b1a3.webp" alt="" loading="lazy" /><img src="assets/4030f83a8797b23a.webp" alt="" loading="lazy" /><img src="assets/9d8560c63c40a243.webp" alt="" loading="lazy" /><img src="assets/5c4112928f31b7fd.webp" alt="" loading="lazy" /><img src="assets/1d93c0e0be506b7f.webp" alt="" loading="lazy" /><img src="assets/70eabf6f381c0252.webp" alt="" loading="lazy" /><img src="assets/3acd9457e246a5fb.webp" alt="" loading="lazy" /><img src="assets/f30981352a42a6b7.webp" alt="" loading="lazy" /><img src="assets/eaff22c01b78b1a3.webp" alt="" loading="lazy" /></div></div></div>
+
 <!-- ===== MOTHERS ===== -->
 <section class="curry-block" id="curry-mothers">
 <div class="curry-wrap">
@@ -13352,7 +13399,7 @@ render();
 <p>スタッフは全員、強めのアフロの被り物に割烹着とエプロン、ひざ下のスカート、白いソックスにサンダルという「昭和のお母さんスタイル」で統一しています。誰か特定のキャラクターではなく、昭和の台所にいた、懐かしいお母さんそのもののイメージです。声は大きいけど、怒ってません。そういう声なんです。</p>
 </div>
 <figure class="curry-mothers-photo curry-reveal" style="margin:0">
-<img src="assets/3be904c2daac891b.webp" alt="写真：強めのアフロの被り物に割烹着と花柄エプロン、ひざ下のスカート、白いソックスにサンダル姿で並ぶ4人のお母さんスタッフ" />
+<div class="curry-zoom"><img src="assets/3be904c2daac891b.webp" alt="写真：強めのアフロの被り物に割烹着と花柄エプロン、ひざ下のスカート、白いソックスにサンダル姿で並ぶ4人のお母さんスタッフ" /></div>
 <figcaption>左から：よしこ、けいこ、みちこ、さちこ。全員アフロ強め、エプロン常備、声量は標準装備。</figcaption>
 </figure>
 <div class="curry-mom-grid">
@@ -13452,6 +13499,39 @@ render();
 </div>
 </section>
 
+<!-- ===== VOICES ===== -->
+<section class="curry-block" id="curry-voices">
+<div class="curry-wrap">
+<div class="curry-sec-head curry-reveal">
+<div class="curry-no">VOICES</div>
+<h2>お客さんの声</h2>
+<p>常連さんも、初めての人も。帰り際のひとことが、この店の給料みたいなものです。</p>
+</div>
+<div class="curry-voice-grid">
+<article class="curry-voice-card curry-reveal"><div class="curry-v-who">近所の会社員・40代</div><p>「昼に500円で済むのが本当に助かる。しかも毎日ルーが違うから、飽きない。看板を見て『今日はジャワか』と入るのが日課になりました」</p></article>
+<article class="curry-voice-card curry-reveal"><div class="curry-v-who">子連れのお母さん・30代</div><p>「土曜の甘口の日は子どもが大喜び。おまけのゼリーと、お母さんたちの『食べな食べな』で、実家に帰ったみたいな気分になります」</p></article>
+<article class="curry-voice-card curry-reveal"><div class="curry-v-who">一人暮らしの学生・20代</div><p>「家のカレーの味がするんです。自炊の参考に、帰りに今日のルーを買って帰ることも。箱の裏通りに作れば、同じ味になりました」</p></article>
+</div>
+</div>
+</section>
+
+<!-- ===== FAQ ===== -->
+<section class="curry-block" id="curry-faq">
+<div class="curry-wrap">
+<div class="curry-sec-head curry-reveal">
+<div class="curry-no">FAQ</div>
+<h2>よくある質問</h2>
+</div>
+<div class="curry-faq">
+<details class="curry-reveal"><summary>本当に市販のルーなんですか？</summary><p>本当に市販品です。今日のルーは店頭の看板と店内の棚に、そのまま書いてあります。隠し味もアレンジもありません。箱の裏通りに、野菜の切り方と火加減だけ丁寧に作っています。</p></details>
+<details class="curry-reveal"><summary>予約はできますか？</summary><p>お食事のご予約は受けていません。ご来店順にご案内します。物販コーナーのルーのお取り置きは、お問い合わせフォームから前日までにご連絡ください。</p></details>
+<details class="curry-reveal"><summary>子どもと一緒でも大丈夫ですか？</summary><p>大歓迎です。土曜は甘口と中辛の2鍋の日で、お子様カレー（350円・おまけのゼリー付き）があります。学校帰りの「ただいま」も待っています。</p></details>
+<details class="curry-reveal"><summary>テイクアウトはできますか？</summary><p>ルーとごはんを分けた容器でお持ち帰りできます。混雑時は少しお時間をいただくことがあります。今日のルーを家で作りたい方は、物販コーナーで同じルーが買えます。</p></details>
+<details class="curry-reveal"><summary>売り切れることはありますか？</summary><p>その日に作った分だけなので、売り切れ次第閉店です。閉店時間が早い日は「売り切れ」の札が出ています。ごめんなさい、また明日どうぞ。</p></details>
+</div>
+</div>
+</section>
+
 <!-- ===== CONTACT ===== -->
 <section class="curry-block" id="curry-contact">
 <div class="curry-wrap">
@@ -13490,6 +13570,23 @@ render();
 <div class="curry-form-done" id="curry-formError" role="alert" style="background:var(--tomato-soft)">お名前・メールアドレス・メッセージを入力してください。</div>
 <div class="curry-form-done" id="curry-formDone" role="status">メールアプリを開きました。あとはアプリ側で「送信」を押してください。開かない場合は、お手数ですがフォームの内容をご自身のメールに貼ってお送りください。</div>
 </form>
+</div>
+</div>
+</section>
+<section class="curry-block" id="curry-claim">
+<div class="curry-wrap">
+<div class="curry-claim curry-reveal">
+<span class="curry-claim-badge">1つの商圏に1店だけ</span>
+<h2>この店、あなたのお店に引き継げます。</h2>
+<p>「お母さんのライスカレー」は、DX-taroのサイト見本をもとに作られた架空の店舗ページです。店名も、コンセプトも、そのまま使っていいです。市販のルーを、箱の裏通りに作る。日替わり、ワンコイン。ゼロから店名とコンセプトを考えるより、今日から始められます。</p>
+<p class="curry-claim-price">ライトプラン月額3,800円（税別）で、引き継ぎの追加料金はありません。</p>
+<ol>
+<li>下のボタンから申し込む（申し込み画面の「引き継ぎ希望」に自動で入ります）</li>
+<li>契約後、このページをあなたのお店のページとしてご利用頂けます。</li>
+<li>導入後はAIと話して、店名も品揃えも自由に編集できます。</li>
+</ol>
+<a class="curry-claim-btn" href="https://dx-taro.web.app/signup?claim=%E3%81%8A%E6%AF%8D%E3%81%95%E3%82%93%E3%81%AE%E3%83%A9%E3%82%A4%E3%82%B9%E3%82%AB%E3%83%AC%E3%83%BC%E3%82%92%E3%82%84%E3%81%A3%E3%81%A6%E3%81%BF%E3%81%9F%E3%81%84">この店をやってみたい</a>
+<p class="curry-claim-note">※ 近くで同じ名前が並ばないよう、1つの商圏に1店だけにします。申し込みだけでは反映されません。仮置きもされませんので、後から申し込んだ方が先に決済された場合、取れない場合がございますので、申し込み後に速やかに決済される事をおすすめ致します。</p>
 </div>
 </div>
 </section>
@@ -13708,7 +13805,57 @@ window.addEventListener("hashchange", onScroll);
 var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 if (!reduceMotion) scrubUpdate();
 
-/* 全セクション常時表示（スクロール演出なし） */
+/* --- ふわっと出現（往復するたび） --- */
+(function(){
+if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+var els = Array.prototype.slice.call(view.querySelectorAll(".curry-reveal"));
+if (!els.length) return;
+els.forEach(function(el){ el.classList.add("rv"); });
+function reveal(el,n){
+  el.style.transitionDelay = (Math.min(n||0,7)*110) + "ms";
+  el.classList.add("in");
+  setTimeout(function(){ el.style.transitionDelay = "0ms"; }, 1900);
+}
+function reset(el){
+  el.style.transition = "none"; el.style.transitionDelay = "0ms";
+  el.classList.remove("in"); void el.offsetHeight; el.style.transition = "";
+}
+function sweep(){
+  if (view.hidden) return;
+  var top = view.querySelector('[data-gpage="top"]');
+  if (top && top.hidden) return;
+  var limit = window.innerHeight * 0.84, n = 0;
+  els.forEach(function(el){
+    var r = el.getBoundingClientRect();
+    if (r.bottom < -60 || r.top > window.innerHeight + 60) {
+      if (el.classList.contains("in")) reset(el);
+    } else if (r.top < limit && r.bottom > 0 && !el.classList.contains("in")) {
+      reveal(el, n++);
+    }
+  });
+}
+var lastSweep = 0, sweepTimer = null;
+function queue(){
+  var now = Date.now();
+  if (now - lastSweep >= 50) { lastSweep = now; sweep(); }
+  else if (!sweepTimer) sweepTimer = setTimeout(function(){ sweepTimer = null; lastSweep = Date.now(); sweep(); }, 60);
+}
+window.addEventListener("scroll", queue, { passive: true });
+window.addEventListener("resize", queue);
+window.addEventListener("hashchange", queue);
+if ("IntersectionObserver" in window) {
+  var io = new IntersectionObserver(function(es){
+    var n = 0;
+    es.forEach(function(e){
+      var r = e.target.getBoundingClientRect();
+      if (e.isIntersecting && r.bottom > 0 && r.top < window.innerHeight * 0.84 && !e.target.classList.contains("in")) reveal(e.target, n++);
+    });
+  }, { threshold: 0, rootMargin: "0px 0px -16% 0px" });
+  els.forEach(function(el){ io.observe(el); });
+}
+setInterval(queue, 500);
+requestAnimationFrame(function(){ requestAnimationFrame(sweep); });
+})();
 })();
 
         // ---------- curry: 元デモのページ内アンカーをスクロールで再現 ----------
