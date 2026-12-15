@@ -273,10 +273,14 @@ SEASON_BAND = ('<div class="season-band-wrap" aria-hidden="true">'
                '</div></div></div>')
 
 
-# 配達のご案内の上に、野菜や果物の画像が流れ続ける横帯（既存カードの画像を使う）
+# 配達のご案内の上に、野菜や果物が流れ続ける横帯（上のカードと同じ枠付き）
 _FLOW_IMGS = "".join(
-    f'<img src="/base/assets/{img}" alt="" loading="lazy">'
-    for img, *_ in BASE_YASAI + BASE_KUDAMONO)
+    f'<figure class="flow-card"><img src="/base/assets/{img}" alt="" loading="lazy">'
+    f'<figcaption><span class="yen">{esc(yen)}</span>'
+    f'<span class="origin">{esc(origin)}</span>'
+    f'<span class="nm">{esc(nm)}</span></figcaption></figure>'
+    for img, _alt, origin, nm, _tag, _kind, _ds, yen, _unit
+    in BASE_YASAI + BASE_KUDAMONO)
 FLOW_BAND = ('<div class="flow-band-wrap" aria-hidden="true">'
              '<div class="flow-band"><div class="flow-band-in">'
              + _FLOW_IMGS + _FLOW_IMGS +

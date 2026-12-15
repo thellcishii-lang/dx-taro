@@ -34,7 +34,9 @@
 (function(){
   var els=document.querySelectorAll(
     "header.site,.ticker,"+
-    "main .sec-head,main .sec-lead,main .morning,main .note,main .claim,"+
+    "main .sec-head,main .sec-lead,main section:not(#shiire) .morning,"+
+    "main #shiire .morning h3,main #shiire .morning>p,main #shiire .morning li,"+
+    "main .note,main .claim,"+
     "main .ima-sec>*,main .season-band-wrap,main .flow-band-wrap,main .owner .photo,main .owner .voice,"+
     "main .faq details,main .neighbors,main .index-list,"+
     "main .gcard,main .deal,main .card,"+
@@ -44,10 +46,16 @@
   els.forEach(function(el){el.classList.add("rv");});
   var pending=Array.prototype.slice.call(els);
   function reveal(el,n){
-    /* 同時に出てくるものは少しずつ遅らせて、流れるように */
-    el.style.transitionDelay=(Math.min(n||0,6)*70)+"ms";
+    /* 同時に出てくるものは少しずつ遅らせて、流れるように。
+       画面より上へ通り過ぎたもの（アンカーで飛んだ時など）は待たせない */
+    var passed=el.getBoundingClientRect().bottom<0;
+    el.style.transitionDelay=passed?"0ms":(Math.min(n||0,7)*110)+"ms";
     el.classList.add("in");
-    setTimeout(function(){el.style.transitionDelay="0ms";},1400);
+    setTimeout(function(){
+      el.style.transitionDelay="0ms";
+      /* 出終わったら出現用のクラスを外し、ホバーの動きを通常に戻す */
+      el.classList.remove("rv","in");
+    },1900);
   }
   /* IntersectionObserverだけに頼らない。プレビュー（iframe）やiPhoneでは
      発火が不安定なことがあるため、スクロール位置でも判定して必ず出す。
@@ -55,7 +63,9 @@
   var ticking=false;
   function sweep(){
     ticking=false;
-    var limit=innerHeight*0.92,n=0;
+    /* 画面の下端ぎりぎりで出すと、勢いよくスクロールした時に
+       動きが終わってから目に入る。少し中まで入ってから出す */
+    var limit=innerHeight*0.84,n=0;
     pending=pending.filter(function(el){
       if(el.getBoundingClientRect().top<limit){reveal(el,n++);return false;}
       return true;
@@ -73,7 +83,7 @@
         reveal(e.target,n++);io.unobserve(e.target);
         pending=pending.filter(function(el){return el!==e.target;});
       });
-    },{threshold:0,rootMargin:"0px 0px -8% 0px"});
+    },{threshold:0,rootMargin:"0px 0px -16% 0px"});
     els.forEach(function(el){io.observe(el);});
   }
   /* 最初の表示でも、隠れた状態を一度描いてから出す（ふわっと見えるように） */
