@@ -161,17 +161,13 @@ body{overflow-x:clip}
 @keyframes season-band-flow{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 @media(prefers-reduced-motion:reduce){.season-band-in{animation:none}}
 
-/* 配達のご案内の上の横帯: 野菜や果物が、上のカードと同じ枠付きで流れ続ける */
+/* 配達のご案内の上の横帯: 緑の地色なし、野菜や果物の画像だけが大きく流れ続ける */
 .flow-band-wrap{width:100vw;margin-left:calc(50% - 50vw);padding:26px 0 8px;overflow:hidden}
-.flow-band{background:#123524;overflow:hidden;padding:22px 0;box-shadow:0 14px 34px rgba(18,53,36,.28)}
-.flow-band-in{display:flex;width:max-content;animation:flow-band-flow 56s linear infinite;will-change:transform}
-.flow-card{flex:0 0 auto;width:256px;margin:0 18px 0 0;background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 10px 26px rgba(0,0,0,.28)}
-.flow-card img{width:100%;height:172px;object-fit:cover}
-.flow-card figcaption{padding:10px 16px 14px;line-height:1.45}
-.flow-card .origin{display:block;font-size:11px;font-weight:800;color:var(--green);letter-spacing:.06em}
-.flow-card .nm{font-weight:900;font-size:17px}
-.flow-card .yen{float:right;color:var(--red);font-weight:900;font-size:20px}
+.flow-band{overflow:hidden}
+.flow-band-in{display:flex;width:max-content;animation:flow-band-flow 64s linear infinite;will-change:transform}
+.flow-card{flex:0 0 auto;width:380px;margin:0 16px 0 0;border-radius:18px;overflow:hidden}
+.flow-card img{display:block;width:100%;height:260px;object-fit:cover}
 @media(hover:hover){.flow-band:hover .flow-band-in{animation-play-state:paused}}
-@media(max-width:700px){.flow-card{width:200px}.flow-card img{height:136px}.flow-card .nm{font-size:15px}}
+@media(max-width:700px){.flow-card{width:280px;margin-right:12px}.flow-card img{height:196px}}
 @keyframes flow-band-flow{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 @media(prefers-reduced-motion:reduce){.flow-band-in{animation:none}}

@@ -44,34 +44,49 @@
   if(!els.length)return;
   if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
   els.forEach(function(el){el.classList.add("rv");});
-  var pending=Array.prototype.slice.call(els);
   function reveal(el,n){
-    /* 同時に出てくるものは少しずつ遅らせて、流れるように。
-       画面より上へ通り過ぎたもの（アンカーで飛んだ時など）は待たせない */
-    var passed=el.getBoundingClientRect().bottom<0;
-    el.style.transitionDelay=passed?"0ms":(Math.min(n||0,7)*110)+"ms";
+    /* 同時に出てくるものは少しずつ遅らせて、流れるように */
+    el.style.transitionDelay=(Math.min(n||0,7)*110)+"ms";
     el.classList.add("in");
-    setTimeout(function(){
-      el.style.transitionDelay="0ms";
-      /* 出終わったら出現用のクラスを外し、ホバーの動きを通常に戻す */
-      el.classList.remove("rv","in");
-    },1900);
+    /* 出終わったら遅れを消し、ホバーの動きを通常に戻す */
+    setTimeout(function(){el.style.transitionDelay="0ms";},1900);
+  }
+  function reset(el){
+    /* 画面外に出たら隠れた状態に戻す。下→上→下と往復するたびに、
+       またふわっと出るようにするため。戻す動き自体は見せない */
+    el.style.transition="none";
+    el.style.transitionDelay="0ms";
+    el.classList.remove("in");
+    void el.offsetHeight;
+    el.style.transition="";
   }
   /* IntersectionObserverだけに頼らない。プレビュー（iframe）やiPhoneでは
-     発火が不安定なことがあるため、スクロール位置でも判定して必ず出す。
-     画面より上へ通り過ぎたものも、見えないまま残さず出す。 */
-  var ticking=false;
+     発火が不安定なことがあるため、スクロール位置で判定して必ず出す。 */
   function sweep(){
-    ticking=false;
     /* 画面の下端ぎりぎりで出すと、勢いよくスクロールした時に
        動きが終わってから目に入る。少し中まで入ってから出す */
     var limit=innerHeight*0.84,n=0;
-    pending=pending.filter(function(el){
-      if(el.getBoundingClientRect().top<limit){reveal(el,n++);return false;}
-      return true;
+    els.forEach(function(el){
+      var r=el.getBoundingClientRect();
+      if(r.bottom<-60||r.top>innerHeight+60){
+        /* 完全に画面外（上へ通り過ぎた／下へ戻った）らリセット */
+        if(el.classList.contains("in"))reset(el);
+      }else if(r.top<limit&&r.bottom>0&&!el.classList.contains("in")){
+        reveal(el,n++);
+      }
     });
   }
-  function queue(){if(!ticking){ticking=true;requestAnimationFrame(sweep);}}
+  /* rAFが止まる環境（プレビュー等）でも判定が止まらないよう、時間で間引く */
+  var lastSweep=0,sweepTimer=null;
+  function queue(){
+    var now=Date.now();
+    if(now-lastSweep>=50){lastSweep=now;sweep();}
+    else if(!sweepTimer){
+      sweepTimer=setTimeout(function(){
+        sweepTimer=null;lastSweep=Date.now();sweep();
+      },60);
+    }
+  }
   addEventListener("scroll",queue,{passive:true});
   addEventListener("resize",queue);
   addEventListener("load",queue);
@@ -79,13 +94,17 @@
     var io=new IntersectionObserver(function(es){
       var n=0;
       es.forEach(function(e){
-        if(!e.isIntersecting)return;
-        reveal(e.target,n++);io.unobserve(e.target);
-        pending=pending.filter(function(el){return el!==e.target;});
+        /* 通知が遅れて届くことがあるので、今の位置で確かめる */
+        var r=e.target.getBoundingClientRect();
+        if(e.isIntersecting&&r.bottom>0&&r.top<innerHeight*0.84&&
+           !e.target.classList.contains("in"))reveal(e.target,n++);
       });
     },{threshold:0,rootMargin:"0px 0px -16% 0px"});
     els.forEach(function(el){io.observe(el);});
   }
+  /* スクロール通知を取りこぼす環境（プレビュー等）でも往復で再表示できるよう、
+     定期的にも位置を確かめる */
+  setInterval(queue,500);
   /* 最初の表示でも、隠れた状態を一度描いてから出す（ふわっと見えるように） */
   requestAnimationFrame(function(){requestAnimationFrame(sweep);});
 })();
