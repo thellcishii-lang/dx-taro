@@ -82,3 +82,14 @@ body{overflow-x:clip}
 .claim-url{word-break:break-all;background:rgba(255,255,255,.14);padding:12px 16px;border-radius:12px;font-family:monospace;font-size:14px}
 .claim-btn2{background:#fff;color:#174c2c}
 .claim-note{font-size:13px;opacity:.85}
+
+/* 品揃え・店舗情報・FAQ */
+.cat-items{margin-top:10px!important;font-weight:800;color:var(--green)!important;line-height:2}
+.info-list{list-style:none;margin:0;padding:0}
+.info-list li{display:flex;gap:16px;padding:10px 2px;border-top:1px dashed var(--line);flex-wrap:wrap}
+.info-list li:first-child{border-top:none}
+.info-list span{font-weight:900;color:var(--green);min-width:96px}
+.faq{margin-top:16px;display:grid;gap:10px}
+.faq details{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 20px}
+.faq summary{font-weight:900;cursor:pointer}
+.faq p{margin:10px 0 0;color:var(--soft)}

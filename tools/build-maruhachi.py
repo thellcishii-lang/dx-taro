@@ -44,11 +44,93 @@ LEADS = [
     "毎朝5時、市場で自分の目で見て、手で触って選んだ野菜と果物だけを並べています。{city}の食卓に、今朝の旬を届けます。",
     "{city}で暮らす人の台所を支える八百屋です。仕入れは毎朝、目利きの手で一つずつ確かめてから。",
     "値札は店主の手書き。今朝の仕入れが、そのまま今日の品揃えです。{city}の今日の食卓は、ここから始まります。",
+    "野菜は鮮度が命。{city}店の棚は、朝の市場で決まります。今日いちばん旨いものだけを、今日の値段で。",
+    "「今日は何が旨い？」と聞かれたら、店主が即答します。{city}の食卓の相談相手、それがまる八です。",
+    "スーパーでは並ばない、地場の旬と訳ありの掘り出し物。{city}で八百屋を探すなら、まず店先を覗いてください。",
 ]
 LOCAL_TEXT = [
     "{pref}{city}の季節は、店先の顔ぶれで分かります。地場のものは地場で。{produce}をはじめ、その時期いちばん旨いものを並べます。",
     "{city}のまわりで育った野菜は、鮮度が違います。{produce}など、{region}の恵みを中心に、旬の移ろいを店先でお伝えします。",
     "遠くから運ぶより、近くで採れたものを。{pref}{city}店では{produce}といった地元の味を大切にしています。",
+    "{city}の台所は、季節で献立が決まります。{produce}の時期は短いからこそ、店先に出たら即お知らせします。",
+    "畑から店先までが短いのが地場の強み。{pref}の{produce}は、採れたての香りがそのまま残っています。",
+]
+# 全国共通の品揃えプール（市町村ごとに決定的に選び、並びと顔ぶれを変える）
+COMMON_ITEMS = [
+    ("完熟トマト", "皮の薄さと甘さで選んだ本物の完熟", "4個入り", 380),
+    ("葉付き大根", "葉までおいしい朝掘り。葉は味噌汁に", "1本", 180),
+    ("きゅうり", "いぼが立って、張りのあるものだけ", "3本入り", 220),
+    ("なす", "艶と重さで選ぶ。揚げても焼いても", "3本入り", 260),
+    ("ピーマン", "肉厚で、苦みがやわらかい", "1袋", 180),
+    ("キャベツ", "ずっしり重いものが甘い証拠", "1玉", 250),
+    ("玉ねぎ", "吊るして乾かした、甘みの強い玉", "1袋", 280),
+    ("じゃがいも", "煮崩れしにくいものと、ほくほくのもの", "1袋", 320),
+    ("にんじん", "色の濃い、甘みにんじん", "3本入り", 200),
+    ("長ねぎ", "白い部分が長く、張りのある太ねぎ", "1束", 220),
+    ("ほうれん草", "根元の赤い、甘いほうれん草", "1束", 180),
+    ("小松菜", "シャキッと新鮮。炒め物に", "1束", 160),
+    ("ブロッコリー", "蕾がぎゅっと締まったもの", "1株", 240),
+    ("白菜", "霜に当たって甘くなった冬白菜", "1/2玉", 280),
+    ("里芋", "ねっとり、煮物がごちそうになる", "1袋", 340),
+    ("さつまいも", "蜜の出る、甘いさつまいも", "1袋", 360),
+    ("れんこん", "節が太く、穴の小さいもの", "1節", 300),
+    ("ごぼう", "香りの強い、土付きごぼう", "1束", 240),
+    ("かぼちゃ", "粉質でほくほく。煮物にもサラダにも", "1/4個", 260),
+    ("とうもろこし", "朝採りの甘さは別格", "2本入り", 380),
+    ("枝豆", "実入りが良く、香りの立つ枝豆", "1袋", 340),
+    ("そら豆", "初夏だけの贅沢。塩ゆでで", "1袋", 420),
+    ("アスパラガス", "穂先が締まって、まっすぐなもの", "1束", 320),
+    ("みかん", "小玉で甘い。当たりのロット", "1袋", 480),
+    ("りんご", "蜜の入った食べごろを選びます", "2個入り", 420),
+    ("梨", "果汁たっぷり、シャリッと甘い", "2個入り", 520),
+    ("柿", "種なしで、甘さの濃い柿", "3個入り", 480),
+    ("ぶどう", "大粒で甘い。贈答にも", "1房", 880),
+    ("桃", "香りが立ってきた食べごろ", "2個入り", 680),
+    ("いちご", "酸味が少なく、甘さが濃い", "1パック", 680),
+    ("バナナ", "房の張りで選ぶ、食べごろバナナ", "1房", 280),
+    ("レモン", "香り高く、果汁の多いレモン", "3個入り", 300),
+    ("卵", "黄身の色が濃い、朝の食卓の定番", "10個入り", 320),
+    ("豆腐・厚揚げ", "地元の豆腐屋から毎朝届きます", "1丁", 180),
+    ("漬物", "店主が漬けた、その時期の漬物", "1パック", 300),
+    ("干し芋", "ねっとり甘い、おやつの王様", "1袋", 520),
+]
+# 旬のカレンダー（季節ごと）
+SEASONS = [
+    ("春", "芽吹きの季節", ["たけのこ", "春キャベツ", "新玉ねぎ", "そら豆", "アスパラガス", "いちご"]),
+    ("夏", "太陽の季節", ["とうもろこし", "枝豆", "完熟トマト", "なす", "きゅうり", "桃"]),
+    ("秋", "実りの季節", ["さつまいも", "里芋", "柿", "梨", "ぶどう", "れんこん"]),
+    ("冬", "甘みが増す季節", ["白菜", "大根", "長ねぎ", "みかん", "ほうれん草", "かぼちゃ"]),
+]
+# 選び方・保存のコツ
+TIPS = [
+    ("トマトの選び方", "お尻の星印がはっきり出ていて、ずっしり重いもの。冷やしすぎると甘さがぼけるので、食べる少し前に冷やすのがコツです。"),
+    ("葉物の保存", "濡らした新聞紙かキッチンペーパーで包んで立てて冷蔵庫へ。根元を少し切って水に浸けると、しおれた葉も戻ります。"),
+    ("玉ねぎとじゃがいも", "一緒に置くと傷みが早くなります。風通しのいい暗い所に、別々に置くのが長持ちの秘訣です。"),
+    ("きゅうりの見分け方", "いぼが痛いくらい立っていて、太さが均一なもの。曲がっていても味は同じ。安い日は漬物用にまとめ買いを。"),
+    ("果物の食べごろ", "香りが立ってきたら食べごろの合図。桃と梨は冷やしすぎ厳禁、食べる2時間前に冷蔵庫へ。"),
+    ("ねぎの甘さ", "白い部分が長くて張りのあるものほど甘い。焼いて塩だけで、立派な一品になります。"),
+    ("キャベツの重さ", "同じ大きさなら重い方が中身が詰まって甘い。芯をくり抜いて濡らしたペーパーを詰めると長持ちします。"),
+    ("大根は葉まで", "葉は味噌汁や炒め物に。実は上半分が甘くてサラダ向き、下半分は辛みがあって薬味向きです。"),
+]
+# 今夜の献立（組み合わせ）
+MENUS = [
+    ("完熟トマトと卵の炒め物", "小松菜の味噌汁", "きゅうりの浅漬け"),
+    ("なすの揚げ浸し", "ほうれん草のおひたし", "大根と油揚げの味噌汁"),
+    ("キャベツと豚肉の蒸し煮", "にんじんのきんぴら", "ねぎたっぷりの味噌汁"),
+    ("里芋の煮っころがし", "ブロッコリーの胡麻和え", "白菜の浅漬け"),
+    ("とうもろこしご飯", "枝豆の塩ゆで", "トマトの冷やし鉢"),
+    ("かぼちゃの煮物", "ごぼうとれんこんのきんぴら", "ほうれん草の味噌汁"),
+    ("長ねぎの焼き浸し", "さつまいもの甘煮", "小松菜と厚揚げの煮物"),
+    ("白菜と豚バラのミルフィーユ鍋", "大根おろし", "みかんで締めのデザート"),
+]
+# 店主の約束（言い回しのバリエーション）
+PROMISES = [
+    ("目で見て、手で触って選ぶ", "市場では一つずつ手に取って確かめます。自分の台所に並べたいものだけを、店先に並べます。"),
+    ("地場のものは、地場で", "近くで採れた野菜は鮮度が違います。{city}のまわりの畑の味を、まず店先に置きます。"),
+    ("値札は店主の手書き", "その日の仕入れで値段は変わります。安く仕入れた日は、安く売る。それが八百屋です。"),
+    ("売り切れたら、ごめんなさい", "鮮度を落としてまで並べません。その代わり、翌朝また市場で一番いいものを選んできます。"),
+    ("食べ方まで、声をかける", "「今日のトマトは冷やしすぎないで」そんな一言も一緒に売っています。迷ったら聞いてください。"),
+    ("まとめ買いに、応えます", "漬物用、鍋用、贈答用。量が多い日は声をかけてください。市場で多めに仕入れてきます。"),
 ]
 FRAMES = [
     ("311c7ec904af3309.jpg", "早朝の市場に並ぶ野菜のコンテナ", "朝5時 ― 市場", "一日は、市場から始まる。", "まだ暗いうちに市場へ。今日並べる野菜は、ここで決まります。"),
@@ -62,6 +144,11 @@ FRAMES = [
 
 def h_int(key, salt=""):
     return int(hashlib.sha256((key + salt).encode()).hexdigest()[:8], 16)
+
+
+def pick(pool, key, salt, n):
+    """決定的に n 件選ぶ（市町村ごとに顔ぶれと並びが変わる）。"""
+    return sorted(pool, key=lambda x: h_int(key, salt + str(x)))[:n]
 
 
 def price(base, key, salt):
@@ -159,13 +246,52 @@ def store_page(row, neighbors):
     for i, (name, note) in enumerate(rotated):
         morning_items += (f"<li>{esc(name)}（{esc(pref)}産）<small>{esc(note)}</small>"
                           f'<span class="p">¥{price(180 + i * 60, key, "m" + str(i))} / {units[i % 4]}</span></li>\n')
-    extra = [("完熟トマト", "皮の薄さと甘さで選んだ本物の完熟"), ("葉付き大根", "葉までおいしい朝掘り")]
-    for i, (name, note) in enumerate(extra):
+    for i, (name, note, unit, base) in enumerate(pick(COMMON_ITEMS, key, "morning", 4)):
         morning_items += (f"<li>{esc(name)}<small>{esc(note)}</small>"
-                          f'<span class="p">¥{price(220 + i * 40, key, "x" + str(i))} / {units[(i + 1) % 4]}</span></li>\n')
+                          f'<span class="p">¥{price(base, key, "x" + name)} / {esc(unit)}</span></li>\n')
+
+    # 品揃え（カテゴリごとに顔ぶれを変える）
+    cat_defs = [
+        ("葉物・根菜", "毎日の味噌汁と炒め物に", COMMON_ITEMS[1:14]),
+        ("果物", "食べごろを見極めて並べます", COMMON_ITEMS[23:32]),
+        ("地場・旬の野菜", f"{region}の恵みを中心に", None),
+        ("食卓の脇役", "卵・豆腐・漬物まで揃います", COMMON_ITEMS[32:]),
+    ]
+    cat_cards = ""
+    for cat_name, cat_note, pool in cat_defs:
+        if pool is None:
+            names = [n for n, _ in rotated]
+        else:
+            names = [n for n, _, _, _ in pick(pool, key, "cat" + cat_name, 5)]
+        cat_cards += (f'<div class="card"><h3>{esc(cat_name)}</h3><p>{esc(cat_note)}。</p>'
+                      f'<p class="cat-items">{"・".join(esc(n) for n in names)}</p></div>\n')
+
+    # 旬のカレンダー
+    season_cards = ""
+    for s_name, s_note, s_items in SEASONS:
+        items = list(s_items)
+        # 地場産品を季節カードに1品ずつ混ぜる
+        items[h_int(key, "season" + s_name) % len(items)] = produce[h_int(key, "sp" + s_name) % len(produce)][0]
+        season_cards += (f'<div class="card"><h3>{esc(s_name)} ― {esc(s_note)}</h3>'
+                         f'<p class="cat-items">{"・".join(esc(n) for n in items)}</p></div>\n')
+
+    tip_cards = "".join(
+        f'<div class="card"><h3>{esc(t)}</h3><p>{esc(d)}</p></div>\n'
+        for t, d in pick(TIPS, key, "tips", 3))
+    promise_cards = "".join(
+        f'<div class="card"><h3>{esc(t)}</h3><p>{esc(d.format(city=city))}</p></div>\n'
+        for t, d in pick(PROMISES, key, "promise", 3))
+    menu = MENUS[h_int(key, "menu") % len(MENUS)]
+    menu_items = "".join(f"<li>{esc(m)}</li>\n" for m in menu)
+
+    # 店舗情報（営業時間・定休日は店ごとに少し変える）
+    open_hour = ["9:00", "9:00", "8:30", "10:00"][h_int(key, "open") % 4]
+    close_hour = ["19:00", "19:30", "18:30", "20:00"][h_int(key, "close") % 4]
+    holiday = ["日曜日", "水曜日", "日曜・祝日", "不定休（市場休みに準じます）"][h_int(key, "holiday") % 4]
 
     deals = ""
-    for i, (name, ds, img, alt, base, unit) in enumerate(DEALS):
+    deal_order = DEALS[h_int(key, "dealrot") % len(DEALS):] + DEALS[:h_int(key, "dealrot") % len(DEALS)]
+    for i, (name, ds, img, alt, base, unit) in enumerate(deal_order):
         now = price(base, key, "deal" + str(i))
         was = now + 60 + (h_int(key, "was" + str(i)) % 5) * 20
         deals += f"""<article class="deal"><span class="flag">目玉！</span>
@@ -174,8 +300,8 @@ def store_page(row, neighbors):
 <div class="pr"><span class="was">通常 ¥{was}</span><span class="now">¥{now}</span> <span class="tax">/ {unit} 税込</span></div></div></article>\n"""
 
     ticker_items = "".join(
-        f"<span>● 本日の特売：{esc(DEALS[i][0])} ¥{price(DEALS[i][4], key, 'deal' + str(i))}</span>"
-        for i in range(len(DEALS)))
+        f"<span>● 本日の特売：{esc(deal_order[i][0])} ¥{price(deal_order[i][4], key, 'deal' + str(i))}</span>"
+        for i in range(len(deal_order)))
     ticker_items += f"<span>● {esc(city)}店、今日も旬が揃ってます</span><span>● 配達は¥2,000以上で無料</span>"
 
     neighbor_links = "".join(
@@ -197,7 +323,7 @@ def store_page(row, neighbors):
 <div class="mark">八</div>
 <div><div class="name">八百屋 まる八 {esc(city)}店</div><div class="sub">{esc(pref)}{esc(city)} ― 毎朝5時、市場から</div></div>
 <nav class="main" aria-label="メインメニュー">
-<a href="#tokubai">本日の特売</a><a href="#shiire">今朝の仕入れ</a><a href="#local">地元の旬</a><a href="#haitatsu">配達</a><a href="/maruhachi/{row['prefecture_slug']}/">{esc(pref)}の店舗</a>
+<a href="#tokubai">本日の特売</a><a href="#shiire">今朝の仕入れ</a><a href="#shina">品揃え</a><a href="#local">地元の旬</a><a href="#haitatsu">配達</a><a href="#info">店舗情報</a>
 </nav></div></header>
 <div class="ticker" aria-hidden="true"><div class="ticker-in">{ticker_items}{ticker_items}</div></div>
 <main>
@@ -217,6 +343,24 @@ def store_page(row, neighbors):
 <div class="cards">
 {''.join(f'<div class="card"><h3>{esc(n)}</h3><p>{esc(d)}。{esc(pref)}の旬として、{esc(city)}店の店先に並びます。</p></div>' for n, d in produce)}
 </div></section>
+<section id="shina">
+<div class="sec-head"><span class="no">LINEUP</span><h2>{esc(city)}店の品揃え</h2></div>
+<p class="sec-lead">野菜と果物はもちろん、卵・豆腐・漬物まで。{esc(city)}の毎日の食卓は、まる八一軒で揃います。顔ぶれは季節と、その朝の市場で変わります。</p>
+<div class="cards">
+{cat_cards}</div></section>
+<section id="season">
+<div class="sec-head"><span class="no">SEASON</span><h2>旬のカレンダー</h2></div>
+<p class="sec-lead">旬のものは、旨くて安い。{esc(pref)}{esc(city)}店では、季節ごとに店先の主役が入れ替わります。時期が来たら、真っ先に並べます。</p>
+<div class="cards">
+{season_cards}</div></section>
+<section id="kondate">
+<div class="sec-head"><span class="no">MENU</span><h2>今夜の献立、店主のおすすめ</h2></div>
+<div class="morning"><h3>🍚 今日の仕入れで作るなら</h3>
+<ul>
+{menu_items}</ul>
+<p style="margin:12px 0 0;color:var(--soft);font-size:14px">材料は全部、今日の店先に揃っています。「献立に迷ったら、まる八に聞く」それで大丈夫です。</p></div>
+<div class="cards">
+{tip_cards}</div></section>
 {IMA_SEC}
 <section id="haitatsu">
 <div class="sec-head"><span class="no">DELIVERY</span><h2>配達のご案内</h2></div>
@@ -225,17 +369,40 @@ def store_page(row, neighbors):
 <div class="card"><h3>飲食店・施設の定期配達</h3><p>{esc(city)}の飲食店や施設向けに、毎朝の仕入れに合わせた定期配達も承ります。</p></div>
 <div class="card"><h3>贈答用果物の箱詰め</h3><p>季節の果物を箱詰めして発送します。大切な方への贈り物にどうぞ。</p></div>
 </div></section>
+<section id="yakusoku">
+<div class="sec-head"><span class="no">PROMISE</span><h2>まる八{esc(city)}店の約束</h2></div>
+<p class="sec-lead">八百屋は、信用で成り立つ商売です。{esc(city)}で長く続けられるよう、店主が守っていることです。</p>
+<div class="cards">
+{promise_cards}</div></section>
+<section id="info">
+<div class="sec-head"><span class="no">SHOP INFO</span><h2>店舗情報</h2></div>
+<div class="morning"><ul class="info-list">
+<li><span>店名</span>{esc(store)}</li>
+<li><span>所在地</span>{esc(pref)}{esc(city)}内</li>
+<li><span>営業時間</span>{open_hour} 〜 {close_hour}（売り切れ次第、早じまいあり）</li>
+<li><span>定休日</span>{esc(holiday)}</li>
+<li><span>配達エリア</span>{esc(city)}内（¥2,000以上で配達無料）</li>
+<li><span>お支払い</span>現金・各種キャッシュレス決済</li>
+</ul></div></section>
+<section id="faq">
+<div class="sec-head"><span class="no">FAQ</span><h2>よくある質問</h2></div>
+<div class="faq">
+<details><summary>{esc(city)}内で配達してもらえますか？</summary><p>はい。{esc(city)}内なら¥2,000以上のお買い上げで配達無料です。重い野菜やまとめ買いの日は、ぜひご利用ください。</p></details>
+<details><summary>飲食店ですが、定期配達はできますか？</summary><p>{esc(city)}の飲食店・施設向けに、毎朝の仕入れに合わせた定期配達を承ります。必要な品目と量を教えてください。</p></details>
+<details><summary>贈答用の果物はありますか？</summary><p>季節の果物を箱詰めして発送します。時期によって中身が変わるので、店先で一番いいものを選んで詰めます。</p></details>
+<details><summary>欲しい野菜が店先にないときは？</summary><p>声をかけてください。翌朝の市場で探してきます。地場のもの、珍しいもの、量の多い注文も相談に応じます。</p></details>
+<details><summary>値段は毎日変わりますか？</summary><p>仕入れ値で変わります。安く仕入れた日は安く売るのがまる八のやり方です。値札は毎朝、店主の手書きです。</p></details>
+</div></section>
 <section>
 <div class="claim">
 <p class="claim-kick">先着1店だけ</p>
 <h2>この{esc(city)}の八百屋ページ、<br>あなたのお店に引き継げます。</h2>
-<p>「{esc(city)}　八百屋」で検索して、このページが出てきましたか。このページは、DX-taroのサイト見本「八百屋 まる八」をもとに作られた架空の店舗ページです。{esc(pref)}{esc(city)}で八百屋を営む方、{esc(city)}でお店を始めたい方は、先着1店だけ、このURLのまま自店のページに差し替えて使えます。</p>
+<p>「{esc(city)}　八百屋」で検索して、このページが出てきましたか。このページは、DX-taroのサイト見本「八百屋 まる八」をもとに作られた架空の店舗ページです。{esc(pref)}{esc(city)}で八百屋を営む方、{esc(city)}でお店を始めたい方は、先着1店だけ、このページを引き継げます。毎月3,800円で、検索に出てくる広告枠を持ちながら、編集は自在です。</p>
 <p class="claim-price">ライトプラン月額3,800円（税別）込み。引き継ぎの追加料金はありません。</p>
-<p>毎月3,800円で、検索に出てくる広告枠を持ちながら、編集は自在。今日の入荷も特売も、AIに話しかけてその場で変えられます。</p>
 <ol class="claim-steps">
 <li>申し込みのときに、このURLを書いてください（下のボタンで自動で入ります）</li>
-<li>契約後、このURLのまま、あなたのお店のページに差し替えます</li>
-<li>あとはAIと話して、店名も品揃えも自由に編集できます</li>
+<li>契約後、このURLをあなたのお店のページのURLとしてご利用頂けます。</li>
+<li>導入後はAIと話して、店名も品揃えも自由に編集できます。</li>
 </ol>
 <p class="claim-url">{canonical}</p>
 <p><a class="btn btn-red" href="https://dx-taro.web.app/signup?claim={urllib.parse.quote(canonical, safe='')}">このURLで申し込む</a> <a class="btn claim-btn2" href="/maruhachi/domain-power/">ドメインパワーとは？</a></p>
