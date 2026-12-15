@@ -137,9 +137,13 @@ def store_page(row, neighbors):
             + body + FOOTER_SCRIPT)
 
 
+MADE_WITH = """<p class="dx-madewith" style="margin:0;padding:16px 20px;background:#f7f7f5;color:#555;font-size:12.5px;line-height:1.8;text-align:center">このサイトは<a href="https://dx-taro.com/builder/" style="color:#e65100;text-decoration:underline">じぶんでサイト作成</a>で作ったサイトとなります。じぶんでサイト作成では、今までのノーコードツールで作れなかったようなこんなサイトまで自在に作る事が可能です。</p>
+"""
+
+
 def simple_page(title, desc, canonical, store, inner):
     return (head(title, desc, canonical).replace("%%STORE%%", esc(store))
-            + inner + FOOTER_SCRIPT)
+            + inner + MADE_WITH + FOOTER_SCRIPT)
 
 
 def pref_page(pref, pref_slug, rows):
