@@ -43,6 +43,11 @@ a.card:hover{transform:translateY(-3px);border-color:var(--teal)}
 table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);font-size:.95rem}
 th,td{padding:14px 16px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
 th{background:var(--deep);color:#fff}tr:last-child td{border-bottom:0}
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:16px;background:#fff}
+.table-wrap table{border:0;min-width:880px}
+.ai-table td:first-child{font-weight:900;white-space:nowrap}
+.mark{display:inline-block;border-radius:999px;padding:2px 11px;font-weight:900;font-size:.85rem;white-space:nowrap}
+.mark.ok{background:#e7f6ee;color:#0a7d42}.mark.ng{background:#f1f5f4;color:#64746f}.mark.mid{background:#fff3e6;color:#c25e00}
 .scr{background:#f4f6fa;border:1px solid #dde3ec;border-radius:16px;overflow:hidden;margin-bottom:18px}
 .scr-bar{background:#134e4a;color:#fff;padding:11px 16px;font-weight:900;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
 .scr-bar small{color:#ccfbf1;font-weight:700}.scr-in{padding:16px}
@@ -285,7 +290,18 @@ feat("agnostic-ai","make","AI","AGNOSTIC AI（AI連携）",
   ("AIが接続を確認してから話す","AIは説明書を読み、接続を確認して、サイト一覧と進捗メモを読んで現状を報告します。その後、作りたいサイトを話し、管理画面のプレビューで確認します。公開は「公開して」と明示したときだけです。")],
  ["どうやって公開するの？","美容室のサイトを作りたい。まず構成を提案して","プレビューで指した見出しを、もっと大きくして"],
  "説明書のURLを読んで窓口（API）へ接続できる対応AIで使えます。すべてのAIで使えるわけではありません。キーは発行した画面でしか表示されません。不要になったキーは管理画面で無効にでき、AI窓口自体もOFFにできます。",
- ["base-library","preview","parts"],"")
+ ["base-library","preview","parts"],
+ """<div class="sec-head"><h2>使えるAI</h2><p>窓口に繋いでサイト作りを任せられるAIと、素材作りや相談に併用できるAIをまとめました。接続が「○」のAIは、接続一式を渡してサイト作りを進められます。「×」のAIは窓口には繋がらないので、画像素材を作ったり、文章を考えたりする用途で併用してください。</p></div>
+<div class="table-wrap"><table class="ai-table">
+<tr><th>AI</th><th>窓口への接続</th><th>料金の目安</th><th>画像</th><th>動画</th><th>使える範囲</th></tr>
+<tr><td>Muse</td><td><span class="mark ok">○ 繋がります</span></td><td>無料あり<br>Power $20/月〜</td><td>○ 無料枠内でも作れます</td><td>○ 無料枠内でも作れます</td><td>サイト作りを任せられます。画像・動画の素材作りも同じAIで進められます。</td></tr>
+<tr><td>Grok</td><td><span class="mark ok">○ 繋がります</span></td><td>無料あり<br>Plus ¥1,280/月〜</td><td>○ 制限付きの無料枠あり</td><td>Premium ¥5,280/月〜</td><td>サイト作りを任せられます。WebやXの検索も使えます。</td></tr>
+<tr><td>Gemini</td><td><span class="mark ng">× 繋がりません</span></td><td>無料あり<br>AI Plus $4.99/月〜</td><td>○ 無料枠でも作れます</td><td>AI Plus以上</td><td>窓口には繋がらないので、画像・動画の素材作りに併用する形です。</td></tr>
+<tr><td>ChatGPT</td><td><span class="mark ng">× 繋がりません</span></td><td>無料あり<br>Go $8/月、Plus $20/月</td><td>○ 無料枠でも作れます</td><td>×</td><td>窓口には繋がらないので、相談・文章・画像素材作りに併用する形です。</td></tr>
+<tr><td>Claude</td><td><span class="mark ng">× 繋がりません</span></td><td>無料あり<br>Pro $20/月</td><td>× 写真・イラスト生成なし</td><td>×</td><td>窓口には繋がらないので、文章・資料・図解作りに併用する形です。</td></tr>
+<tr><td>DeepSeek</td><td><span class="mark mid">接続確認中</span></td><td>アプリは無料<br>有料プランなし</td><td>× 画像は読めますが作れません</td><td>×</td><td>文章・相談に使えます。画像素材は別のAIで作ってください。窓口への接続は確認中です。</td></tr>
+</table></div>
+<p class="note">料金・無料枠・画像や動画の可否は2026年12月時点の目安です。各AIの料金や仕様は変わることがあるので、申し込み前に公式ページで確認してください。AIが読んだ情報は、そのAIの会社へ渡ります。入力する情報の扱いは、各AIの規約も確認してください。</p>""")
 
 feat("base-library","make","書","Base書庫（完成見本）",
  "業種ごとの完成見本が33件並んだ書庫です。ゼロから考えるのではなく、完成形に近い見本を開いて、自分の店の形に手直ししていくから速いのです。",
