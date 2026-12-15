@@ -263,6 +263,26 @@ def head(title, desc, canonical):
 IMA_SEC = """<section class="ima-sec"><p class="ima-kick">八百屋は毎日が新鮮が売り！<br>情報も毎日が新鮮に！</p><h2>お店のサイトが、広告になる！</h2><p class="ima-lead">今日の入荷も、特売も、オススメだって、その日の朝にサイトへ掲載！</p><p style="margin:36px 0 0"><a href="https://dx-taro.com/builder/" target="_blank" rel="noopener" style="display:inline-block;background:#ff5a00;color:#fff;font-weight:900;font-size:clamp(17px,2.4vw,22px);padding:18px 38px;border-radius:999px;text-decoration:none;box-shadow:0 10px 30px rgba(0,0,0,.35)">DX-taro じぶんでサイト作成で作ってみる →</a></p></section>"""
 
 
+# 旬のカレンダーの上にも、ヒーロー下と同じ緑の帯を。ここは角度をつけて流す
+_BAND_PHRASE = ('<span>八百屋は毎日が<em>新鮮</em>が売り！</span><i>◆</i>'
+                '<span>情報も毎日が<em>新鮮</em>に！</span><i>◆</i>'
+                '<span>お店のサイトが、広告になる！</span><i>◆</i>')
+SEASON_BAND = ('<div class="season-band-wrap" aria-hidden="true">'
+               '<div class="season-band"><div class="season-band-in">'
+               + _BAND_PHRASE * 4 + _BAND_PHRASE * 4 +
+               '</div></div></div>')
+
+
+# 配達のご案内の上に、野菜や果物の画像が流れ続ける横帯（既存カードの画像を使う）
+_FLOW_IMGS = "".join(
+    f'<img src="/base/assets/{img}" alt="" loading="lazy">'
+    for img, *_ in BASE_YASAI + BASE_KUDAMONO)
+FLOW_BAND = ('<div class="flow-band-wrap" aria-hidden="true">'
+             '<div class="flow-band"><div class="flow-band-in">'
+             + _FLOW_IMGS + _FLOW_IMGS +
+             '</div></div></div>')
+
+
 FOOTER = """<footer class="dxfoot"><div class="dx-tape"><div>AGNOSTIC AI ◆ DX-TARO. ◆ 業務のDX化を、AIで加速させる ◆ AIに頼むだけ ◆ AI-DXシステム ◆ AGNOSTIC AI ◆ DX-TARO. ◆ 業務のDX化を、AIで加速させる ◆ AIに頼むだけ ◆ AI-DXシステム ◆ AGNOSTIC AI ◆ DX-TARO. ◆ 業務のDX化を、AIで加速させる ◆ AIに頼むだけ ◆ AI-DXシステム ◆ AGNOSTIC AI ◆ DX-TARO. ◆ 業務のDX化を、AIで加速させる ◆ AIに頼むだけ ◆ AI-DXシステム ◆ </div></div><div class="dx-vtape">AGNOSTIC AI ◆ DX-TARO. ◆ AI-DX SYSTEM ◆ 業務のDX化を、AIで加速させる ◆ AGNOSTIC AI ◆ DX-TARO. ◆ AI-DX SYSTEM ◆ 業務のDX化を、AIで加速させる ◆ AGNOSTIC AI ◆ DX-TARO. ◆ AI-DX SYSTEM ◆ 業務のDX化を、AIで加速させる ◆ AGNOSTIC AI ◆ DX-TARO. ◆ AI-DX SYSTEM ◆ 業務のDX化を、AIで加速させる ◆ </div><div class="dxf-rings" aria-hidden="true">
           <div class="dxf-rings-in" id="jarvis">
             <svg class="dxf-rings-svg" viewBox="0 0 600 600" fill="none">
@@ -426,6 +446,7 @@ def store_page(row, neighbors):
 <p class="sec-lead">野菜と果物はもちろん、卵・豆腐・漬物まで。{esc(city)}の毎日の食卓は、まる八一軒で揃います。顔ぶれは季節と、その朝の市場で変わります。</p>
 <div class="cards">
 {cat_cards}</div></section>
+{SEASON_BAND}
 <section id="season">
 <div class="sec-head"><span class="no">SEASON</span><h2>旬のカレンダー</h2></div>
 <p class="sec-lead">旬のものは、旨くて安い。{esc(pref)}{esc(city)}店では、季節ごとに店先の主役が入れ替わります。時期が来たら、真っ先に並べます。</p>
@@ -439,6 +460,7 @@ def store_page(row, neighbors):
 <p style="margin:12px 0 0;color:var(--soft);font-size:14px">材料は全部、今日の店先に揃っています。「献立に迷ったら、まる八に聞く」それで大丈夫です。</p></div>
 <div class="cards">
 {tip_cards}</div></section>
+{FLOW_BAND}
 <section id="haitatsu">
 <div class="sec-head"><span class="no">DELIVERY</span><h2>配達のご案内</h2></div>
 <div class="cards">

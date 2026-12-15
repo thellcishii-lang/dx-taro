@@ -35,7 +35,7 @@
   var els=document.querySelectorAll(
     "header.site,.ticker,"+
     "main .sec-head,main .sec-lead,main .morning,main .note,main .claim,"+
-    "main .ima-sec>*,main .owner .photo,main .owner .voice,"+
+    "main .ima-sec>*,main .season-band-wrap,main .flow-band-wrap,main .owner .photo,main .owner .voice,"+
     "main .faq details,main .neighbors,main .index-list,"+
     "main .gcard,main .deal,main .card,"+
     ".dx-in>*");
