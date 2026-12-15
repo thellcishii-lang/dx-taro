@@ -161,9 +161,9 @@ body{overflow-x:clip}
 @keyframes season-band-flow{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 @media(prefers-reduced-motion:reduce){.season-band-in{animation:none}}
 
-/* 配達のご案内の上の横帯: 緑の地色なし、野菜や果物の画像だけが大きく流れ続ける */
-.flow-band-wrap{width:100vw;margin-left:calc(50% - 50vw);padding:26px 0 8px;overflow:hidden}
-.flow-band{overflow:hidden}
+/* 配達のご案内の上の横帯: 緑の地色なし、野菜や果物の画像だけが大きく流れ続ける。左を高くして角度をつける（2度、旬のカレンダーの緑の帯とは逆向き） */
+.flow-band-wrap{width:100vw;margin-left:calc(50% - 50vw);padding:52px 0 48px;overflow:hidden}
+.flow-band{width:112vw;margin-left:-6vw;transform:rotate(2deg);overflow:hidden}
 .flow-band-in{display:flex;width:max-content;animation:flow-band-flow 64s linear infinite;will-change:transform}
 .flow-card{flex:0 0 auto;width:380px;margin:0 16px 0 0;border-radius:18px;overflow:hidden}
 .flow-card img{display:block;width:100%;height:260px;object-fit:cover}
