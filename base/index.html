@@ -3344,6 +3344,15 @@ background: var(--soba-indigo-deep); color: #cfc7ae; padding: 40px 16px 34px; ma
   #view-curry .curry-root .curry-faq details{background:var(--curry-surface);border:2px solid var(--curry-line);border-radius:14px;padding:16px 20px;margin-bottom:12px}
   #view-curry .curry-root .curry-faq summary{font-weight:900;cursor:pointer;font-family:"Zen Maru Gothic",sans-serif}
   #view-curry .curry-root .curry-faq details p{margin:10px 0 0;color:var(--curry-ink2);font-size:14.5px}
+  /* じぶんでサイト作成の帯（物販コーナーの上） */
+  #view-curry .curry-root .curry-dx-band{margin-top:clamp(56px,8vw,88px);background:#123524;color:#fff;text-align:center;padding:clamp(40px,6vw,64px) 0;box-shadow:0 18px 42px rgba(18,53,36,.22)}
+  #view-curry .curry-root .curry-dx-band .curry-dx-lead{margin:0;color:#FFB02E;font-family:"Zen Maru Gothic",sans-serif;font-weight:900;font-size:clamp(19px,2.8vw,27px);line-height:1.55;letter-spacing:.04em}
+  #view-curry .curry-root .curry-dx-band h2{margin:18px auto 0;max-width:1080px;color:#fff;font-size:clamp(24px,3.2vw,36px);font-weight:900;line-height:1.55;letter-spacing:.03em}
+  #view-curry .curry-root .curry-dx-band .curry-dx-feature{display:inline-block;white-space:nowrap}
+  #view-curry .curry-root .curry-dx-band .curry-dx-btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;margin-top:28px;padding:15px 34px;border-radius:999px;background:linear-gradient(135deg,#FF8A1F,#F45100);color:#fff;text-decoration:none;font-family:"Zen Maru Gothic",sans-serif;font-weight:900;font-size:clamp(16px,2.4vw,20px);line-height:1.45;box-shadow:0 14px 30px rgba(0,0,0,.28);transition:transform .25s ease,box-shadow .25s ease}
+  #view-curry .curry-root .curry-dx-band .curry-dx-btn:hover{transform:translateY(-3px) scale(1.02);box-shadow:0 20px 38px rgba(0,0,0,.34)}
+  @media (max-width:640px){#view-curry .curry-root .curry-dx-band .curry-dx-lead{font-size:18px;letter-spacing:0}#view-curry .curry-root .curry-dx-band h2{line-height:1.65}#view-curry .curry-root .curry-dx-band .curry-dx-btn{width:100%;padding-inline:14px;font-size:15px}}
+  @media (prefers-reduced-motion: reduce){#view-curry .curry-root .curry-dx-band .curry-dx-btn{transition:none}}
   /* 引き継ぎ帯 */
   #view-curry .curry-root .curry-claim{margin:64px 0 0;background:linear-gradient(135deg,#5E3006,#8A4B12);color:#FFF3D6;border-radius:26px;padding:clamp(26px,5vw,48px);box-shadow:var(--curry-shadow)}
   #view-curry .curry-root .curry-claim-badge{display:inline-block;background:#E8641C;color:#fff;font-family:"Zen Maru Gothic",sans-serif;font-weight:900;font-size:clamp(20px,3.4vw,30px);letter-spacing:.12em;padding:10px 26px;border-radius:999px;box-shadow:0 10px 24px rgba(0,0,0,.3);transform:rotate(-2deg)}
@@ -13332,6 +13341,15 @@ render();
     </div>
   </section>
 
+<!-- ===== DX-TARO BAND ===== -->
+<section class="curry-dx-band curry-reveal" aria-label="じぶんでサイト作成の飲食店向け機能">
+<div class="curry-wrap">
+<p class="curry-dx-lead">じぶんでサイト作成なら、飲食店向けに</p>
+<h2 class="curry-decol"><span class="curry-dx-feature">ポスレジ機能</span>　<span class="curry-dx-feature">モバイルオーダー</span>　<span class="curry-dx-feature">予約機能</span>　<span class="curry-dx-feature">メニュー表作成機能</span><br /><span class="curry-dx-feature">売り上げAI分析機能など、</span><span class="curry-dx-feature">飲食店に必要な機能満載！</span></h2>
+<a class="curry-dx-btn" href="https://dx-taro.com/builder/">詳しくは　じぶんでサイト作成のページで　→</a>
+</div>
+</section>
+
 <!-- ===== SHOP CORNER ===== -->
 <section class="curry-block" id="curry-shop">
 <div class="curry-wrap">
@@ -13591,7 +13609,7 @@ render();
 <div class="curry-claim curry-reveal">
 <span class="curry-claim-badge">1つの商圏に1店だけ</span>
 <h2>この店、あなたのお店に引き継げます。</h2>
-<p>「お母さんのライスカレー」は、DX-taroのサイト見本をもとに作られた架空の店舗ページです。店名も、コンセプトも、そのまま使っていいです。市販のルーを、箱の裏通りに作る。日替わり、ワンコイン。ゼロから店名とコンセプトを考えるより、今日から始められます。</p>
+<p>「お母さんのライスカレー」は、DX-taroのサイト見本をもとに作られた架空の店舗ページです。このページを見られたということは検索に上がってきたということ。このURL店名も、コンセプトも、そのまま使っていいです。市販のルーを、箱の裏通りに作る。日替わり、ワンコイン。ゼロから店名とコンセプトを考えるより、今日から始められます。</p>
 <p class="curry-claim-price">ライトプラン月額3,800円（税別）で、引き継ぎの追加料金はありません。</p>
 <ol>
 <li>下のボタンから申し込む（申し込み画面の「引き継ぎ希望」に自動で入ります）</li>
