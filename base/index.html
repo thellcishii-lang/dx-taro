@@ -3288,17 +3288,8 @@ background: var(--soba-indigo-deep); color: #cfc7ae; padding: 40px 16px 34px; ma
   }
   #view-curry .curry-root .curry-form-done.curry-show {display:block}
 
-  #view-curry .curry-root /* footer */
-  footer.curry-site {margin-top:64px;background:var(--curry-deep);color:#F3DFB4;padding:38px 0 30px}
-  @media (prefers-color-scheme: dark){#view-curry .curry-root footer.curry-site {background:#170D03;color:#D9BC8A;border-top:2px solid var(--curry-line)}}
-  #view-curry .curry-root .curry-foot-grid {display:flex;gap:26px;flex-wrap:wrap;justify-content:space-between}
-  #view-curry .curry-root footer.curry-site .curry-f-name {font-family:"Zen Maru Gothic",sans-serif;font-weight:900;font-size:21px;color:#FFF3D6}
-  @media (prefers-color-scheme: dark){#view-curry .curry-root footer.curry-site .curry-f-name {color:var(--curry-ink)}}
-  #view-curry .curry-root footer.curry-site p {font-size:13px;margin:6px 0 0;line-height:1.8}
-  #view-curry .curry-root footer.curry-site nav {display:flex;gap:4px;flex-wrap:wrap}
-  #view-curry .curry-root footer.curry-site nav a {color:inherit;text-decoration:none;font-weight:700;font-size:13px;padding:10px;border-radius:10px;min-height:44px;display:inline-flex;align-items:center}
-  #view-curry .curry-root footer.curry-site nav a:hover {background:rgba(255,243,214,.12)}
-  #view-curry .curry-root .curry-foot-small {margin-top:22px;padding-top:16px;border-top:1px solid rgba(255,243,214,.25);font-size:12px;opacity:.85}
+  /* footer: まる八と同じDX-taroフッター */
+  #view-curry .curry-root .dxf-rings{position:absolute;right:-220px;top:50%;width:min(130vw,900px);z-index:0;aspect-ratio:1/1;transform:translateY(-50%);pointer-events:none;opacity:.9}#view-curry .curry-root .dxf-rings-in{position:absolute;inset:0}#view-curry .curry-root .dxf-rings-svg{position:absolute;inset:-4%;width:108%;height:108%;filter:drop-shadow(0 0 14px rgba(255,140,20,.35))}#view-curry .curry-root .dxf-ring-a{transform-origin:50% 50%;animation:dxfspin 22s linear infinite}#view-curry .curry-root .dxf-ring-b{transform-origin:50% 50%;animation:dxfspinrev 34s linear infinite}#view-curry .curry-root .dxf-ring-c{transform-origin:50% 50%;animation:dxfspin 52s linear infinite}@keyframes dxfspin{to{transform:rotate(360deg)}}@keyframes dxfspinrev{to{transform:rotate(-360deg)}}#view-curry .curry-root .dxf-core{position:absolute;left:50%;top:50%;width:36%;height:36%;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(255,205,100,.75),rgba(255,120,0,.28) 52%,transparent 72%);animation:dxfbreathe 3s ease-in-out infinite}@keyframes dxfbreathe{0%,100%{opacity:.6;transform:translate(-50%,-50%) scale(1)}50%{opacity:1;transform:translate(-50%,-50%) scale(1.16)}}#view-curry .curry-root .dxf-pulse{position:absolute;inset:19%;border-radius:50%;border:2px solid rgba(255,164,31,.55);animation:dxfpulse 3.6s ease-out infinite}@keyframes dxfpulse{0%{transform:scale(.52);opacity:.9}100%{transform:scale(1.32);opacity:0}}#view-curry .curry-root .dxfoot{margin-top:64px;position:relative;background:#050b16 url("https://dx-taro.com/assets/dx-hero-ring.jpg") right center/cover no-repeat;color:#dbe4f0;padding:84px max(24px,6vw) 96px;text-align:left;overflow:hidden}#view-curry .curry-root .dx-tape{position:absolute;top:18px;left:-5%;width:110%;background:#ff7a1f;color:#1a0e00;font-weight:900;letter-spacing:.12em;transform:rotate(-1.2deg);overflow:hidden;white-space:nowrap;padding:7px 0;font-size:13px}#view-curry .curry-root .dx-tape div{display:inline-block;animation:dxtape 22s linear infinite}@keyframes dxtape{from{transform:translateX(0)}to{transform:translateX(-50%)}}#view-curry .curry-root .dx-vtape{position:absolute;right:10px;top:0;height:200%;writing-mode:vertical-rl;color:#ff8a3d;letter-spacing:.35em;font-size:11px;font-weight:800;opacity:.8;animation:dxvtape 18s linear infinite}@keyframes dxvtape{from{transform:translateY(-50%)}to{transform:translateY(0)}}#view-curry .curry-root .dx-ring{position:absolute;right:-140px;top:50%;width:520px;height:520px;margin-top:-260px;border-radius:50%;background:repeating-radial-gradient(circle,transparent 0 34px,rgba(255,122,31,.35) 34px 36px,transparent 36px 58px,rgba(255,176,46,.25) 58px 60px);animation:dxspin 40s linear infinite;opacity:.75}@keyframes dxspin{to{transform:rotate(360deg)}}#view-curry .curry-root .dx-in{position:relative;z-index:2}#view-curry .curry-root .dx-logo{display:inline-flex;align-items:center;gap:22px;text-decoration:none;color:#fff!important;font-weight:900;letter-spacing:.02em}#view-curry .curry-root .dx-bars{display:flex;align-items:flex-end;gap:6px;height:52px}#view-curry .curry-root .dx-bars i{display:block;width:14px;border-radius:6px 6px 4px 4px;background:linear-gradient(180deg,#ffb02e,#ff5a00);animation:dxbareq 1.6s ease-in-out infinite;transform-origin:bottom}#view-curry .curry-root .dx-bars i:nth-child(1){height:22px}#view-curry .curry-root .dx-bars i:nth-child(2){height:32px;animation-delay:.18s}#view-curry .curry-root .dx-bars i:nth-child(3){height:42px;animation-delay:.36s}#view-curry .curry-root .dx-bars i:nth-child(4){height:52px;animation-delay:.54s}@keyframes dxbareq{0%,100%{transform:scaleY(1)}50%{transform:scaleY(.62)}}#view-curry .curry-root .dx-name{font-size:40px;font-weight:900}#view-curry .curry-root .dx-name em{font-style:normal;color:#ff7a1f}#view-curry .curry-root .dx-name .dot{color:#ff7a1f;font-size:1.55em;line-height:0;margin-left:2px;text-shadow:0 0 14px rgba(255,138,30,.95),0 0 28px rgba(255,106,0,.45)}#view-curry .curry-root .dx-tag{margin:28px 0 32px;font-size:clamp(22px,3.6vw,34px);font-weight:800;color:#fff;line-height:1.6}#view-curry .curry-root .dx-links{display:flex;gap:14px;justify-content:flex-start;flex-wrap:wrap;margin:0 0 36px}#view-curry .curry-root .dx-links a{font-weight:900;padding:16px 30px;border-radius:999px;text-decoration:none;font-size:17px}#view-curry .curry-root .dx-links .b1{background:#ff5a00;color:#fff}#view-curry .curry-root .dx-links .b2{background:#fff;color:#0a1a2e}#view-curry .curry-root .dx-links .b3{background:#ffb02e;color:#231600}#view-curry .curry-root .dx-note{margin:0;opacity:.75;font-size:13px;line-height:1.9}@media (prefers-reduced-motion: reduce){#view-curry .curry-root .dxfoot *{animation:none!important}}
   #view-curry .curry-root .curry-reveal {opacity:1;transform:none}
 
   /* ---------- 磨き: ふわっと出現（往復するたび）・カードの動き・流れる帯・寄り続け ---------- */
@@ -13623,26 +13614,24 @@ render();
 </section>
 </main>
 
-<footer class="curry-site">
-<div class="curry-wrap">
-<div class="curry-foot-grid">
-<div>
-<div class="curry-f-name">お母さんのライスカレー</div>
-<p>〒170-0002 東京都豊島区巣鴨3-12-8<br />営業時間 11:00〜20:00／日曜・祝日 定休<br />普通のカレーを、普通に、ワンコインで。</p>
-</div>
-<nav aria-label="フッターナビゲーション">
-<a href="#/base/curry" data-curryto="curry-menu">メニュー</a>
-<a href="#/base/curry" data-curryto="curry-roux">今日のルー</a>
-<a href="#/base/curry" data-curryto="curry-shop">物販コーナー</a>
-<a href="#/base/curry" data-curryto="curry-mothers">お母さんたち</a>
-<a href="#/base/curry" data-curryto="curry-about">お店について</a>
-<a href="#/base/curry" data-curryto="curry-access">アクセス</a>
-<a href="#/base/curry" data-curryto="curry-contact">お問い合わせ</a>
-</nav>
-</div>
-<div class="curry-foot-small">※このページは架空のお店のデモサイトです。店名・住所・人物はすべてフィクションです。ルーの商品名は各メーカーの登録商標です。</div>
-</div>
-</footer>
+<footer class="dxfoot"><div class="dx-tape"><div>AGNOSTIC AI ◆ DX-TARO. ◆ 業務のDX化を、AIで加速させる ◆ AIに頼むだけ ◆ AI-DXシステム ◆ AGNOSTIC AI ◆ DX-TARO. ◆ 業務のDX化を、AIで加速させる ◆ AIに頼むだけ ◆ AI-DXシステム ◆ AGNOSTIC AI ◆ DX-TARO. ◆ 業務のDX化を、AIで加速させる ◆ AIに頼むだけ ◆ AI-DXシステム ◆ AGNOSTIC AI ◆ DX-TARO. ◆ 業務のDX化を、AIで加速させる ◆ AIに頼むだけ ◆ AI-DXシステム ◆ </div></div><div class="dx-vtape">AGNOSTIC AI ◆ DX-TARO. ◆ AI-DX SYSTEM ◆ 業務のDX化を、AIで加速させる ◆ AGNOSTIC AI ◆ DX-TARO. ◆ AI-DX SYSTEM ◆ 業務のDX化を、AIで加速させる ◆ AGNOSTIC AI ◆ DX-TARO. ◆ AI-DX SYSTEM ◆ 業務のDX化を、AIで加速させる ◆ AGNOSTIC AI ◆ DX-TARO. ◆ AI-DX SYSTEM ◆ 業務のDX化を、AIで加速させる ◆ </div><div class="dxf-rings" aria-hidden="true">
+          <div class="dxf-rings-in" id="jarvis">
+            <svg class="dxf-rings-svg" viewBox="0 0 600 600" fill="none">
+              <g class="dxf-ring-a">
+                <circle cx="300" cy="300" r="288" stroke="rgba(87,200,255,.4)" stroke-width="1.5" stroke-dasharray="4 14" />
+                <circle cx="300" cy="300" r="288" stroke="rgba(255,164,31,.9)" stroke-width="3" stroke-dasharray="70 1738" stroke-linecap="round" />
+              </g>
+              <g class="dxf-ring-b">
+                <circle cx="300" cy="300" r="258" stroke="rgba(255,150,40,.45)" stroke-width="10" stroke-dasharray="26 42 90 42" />
+                <circle cx="300" cy="300" r="244" stroke="rgba(140,200,255,.32)" stroke-width="1.5" stroke-dasharray="2 9" />
+              </g>
+              <g class="dxf-ring-c">
+                <circle cx="300" cy="300" r="196" stroke="rgba(255,164,31,.6)" stroke-width="2" stroke-dasharray="150 60 30 60" />
+                <circle cx="300" cy="12" r="4" fill="#57c8ff" />
+                <circle cx="588" cy="300" r="4" fill="#ffa41f" />
+              </g>
+            <g class="dxf-ring-b"><circle cx="300" cy="300" r="272" stroke="rgba(255,180,80,.5)" stroke-width="4" stroke-dasharray="8 18 40 18"/><circle cx="300" cy="300" r="228" stroke="rgba(255,140,40,.55)" stroke-width="7" stroke-dasharray="18 30 70 30"/></g><g class="dxf-ring-a"><circle cx="300" cy="300" r="210" stroke="rgba(140,200,255,.35)" stroke-width="1.5" stroke-dasharray="3 10"/><circle cx="300" cy="300" r="176" stroke="rgba(255,190,90,.65)" stroke-width="5" stroke-dasharray="34 22 12 22"/></g><g class="dxf-ring-c"><circle cx="300" cy="300" r="152" stroke="rgba(255,150,40,.5)" stroke-width="9" stroke-dasharray="22 36 58 36"/><circle cx="300" cy="300" r="128" stroke="rgba(255,210,130,.7)" stroke-width="2" stroke-dasharray="90 40 20 40"/></g></svg>
+            <div class="dxf-core"></div><div class="dxf-pulse"></div></div></div><div class="dx-in"><a class="dx-logo" href="https://dx-taro.com/" target="_blank" rel="noopener"><span class="dx-bars"><i></i><i></i><i></i><i></i></span><span class="dx-name">DX<em>-</em>taro<em class="dot">.</em></span></a><p class="dx-tag">AIと話すだけで、<br>ホームページ公開。</p><p class="dx-links"><a href="https://dx-taro.com/builder/" target="_blank" rel="noopener" class="b1">じぶんでサイト作成 →</a><a href="https://dx-taro.com/base/" target="_blank" rel="noopener" class="b2">Base一覧 →</a><a href="https://dx-taro.com/parts/" target="_blank" rel="noopener" class="b3">部品カタログ →</a></p><p class="dx-note">運営：Everyone's合同会社　｜　お問い合わせ：admin@agent-partners.space<br>※このページはDX-taroのサイト見本をもとに作られた架空の店舗ページです。実在の店舗ではありません。</p></div></footer>
       </div>
       <div class="gpage" data-gpage="contract" hidden><div class="site-wrap"><section class="sec"><p class="kick latin">GUIDE</p><h2>ご利用案内 — ワンコインの店の使い方</h2><p class="lead">お母さんのライスカレーのご利用の流れをご案内します。お食事はご来店順、物販コーナーのお取り置きはフォームから承ります。</p><div class="gsteps" style="margin-top:16px;"><div class="gstep"><span class="n">1</span><div><h4>ご来店・ご注文</h4><p>カウンターでご注文ください。その日のルーは、店頭の看板と店内の棚に書いてあります。ライスカレーは500円（税込）で、おつりなしのワンコインが一番早いです。トッピングは注文のときに「これ全部のせて」とどうぞ。</p></div></div><div class="gstep"><span class="n">2</span><div><h4>お支払い</h4><p>現金・交通系IC・各種QR決済に対応しています。麦茶は無料で、おかわり自由です。遠慮しないでください。</p></div></div><div class="gstep"><span class="n">3</span><div><h4>物販のお取り置き</h4><p>今日のルーは、レジ横の物販コーナーでそのまま買えます。お取り置きは、トップページのお問い合わせフォームから前日までにご連絡ください。店からの返信をもって確定します。</p></div></div></div><div class="trio" style="margin-top:22px;"><div class="mini-card"><h3>売り切れたら閉めます</h3><p>その日に作った分だけ。売り切れの日は「売り切れ」の札が出ています。ごめんなさい、また明日どうぞ。</p></div><div class="mini-card"><h3>お子様カレーは甘口の日</h3><p>土曜は甘口と中辛の2鍋の日。お子様カレー（¥350・おまけのゼリー付き）は、甘口の日にどうぞ。</p></div><div class="mini-card"><h3>団体・貸し切りの相談</h3><p>カウンター6席・テーブル2卓の小さな店です。団体さんのご相談は、お問い合わせフォームからお気軽にどうぞ。</p></div></div></section></div></div>
       <div class="gpage" data-gpage="applications" hidden><div class="site-wrap"><section class="sec"><p class="kick latin">APPLICATIONS</p><h2>申し込み一覧</h2><p class="lead">お母さんのライスカレーで受け付けている申し込みの一覧です。お取り置き・団体のご相談は、トップページのお問い合わせフォームから受け付けています。</p><div class="trio" style="margin-top:20px;"><div class="mini-card"><h3>お取り置き</h3><p>物販コーナーのルー・福神漬け・割烹着のお取り置き。前日までにフォームからどうぞ。</p></div><div class="mini-card"><h3>団体・貸し切り相談</h3><p>15名様前後までのご相談。ご希望の日時と人数をお知らせください。</p></div><div class="mini-card"><h3>取材・その他のご連絡</h3><p>雑誌・Web等の取材のご相談、メニューや営業時間についてのお問い合わせです。</p></div></div><h3 style="margin:30px 0 4px;">最近の受付一覧</h3><ul class="app-list" data-apps-for="curry"></ul><p style="font-size:.84rem;color:var(--sub);margin-top:14px;">※ この一覧は見本サイト用のデモ表示です。実在の申し込みデータではありません。実際の運用では、受け付けた申し込みがこのような形で一覧になり、状態（確認中／確定など）を更新して管理します。</p></section></div></div>
