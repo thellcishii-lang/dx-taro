@@ -47,6 +47,7 @@ th{background:var(--deep);color:#fff}tr:last-child td{border-bottom:0}
 .table-wrap table{border:0;min-width:880px}
 .ai-table td:first-child{font-weight:900;white-space:nowrap}
 .mark{display:inline-block;border-radius:999px;padding:2px 11px;font-weight:900;font-size:.85rem;white-space:nowrap}
+.referral-code{margin-top:12px;padding:10px 14px;background:#fff3e6;border:1px dashed var(--orange);border-radius:12px;font-weight:900}
 .mark.ok{background:#e7f6ee;color:#0a7d42}.mark.ng{background:#f1f5f4;color:#64746f}.mark.mid{background:#fff3e6;color:#c25e00}
 .scr{background:#f4f6fa;border:1px solid #dde3ec;border-radius:16px;overflow:hidden;margin-bottom:18px}
 .scr-bar{background:#134e4a;color:#fff;padding:11px 16px;font-weight:900;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
@@ -294,7 +295,7 @@ feat("agnostic-ai","make","AI","AGNOSTIC AI（AI連携）",
  """<div class="sec-head"><h2>使えるAI</h2><p>窓口に繋いでサイト作りを任せられるAIと、素材作りや相談に併用できるAIをまとめました。接続が「○」のAIは、接続一式を渡してサイト作りを進められます。「×」のAIは窓口には繋がらないので、画像素材を作ったり、文章を考えたりする用途で併用してください。</p></div>
 <div class="table-wrap"><table class="ai-table">
 <tr><th>AI</th><th>窓口への接続</th><th>料金の目安</th><th>画像</th><th>動画</th><th>使える範囲</th></tr>
-<tr><td>Muse</td><td><span class="mark ok">○ 繋がります</span></td><td>無料あり<br>Power $20/月〜</td><td>○ 無料枠内でも作れます</td><td>○ 無料枠内でも作れます</td><td>サイト作りを任せられます。画像・動画の素材作りも同じAIで進められます。</td></tr>
+<tr><td>Muse</td><td><span class="mark ok">○ 繋がります</span></td><td>無料あり<br>Power $20/月〜</td><td>○ 無料枠内でも作れます</td><td>○ 無料枠内でも作れます</td><td>サイト作りを任せられます。画像・動画の素材作りも同じAIで進められます。<br><br>１週間１億トークンが無料枠で使えるため、ほとんどの作業を無料枠でまかなえます。１週間に３サイトなどを作ろうとすると無料枠から外れます。<br>今なら登録時に下記の紹介コードで１０億トークンがもらえます。<p class="referral-code">紹介コード：<span data-muse-referral-code>（コードが届き次第ここに入ります）</span></p></td></tr>
 <tr><td>Grok</td><td><span class="mark ok">○ 繋がります</span></td><td>無料あり<br>Plus ¥1,280/月〜</td><td>○ 制限付きの無料枠あり</td><td>Premium ¥5,280/月〜</td><td>サイト作りを任せられます。WebやXの検索も使えます。</td></tr>
 <tr><td>Gemini</td><td><span class="mark ng">× 繋がりません</span></td><td>無料あり<br>AI Plus $4.99/月〜</td><td>○ 無料枠でも作れます</td><td>AI Plus以上</td><td>窓口には繋がらないので、画像・動画の素材作りに併用する形です。</td></tr>
 <tr><td>ChatGPT</td><td><span class="mark ng">× 繋がりません</span></td><td>無料あり<br>Go $8/月、Plus $20/月</td><td>○ 無料枠でも作れます</td><td>×</td><td>窓口には繋がらないので、相談・文章・画像素材作りに併用する形です。</td></tr>

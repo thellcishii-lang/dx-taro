@@ -38,6 +38,7 @@ th{background:var(--deep);color:#fff}tr:last-child td{border-bottom:0}
 .table-wrap table{border:0;min-width:880px}
 .ai-table td:first-child{font-weight:900;white-space:nowrap}
 .mark{display:inline-block;border-radius:999px;padding:2px 11px;font-weight:900;font-size:.85rem;white-space:nowrap}
+.referral-code{margin-top:12px;padding:10px 14px;background:#fff3e6;border:1px dashed var(--orange);border-radius:12px;font-weight:900}
 .mark.ok{background:#e7f6ee;color:#0a7d42}.mark.ng{background:#f1f5f4;color:#64746f}.mark.mid{background:#fff3e6;color:#c25e00}
 .scr{background:#f4f6fa;border:1px solid #dde3ec;border-radius:16px;overflow:hidden;margin-bottom:18px}
 .scr-bar{background:#134e4a;color:#fff;padding:11px 16px;font-weight:900;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
