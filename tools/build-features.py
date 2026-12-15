@@ -886,7 +886,7 @@ def base_embed_html():
 })();</script>"""
     all_link = ('<div class="wrap base-all"><a class="btn primary" href="https://dx-taro.com/base/">'
                 'Base一覧で全部見る（33件）→</a>'
-                '<p class="vis-cap">Base一覧のヘッダーからBASE 09までを、そのまま載せています。スクロールして見てください</p></div>')
+                '<p class="vis-cap">ここではBase一覧のヘッダーからBASE 09までを載せていますが、全ての一覧はリンク先で確認できます。</p></div>')
     return html_part + all_link + "</div>" + script
 
 # リード文の直下に入れる長文（slug -> html）
