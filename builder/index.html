@@ -319,6 +319,7 @@
       }
       .ai-chip.on{border-color:var(--teal);color:var(--teal-deep);background:#fff}
       .ai-note{font-size:.85rem;color:var(--ink-3);margin-top:8px}
+      .agnostic-links{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
       .flow-card{
         background:#fff;border:1px solid var(--line);border-radius:var(--radius);
         box-shadow:var(--shadow-sm);padding:30px;
@@ -1153,6 +1154,10 @@
             <span class="ai-chip">これからのAIにも</span>
           </div>
           <p class="ai-note">※ 接続できるのは対応AIのみです。対応状況はお問い合わせください。</p>
+          <div class="agnostic-links">
+            <a class="btn btn-ghost agnostic-link" href="/builder/features/agnostic-ai/">AGNOSTIC AIとは →</a>
+            <a class="btn btn-ghost agnostic-link" href="/builder/features/agnostic-ai/#usable-ai">繋がるAIを見る →</a>
+          </div>
         </div>
         <div class="flow-card">
           <div class="flow-step">
@@ -1975,7 +1980,7 @@
       /* カードはマウスを当てると浮き、下からふわっと出る。画面外へ出たら戻して、往復のたびにまた出す */
       (function () {
         var liftSelector = [
-          ".hero .browser", ".chat-float", ".ai-chip", ".flow-card",
+          ".hero .browser", ".chat-float", ".ai-chip", ".agnostic-link", ".flow-card",
           ".talk-card", ".vs", ".device-demo", ".share-card",
           ".role-card", ".feat", ".showcase-fig", ".menu-sheet", ".shop-fig",
           ".analysis-points li", ".ana", ".pay-use", ".pay-board",
@@ -1984,7 +1989,7 @@
         ].join(",");
         var revealSelector = [
           ".hero-grid > div:first-child", ".hero-stage", ".sec-head",
-          ".ai-chip", ".flow-card", ".talk-card", ".vs", ".device-demo",
+          ".ai-chip", ".agnostic-link", ".flow-card", ".talk-card", ".vs", ".device-demo",
           ".share-card", ".concierge-copy", ".role-card", ".feat",
           "#features .wrap > p", ".showcase-fig", ".showcase-note",
           ".menu-sheet", ".shop-fig",

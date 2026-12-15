@@ -292,7 +292,7 @@ feat("agnostic-ai","make","AI","AGNOSTIC AI（AI連携）",
  ["どうやって公開するの？","美容室のサイトを作りたい。まず構成を提案して","プレビューで指した見出しを、もっと大きくして"],
  "説明書のURLを読んで窓口（API）へ接続できる対応AIで使えます。すべてのAIで使えるわけではありません。キーは発行した画面でしか表示されません。不要になったキーは管理画面で無効にでき、AI窓口自体もOFFにできます。",
  ["base-library","preview","parts"],
- """<div class="sec-head"><h2>使えるAI</h2><p>窓口に繋いでサイト作りを任せられるAIと、素材作りや相談に併用できるAIをまとめました。接続が「○」のAIは、接続一式を渡してサイト作りを進められます。「×」のAIは窓口には繋がらないので、画像素材を作ったり、文章を考えたりする用途で併用してください。</p></div>
+ """<div class="sec-head" id="usable-ai" style="scroll-margin-top:90px"><h2>使えるAI</h2><p>窓口に繋いでサイト作りを任せられるAIと、素材作りや相談に併用できるAIをまとめました。接続が「○」のAIは、接続一式を渡してサイト作りを進められます。「×」のAIは窓口には繋がらないので、画像素材を作ったり、文章を考えたりする用途で併用してください。</p></div>
 <div class="table-wrap"><table class="ai-table">
 <tr><th>AI</th><th>窓口への接続</th><th>料金の目安</th><th>画像</th><th>動画</th><th>使える範囲</th></tr>
 <tr><td>Muse</td><td><span class="mark ok">○ 繋がります</span></td><td>無料あり<br>Power $20/月〜</td><td>○ 無料枠内でも作れます</td><td>○ 無料枠内でも作れます</td><td>サイト作りを任せられます。画像・動画の素材作りも同じAIで進められます。<br><br>１週間１億トークンが無料枠で使えるため、１つのサイトならほとんどの作業を無料枠で賄えます。<br>今なら登録時に下記の紹介コードで１０億トークンが貰えます。<p class="referral-code">パーソナルAIエージェント「Muse」をチェックしてみよう。参加後48時間以内に[設定]で私のコードを利用すると、私たち両方が10億のMuseトークンを獲得できます。<br><br>コード: <span data-muse-referral-code>QHUJKD</span><br><a href="https://muse.ai/join" target="_blank" rel="noopener">https://muse.ai/join</a></p></td></tr>
