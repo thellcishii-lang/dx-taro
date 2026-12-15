@@ -13,6 +13,10 @@ header.site{position:sticky;top:0;background:rgba(255,255,255,.94);border-bottom
 .hero.center{text-align:center}
 .eyebrow{color:var(--deep);font-weight:900;letter-spacing:.14em;font-size:.85rem}
 h1{font-size:clamp(2rem,5.4vw,3.4rem);margin:14px 0 20px}h1 .o{color:var(--orange)}
+h1.agnostic-logo{font-family:'Orbitron','Zen Kaku Gothic New',sans-serif;font-size:clamp(34px,5.6vw,64px);font-weight:900;letter-spacing:.04em;line-height:1.05}
+h1.agnostic-logo .silver{background:linear-gradient(180deg,#d7dee0 0%,#aebbc0 30%,#8b9aa1 52%,#c3ced2 74%,#9fb0b7 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 1px 1px rgba(20,50,55,.22))}
+h1.agnostic-logo .ai{color:#ff7a1a}
+h1.agnostic-logo .sub{font-family:var(--font);font-size:.42em;letter-spacing:0;color:var(--ink);vertical-align:middle;margin-left:.35em}
 .lead{color:var(--ink2);font-size:clamp(1rem,2vw,1.13rem);max-width:780px}
 .hero.center .lead{margin:auto}
 .pill-note{display:inline-block;margin-top:26px;background:#fff;border:1.5px solid var(--teal);color:var(--deep);font-weight:900;border-radius:999px;padding:8px 22px}

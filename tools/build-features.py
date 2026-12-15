@@ -22,6 +22,10 @@ header.site{position:sticky;top:0;background:rgba(255,255,255,.94);border-bottom
 .hero.center{text-align:center}
 .eyebrow{color:var(--deep);font-weight:900;letter-spacing:.14em;font-size:.85rem}
 h1{font-size:clamp(2rem,5.4vw,3.4rem);margin:14px 0 20px}h1 .o{color:var(--orange)}
+h1.agnostic-logo{font-family:'Orbitron','Zen Kaku Gothic New',sans-serif;font-size:clamp(34px,5.6vw,64px);font-weight:900;letter-spacing:.04em;line-height:1.05}
+h1.agnostic-logo .silver{background:linear-gradient(180deg,#d7dee0 0%,#aebbc0 30%,#8b9aa1 52%,#c3ced2 74%,#9fb0b7 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 1px 1px rgba(20,50,55,.22))}
+h1.agnostic-logo .ai{color:#ff7a1a}
+h1.agnostic-logo .sub{font-family:var(--font);font-size:.42em;letter-spacing:0;color:var(--ink);vertical-align:middle;margin-left:.35em}
 .lead{color:var(--ink2);font-size:clamp(1rem,2vw,1.13rem);max-width:780px}
 .hero.center .lead{margin:auto}
 .pill-note{display:inline-block;margin-top:26px;background:#fff;border:1.5px solid var(--teal);color:var(--deep);font-weight:900;border-radius:999px;padding:8px 22px}
@@ -205,7 +209,8 @@ JS = r"""
 GTM = """<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-MV2Q72HJ"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());</script>"""
 
-def head(title, desc, url):
+def head(title, desc, url, orbitron=False):
+    font = "Zen+Kaku+Gothic+New:wght@500;700;900" + ("&family=Orbitron:wght@800;900" if orbitron else "")
     return f"""<!doctype html>
 <html lang="ja"><head>
 {GTM}
@@ -224,7 +229,7 @@ def head(title, desc, url):
 <meta property="og:type" content="article">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family={font}&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/builder/features/assets/features.css">
 </head><body>
 <header class="site"><div class="wrap nav"><a class="logo" href="/builder/">DX-taro <b>じぶんでサイト作成</b></a>
@@ -789,11 +794,16 @@ def render_feature(f, idx):
     slug, ch, icon, title, lead, points, steps, say, note, related, extra = f
     label = CH[ch][1]
     url = f"{BASE}/{slug}/"
-    out = [head(title, lead, url)]
+    out = [head(title, lead, url, orbitron=(slug == "agnostic-ai"))]
+    if slug == "agnostic-ai":
+        h1 = ('<h1 class="agnostic-logo"><span class="silver">AGNOSTIC</span> '
+              '<span class="ai">AI</span><span class="sub">（AI連携）</span></h1>')
+    else:
+        h1 = f"<h1>{title}</h1>"
     out.append(f"""<div class="hero"><div class="wrap">
 <div class="crumbs"><a href="/builder/">紹介ページ</a> ／ <a href="/builder/features/">機能一覧</a> ／ {title}</div>
 <div class="eyebrow">{label}</div>
-<h1>{title}</h1>
+{h1}
 <p class="lead">{lead}</p>{INTRO.get(slug, "")}
 </div></div>""")
     if slug in VISUAL:
