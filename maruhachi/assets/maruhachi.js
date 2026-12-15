@@ -30,17 +30,28 @@
   addEventListener("resize",render);render();
 })();
 
-/* カードがスクロールでふわっと出る */
+/* スクロールで下から出てくるものは全てふわっと出す */
 (function(){
-  var cards=document.querySelectorAll(".gcard,.deal,.card");
-  if(!cards.length)return;
+  var els=document.querySelectorAll(
+    "header.site,.ticker,"+
+    "main .sec-head,main .sec-lead,main .morning,main .note,main .claim,"+
+    "main .ima-sec>*,main .owner .photo,main .owner .voice,"+
+    "main .faq details,main .neighbors,main .index-list,"+
+    "main .gcard,main .deal,main .card,"+
+    ".dx-in>*");
+  if(!els.length)return;
   if(!("IntersectionObserver" in window)||matchMedia("(prefers-reduced-motion: reduce)").matches)return;
-  cards.forEach(function(c,i){c.classList.add("rv");c.style.transitionDelay=((i%4)*70)+"ms";});
+  els.forEach(function(el){el.classList.add("rv");});
   var io=new IntersectionObserver(function(es){
+    var n=0;
     es.forEach(function(e){
-      if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);
-        setTimeout(function(){e.target.style.transitionDelay="0ms";},900);}
+      if(!e.isIntersecting)return;
+      var el=e.target;
+      /* 同時に出てくるものは少しずつ遅らせて、流れるように */
+      el.style.transitionDelay=(Math.min(n,6)*70)+"ms";n++;
+      el.classList.add("in");io.unobserve(el);
+      setTimeout(function(){el.style.transitionDelay="0ms";},1400);
     });
-  },{threshold:.12,rootMargin:"0px 0px -6% 0px"});
-  cards.forEach(function(c){io.observe(c);});
+  },{threshold:0,rootMargin:"0px 0px -8% 0px"});
+  els.forEach(function(el){io.observe(el);});
 })();
