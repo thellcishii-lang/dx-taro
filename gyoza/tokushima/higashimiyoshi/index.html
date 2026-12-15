@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>東みよし町の餃子屋｜世界の餃子東みよし町店 ― 世界の餃子が日替わりで楽しめる餃子専門店</title>
+<meta name="description" content="徳島県東みよし町で餃子屋をお探しなら、世界の餃子東みよし町店。看板の羽根つき焼き餃子に加え、ネパールのモモ、モンゴルのボーズ、コロンビアのエンパナーダなど、世界の包み料理が日替わりで登場する餃子専門店。持ち帰り・冷凍餃子もあります。">
+<link rel="canonical" href="https://dx-taro.com/gyoza/tokushima/higashimiyoshi/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="東みよし町の餃子屋｜世界の餃子東みよし町店 ― 世界の餃子が日替わりで楽しめる餃子専門店">
+<meta property="og:description" content="徳島県東みよし町で餃子屋をお探しなら、世界の餃子東みよし町店。看板の羽根つき焼き餃子に加え、ネパールのモモ、モンゴルのボーズ、コロンビアのエンパナーダなど、世界の包み料理が日替わりで登場する餃子専門店。持ち帰り・冷凍餃子もあります。">
+<meta property="og:url" content="https://dx-taro.com/gyoza/tokushima/higashimiyoshi/">
+<meta property="og:image" content="https://dx-taro.com/gyoza/assets/img/hero.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/gyoza/assets/gyoza.css">
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-MV2Q72HJ');</script>
+<!-- End Google Tag Manager -->
+</head>
+<body data-store="世界の餃子東みよし町店">
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-MV2Q72HJ" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+
+
+<header>
+  <div class="hd">
+    <div class="logo"><span class="sub">HIGASHIMIYOSHI GYOZA</span>世界の餃子東みよし町店</div>
+    <nav>
+      <a href="#today">今日の国</a>
+      <a href="#menu">メニュー</a>
+      <a href="#world">世界の餃子</a>
+      <a href="#fun">店の楽しさ</a>
+      <a href="#info">店舗情報</a>
+    </nav>
+    <button class="btn" data-open-contact>問い合わせする</button>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="bg"><img src="/gyoza/assets/img/hero.jpg" alt="鉄板で焼き上がる羽根つき焼き餃子"></div>
+  <div class="inner">
+    <span class="badge">東みよし町の餃子専門店</span>
+    <h1>餃子で、<span class="accent">世界旅行</span>。<br>東みよしの餃子屋から。</h1>
+    <p>焼き・水・揚げに、日替わりの「今日の国」。東みよし町で知らない国の包み料理に出会える餃子屋です。餃子パスポートで12か国集める楽しみもあります。</p>
+    <div class="cta">
+      <a class="btn" href="#today">今日の国を見る</a>
+      <a class="btn ghost" href="#menu">メニューと価格</a>
+    </div>
+    <div><span class="today-chip"><span class="flag" id="chipFlag">🥟</span><span><small>今日の国</small><span id="chipText">読み込み中…</span></span></span></div>
+  </div>
+</div>
+
+<div class="ticker" aria-hidden="true"><span class="track" id="ticker"></span></div>
+
+<div class="band" aria-hidden="true"><div class="track" data-band="china-hanetsuki.jpg,mongolia-buuz.jpg,colombia-empanada.jpg,steamers.jpg,thai-dumpling.jpg,griddle.jpg,cyprus-halloumi.jpg,couple.jpg"></div></div>
+
+<section class="today" id="today">
+  <div class="wrap">
+    <span class="kicker">TODAY'S COUNTRY</span>
+    <h2 class="rv">今日の国は、どこでしょう。</h2>
+    <p class="lead rv">世界の餃子では、国ごとに日替わりで「今日の国」の餃子をお出しします。看板の焼き餃子はいつでもあります。今日の国は、来てからのお楽しみ。明日の国も、もう決まっています。</p>
+    <div class="today-box rv">
+      <img id="todayImg" src="/gyoza/assets/img/momo.jpg" alt="今日の国の餃子">
+      <div class="body">
+        <div class="date" id="todayDate"></div>
+        <h3 id="todayName"></h3>
+        <p id="todayDesc"></p>
+        <div class="price" id="todayPrice"></div>
+        <div><span class="tag" id="todayTag1"></span><span class="tag" id="todayTag2"></span></div>
+      </div>
+    </div>
+    <div class="week rv" id="weekList"></div>
+  </div>
+</section>
+
+<section id="menu">
+  <div class="wrap">
+    <span class="kicker">SIGNATURE</span>
+    <h2 class="rv">看板は、やっぱり焼き餃子。</h2>
+    <p class="lead rv">東みよしで餃子屋を探して来てくださった方へ。まずはこの三つ。皮は毎朝仕込み、具は注文を受けてから包みます。焼き・水・揚げ、同じ具でも顔が変わります。</p>
+    <div class="grid g3">
+      <article class="card rv">
+        <img src="/gyoza/assets/img/china-hanetsuki.jpg" alt="羽根つき焼き餃子のアップ">
+        <div class="body">
+          <div class="country">看板メニュー</div>
+          <h3>羽根つき焼き餃子（6個）</h3>
+          <p>鉄板でパリッと焼き上げた羽根と、肉汁じゅわっと。酢と胡椒、ラー油醤油、お好みでどうぞ。</p>
+          <div class="price">480円 <small>税込</small></div>
+        </div>
+      </article>
+      <article class="card rv">
+        <img src="/gyoza/assets/img/sui.jpg" alt="水餃子">
+        <div class="body">
+          <div class="country">つるっと</div>
+          <h3>水餃子（6個）</h3>
+          <p>厚めの皮でもちもち。澄んだスープに青ねぎを散らして、黒酢でさっぱりと。</p>
+          <div class="price">520円 <small>税込</small></div>
+        </div>
+      </article>
+      <article class="card rv">
+        <img src="/gyoza/assets/img/age.jpg" alt="揚げ餃子">
+        <div class="body">
+          <div class="country">サクサク</div>
+          <h3>揚げ餃子（6個）</h3>
+          <p>黄金色に揚げて、塩とレモンで。ビールのお供に一番人気のつまみ餃子です。</p>
+          <div class="price">520円 <small>税込</small></div>
+        </div>
+      </article>
+    </div>
+    <div class="wide-banner rv">
+      <img src="/gyoza/assets/img/griddle.jpg" alt="鉄板で焼き上がる餃子" loading="lazy">
+      <div class="cap"><b>鉄板の上で、ジューッと。</b><br>焼き上がりの音と湯気まで、この店のごちそうです。</div>
+    </div>
+  </div>
+</section>
+
+<div class="band rev" aria-hidden="true"><div class="track" data-band="momo.jpg,kazakh-manty.jpg,balka-vivan.jpg,family.jpg,azerbaijan-dushbara.jpg,pierogi.jpg,sauces.jpg,counter-beer.jpg"></div></div>
+
+<section id="world">
+  <div class="wrap">
+    <span class="kicker">WORLD MENU</span>
+    <h2 class="rv">世界の餃子、食べ歩き。</h2>
+    <p class="lead rv">国が違えば、皮も具も、ソースも違います。今日の国に出会えたらラッキー。気になる国は、曜日をチェックしてまた来てください。</p>
+    <div class="grid g3" id="worldGrid"></div>
+  </div>
+</section>
+
+<section class="fiction">
+  <div class="wrap">
+    <span class="kicker">番外編</span>
+    <h2 class="rv">地図にない国の、餃子。</h2>
+    <p class="lead rv">この店には、実在しない国の餃子も並びます。笑って食べてもらえたら、それで正解。今日の国ローテーションにも、ときどき紛れ込みます。</p>
+    <div class="grid g3">
+      <article class="card rv">
+        <img src="/gyoza/assets/img/balka-vivan.jpg" alt="バルカ共和国のVIVAN" loading="lazy">
+        <div class="body">
+          <div class="country">架空の国・バルカ共和国</div>
+          <h3>VIVAN（ヴィヴァン）</h3>
+          <p>小さな包みにヨーグルトと赤いソース。バルカ共和国は地図にありませんが、味は本物です。</p>
+          <div class="price">680円 <small>税込・今日の国限定</small></div>
+        </div>
+      </article>
+      <article class="card rv">
+        <img src="/gyoza/assets/img/shimanchu-goya.jpg" alt="島んちゅ餃子" loading="lazy">
+        <div class="body">
+          <div class="country">南の島から</div>
+          <h3>島んちゅ餃子</h3>
+          <p>ゴーヤの苦みがクセになる、島の餃子。暑い日に冷たいお茶と一緒にどうぞ。</p>
+          <div class="price">580円 <small>税込・今日の国限定</small></div>
+        </div>
+      </article>
+      <article class="card rv">
+        <img src="/gyoza/assets/img/gunma-empire.jpg" alt="グンマー帝国餃子" loading="lazy">
+        <div class="body">
+          <div class="country">架空の帝国・グンマー帝国</div>
+          <h3>グンマー帝国餃子</h3>
+          <p>キャベツたっぷり、下仁田ねぎの甘み、こんにゃくの歯ごたえ。帝国らしく大ぶりで豪快な一皿です。群馬県は実在しますが、帝国はこの店の中だけの話です。</p>
+          <div class="price">680円 <small>税込・今日の国限定</small></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="story" id="fun">
+  <div class="wrap">
+    <span class="kicker">ENJOY</span>
+    <h2 class="rv">今日はどの国？選ぶ楽しさ、集める楽しさ。</h2>
+    <p class="lead rv">看板の焼き餃子はいつもの味。そこに日替わりの「今日の国」が加わります。知らない国の包み料理に出会うのが、この店の楽しみです。</p>
+    <div class="steps">
+      <div class="step rv"><img src="/gyoza/assets/img/steamers.jpg" alt="湯気の上がる蒸籠" loading="lazy"><div class="in"><div class="num">1</div><h3>今日の国を食べる</h3><p>蒸籠の湯気と一緒に、その日の国の一皿が登場します。皮も具もソースも、国ごとに違います。</p></div></div>
+      <div class="step rv"><img src="/gyoza/assets/img/passport-stamp.jpg" alt="餃子パスポートにスタンプを押す" loading="lazy"><div class="in"><div class="num">2</div><h3>QRでスタンプ</h3><p>店頭のQRをスマホで読み取ると、その日の国のスタンプが餃子パスポートに押されます。架空の国も、もちろん1か国に数えます。</p></div></div>
+      <div class="step rv"><img src="/gyoza/assets/img/couple.jpg" alt="世界の餃子を囲んで笑う二人" loading="lazy"><div class="in"><div class="num">3</div><h3>次の国を楽しみに</h3><p>「次はどこから攻める？」明日の国をチェックして、また来る理由が増えていきます。</p></div></div>
+    </div>
+    <div class="passport2 rv">
+      <div>
+        <h3>餃子パスポートは、スマホの中に。</h3>
+        <p>紙のスタンプカードは、なくしちゃうから。お客さんのスマホが、そのまま餃子パスポートになります。</p>
+        <div class="how">
+          <div><b>1</b><span>店頭のQRをスマホで読み取ると、その日の国のスタンプが押されます。国名・料理名・日付入りで、国ごとに違うデザインが集まっていきます。</span></div>
+          <div><b>2</b><span>スタンプのデザインは、店が好きな感じで作れます。国旗風でも、店主の顔でも、季節限定でも。</span></div>
+          <div><b>3</b><span>無くさないように、ホーム画面にしまってね。ホーム画面に追加しておけば、次に来たときすぐ開けます。</span></div>
+        </div>
+        <p>プッシュ通知も付けられます。「今日の国はモンゴルです」「新しい国が登場しました」みたいに、その日の国がスマホに届くから、また来る理由が増えます。</p>
+        <div class="goal">12か国集めたら、お好きな餃子1皿無料。世界一周のごほうびです。</div>
+        <p class="note2">※スタンプと通知は、この店のコンセプトとして紹介しています。</p>
+      </div>
+      <div class="phone" aria-label="スマホの餃子パスポート画面イメージ">
+        <div class="screen">
+          <div class="notch"><i></i></div>
+          <div class="push"><div class="ic">🥟</div><div><b>世界の餃子</b><span>今日の国はモンゴルです。ボーズが蒸し上がりました。</span><small>たった今</small></div></div>
+          <div class="ppscreen">
+            <h4>餃子パスポート</h4>
+            <div class="sub2">あと8か国で世界一周</div>
+            <div class="stampgrid">
+              <div class="st done">ネパール<small>モモ<br>12/3</small></div>
+              <div class="st done g">モンゴル<small>ボーズ<br>12/15</small></div>
+              <div class="st done y">グンマー帝国<small>帝国餃子<br>12/8</small></div>
+              <div class="st done g">コロンビア<small>エンパナーダ<br>12/10</small></div>
+              <div class="st">ウズベキスタン</div>
+              <div class="st">ポーランド</div>
+              <div class="st">キプロス</div>
+              <div class="st">アゼルバイジャン</div>
+              <div class="st">カザフスタン</div>
+              <div class="st">バルカ共和国</div>
+              <div class="st">南の島</div>
+              <div class="st">韓国</div>
+            </div>
+            <div class="qrrow"><svg width="52" height="52" viewBox="0 0 52 52" aria-hidden="true"><rect width="52" height="52" fill="#fff"/><g fill="#2b1a0c"><rect x="4" y="4" width="14" height="14"/><rect x="34" y="4" width="14" height="14"/><rect x="4" y="34" width="14" height="14"/><rect x="8" y="8" width="6" height="6" fill="#fff"/><rect x="38" y="8" width="6" height="6" fill="#fff"/><rect x="8" y="38" width="6" height="6" fill="#fff"/><rect x="24" y="6" width="4" height="4"/><rect x="24" y="14" width="4" height="8"/><rect x="6" y="24" width="8" height="4"/><rect x="18" y="24" width="4" height="4"/><rect x="26" y="24" width="8" height="4"/><rect x="40" y="24" width="4" height="8"/><rect x="24" y="34" width="4" height="4"/><rect x="32" y="38" width="8" height="4"/><rect x="24" y="44" width="4" height="4"/><rect x="40" y="44" width="8" height="4"/></g></svg><p>店頭のQRを読み取ると、今日の国のスタンプがここに押されます。</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-bottom:0">
+  <div class="wrap">
+    <span class="kicker">GALLERY</span>
+    <h2 class="rv">店の中は、こんな感じ。</h2>
+    <div class="gallery">
+      <figure class="rv"><img src="/gyoza/assets/img/interior.jpg" alt="店内のカウンター" loading="lazy"><figcaption>湯気の向こうにカウンター</figcaption></figure>
+      <figure class="rv"><img src="/gyoza/assets/img/tasting-party.jpg" alt="みんなで餃子を囲む賑わい" loading="lazy"><figcaption>みんなで囲むと、もっとおいしい</figcaption></figure>
+      <figure class="rv"><img src="/gyoza/assets/img/counter-beer.jpg" alt="カウンターの餃子とビール" loading="lazy"><figcaption>焼き餃子とビール、鉄板の組み合わせ</figcaption></figure>
+      <figure class="rv"><img src="/gyoza/assets/img/storefront.jpg" alt="夕方の店先" loading="lazy"><figcaption>夕方、暖簾の向こうから湯気</figcaption></figure>
+      <figure class="rv"><img src="/gyoza/assets/img/vegetables.jpg" alt="キャベツやねぎなどの野菜" loading="lazy"><figcaption>具の野菜は、朝の仕入れから</figcaption></figure>
+      <figure class="rv"><img src="/gyoza/assets/img/sauces.jpg" alt="タレと薬味" loading="lazy"><figcaption>タレと薬味も、国ごとに</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="split">
+      <div class="photo-stack rv">
+        <img class="wide" src="/gyoza/assets/img/hands.jpg" alt="餃子を包む店主の手" loading="lazy">
+        <img class="half" src="/gyoza/assets/img/folding-hands.jpg" alt="皮を包む手元" loading="lazy">
+        <img class="half" src="/gyoza/assets/img/vegetables.jpg" alt="仕入れた野菜" loading="lazy">
+      </div>
+      <div class="rv">
+        <span class="kicker">こだわり</span>
+        <h2>皮から、包むところから。</h2>
+        <ul>
+          <li><b>皮は毎朝仕込み。</b>国ごとに厚みを変えます。モモは薄く、ボーズは厚く。</li>
+          <li><b>具は注文を受けてから包む。</b>包みたてを焼く・蒸す・揚げる、それが一番おいしい。</li>
+          <li><b>ソースも国仕様。</b>アヒソース、ヨーグルトソース、黒酢。タレまで旅行です。</li>
+          <li><b>食べ方は自由。</b>箸でも手でも。現地の食べ方は、聞かれたらお教えします。</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="split">
+      <div class="rv">
+        <span class="kicker">持ち帰り・冷凍</span>
+        <h2>おうちでも、世界旅行。</h2>
+        <ul>
+          <li><b>焼き餃子の持ち帰り</b>（6個 480円〜）。箱代はいただきません。</li>
+          <li><b>冷凍生餃子</b>（20個 980円）。フライパンで焼くだけ、焼き方カード付き。</li>
+          <li><b>今日の国の冷凍パック</b>は数量限定。売り切れたら、またその国の日に。</li>
+          <li>お取り置きは、問い合わせフォームから前日までにお願いします。</li>
+        </ul>
+        <p style="margin-top:24px"><button class="btn" data-open-contact>問い合わせする</button></p>
+      </div>
+      <div class="photo-stack rv">
+        <img class="wide" src="/gyoza/assets/img/takeout-box.jpg" alt="持ち帰りの焼き餃子を受け渡す" loading="lazy">
+        <img class="half" src="/gyoza/assets/img/frozen-gyoza.jpg" alt="冷凍生餃子" loading="lazy">
+        <img class="half" src="/gyoza/assets/img/takeout.jpg" alt="持ち帰りの焼き餃子" loading="lazy">
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="band" aria-hidden="true"><div class="track" data-band="gunma-empire.jpg,shimanchu-goya.jpg,thai-dumpling.jpg,interior.jpg,colombia-empanada.jpg,passport-stamp.jpg,ravioli.jpg,takeout-box.jpg"></div></div>
+
+<section style="padding-top:0" id="faq">
+  <div class="wrap">
+    <span class="kicker">FAQ</span>
+    <h2 class="rv">よくある質問</h2>
+    <details class="rv"><summary>今日の国は、どうやって決まりますか？</summary><p>日替わりで自動的に切り替わります。このページの「今日の国」と店頭の札が、その日の国です。バルカ共和国やグンマー帝国のような架空の国も、ときどき混ざります。</p></details>
+    <details class="rv"><summary>看板の焼き餃子は毎日ありますか？</summary><p>はい。羽根つき焼き餃子・水餃子・揚げ餃子は毎日お出しします。今日の国は、それに加わる一皿です。</p></details>
+    <details class="rv"><summary>子ども連れでも大丈夫ですか？</summary><p>大歓迎です。辛いソースは別添えにできますし、餃子パスポートはお子さんに人気です。</p></details>
+    <details class="rv"><summary>予約はできますか？</summary><p>お席はご来店順です。冷凍餃子のお取り置きと団体さんのご相談は、問い合わせフォームからどうぞ。</p></details>
+    <details class="rv"><summary>売り切れたらどうなりますか？</summary><p>その日に包んだ分だけなので、売り切れたら閉めます。「売り切れ」の札が出ていたら、また明日どうぞ。</p></details>
+  </div>
+</section>
+
+<section style="padding-top:0" id="info">
+  <div class="wrap">
+    <span class="kicker">SHOP INFO</span>
+    <h2 class="rv">店舗情報</h2>
+    <div class="info-grid">
+    <div class="info-photos rv">
+      <img src="/gyoza/assets/img/storefront.jpg" alt="夕方の店先" loading="lazy">
+      <img src="/gyoza/assets/img/interior.jpg" alt="店内のカウンター" loading="lazy">
+    </div>
+    <table class="info-table rv">
+      <tr><th>店名</th><td>世界の餃子東みよし町店（東みよし町の餃子専門店）</td></tr>
+      <tr><th>住所</th><td>徳島県東みよし町内（東みよし町の路地を入ったところ・架空の店舗です）</td></tr>
+      <tr><th>営業時間</th><td>11:30〜21:30（売り切れ次第終了）</td></tr>
+      <tr><th>定休日</th><td>火曜日</td></tr>
+      <tr><th>席数</th><td>カウンター8席、テーブル20席</td></tr>
+      <tr><th>お問い合わせ</th><td>お電話は置いていないお店です。こちらのフォームからお願いします。<br><button class="btn" style="margin-top:12px" data-open-contact>問い合わせする</button></td></tr>
+    </table>
+    </div>
+  </div>
+</section>
+
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <span class="kicker">NEARBY</span>
+    <h2 class="rv">徳島県の世界の餃子</h2>
+    <div class="neighbors"><a href="/gyoza/tokushima/tokushima/">世界の餃子徳島市店</a><a href="/gyoza/tokushima/naruto/">世界の餃子鳴門市店</a><a href="/gyoza/tokushima/komatsushima/">世界の餃子小松島市店</a><a href="/gyoza/tokushima/anan/">世界の餃子阿南市店</a><a href="/gyoza/tokushima/yoshinogawa/">世界の餃子吉野川市店</a><a href="/gyoza/tokushima/awa/">世界の餃子阿波市店</a><a href="/gyoza/tokushima/">徳島県の全店舗</a></div>
+  </div>
+</section>
+<section class="claim">
+  <div class="wrap"><div class="box">
+    <span class="big-badge">先着1店だけ</span>
+    <h2>この東みよし町の餃子屋ページ、あなたのお店に引き継げます。</h2>
+    <p>「東みよし町　餃子屋」で検索して、このページが出てきましたか。「世界の餃子」は、DX-taroのサイト見本をもとに作られた架空の店舗ページです。このページを見られたということは餃子屋の検索で上がってきたということですね。じぶんでサイト作成を使うとこのURLをそのまま引き継ぐことが可能です。店名やサイトもじぶんの思いのままに変更できます。また、この「世界の餃子」で店名そのままやることも可能です。ただし「世界の餃子〇〇店」でお願いします。世界の餃子を日替わりで出すコンセプトもここに書かれているので、簡単に始められますね！</p>
+    <div class="price-line">ライトプラン月額3,800円（税別）で、引き継ぎの追加料金はありません。</div>
+    <p>なお、餃子パスポートのスタンプ＋プッシュ通知は別料金で月額1,000円（税別）、さらにクーポン機能満載のフルセットは月額3,800円（税別）です。付けたいお店だけ、ライトプランに足してご利用いただけます。</p>
+    <ol>
+      <li>申し込みのときに、このURLを書いてください（下のボタンで自動で入ります）</li>
+      <li>契約後、このURLをあなたのお店のページのURLとしてご利用頂けます。</li>
+      <li>導入後はAIと話して、店名もメニューも自由に編集できます。</li>
+    </ol>
+    <div class="url">https://dx-taro.com/gyoza/tokushima/higashimiyoshi/</div>
+    <a class="btn" href="https://dx-taro.web.app/signup?claim=https%3A%2F%2Fdx-taro.com%2Fgyoza%2Ftokushima%2Fhigashimiyoshi%2F">このURLで申し込む</a>
+    <p class="note">※ 東みよし町で営業されている、または開業予定の餃子屋さん・中華・ラーメン・居酒屋など、餃子を出すお店が対象です。近くで同じ名前が並ばないよう、世界の餃子での出店は1つの商圏に1店だけにします。検索順位を保証するものではありません。申し込みだけでは反映されません。仮置きもされませんので、後から申し込んだ方が先に決済された場合、取れない場合がございますので、申し込み後に速やかに決済される事をおすすめ致します。</p>
+  </div></div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="logo"><span class="sub" style="color:var(--gold)">HIGASHIMIYOSHI GYOZA</span>世界の餃子東みよし町店</div>
+    <p class="note">※「世界の餃子東みよし町店」は、DX-taro「じぶんでサイト作成」のサイト見本をもとに作られた架空の店舗ページです。実在のお店ではありません。バルカ共和国とグンマー帝国も架空の国です。</p>
+    <div class="dx">
+      <span class="bars"><i></i><i></i><i></i><i></i></span>
+      <span><b style="color:#fff">DX-taro.</b> じぶんでサイト作成 ― 話すだけで、サイトができる。</span>
+      <a href="https://dx-taro.com/builder/" style="color:var(--gold);font-weight:800">詳しくはこちら →</a>
+    </div>
+  </div>
+</footer>
+
+<div class="modal" id="contactModal" role="dialog" aria-modal="true" aria-labelledby="contactTitle">
+  <div class="sheet">
+    <button class="close" data-close-contact aria-label="閉じる">×</button>
+    <form id="contactForm" novalidate>
+      <h3 id="contactTitle">お問い合わせ</h3>
+      <p class="sub">ご質問・お取り置き・団体さんのご相談はこちらから。返信は2営業日以内を目安にお送りします。</p>
+      <label>お名前<span class="req">必須</span></label>
+      <input name="name" type="text" autocomplete="name">
+      <label>メールアドレス<span class="req">必須</span></label>
+      <input name="email" type="email" autocomplete="email">
+      <label>お問い合わせの種類</label>
+      <select name="kind">
+        <option>メニュー・今日の国について</option>
+        <option>持ち帰り・冷凍餃子のお取り置き</option>
+        <option>団体・貸し切り相談</option>
+        <option>取材・その他のご連絡</option>
+      </select>
+      <label>メッセージ<span class="req">必須</span></label>
+      <textarea name="message"></textarea>
+      <div class="err" id="contactErr">お名前・メールアドレス・メッセージを入力してください。</div>
+      <button class="btn" type="submit">問い合わせする</button>
+    </form>
+    <div class="done" id="contactDone">
+      <div class="big">🥟</div>
+      <h3>送信しました。ありがとうございます。</h3>
+      <p class="sub" style="margin-top:10px">返信は2営業日以内を目安にお送りします。</p>
+      <button class="btn" data-close-contact>閉じる</button>
+    </div>
+  </div>
+</div>
+
+<script src="/gyoza/assets/gyoza.js"></script>
+</body>
+</html>
