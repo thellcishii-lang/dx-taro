@@ -11,7 +11,7 @@ CSS = r"""
 :root{--bg:#fff;--soft:#f5f8fa;--tint:#eef6f4;--ink:#16211f;--ink2:#43534f;--ink3:#7b8b87;--line:#e2eae7;--teal:#0d9488;--deep:#0f766e;--orange:#ff5a00;--r:20px;--shadow:0 18px 50px rgba(13,60,54,.10);--font:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-weight:500;line-height:1.8}
 .wrap{max-width:1120px;margin:auto;padding:0 24px}section{padding:72px 0}h1,h2,h3{font-weight:900;line-height:1.35;margin:0}p{margin:0}
-header.site{position:sticky;top:0;background:rgba(255,255,255,.94);border-bottom:1px solid var(--line);z-index:10}
+header.site{position:sticky;top:0;background:#fff;border-bottom:1px solid var(--line);z-index:10}
 .nav{display:flex;align-items:center;gap:22px;padding:14px 0}.logo{font-weight:900;color:var(--ink);text-decoration:none}.logo b{color:var(--orange)}
 .nav nav{display:flex;gap:18px;margin-left:auto;font-size:.92rem;font-weight:700}.nav nav a{color:var(--ink);text-decoration:none}
 .nav nav a:hover{color:var(--deep)}
@@ -229,6 +229,7 @@ footer .wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
 @media(prefers-reduced-motion:reduce){.base-embed .tape-inner,.base-embed .card .thumb img{animation:none}}
 
 @media(max-width:860px){.grid,.grid2,.steps{grid-template-columns:1fr}.nav nav{display:none}section{padding:56px 0}table{font-size:.88rem}th,td{padding:11px 10px}.contact-form{padding:26px 20px}}
+@media(max-width:640px){.wrap{padding:0 18px}.nav{gap:12px;padding:10px 0}.logo{white-space:nowrap;font-size:.95rem}.nav .btn{margin-left:auto;min-height:40px;padding:8px 16px;white-space:nowrap;font-size:.92rem}.base-embed .tape-inner,.base-embed .card .thumb img{animation:none}.base-embed .card:hover{transform:none}}
 """
 
 JS = r"""
