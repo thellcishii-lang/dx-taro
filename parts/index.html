@@ -511,10 +511,16 @@
       .voice-dots { position: absolute; left: 6px; bottom: 4px; display: flex; gap: 7px; z-index: 3; }
       .voice-dots button { width: 9px; height: 9px; border-radius: 50%; border: 0; background: rgba(243,234,216,.35); cursor: pointer; padding: 0; }
       .voice-dots button.on { background: #e8b34b; }
-      /* P-21 staff */
+      /* P-21 staff: hover a card and it grows (like the flowing image band) */
       .staff-track { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 10px; scrollbar-width: none; }
       .staff-track::-webkit-scrollbar { display: none; }
-      .staff-card { flex: 0 0 min(240px, 72vw); scroll-snap-align: start; background: rgba(255,255,255,.05); border: 1px solid rgba(232,179,75,.35); border-radius: 16px; overflow: hidden; }
+      .staff-card { position: relative; flex: 0 0 min(240px, 72vw); scroll-snap-align: start; background: rgba(255,255,255,.05); border: 1px solid rgba(232,179,75,.35); border-radius: 16px; overflow: hidden; transform-origin: center; transition: transform .35s ease, box-shadow .35s ease, border-color .35s ease; }
+      @media (hover: hover) {
+        /* room inside the track so the grown card is not clipped */
+        .staff-track { padding: 42px 30px 46px; scroll-padding-inline: 30px; }
+        .staff-card:hover { transform: scale(1.22); z-index: 2; border-color: rgba(232,179,75,.85); box-shadow: 0 22px 44px rgba(0,0,0,.5); }
+      }
+      @media (prefers-reduced-motion: reduce) { .staff-card { transition: none; } .staff-card:hover { transform: none; } }
       .staff-card img { width: 100%; height: 170px; object-fit: cover; display: block; }
       .staff-card .bd { padding: 14px 16px 16px; }
       .staff-card .role { margin: 0; font-size: 11px; letter-spacing: .25em; color: #e8b34b; font-weight: 900; }
@@ -1413,9 +1419,9 @@
           </div>
           <span class="scene">場面：人を見せる</span>
         </div>
-        <p class="pdesc">写真と名前と一言をカードにして、<b>横にスライドして見せる</b>部品です。数が増えても場所を取らないので、スタッフ紹介にも、商品や実績を並べるのにも使えます。下の見本はスタッフ紹介の例で、横にスクロールできます。</p>
+        <p class="pdesc">写真と名前と一言をカードにして、<b>横にスライドして見せる</b>部品です。数が増えても場所を取らないので、スタッフ紹介にも、商品や実績を並べるのにも使えます。<b>マウスを当てると、そのカードが1.22倍に大きく</b>なって浮き上がるので、気になる人をその場で大きく見てもらえます（スマホでは横スクロールのままです）。下の見本はスタッフ紹介の例で、横にスクロールできます。カードの大きさや大きくなる倍率は、AIに言うと変えられます。</p>
         <div class="order">
-          <div class="phrase">横スライドカードを付けて。スタッフ紹介に使いたい</div>
+          <div class="phrase">横スライドカードを付けて。スタッフ紹介に使いたい。マウスを当てると大きくなるように</div>
           <button type="button" class="copybtn">指定例をコピー</button>
           <button type="button" class="videobtn" data-video="assets/p21.mp4" data-no="P-21" data-name="横スライドカード">▶ 動きを見る</button>
         </div>
