@@ -2,7 +2,7 @@
 # じぶんでサイト作成 機能ページ生成器
 # builder/features/index.html（機能一覧）＋ builder/features/<slug>/index.html（各機能）
 # 共有CSS/JS: builder/features/assets/features.css / features.js
-import html, os
+import html, os, re
 
 ROOT = os.path.join(os.path.dirname(__file__), "..", "builder", "features")
 BASE = "https://dx-taro.com/builder/features"
@@ -172,6 +172,62 @@ footer .wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
 .term .ok{background:#e7f6ee;color:#0a7d42;font-weight:900;border-radius:999px;padding:6px 18px;display:inline-block;margin-top:12px}
 @media(max-width:860px){.shelf,.imggrid{grid-template-columns:repeat(2,1fr)}.slots{grid-template-columns:1fr}.chatbox{position:static;margin-top:14px;max-width:none}}
 @media(prefers-reduced-motion:reduce){.bars i,.flowband .track,.wheel,.gacha,.rangerect,.chart i{animation:none}}
+
+/* ---- Base一覧の上部をそのまま載せる（base-library） ---- */
+.base-embed{background:#f4f5f7;color:#161a21;line-height:1.75;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding-bottom:44px}
+.base-embed .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.base-embed .latin{font-family:"Archivo","Zen Kaku Gothic New",sans-serif;letter-spacing:.08em}
+.base-embed .lg-o{color:#ff6a00}.base-embed .lg-dot{color:#ff6a00;font-weight:900;font-size:1.12em}
+.base-embed .idx-head{background:#0f2740;color:#fff;overflow:hidden}
+.base-embed .idx-head .wrap{padding-top:44px;padding-bottom:0}
+.base-embed .idx-kicker{font-size:.8rem;font-weight:700;letter-spacing:.22em;color:#ffb27a;margin:0 0 10px}
+.base-embed .idx-back{display:inline-flex;align-items:center;gap:6px;margin:0 0 20px;padding:7px 16px;border:1.5px solid rgba(255,255,255,.45);border-radius:999px;color:#fff;font-weight:800;font-size:.9rem;text-decoration:none}
+.base-embed .idx-back:hover{border-color:#ffb27a;color:#ffb27a}
+.base-embed .idx-title{font-size:clamp(2rem,6vw,3.2rem);line-height:1.2;margin:0 0 14px;font-weight:900}
+.base-embed .idx-title .o{color:#ff6a00}
+.base-embed .idx-lead{max-width:44em;color:#d7e0ea;margin:0 0 26px;font-size:1rem}
+.base-embed .idx-lead strong{color:#fff}
+.base-embed .tape{background:#ff6a00;color:#fff;white-space:nowrap;overflow:hidden;transform:rotate(-1.2deg) scale(1.03);margin:6px -10px 0;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.base-embed .tape-inner{display:inline-block;padding:7px 0;font-weight:800;font-size:.85rem;letter-spacing:.14em;animation:base-tape 30s linear infinite}
+@keyframes base-tape{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.base-embed .head-space{height:34px;background:#0f2740}
+.base-embed .flow{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:-8px 0 8px}
+.base-embed .flow-step{background:#fff;border:1px solid #dde1e7;border-radius:14px;padding:16px 18px;box-shadow:0 10px 30px rgba(15,39,64,.10)}
+.base-embed .flow-step .n{font-family:"Archivo",sans-serif;font-weight:800;color:#ff6a00;font-size:1.3rem;line-height:1}
+.base-embed .flow-step h3{margin:6px 0 4px;font-size:1rem}
+.base-embed .flow-step p{margin:0;font-size:.88rem;color:#4c5563}
+.base-embed .flow-more{display:flex;justify-content:flex-end;margin:0 0 14px}
+.base-embed .idx-more{display:inline-flex;align-items:center;gap:8px;background:transparent;border:1.5px solid #ffb27a;color:#b34d00;font-weight:800;font-size:.92rem;padding:9px 20px;border-radius:999px;cursor:pointer;font-family:inherit;text-decoration:none}
+.base-embed .idx-more:hover{background:rgba(255,106,0,.12)}
+.base-embed .filters{display:flex;flex-wrap:wrap;gap:8px;margin:30px 0 18px}
+.base-embed .chip{display:inline-flex;align-items:center;padding:6px 16px;border-radius:999px;border:1.5px solid #dde1e7;background:#fff;color:#4c5563;font-weight:700;font-size:.9rem;text-decoration:none;cursor:pointer}
+.base-embed .chip[aria-pressed="true"]{background:#0f2740;border-color:#0f2740;color:#fff}
+.base-embed .count-note{color:#4c5563;font-size:.9rem;margin:0 0 14px}
+.base-embed .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:22px;padding-bottom:10px}
+.base-embed .card{background:#fff;border:1px solid #dde1e7;border-radius:18px;overflow:hidden;box-shadow:0 10px 30px rgba(15,39,64,.10);display:flex;flex-direction:column;padding:0;transition:transform .25s ease}
+.base-embed .card:hover{transform:translateY(-4px)}
+.base-embed .card .thumb{position:relative;aspect-ratio:16/9;overflow:hidden;background:#eceef1}
+.base-embed .card .thumb img{width:100%;height:100%;object-fit:cover;display:block;animation:base-drift 9s ease-in-out infinite}
+.base-embed .card:nth-child(2n) .thumb img{animation-delay:-3s}.base-embed .card:nth-child(3n) .thumb img{animation-delay:-6s}
+@keyframes base-drift{0%,100%{transform:scale(1) translateY(0)}50%{transform:scale(1.06) translateY(-4px)}}
+.base-embed .card .no{position:absolute;top:12px;left:12px;background:rgba(10,16,24,.78);color:#fff;font-family:"Archivo",sans-serif;font-weight:800;font-size:.78rem;letter-spacing:.12em;padding:4px 10px;border-radius:6px}
+.base-embed .card .body{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.base-embed .tags{display:flex;flex-wrap:wrap;gap:6px}
+.base-embed .tag{font-size:.74rem;font-weight:700;padding:2px 9px;border-radius:999px;background:#eceef1;color:#4c5563;margin-left:0}
+.base-embed .tag.hot{background:#ffe8d6;color:#b34d00}
+.base-embed .card h2{font-size:1.3rem;margin:2px 0 0;line-height:1.35}
+.base-embed .card .catch{font-weight:700;margin:0;color:#161a21}
+.base-embed .card .desc{color:#4c5563;font-size:.9rem;margin:0;flex:1}
+.base-embed .card .meta{font-size:.82rem;color:#4c5563;border-top:1px dashed #dde1e7;padding-top:10px;margin:0}
+.base-embed .card .meta b{color:#161a21}
+.base-embed .open-btn{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:6px;background:#ff6a00;color:#fff;font-weight:800;text-decoration:none;border-radius:10px;padding:10px 14px;font-size:.98rem;border:1.5px solid transparent;cursor:pointer;font-family:inherit;width:100%}
+.base-embed .open-btn:hover{filter:brightness(1.07)}
+.base-embed .card .open-btn.ghost{background:transparent;border:1.5px solid #0f2740;color:#0f2740}
+.base-embed .card .open-btn.contact{border-color:#ff6a00;color:#b34d00}
+.base-embed .base-all{text-align:center;margin-top:26px}
+@media(max-width:860px){.base-embed .flow{grid-template-columns:1fr}.base-embed .cards{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.base-embed .tape-inner,.base-embed .card .thumb img{animation:none}}
+
 @media(max-width:860px){.grid,.grid2,.steps{grid-template-columns:1fr}.nav nav{display:none}section{padding:56px 0}table{font-size:.88rem}th,td{padding:11px 10px}.contact-form{padding:26px 20px}}
 """
 
@@ -784,6 +840,55 @@ def render_index():
     out.append(FOOT)
     return "".join(out)
 
+
+# Base一覧（dx-taro.com/base/）のヘッダーからBASE 09のカードまでを、そのまま取り込む。
+# ページ自体がスクロールして見せる形（枠内スクロールではない）。長いが、そのまま見せる方が分かりやすい、という指示。
+def base_embed_html():
+    src_path = os.path.join(os.path.dirname(__file__), "..", "base", "index.html")
+    with open(src_path, encoding="utf-8") as fh:
+        src = fh.read()
+    start = src.index('<main id="view-index">')
+    cards_at = src.index('<div class="cards" id="cards">', start)
+    head_part = src[start:cards_at]
+    articles = re.findall(r'<article class="card".*?</article>', src[cards_at:], re.S)
+    assert len(articles) >= 9, f"Baseカードが足りない: {len(articles)}"
+    html_part = head_part + '<div class="cards" id="base-embed-cards">\n' + "\n".join(articles[:9]) + "\n</div></div>"
+    # 見出しは機能ページ側のh1と重なるので、見た目はそのままにh1→divへ
+    html_part = html_part.replace("<h1>", '<div class="idx-title">', 1).replace("</h1>", "</div>", 1)
+    html_part = html_part.replace('<main id="view-index">', '<div class="base-embed">', 1)
+    # 画像とBaseへのリンクは絶対パス／絶対URLに（testoでもそのまま開けるように）
+    html_part = html_part.replace('src="assets/', 'src="https://dx-taro.com/base/assets/')
+    html_part = html_part.replace('href="#/base/', 'href="https://dx-taro.com/base/#/base/')
+    # お問い合わせはmailtoを立ち上げず、その場の問い合わせフォームを開く
+    html_part = re.sub(r'<a class="open-btn ghost contact" href="mailto:[^"]*">[^<]*</a>',
+                       '<button type="button" class="open-btn ghost contact" data-contact-open>問い合わせする →</button>',
+                       html_part)
+    # 「詳しくはこちら」は、このページ下の「できること」へスクロール
+    html_part = html_part.replace('<button type="button" class="idx-more" data-scrollto="how-detail">詳しくはこちら ↓</button>',
+                                  '<a class="idx-more" href="#base-library-detail">詳しくはこちら ↓</a>')
+    html_part = html_part.replace('id="count-note"', 'id="base-embed-count"')
+    script = """<script>(function(){
+  var root=document.querySelector(".base-embed");if(!root)return;
+  var chips=Array.prototype.slice.call(root.querySelectorAll(".chip[data-filter]"));
+  var cards=Array.prototype.slice.call(root.querySelectorAll("#base-embed-cards .card"));
+  var note=root.querySelector("#base-embed-count");
+  chips.forEach(function(chip){chip.addEventListener("click",function(ev){
+    ev.preventDefault();
+    var f=chip.getAttribute("data-filter");
+    chips.forEach(function(c){c.setAttribute("aria-pressed",c===chip?"true":"false");});
+    var shown=0;
+    cards.forEach(function(card){
+      var ok=f==="all"||card.getAttribute("data-cat")===f;
+      card.style.display=ok?"":"none";if(ok)shown++;
+    });
+    if(note)note.textContent="Base "+shown+"件を表示中（全33件） — 上から6件は開けます。その下は契約後に開けます";
+  });});
+})();</script>"""
+    all_link = ('<div class="wrap base-all"><a class="btn primary" href="https://dx-taro.com/base/">'
+                'Base一覧で全部見る（33件）→</a>'
+                '<p class="vis-cap">Base一覧のヘッダーからBASE 09までを、そのまま載せています。スクロールして見てください</p></div>')
+    return html_part + all_link + "</div>" + script
+
 # リード文の直下に入れる長文（slug -> html）
 INTRO = {
 "agnostic-ai": """<p class="lead" style="margin-top:18px">DX-taroの特色は、何と言ってもこれです。まずは言葉の成り立ちから。「agnostic（アグノスティック）」はギリシャ語に由来し、もとは「知らない・決めつけない」という意味の言葉です。システム開発の現場では、依存しないという意味でよく使われる言葉です。<br>DX-taroではこれをAIに置き換えて表現しております。</p>
@@ -806,13 +911,16 @@ def render_feature(f, idx):
 {h1}
 <p class="lead">{lead}</p>{INTRO.get(slug, "")}
 </div></div>""")
-    if slug in VISUAL:
+    if slug == "base-library":
+        out.append(base_embed_html())
+    elif slug in VISUAL:
         vhtml, vcap = VISUAL[slug]
         out.append(f'<section style="padding:44px 0 0"><div class="wrap"><div class="vis">{vhtml}'
                    f'<p class="vis-cap">{vcap}</p></div></div></section>')
     if extra:
         out.append(f'<section style="padding-bottom:0"><div class="wrap">{extra}</div></section>')
-    out.append('<section><div class="wrap"><div class="sec-head"><h2>できること</h2></div><div class="grid">')
+    detail_id = ' id="base-library-detail"' if slug == "base-library" else ""
+    out.append(f'<section{detail_id}><div class="wrap"><div class="sec-head"><h2>できること</h2></div><div class="grid">')
     for h, p in points:
         out.append(f'<div class="card"><h3>{h}</h3><p>{p}</p></div>')
     out.append("</div>")
