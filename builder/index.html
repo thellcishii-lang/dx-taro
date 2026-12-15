@@ -784,6 +784,17 @@
       .pay-direct .ic svg{width:24px;height:24px;stroke:#fff}
       .pay-direct b{display:block;color:#fff;font-size:1.05rem;margin-bottom:4px}
       .pay-direct p{font-size:.92rem;line-height:1.75;color:#b9e8e1}
+      .pay-terminal{
+        margin-top:22px;background:#fff;border:1px dashed #9fc9c0;border-radius:var(--radius);
+        padding:24px 28px;display:flex;gap:18px;align-items:flex-start;
+      }
+      .pay-terminal .ic{
+        flex:none;width:46px;height:46px;border-radius:14px;background:var(--bg-tint);
+        display:flex;align-items:center;justify-content:center;
+      }
+      .pay-terminal .ic svg{width:24px;height:24px;stroke:var(--teal-deep)}
+      .pay-terminal > div > b{display:block;color:var(--ink);font-size:1.05rem;margin-bottom:4px}
+      .pay-terminal p{font-size:.92rem;line-height:1.75;color:var(--ink-2)}
       .pay-notes{margin-top:16px;font-size:.78rem;color:var(--ink-3);line-height:1.7;text-align:center}
 
       /* ---------- pro plan (for professionals) ---------- */
@@ -1010,7 +1021,7 @@
       }
       @media (max-width:560px){
         .feat-grid,.price-grid,.pay-uses{grid-template-columns:1fr}
-        .pay-direct{flex-direction:column}
+        .pay-direct,.pay-terminal{flex-direction:column}
         .pay-fee-main .big{font-size:2.6rem}
         .plan .for{min-height:0}
         .hero{padding:56px 0 72px}
@@ -1706,7 +1717,15 @@
           </div>
         </div>
 
-        <p class="pay-notes">※ 手数料には消費税がかかる場合があります。　※ 料率は変わることがあります。</p>
+        <div class="pay-terminal">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/><path d="M16.5 7.5a4 4 0 0 1 0 5"/><path d="M19 5a7 7 0 0 1 0 10"/></svg></div>
+          <div>
+            <b>タッチ決済端末は、対応予定です。</b>
+            <p>推奨端末は <b>Stripe Reader S700</b>（端末価格46,480円）で、端末はお店でご用意いただく形を予定しています。対面決済の手数料は <b>3.24%</b> です。iD・QUICPay・交通系は使えず、国際ブランドの非接触決済のみ対応予定です。現在のオンラインのカード決済（決済画面へ進む形）は、手数料3.6%です。</p>
+          </div>
+        </div>
+
+        <p class="pay-notes">※ 手数料には消費税がかかる場合があります。　※ 端末価格・料率は変わることがあります。</p>
       </div>
     </section>
 
