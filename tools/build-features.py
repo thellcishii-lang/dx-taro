@@ -779,6 +779,12 @@ def render_index():
     out.append(FOOT)
     return "".join(out)
 
+# リード文の直下に入れる長文（slug -> html）
+INTRO = {
+"agnostic-ai": """<p class="lead" style="margin-top:18px">DX-taroの特色は、何と言ってもこれです。まずは言葉の成り立ちから。「agnostic（アグノスティック）」はギリシャ語に由来し、もとは「知らない・決めつけない」という意味の言葉です。システム開発の現場では、依存しないという意味でよく使われる言葉です。<br>DX-taroではこれをAIに置き換えて表現しております。</p>
+<p class="lead" style="margin-top:18px">昨今のAIの進化は目を見張るものがあり、特に2026年のAIの進化は歴史に残る変化を遂げており、今後更なるスピードで進化することが考えられます。<br>DX-taroではこれらの事柄を踏まえ、システムはシステム、AIはAIとして切り離し、AIが進化したら、その分システムも即座に進化することができる体制を整えております。これがDX-taroがAGNOSTIC AIにこだわる理由です。</p>""",
+}
+
 def render_feature(f, idx):
     slug, ch, icon, title, lead, points, steps, say, note, related, extra = f
     label = CH[ch][1]
@@ -788,7 +794,7 @@ def render_feature(f, idx):
 <div class="crumbs"><a href="/builder/">紹介ページ</a> ／ <a href="/builder/features/">機能一覧</a> ／ {title}</div>
 <div class="eyebrow">{label}</div>
 <h1>{title}</h1>
-<p class="lead">{lead}</p>
+<p class="lead">{lead}</p>{INTRO.get(slug, "")}
 </div></div>""")
     if slug in VISUAL:
         vhtml, vcap = VISUAL[slug]
