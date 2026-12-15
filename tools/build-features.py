@@ -297,10 +297,9 @@ feat("agnostic-ai","make","AI","AGNOSTIC AI（AI連携）",
 <tr><th>AI</th><th>窓口への接続</th><th>料金の目安</th><th>画像</th><th>動画</th><th>使える範囲</th></tr>
 <tr><td>Muse</td><td><span class="mark ok">○ 繋がります</span></td><td>無料あり<br>Power $20/月〜</td><td>○ 無料枠内でも作れます</td><td>○ 無料枠内でも作れます</td><td>サイト作りを任せられます。画像・動画の素材作りも同じAIで進められます。<br><br>１週間１億トークンが無料枠で使えるため、ほとんどの作業を無料枠でまかなえます。１週間に３サイトなどを作ろうとすると無料枠から外れます。<br>今なら登録時に下記の紹介コードで１０億トークンがもらえます。<p class="referral-code">パーソナルAIエージェント「Muse」をチェックしてみよう。参加後48時間以内に[設定]で私のコードを利用すると、私たち両方が10億のMuseトークンを獲得できます。<br><br>コード: <span data-muse-referral-code>QHUJKD</span><br><a href="https://muse.ai/join" target="_blank" rel="noopener">https://muse.ai/join</a></p></td></tr>
 <tr><td>Grok</td><td><span class="mark ok">○ 繋がります</span></td><td>無料あり<br>Plus ¥1,280/月〜</td><td>○ 制限付きの無料枠あり</td><td>Premium ¥5,280/月〜</td><td>サイト作りを任せられます。WebやXの検索も使えます。<br><br>画像や動画・音声などワンランク上の機能にしたい場合にGrokもオススメ。<br>デザイン性などにも長けております。</td></tr>
-<tr><td>Gemini</td><td><span class="mark ng">× 繋がりません</span></td><td>無料あり<br>AI Plus $4.99/月〜</td><td>○ 無料枠でも作れます</td><td>AI Plus以上</td><td>窓口には繋がりませんが、画像・動画の素材作りの相棒として優秀です。写真や動画の雰囲気を増やしたいときに併用すると、サイトの見せ方の幅が広がります。</td></tr>
-<tr><td>ChatGPT</td><td><span class="mark ng">× 繋がりません</span></td><td>無料あり<br>Go $8/月、Plus $20/月</td><td>○ 無料枠でも作れます</td><td>×</td><td>窓口には繋がりませんが、相談・文章・画像素材作りの頼れる相棒です。キャッチコピーや紹介文を練ったり、画像素材を作ったりする用途で併用できます。</td></tr>
-<tr><td>Claude</td><td><span class="mark ng">× 繋がりません</span></td><td>無料あり<br>Pro $20/月</td><td>× 写真・イラスト生成なし</td><td>×</td><td>窓口には繋がりませんが、文章・資料・図解作りに長けています。長い説明や資料を整えたり、構成を考えたりする相棒として併用できます。</td></tr>
-<tr><td>DeepSeek</td><td><span class="mark mid">接続確認中</span></td><td>アプリは無料<br>有料プランなし</td><td>× 画像は読めますが作れません</td><td>×</td><td>無料で文章・相談に使える頼れる候補です。画像素材は別のAIで作ってください。窓口への接続は確認中です。</td></tr>
+<tr><td>Gemini</td><td><span class="mark ng">× 繋がりません</span></td><td>無料あり<br>AI Plus $4.99/月〜</td><td>○ 無料枠でも作れます</td><td>AI Plus以上</td><td>窓口には繋がらないので、画像・動画の素材作りに併用する形です。AI提供元が、他のAPIとの接続を許可していないため、接続できません。</td></tr>
+<tr><td>ChatGPT</td><td><span class="mark ng">× 繋がりません</span></td><td>無料あり<br>Go $8/月、Plus $20/月</td><td>○ 無料枠でも作れます</td><td>×</td><td>窓口には繋がらないので、画像・動画の素材作りに併用する形です。AI提供元が、他のAPIとの接続を許可していないため、接続できません。</td></tr>
+<tr><td>Claude</td><td><span class="mark ng">× 繋がりません</span></td><td>無料あり<br>Pro $20/月</td><td>× 写真・イラスト生成なし</td><td>×</td><td>窓口には繋がらないので、画像・動画の素材作りに併用する形です。AI提供元が、他のAPIとの接続を許可していないため、接続できません。</td></tr>
 </table></div>
 <p class="note">料金・無料枠・画像や動画の可否は2026年12月時点の目安です。各AIの料金や仕様は変わることがあるので、申し込み前に公式ページで確認してください。AIが読んだ情報は、そのAIの会社へ渡ります。入力する情報の扱いは、各AIの規約も確認してください。</p>""")
 
