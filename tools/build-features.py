@@ -863,7 +863,7 @@ def base_embed_html():
     html_part = re.sub(r'<a class="open-btn ghost contact" href="mailto:[^"]*">[^<]*</a>',
                        '<button type="button" class="open-btn ghost contact" data-contact-open>問い合わせする →</button>',
                        html_part)
-    # 「詳しくはこちら」は、このページ下の「できること」へスクロール
+    # 「詳しくはこちら」は、このページ下の「使い方」へスクロール
     html_part = html_part.replace('<button type="button" class="idx-more" data-scrollto="how-detail">詳しくはこちら ↓</button>',
                                   '<a class="idx-more" href="#base-library-detail">詳しくはこちら ↓</a>')
     html_part = html_part.replace('id="count-note"', 'id="base-embed-count"')
@@ -920,22 +920,33 @@ def render_feature(f, idx):
     if extra:
         out.append(f'<section style="padding-bottom:0"><div class="wrap">{extra}</div></section>')
     detail_id = ' id="base-library-detail"' if slug == "base-library" else ""
-    out.append(f'<section{detail_id}><div class="wrap"><div class="sec-head"><h2>できること</h2></div><div class="grid">')
+    # Base書庫はカード側が使い方の説明になっているため、見出しを「使い方」にし、
+    # 下の使い方3ステップは出さない（同じことの二重書きを避ける）
+    points_heading = "使い方" if slug == "base-library" else "できること"
+    out.append(f'<section{detail_id}><div class="wrap"><div class="sec-head"><h2>{points_heading}</h2></div><div class="grid">')
     for h, p in points:
         out.append(f'<div class="card"><h3>{h}</h3><p>{p}</p></div>')
     out.append("</div>")
     if note:
         out.append(f'<p class="note">{note}</p>')
     out.append("</div></section>")
-    out.append('<section class="alt"><div class="wrap"><div class="sec-head"><h2>使い方</h2></div><div class="steps">')
-    for i, (h, p) in enumerate(steps, 1):
-        out.append(f'<div class="step"><span class="no">{i}</span><b>{h}</b><p>{p}</p></div>')
-    out.append("</div>")
-    if say:
-        bubbles = "".join(f'<span class="bub">「{s}」</span>' for s in say)
-        out.append(f'<div class="say" style="margin-top:26px"><h3>AIへの言い方の例</h3>{bubbles}'
-                   f'<p class="note">説明書はAI側が読み込むので、使い方を聞けばその場で答えてくれます。マニュアルを探す必要がありません。</p></div>')
-    out.append("</div></section>")
+    if slug == "base-library":
+        if say:
+            bubbles = "".join(f'<span class="bub">「{s}」</span>' for s in say)
+            out.append('<section class="alt"><div class="wrap">'
+                       f'<div class="say"><h3>AIへの言い方の例</h3>{bubbles}'
+                       f'<p class="note">説明書はAI側が読み込むので、使い方を聞けばその場で答えてくれます。マニュアルを探す必要がありません。</p></div>')
+            out.append("</div></section>")
+    else:
+        out.append('<section class="alt"><div class="wrap"><div class="sec-head"><h2>使い方</h2></div><div class="steps">')
+        for i, (h, p) in enumerate(steps, 1):
+            out.append(f'<div class="step"><span class="no">{i}</span><b>{h}</b><p>{p}</p></div>')
+        out.append("</div>")
+        if say:
+            bubbles = "".join(f'<span class="bub">「{s}」</span>' for s in say)
+            out.append(f'<div class="say" style="margin-top:26px"><h3>AIへの言い方の例</h3>{bubbles}'
+                       f'<p class="note">説明書はAI側が読み込むので、使い方を聞けばその場で答えてくれます。マニュアルを探す必要がありません。</p></div>')
+        out.append("</div></section>")
     if related:
         out.append('<section><div class="wrap"><div class="sec-head"><h2>あわせて見たい機能</h2></div><div class="grid">')
         out += [card(BY_SLUG[s]) for s in related]
