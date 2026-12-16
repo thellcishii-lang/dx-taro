@@ -171,3 +171,14 @@ body{overflow-x:clip}
 @media(max-width:700px){.flow-card{width:280px;margin-right:12px}.flow-card img{height:196px}}
 @keyframes flow-band-flow{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 @media(prefers-reduced-motion:reduce){.flow-band-in{animation:none}}
+
+/* 緑の訴求帯の直下にくっつく、横に流れる赤い帯 */
+.dx-red-tape{display:block;overflow:hidden;background:linear-gradient(90deg,#a81616,#d92323 50%,#a81616);color:#fff!important;text-decoration:none;padding:13px 0;white-space:nowrap;margin:0}
+.dx-red-tape-in{display:flex;width:max-content;animation:dx-red-tape-flow 38s linear infinite;will-change:transform}
+.dx-red-tape-half{display:flex;flex:0 0 auto;align-items:center}
+.dx-red-tape-half span{font-weight:900;font-size:clamp(16px,2.2vw,21px);letter-spacing:.04em;padding:0 20px;line-height:1.5}
+.dx-red-tape-half i{font-style:normal;color:#ffd166;font-size:13px}
+@keyframes dx-red-tape-flow{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media(hover:hover){.dx-red-tape:hover .dx-red-tape-in{animation-play-state:paused}}
+@media(prefers-reduced-motion:reduce){.dx-red-tape{white-space:normal}.dx-red-tape-in{animation:none;width:auto}.dx-red-tape-half{display:none}.dx-red-tape-half:first-child{display:block}.dx-red-tape-half span{display:none;white-space:normal}.dx-red-tape-half span:first-child{display:block}.dx-red-tape-half i{display:none}}
+.dx-red-tape{width:100vw;margin-left:calc(50% - 50vw)}
