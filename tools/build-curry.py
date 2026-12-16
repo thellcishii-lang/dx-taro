@@ -5,7 +5,7 @@ tools/municipalities.csv の全市町村について
 curry/<pref-slug>/<city-slug>/index.html を生成し、
 curry/index.html（都道府県一覧）、curry/<pref-slug>/index.html、
 sitemap.xml の curry エントリを更新する。
-店名は「お母さんのライスカレー〇〇店」（〇〇は市町村名）。
+店名は「お母さんのライスカレー〇〇店」（〇〇は市町村名から市/町/村/区を落とした形。例: 川越市→川越店）。
 共有CSS/JSは curry/assets/、画像は /base/assets/ を共用する。
 町ごとに中身が変わるよう、地元の具材・店の場所の言い回し・
 リード文・お客さんの声・営業時間などを市町村コードで決定的に変える。
@@ -45,17 +45,17 @@ SCENES = [
     "{city}の昔ながらの商店街",
 ]
 LEADS = [
-    "隠し味なし、裏技なし、シェフもなし。市販のルーを、箱の裏に書いてある通りに作るだけ。それが、{city}店の自慢です。",
+    "隠し味なし、裏技なし、シェフもなし。市販のルーを、箱の裏に書いてある通りに作るだけ。それが、{short}店の自慢です。",
     "{city}で暮らす人の台所みたいなカレー屋です。ルーは日替わり、看板で発表。ワンコインでお腹いっぱいどうぞ。",
     "普通のカレーを、普通に作って、ワンコイン。{city}の今日のお昼は、ここで決まりです。",
-    "「今日のルーは何？」と聞かれたら、看板を見てください。{city}店の楽しみは、日替わりのルーです。",
-    "高い材料を使えば美味しくなるのは当たり前。普通の材料で、普通に美味しいのが一番むずかしい。{city}店は毎日、真剣に普通です。",
+    "「今日のルーは何？」と聞かれたら、看板を見てください。{short}店の楽しみは、日替わりのルーです。",
+    "高い材料を使えば美味しくなるのは当たり前。普通の材料で、普通に美味しいのが一番むずかしい。{short}店は毎日、真剣に普通です。",
     "学校帰りの子も、仕事帰りの人も。{city}で「ただいま」と言えるカレー屋を目指しています。",
 ]
 LOCAL_TEXT = [
     "{pref}{city}の季節は、鍋の中身で分かります。地場のものは地場で。{ingredient}をはじめ、その時期いちばん旨いものを具に使います。",
     "{city}のまわりで育った野菜は、鮮度が違います。{ingredient}など、{region}の恵みを中心に、今日の鍋を仕込みます。",
-    "遠くから運ぶより、近くで採れたものを。{pref}{city}店では{ingredient}といった地元の味を大切にしています。",
+    "遠くから運ぶより、近くで採れたものを。{pref}{short}店では{ingredient}といった地元の味を大切にしています。",
     "{city}の台所は、季節で献立が決まります。{ingredient}の時期は短いからこそ、鍋に出たら即お知らせします。",
     "畑から鍋までが短いのが地場の強み。{pref}の{ingredient}は、採れたての香りがそのまま残っています。",
 ]
@@ -133,6 +133,11 @@ def pick(pool, key, salt, n):
 def esc(s):
     return html.escape(s, quote=True)
 
+def short_name(city):
+    """店名用: 川越市→川越（末尾の市/町/村/区を落とす）。"""
+    return re.sub(r"(市|町|村|区)$", "", city) or city
+
+
 
 def head(title, desc, canonical):
     return f"""<!DOCTYPE html>
@@ -186,7 +191,8 @@ FLOW_BAND = ('<div class="flow-band-wrap" aria-hidden="true">'
              '</div></div></div>')
 
 # 物販コーナーの上の、じぶんでサイト作成の帯（まる八の緑の帯と同じ形）
-IMA_SEC = """<section class="ima-sec"><p class="ima-kick">じぶんでサイト作成なら、飲食店向けに</p><h2>ポスレジ機能　モバイルオーダー<br>予約機能　メニュー表作成機能</h2><p class="ima-lead">売り上げAI分析機能など、飲食店に必要な機能満載！</p><p style="margin:36px 0 0"><a href="https://dx-taro.com/builder/" target="_blank" rel="noopener" style="display:inline-block;background:#ff5a00;color:#fff;font-weight:900;font-size:clamp(17px,2.4vw,22px);padding:18px 38px;border-radius:999px;text-decoration:none;box-shadow:0 10px 30px rgba(0,0,0,.35)">詳しくは　じぶんでサイト作成のページで　→</a></p></section><a class="dx-red-tape" href="https://dx-taro.com/builder/" target="_blank" rel="noopener"><span class="dx-red-tape-in"><span class="dx-red-tape-half"><span>このページは「じぶんでサイト作成」で作ったページです。「じぶんでサイト作成」を使えば、誰でも簡単にこのようなサイトが作ることが可能です！</span><i>◆</i><span aria-hidden="true">このページは「じぶんでサイト作成」で作ったページです。「じぶんでサイト作成」を使えば、誰でも簡単にこのようなサイトが作ることが可能です！</span><i aria-hidden="true">◆</i><span aria-hidden="true">このページは「じぶんでサイト作成」で作ったページです。「じぶんでサイト作成」を使えば、誰でも簡単にこのようなサイトが作ることが可能です！</span><i aria-hidden="true">◆</i></span><span class="dx-red-tape-half" aria-hidden="true"><span>このページは「じぶんでサイト作成」で作ったページです。「じぶんでサイト作成」を使えば、誰でも簡単にこのようなサイトが作ることが可能です！</span><i>◆</i><span aria-hidden="true">このページは「じぶんでサイト作成」で作ったページです。「じぶんでサイト作成」を使えば、誰でも簡単にこのようなサイトが作ることが可能です！</span><i aria-hidden="true">◆</i><span aria-hidden="true">このページは「じぶんでサイト作成」で作ったページです。「じぶんでサイト作成」を使えば、誰でも簡単にこのようなサイトが作ることが可能です！</span><i aria-hidden="true">◆</i></span></span></a>"""
+IMA_SEC = """<section class="ima-sec"><p class="ima-kick">じぶんでサイト作成なら、飲食店向けに</p><h2>ポスレジ機能　モバイルオーダー<br>予約機能　メニュー表作成機能</h2><p class="ima-lead">売り上げAI分析機能など、飲食店に必要な機能満載！</p><p style="margin:36px 0 0"><a href="https://dx-taro.com/builder/" target="_blank" rel="noopener" style="display:inline-block;background:#ff5a00;color:#fff;font-weight:900;font-size:clamp(17px,2.4vw,22px);padding:18px 38px;border-radius:999px;text-decoration:none;box-shadow:0 10px 30px rgba(0,0,0,.35)">詳しくは　じぶんでサイト作成のページで　→</a></p></section>"""
+RED_TAPE = """<a class="dx-red-tape" href="https://dx-taro.com/builder/" target="_blank" rel="noopener"><span class="dx-red-tape-in"><span class="dx-red-tape-half"><span>このページは「じぶんでサイト作成」で作ったページです。「じぶんでサイト作成」を使えば、誰でも簡単にこのようなサイトが作ることが可能です！</span><i>◆</i><span aria-hidden="true">このページは「じぶんでサイト作成」で作ったページです。「じぶんでサイト作成」を使えば、誰でも簡単にこのようなサイトが作ることが可能です！</span><i aria-hidden="true">◆</i><span aria-hidden="true">このページは「じぶんでサイト作成」で作ったページです。「じぶんでサイト作成」を使えば、誰でも簡単にこのようなサイトが作ることが可能です！</span><i aria-hidden="true">◆</i></span><span class="dx-red-tape-half" aria-hidden="true"><span>このページは「じぶんでサイト作成」で作ったページです。「じぶんでサイト作成」を使えば、誰でも簡単にこのようなサイトが作ることが可能です！</span><i>◆</i><span aria-hidden="true">このページは「じぶんでサイト作成」で作ったページです。「じぶんでサイト作成」を使えば、誰でも簡単にこのようなサイトが作ることが可能です！</span><i aria-hidden="true">◆</i><span aria-hidden="true">このページは「じぶんでサイト作成」で作ったページです。「じぶんでサイト作成」を使えば、誰でも簡単にこのようなサイトが作ることが可能です！</span><i aria-hidden="true">◆</i></span></span></a>"""
 
 FOOTER = """<p class="dx-madewith" style="margin:0;padding:16px 20px;background:#f7f7f5;color:#555;font-size:12.5px;line-height:1.8;text-align:center">このサイトは<a href="https://dx-taro.com/builder/" style="color:#e65100;text-decoration:underline">じぶんでサイト作成</a>で作ったサイトとなります。じぶんでサイト作成では、今までのノーコードツールで作れなかったようなこんなサイトまで自在に作る事が可能です。</p>
 <footer class="dxfoot"><div class="dx-tape"><div>AGNOSTIC AI ◆ DX-TARO. ◆ 業務のDX化を、AIで加速させる ◆ AIに頼むだけ ◆ AI-DXシステム ◆ AGNOSTIC AI ◆ DX-TARO. ◆ 業務のDX化を、AIで加速させる ◆ AIに頼むだけ ◆ AI-DXシステム ◆ AGNOSTIC AI ◆ DX-TARO. ◆ 業務のDX化を、AIで加速させる ◆ AIに頼むだけ ◆ AI-DXシステム ◆ AGNOSTIC AI ◆ DX-TARO. ◆ 業務のDX化を、AIで加速させる ◆ AIに頼むだけ ◆ AI-DXシステム ◆ </div></div><div class="dx-vtape">AGNOSTIC AI ◆ DX-TARO. ◆ AI-DX SYSTEM ◆ 業務のDX化を、AIで加速させる ◆ AGNOSTIC AI ◆ DX-TARO. ◆ AI-DX SYSTEM ◆ 業務のDX化を、AIで加速させる ◆ AGNOSTIC AI ◆ DX-TARO. ◆ AI-DX SYSTEM ◆ 業務のDX化を、AIで加速させる ◆ AGNOSTIC AI ◆ DX-TARO. ◆ AI-DX SYSTEM ◆ 業務のDX化を、AIで加速させる ◆ </div><div class="dxf-rings" aria-hidden="true">
@@ -217,13 +223,14 @@ def store_page(row, neighbors):
     pref, city, region = row["prefecture"], row["municipality"], row["region"]
     slug = row["slug"]
     key = row["jis_code"]
-    store = f"お母さんのライスカレー{city}店"
+    short = short_name(city)
+    store = f"お母さんのライスカレー{short}店"
     ingredients = REGION_INGREDIENTS.get(region, REGION_INGREDIENTS["関東"])
     rotated = ingredients[h_int(key, "rot") % len(ingredients):] + ingredients[:h_int(key, "rot") % len(ingredients)]
-    scene = SCENES[h_int(key, "scene") % len(SCENES)].format(city=city)
-    lead = LEADS[h_int(key, "lead") % len(LEADS)].format(city=city)
+    scene = SCENES[h_int(key, "scene") % len(SCENES)].format(city=city, short=short)
+    lead = LEADS[h_int(key, "lead") % len(LEADS)].format(city=city, short=short)
     local = LOCAL_TEXT[h_int(key, "local") % len(LOCAL_TEXT)].format(
-        pref=pref, city=city, region=region, ingredient=rotated[0][0])
+        pref=pref, city=city, short=short, region=region, ingredient=rotated[0][0])
     canonical = f"{SITE}/curry/{slug}/"
     title = f"{store}｜{pref}{city}のカレー屋 ― 普通のカレーを、普通に作って、ワンコイン"
     desc = (f"{pref}{city}のカレー屋「{store}」。市販のルーを箱の裏通りに作る、日替わりワンコイン500円のライスカレー。"
@@ -243,7 +250,7 @@ def store_page(row, neighbors):
         f'<div class="card"><h3>{esc(who)}</h3><p>「{esc(text)}」</p></div>\n'
         for who, text in pick(VOICES, key, "voices", 3))
     ingredient_cards = "".join(
-        f'<div class="card"><h3>{esc(n)}</h3><p>{esc(d)}。{esc(pref)}の旬として、{esc(city)}店の鍋に入ります。</p></div>\n'
+        f'<div class="card"><h3>{esc(n)}</h3><p>{esc(d)}。{esc(pref)}の旬として、{esc(short)}店の鍋に入ります。</p></div>\n'
         for n, d in rotated)
     topping = TOPPING_REC[h_int(key, "topping") % len(TOPPING_REC)]
     shop_cards = "".join(
@@ -262,10 +269,10 @@ def store_page(row, neighbors):
     close_hour = ["19:00", "20:00", "18:30", "19:30"][h_int(key, "close") % 4]
 
     ticker_items = ("<span>● 今日のルーは看板で発表</span><span>● ライスカレー500円 ワンコイン・税込</span>"
-                    f"<span>● {esc(city)}店、今日も普通に営業中</span><span>● 麦茶は無料・おかわり自由</span>"
+                    f"<span>● {esc(short)}店、今日も普通に営業中</span><span>● 麦茶は無料・おかわり自由</span>"
                     "<span>● 今日のルー、そのまま買えます</span>")
     neighbor_links = "".join(
-        f'<a href="/curry/{n["slug"]}/">お母さんのライスカレー{esc(n["municipality"])}店</a>' for n in neighbors)
+        f'<a href="/curry/{n["slug"]}/">お母さんのライスカレー{esc(short_name(n["municipality"]))}店</a>' for n in neighbors)
 
     return head(title, desc, canonical) + f"""<div class="scrub" id="scrub">
 <div class="scrub-stage">
@@ -299,7 +306,7 @@ def store_page(row, neighbors):
 </section>
 <section id="concept">
 <div class="sec-head"><span class="no">CONCEPT</span><h2>やっぱり日本人はこれが好き！</h2></div>
-<p class="sec-lead">隠し味なし、裏技なし、シェフもなし。市販のルーを、箱の裏に書いてある通りに作るだけ。それが、{esc(city)}店の自慢です。</p>
+<p class="sec-lead">隠し味なし、裏技なし、シェフもなし。市販のルーを、箱の裏に書いてある通りに作るだけ。それが、{esc(short)}店の自慢です。</p>
 <div class="cards">
 <div class="card"><h3>正直 01 ― ルーは市販のもの</h3><p>お店で使っているルーと、物販コーナーで売っているルーは同じもの。家でも同じ味が作れます。</p></div>
 <div class="card"><h3>正直 02 ― 具は普通の大きさ</h3><p>じゃがいも・にんじん・玉ねぎ・お肉。{esc(rotated[0][0])}など地場のものも入ります。ゴロゴロ入って、食べごたえがあります。</p></div>
@@ -325,18 +332,18 @@ def store_page(row, neighbors):
 </ul>
 </div>
 <div class="cards">
-<div class="card"><h3>{esc(city)}店のおすすめトッピング</h3><p><strong>{esc(topping[0])}</strong><br>{esc(topping[1])}</p></div>
+<div class="card"><h3>{esc(short)}店のおすすめトッピング</h3><p><strong>{esc(topping[0])}</strong><br>{esc(topping[1])}</p></div>
 <div class="card"><h3>トッピングいろいろ</h3><p>とんかつ +250円／唐揚げ（3個） +200円／ゆで卵 +80円／とろけるチーズ +120円／ウインナー（2本） +150円／コロッケ +130円／らっきょう（5粒） +50円／福神漬け大盛り 無料</p></div>
 <div class="card"><h3>揚げたてをお出しします</h3><p>とんかつ・唐揚げは注文を受けてから揚げるので、混雑時は少しお時間をいただきます。出来上がりはカツカレー。看板はあくまでワンコインの普通のカレーです。</p></div>
 </div></section>
 {ROUX_BAND}
 <section id="roux">
 <div class="sec-head"><span class="no">TODAY'S ROUX</span><h2>今日のルー</h2></div>
-<p class="sec-lead">ルーは曜日ごとに決まっています。でもたまに、お母さんの気まぐれで変わります。最終確認は{esc(city)}店の店頭の看板で。看板が正解です。</p>
+<p class="sec-lead">ルーは曜日ごとに決まっています。でもたまに、お母さんの気まぐれで変わります。最終確認は{esc(short)}店の店頭の看板で。看板が正解です。</p>
 <table class="roux-table">
 {roux_rows}</table>
 </section>
-{IMA_SEC}
+{IMA_SEC}{RED_TAPE}
 <section id="shop">
 <div class="sec-head"><span class="no">SHOP CORNER</span><h2>物販コーナー「今日のルー、買えます」</h2></div>
 <p class="sec-lead">レジ横の小さな棚が物販コーナーです。お店で使っているのと、まったく同じルー。「今日の味、家でも作りたい」——その言葉が一番うれしいんです。</p>
@@ -382,7 +389,7 @@ def store_page(row, neighbors):
 <section id="faq">
 <div class="sec-head"><span class="no">FAQ</span><h2>よくある質問</h2></div>
 <div class="faq">
-<details><summary>ルーは本当に市販のものなんですか？</summary><p>はい。{esc(city)}店の物販コーナーで売っているのと、まったく同じルーです。箱の裏通りに作っています。</p></details>
+<details><summary>ルーは本当に市販のものなんですか？</summary><p>はい。{esc(short)}店の物販コーナーで売っているのと、まったく同じルーです。箱の裏通りに作っています。</p></details>
 <details><summary>予約はできますか？</summary><p>お食事はご来店順です。物販コーナーのお取り置きは、前日までにご連絡ください。</p></details>
 <details><summary>子ども連れでも大丈夫ですか？</summary><p>土曜は甘口と中辛の2鍋の日。お子様カレー（350円・おまけのゼリー付き）は、甘口の日にどうぞ。</p></details>
 <details><summary>テイクアウトはできますか？</summary><p>できます。容器代はいただきません。麦茶は店内でどうぞ。</p></details>
@@ -440,12 +447,13 @@ def pref_page(pref, pref_slug, rows):
     canonical = f"{SITE}/curry/{pref_slug}/"
     title = f"お母さんのライスカレー {pref}の店舗一覧｜全{len(rows)}市町村"
     desc = f"お母さんのライスカレーの{pref}全{len(rows)}市町村の店舗ページ一覧。普通のカレーを、普通に作って、ワンコイン。"
-    items = "".join(f'<li><a href="/curry/{r["slug"]}/">お母さんのライスカレー{esc(r["municipality"])}店</a></li>\n' for r in rows)
+    items = "".join(f'<li><a href="/curry/{r["slug"]}/">お母さんのライスカレー{esc(short_name(r["municipality"]))}店</a></li>\n' for r in rows)
     return head(title, desc, canonical) + f"""<header class="site"><div class="noren">
 <div class="mark">母</div>
 <div><div class="name">お母さんのライスカレー {esc(pref)}</div><div class="sub">全{len(rows)}市町村に、お母さんのライスカレー。</div></div>
 <nav class="main"><a href="/curry/">全国の店舗一覧</a><a href="/builder/">じぶんでサイト作成</a></nav>
 </div></header>
+{RED_TAPE}
 <main>
 <section><div class="sec-head"><span class="no">STORES</span><h2>{esc(pref)}の店舗一覧</h2></div>
 <p class="sec-lead">{esc(pref)}の全{len(rows)}市町村に、お母さんのライスカレーの店ページがあります。お住まいの市町村の店をどうぞ。</p>
@@ -467,6 +475,7 @@ def index_page(prefs, total):
 <div><div class="name">お母さんのライスカレー 全国</div><div class="sub">全国{total}市町村に、お母さんのライスカレー。</div></div>
 <nav class="main"><a href="/base/">Base一覧</a><a href="/builder/">じぶんでサイト作成</a></nav>
 </div></header>
+{RED_TAPE}
 <main>
 <section><div class="sec-head"><span class="no">ALL STORES</span><h2>全国の店舗一覧</h2></div>
 <p class="sec-lead">お母さんのライスカレーは、全国{total}市町村すべてに店ページがある架空のカレー屋です。市販のルーを、箱の裏通りに作る。日替わり、ワンコイン。あなたの市町村のお母さんのライスカレーをどうぞ。</p>

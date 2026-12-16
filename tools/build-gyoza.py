@@ -5,7 +5,7 @@ tools/municipalities.csv の全市町村について
 gyoza/<pref-slug>/<city-slug>/index.html を生成し、
 gyoza/index.html（都道府県一覧）、gyoza/<pref-slug>/index.html、
 sitemap.xml の gyoza エントリを更新する。
-店名は「世界の餃子〇〇店」（〇〇は市町村名）。
+店名は「世界の餃子〇〇店」（〇〇は市町村名から市/町/村/区を落とした形。例: 川越市→川越店）。
 本文テンプレートは tools/gyoza-template.html（見本「世界の餃子川越店」由来）、
 共有CSS/JS/画像の原本は tools/gyoza-assets/（生成時に gyoza/assets/ へコピー）。
 2026-12-15: testo点検完了まで全国版は公開停止中。再公開はこのスクリプト実行→commit→push。
@@ -60,6 +60,11 @@ def h_int(key, salt=""):
 def esc(s):
     return html.escape(s, quote=True)
 
+def short_name(city):
+    """店名用: 川越市→川越（末尾の市/町/村/区を落とす）。"""
+    return re.sub(r"(市|町|村|区)$", "", city) or city
+
+
 
 def head(title, desc, canonical):
     return f"""<!DOCTYPE html>
@@ -104,8 +109,8 @@ TEMPLATE = open(TEMPLATE_PATH, encoding="utf-8").read()
 def store_page(row, neighbors):
     pref, city = row["prefecture"], row["municipality"]
     slug, key = row["slug"], row["jis_code"]
-    store = f"世界の餃子{city}店"
-    city_short = re.sub(r"(市|町|村|区)$", "", city) or city
+    store = f"世界の餃子{short_name(city)}店"
+    city_short = short_name(city)
     scene = SCENES[h_int(key, "scene") % len(SCENES)].format(city=city)
     lead = LEADS[h_int(key, "lead") % len(LEADS)].format(city=city)
     canonical = f"{SITE}/gyoza/{slug}/"
@@ -114,7 +119,7 @@ def store_page(row, neighbors):
             f"ネパールのモモ、モンゴルのボーズ、コロンビアのエンパナーダなど、"
             f"世界の包み料理が日替わりで登場する餃子専門店。持ち帰り・冷凍餃子もあります。")
     neighbor_links = "".join(
-        f'<a href="/gyoza/{n["slug"]}/">世界の餃子{esc(n["municipality"])}店</a>'
+        f'<a href="/gyoza/{n["slug"]}/">世界の餃子{esc(short_name(n["municipality"]))}店</a>'
         for n in neighbors)
     neighbor_links += f'<a href="/gyoza/{row["prefecture_slug"]}/">{esc(pref)}の全店舗</a>'
 
@@ -140,11 +145,15 @@ def store_page(row, neighbors):
             + body + FOOTER_SCRIPT)
 
 
+RED_TAPE = """<a class="dx-red-tape" href="https://dx-taro.com/builder/" target="_blank" rel="noopener"><span class="dx-red-tape-in"><span class="dx-red-tape-half"><span>このページは「じぶんでサイト作成」で作ったページです。「じぶんでサイト作成」を使えば、誰でも簡単にこのようなサイトが作ることが可能です！</span><i>◆</i><span aria-hidden="true">このページは「じぶんでサイト作成」で作ったページです。「じぶんでサイト作成」を使えば、誰でも簡単にこのようなサイトが作ることが可能です！</span><i aria-hidden="true">◆</i><span aria-hidden="true">このページは「じぶんでサイト作成」で作ったページです。「じぶんでサイト作成」を使えば、誰でも簡単にこのようなサイトが作ることが可能です！</span><i aria-hidden="true">◆</i></span><span class="dx-red-tape-half" aria-hidden="true"><span>このページは「じぶんでサイト作成」で作ったページです。「じぶんでサイト作成」を使えば、誰でも簡単にこのようなサイトが作ることが可能です！</span><i>◆</i><span aria-hidden="true">このページは「じぶんでサイト作成」で作ったページです。「じぶんでサイト作成」を使えば、誰でも簡単にこのようなサイトが作ることが可能です！</span><i aria-hidden="true">◆</i><span aria-hidden="true">このページは「じぶんでサイト作成」で作ったページです。「じぶんでサイト作成」を使えば、誰でも簡単にこのようなサイトが作ることが可能です！</span><i aria-hidden="true">◆</i></span></span></a>"""
+
+
 MADE_WITH = """<p class="dx-madewith" style="margin:0;padding:16px 20px;background:#f7f7f5;color:#555;font-size:12.5px;line-height:1.8;text-align:center">このサイトは<a href="https://dx-taro.com/builder/" style="color:#e65100;text-decoration:underline">じぶんでサイト作成</a>で作ったサイトとなります。じぶんでサイト作成では、今までのノーコードツールで作れなかったようなこんなサイトまで自在に作る事が可能です。</p>
 """
 
 
 def simple_page(title, desc, canonical, store, inner):
+    inner = inner.replace("</header>\n", "</header>\n" + RED_TAPE + "\n", 1)
     return (head(title, desc, canonical).replace("%%STORE%%", esc(store))
             + inner + MADE_WITH + FOOTER_SCRIPT)
 
@@ -154,7 +163,7 @@ def pref_page(pref, pref_slug, rows):
     title = f"世界の餃子 {pref}の店舗一覧｜全{len(rows)}市町村"
     desc = f"世界の餃子の{pref}全{len(rows)}市町村の店舗ページ一覧。世界の包み料理が日替わりで楽しめる餃子専門店。"
     items = "".join(
-        f'<li><a href="/gyoza/{r["slug"]}/">世界の餃子{esc(r["municipality"])}店</a></li>\n'
+        f'<li><a href="/gyoza/{r["slug"]}/">世界の餃子{esc(short_name(r["municipality"]))}店</a></li>\n'
         for r in rows)
     inner = f"""<header><div class="hd">
 <div class="logo"><span class="sub">{esc(pref_slug.upper())} GYOZA</span>世界の餃子 {esc(pref)}</div>

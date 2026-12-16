@@ -44,14 +44,14 @@ LEADS = [
     "毎朝5時、市場で自分の目で見て、手で触って選んだ野菜と果物だけを並べています。{city}の食卓に、今朝の旬を届けます。",
     "{city}で暮らす人の台所を支える八百屋です。仕入れは毎朝、目利きの手で一つずつ確かめてから。",
     "値札は店主の手書き。今朝の仕入れが、そのまま今日の品揃えです。{city}の今日の食卓は、ここから始まります。",
-    "野菜は鮮度が命。{city}店の棚は、朝の市場で決まります。今日いちばん旨いものだけを、今日の値段で。",
+    "野菜は鮮度が命。{short}店の棚は、朝の市場で決まります。今日いちばん旨いものだけを、今日の値段で。",
     "「今日は何が旨い？」と聞かれたら、店主が即答します。{city}の食卓の相談相手、それがまる八です。",
     "スーパーでは並ばない、地場の旬と訳ありの掘り出し物。{city}で八百屋を探すなら、まず店先を覗いてください。",
 ]
 LOCAL_TEXT = [
     "{pref}{city}の季節は、店先の顔ぶれで分かります。地場のものは地場で。{produce}をはじめ、その時期いちばん旨いものを並べます。",
     "{city}のまわりで育った野菜は、鮮度が違います。{produce}など、{region}の恵みを中心に、旬の移ろいを店先でお伝えします。",
-    "遠くから運ぶより、近くで採れたものを。{pref}{city}店では{produce}といった地元の味を大切にしています。",
+    "遠くから運ぶより、近くで採れたものを。{pref}{short}店では{produce}といった地元の味を大切にしています。",
     "{city}の台所は、季節で献立が決まります。{produce}の時期は短いからこそ、店先に出たら即お知らせします。",
     "畑から店先までが短いのが地場の強み。{pref}の{produce}は、採れたての香りがそのまま残っています。",
 ]
@@ -231,6 +231,11 @@ def price(base, key, salt):
 def esc(s):
     return html.escape(s, quote=True)
 
+def short_name(city):
+    """店名用: 川越市→川越（末尾の市/町/村/区を落とす）。"""
+    return re.sub(r"(市|町|村|区)$", "", city) or city
+
+
 
 def head(title, desc, canonical):
     return f"""<!DOCTYPE html>
@@ -264,7 +269,8 @@ def head(title, desc, canonical):
 """
 
 
-IMA_SEC = """<section class="ima-sec"><p class="ima-kick">八百屋は毎日が新鮮が売り！<br>情報も毎日が新鮮に！</p><h2>お店のサイトが、広告になる！</h2><p class="ima-lead">今日の入荷も、特売も、オススメだって、その日の朝にサイトへ掲載！</p><p style="margin:36px 0 0"><a href="https://dx-taro.com/builder/" target="_blank" rel="noopener" style="display:inline-block;background:#ff5a00;color:#fff;font-weight:900;font-size:clamp(17px,2.4vw,22px);padding:18px 38px;border-radius:999px;text-decoration:none;box-shadow:0 10px 30px rgba(0,0,0,.35)">DX-taro じぶんでサイト作成で作ってみる →</a></p></section><a class="dx-red-tape" href="https://dx-taro.com/builder/" target="_blank" rel="noopener"><span class="dx-red-tape-in"><span class="dx-red-tape-half"><span>このページは「じぶんでサイト作成」で作ったページです。「じぶんでサイト作成」を使えば、誰でも簡単にこのようなサイトが作ることが可能です！</span><i>◆</i><span aria-hidden="true">このページは「じぶんでサイト作成」で作ったページです。「じぶんでサイト作成」を使えば、誰でも簡単にこのようなサイトが作ることが可能です！</span><i aria-hidden="true">◆</i><span aria-hidden="true">このページは「じぶんでサイト作成」で作ったページです。「じぶんでサイト作成」を使えば、誰でも簡単にこのようなサイトが作ることが可能です！</span><i aria-hidden="true">◆</i></span><span class="dx-red-tape-half" aria-hidden="true"><span>このページは「じぶんでサイト作成」で作ったページです。「じぶんでサイト作成」を使えば、誰でも簡単にこのようなサイトが作ることが可能です！</span><i>◆</i><span aria-hidden="true">このページは「じぶんでサイト作成」で作ったページです。「じぶんでサイト作成」を使えば、誰でも簡単にこのようなサイトが作ることが可能です！</span><i aria-hidden="true">◆</i><span aria-hidden="true">このページは「じぶんでサイト作成」で作ったページです。「じぶんでサイト作成」を使えば、誰でも簡単にこのようなサイトが作ることが可能です！</span><i aria-hidden="true">◆</i></span></span></a>"""
+IMA_SEC = """<section class="ima-sec"><p class="ima-kick">八百屋は毎日が新鮮が売り！<br>情報も毎日が新鮮に！</p><h2>お店のサイトが、広告になる！</h2><p class="ima-lead">今日の入荷も、特売も、オススメだって、その日の朝にサイトへ掲載！</p><p style="margin:36px 0 0"><a href="https://dx-taro.com/builder/" target="_blank" rel="noopener" style="display:inline-block;background:#ff5a00;color:#fff;font-weight:900;font-size:clamp(17px,2.4vw,22px);padding:18px 38px;border-radius:999px;text-decoration:none;box-shadow:0 10px 30px rgba(0,0,0,.35)">DX-taro じぶんでサイト作成で作ってみる →</a></p></section>"""
+RED_TAPE = """<a class="dx-red-tape" href="https://dx-taro.com/builder/" target="_blank" rel="noopener"><span class="dx-red-tape-in"><span class="dx-red-tape-half"><span>このページは「じぶんでサイト作成」で作ったページです。「じぶんでサイト作成」を使えば、誰でも簡単にこのようなサイトが作ることが可能です！</span><i>◆</i><span aria-hidden="true">このページは「じぶんでサイト作成」で作ったページです。「じぶんでサイト作成」を使えば、誰でも簡単にこのようなサイトが作ることが可能です！</span><i aria-hidden="true">◆</i><span aria-hidden="true">このページは「じぶんでサイト作成」で作ったページです。「じぶんでサイト作成」を使えば、誰でも簡単にこのようなサイトが作ることが可能です！</span><i aria-hidden="true">◆</i></span><span class="dx-red-tape-half" aria-hidden="true"><span>このページは「じぶんでサイト作成」で作ったページです。「じぶんでサイト作成」を使えば、誰でも簡単にこのようなサイトが作ることが可能です！</span><i>◆</i><span aria-hidden="true">このページは「じぶんでサイト作成」で作ったページです。「じぶんでサイト作成」を使えば、誰でも簡単にこのようなサイトが作ることが可能です！</span><i aria-hidden="true">◆</i><span aria-hidden="true">このページは「じぶんでサイト作成」で作ったページです。「じぶんでサイト作成」を使えば、誰でも簡単にこのようなサイトが作ることが可能です！</span><i aria-hidden="true">◆</i></span></span></a>"""
 
 
 # 旬のカレンダーの上にも、ヒーロー下と同じ緑の帯を。ここは角度をつけて流す
@@ -317,14 +323,15 @@ def store_page(row, neighbors):
     pref, city, region = row["prefecture"], row["municipality"], row["region"]
     slug = row["slug"]
     key = row["jis_code"]
-    store = f"八百屋まる八 {city}店"
+    short = short_name(city)
+    store = f"八百屋まる八 {short}店"
     produce = REGION_PRODUCE.get(region, REGION_PRODUCE["関東"])
-    lead = LEADS[h_int(key, "lead") % len(LEADS)].format(city=city)
+    lead = LEADS[h_int(key, "lead") % len(LEADS)].format(city=city, short=short)
     local = LOCAL_TEXT[h_int(key, "local") % len(LOCAL_TEXT)].format(
-        pref=pref, city=city, region=region, produce=produce[0][0])
+        pref=pref, city=city, short=short, region=region, produce=produce[0][0])
     canonical = f"{SITE}/maruhachi/{slug}/"
     title = f"{store}｜{pref}{city}の八百屋 ― 今朝仕入れたものが、今日いちばん旨い"
-    desc = f"{pref}{city}の八百屋まる八{city}店。毎朝市場で目利きが選ぶ旬の野菜と果物、本日の特売、配達のご案内。{produce[0][0]}など{region}の旬も並びます。"
+    desc = f"{pref}{city}の八百屋まる八{short}店。毎朝市場で目利きが選ぶ旬の野菜と果物、本日の特売、配達のご案内。{produce[0][0]}など{region}の旬も並びます。"
 
     frames = ""
     for img, alt, step, big, small in FRAMES:
@@ -375,7 +382,7 @@ def store_page(row, neighbors):
         f'<div class="card"><h3>{esc(t)}</h3><p>{esc(d)}</p></div>\n'
         for t, d in pick(TIPS, key, "tips", 3))
     promise_cards = "".join(
-        f'<div class="card"><h3>{esc(t)}</h3><p>{esc(d.format(city=city))}</p></div>\n'
+        f'<div class="card"><h3>{esc(t)}</h3><p>{esc(d.format(city=city, short=short))}</p></div>\n'
         for t, d in pick(PROMISES, key, "promise", 3))
     menu = MENUS[h_int(key, "menu") % len(MENUS)]
     menu_items = "".join(f"<li>{esc(m)}</li>\n" for m in menu)
@@ -395,10 +402,10 @@ def store_page(row, neighbors):
 
     ticker_items = "".join(
         f"<span>● 本日の特売：{esc(d[0])} ¥{d[5]}</span>" for d in BASE_DEALS)
-    ticker_items += f"<span>● {esc(city)}店、今日も旬が揃ってます</span><span>● 配達は¥2,000以上で無料</span>"
+    ticker_items += f"<span>● {esc(short)}店、今日も旬が揃ってます</span><span>● 配達は¥2,000以上で無料</span>"
 
     neighbor_links = "".join(
-        f'<a href="/maruhachi/{n["slug"]}/">まる八 {esc(n["municipality"])}店</a>' for n in neighbors)
+        f'<a href="/maruhachi/{n["slug"]}/">まる八 {esc(short_name(n["municipality"]))}店</a>' for n in neighbors)
 
     return head(title, desc, canonical) + f"""<div class="scrub" id="scrub">
 <div class="scrub-stage">
@@ -414,7 +421,7 @@ def store_page(row, neighbors):
 </div>
 <header class="site"><div class="noren">
 <div class="mark">八</div>
-<div><div class="name">八百屋 まる八 {esc(city)}店</div><div class="sub">{esc(pref)}{esc(city)} ― 毎朝5時、市場から</div></div>
+<div><div class="name">八百屋 まる八 {esc(short)}店</div><div class="sub">{esc(pref)}{esc(city)} ― 毎朝5時、市場から</div></div>
 <nav class="main" aria-label="メインメニュー">
 <a href="#tokubai">本日の特売</a><a href="#yasai">野菜</a><a href="#kudamono">果物</a><a href="#tenshu">店主の目利き</a><a href="#haitatsu">配達</a><a href="#info">店舗情報</a>
 </nav></div></header>
@@ -422,7 +429,7 @@ def store_page(row, neighbors):
 <main>
 <section id="shiire"><div class="morning">
 <h3>🌅 今朝の仕入れ <span style="color:var(--soft);font-size:14px">― <span data-today>本日</span> 朝6:30 更新</span></h3>
-<p style="margin:0;color:var(--soft);font-size:14px">店主が今朝、市場で競り落としてきたもの。{esc(city)}店の日替わりです。売り切れたらごめんなさい。</p>
+<p style="margin:0;color:var(--soft);font-size:14px">店主が今朝、市場で競り落としてきたもの。{esc(short)}店の日替わりです。売り切れたらごめんなさい。</p>
 <ul>
 {morning_items}</ul></div></section>
 <section id="tokubai">
@@ -440,22 +447,22 @@ def store_page(row, neighbors):
 <p class="sec-lead">果物は「食べごろ」で仕入れます。今日買って、今日明日が一番おいしいものだけ。贈答用の箱詰めも承ります。</p>
 <div class="grid">
 {base_grid(BASE_KUDAMONO)}</div></section>
-{IMA_SEC}
+{IMA_SEC}{RED_TAPE}
 {MEKIKI_SEC}<section id="local">
 <div class="sec-head"><span class="no">LOCAL</span><h2>{esc(city)}の旬、地元の味</h2></div>
 <p class="sec-lead">{esc(local)}</p>
 <div class="cards">
-{''.join(f'<div class="card"><h3>{esc(n)}</h3><p>{esc(d)}。{esc(pref)}の旬として、{esc(city)}店の店先に並びます。</p></div>' for n, d in produce)}
+{''.join(f'<div class="card"><h3>{esc(n)}</h3><p>{esc(d)}。{esc(pref)}の旬として、{esc(short)}店の店先に並びます。</p></div>' for n, d in produce)}
 </div></section>
 <section id="shina">
-<div class="sec-head"><span class="no">LINEUP</span><h2>{esc(city)}店の品揃え</h2></div>
+<div class="sec-head"><span class="no">LINEUP</span><h2>{esc(short)}店の品揃え</h2></div>
 <p class="sec-lead">野菜と果物はもちろん、卵・豆腐・漬物まで。{esc(city)}の毎日の食卓は、まる八一軒で揃います。顔ぶれは季節と、その朝の市場で変わります。</p>
 <div class="cards">
 {cat_cards}</div></section>
 {SEASON_BAND}
 <section id="season">
 <div class="sec-head"><span class="no">SEASON</span><h2>旬のカレンダー</h2></div>
-<p class="sec-lead">旬のものは、旨くて安い。{esc(pref)}{esc(city)}店では、季節ごとに店先の主役が入れ替わります。時期が来たら、真っ先に並べます。</p>
+<p class="sec-lead">旬のものは、旨くて安い。{esc(pref)}{esc(short)}店では、季節ごとに店先の主役が入れ替わります。時期が来たら、真っ先に並べます。</p>
 <div class="cards">
 {season_cards}</div></section>
 <section id="kondate">
@@ -475,7 +482,7 @@ def store_page(row, neighbors):
 <div class="card"><h3>贈答用果物の箱詰め</h3><p>季節の果物を箱詰めして発送します。大切な方への贈り物にどうぞ。</p></div>
 </div></section>
 <section id="yakusoku">
-<div class="sec-head"><span class="no">PROMISE</span><h2>まる八{esc(city)}店の約束</h2></div>
+<div class="sec-head"><span class="no">PROMISE</span><h2>まる八{esc(short)}店の約束</h2></div>
 <p class="sec-lead">八百屋は、信用で成り立つ商売です。{esc(city)}で長く続けられるよう、店主が守っていることです。</p>
 <div class="cards">
 {promise_cards}</div></section>
@@ -525,12 +532,13 @@ def pref_page(pref, pref_slug, rows):
     canonical = f"{SITE}/maruhachi/{pref_slug}/"
     title = f"八百屋まる八 {pref}の店舗一覧｜全{len(rows)}市町村"
     desc = f"八百屋まる八の{pref}全{len(rows)}市町村の店舗ページ一覧。各店とも動画スクラブで店先の朝をお届けします。"
-    items = "".join(f'<li><a href="/maruhachi/{r["slug"]}/">まる八 {esc(r["municipality"])}店</a></li>\n' for r in rows)
+    items = "".join(f'<li><a href="/maruhachi/{r["slug"]}/">まる八 {esc(short_name(r["municipality"]))}店</a></li>\n' for r in rows)
     return head(title, desc, canonical) + f"""<header class="site"><div class="noren">
 <div class="mark">八</div>
 <div><div class="name">八百屋 まる八 {esc(pref)}</div><div class="sub">全{len(rows)}市町村に、まる八。</div></div>
 <nav class="main"><a href="/maruhachi/">全国の店舗一覧</a><a href="/builder/">じぶんでサイト作成</a></nav>
 </div></header>
+{RED_TAPE}
 <main>
 <section><div class="sec-head"><span class="no">STORES</span><h2>{esc(pref)}の店舗一覧</h2></div>
 <p class="sec-lead">{esc(pref)}の全{len(rows)}市町村に、八百屋まる八の店ページがあります。お住まいの市町村の店をどうぞ。</p>
@@ -552,6 +560,7 @@ def index_page(prefs, total):
 <div><div class="name">八百屋 まる八 全国</div><div class="sub">全国{total}市町村に、まる八。</div></div>
 <nav class="main"><a href="/base/#/base/yaoya">Base一覧</a><a href="/builder/">じぶんでサイト作成</a></nav>
 </div></header>
+{RED_TAPE}
 <main>
 <section><div class="sec-head"><span class="no">ALL STORES</span><h2>全国の店舗一覧</h2></div>
 <p class="sec-lead">八百屋まる八は、全国{total}市町村すべてに店ページがある架空の八百屋です。どの店も、スクロールで朝の市場から店先までを辿る動画スクラブで始まります。あなたの市町村のまる八をどうぞ。</p>
@@ -560,7 +569,7 @@ def index_page(prefs, total):
 <section><div class="note">
 <h2 style="font-size:22px">まる八について</h2>
 <p>この全国展開は、DX-taro「じぶんでサイト作成」の見本（Base）である八百屋まる八を、全国の市町村に広げたものです。各市町村のページは、先着1店だけ、そのURLのまま本物のお店のページに引き継げます。ライトプラン月額3,800円（税別）で、引き継ぎの追加料金はありません。申し込みのときに、引き継ぎたいページのURLを書いてください。</p>
-<p><a class="btn btn-red" href="/maruhachi/domain-power/">URL引き継ぎとドメインパワーについて</a> <a class="btn" style="border:2px solid var(--green);color:var(--green)" href="/builder/">じぶんでサイト作成を見る</a></p>
+<p><a class="btn btn-red" href="/builder/">じぶんでサイト作成を見る</a></p>
 </div></section>
 </main>
 """ + FOOTER
