@@ -133,8 +133,22 @@ def pick(pool, key, salt, n):
 def esc(s):
     return html.escape(s, quote=True)
 
-def short_name(city):
-    """店名用: 川越市→川越（末尾の市/町/村/区を落とす）。"""
+# 県内で短縮すると同名になる7組は、区分を残す（釧路市店/釧路町店など）。
+KEEP_SUFFIX = {
+    ("北海道", "釧路市"), ("北海道", "釧路町"),
+    ("福井県", "越前市"), ("福井県", "越前町"),
+    ("長野県", "松川町"), ("長野県", "松川村"),
+    ("岐阜県", "白川町"), ("岐阜県", "白川村"),
+    ("広島県", "府中市"), ("広島県", "府中町"),
+    ("高知県", "土佐市"), ("高知県", "土佐町"),
+    ("高知県", "四万十市"), ("高知県", "四万十町"),
+}
+
+def short_name(city, pref=None):
+    """店名用: 川越市→川越（末尾の市/町/村/区を落とす）。
+    県内で同名になる7組（KEEP_SUFFIX）だけ区分を残す。"""
+    if (pref, city) in KEEP_SUFFIX:
+        return city
     return re.sub(r"(市|町|村|区)$", "", city) or city
 
 
@@ -223,7 +237,7 @@ def store_page(row, neighbors):
     pref, city, region = row["prefecture"], row["municipality"], row["region"]
     slug = row["slug"]
     key = row["jis_code"]
-    short = short_name(city)
+    short = short_name(city, pref)
     store = f"お母さんのライスカレー{short}店"
     ingredients = REGION_INGREDIENTS.get(region, REGION_INGREDIENTS["関東"])
     rotated = ingredients[h_int(key, "rot") % len(ingredients):] + ingredients[:h_int(key, "rot") % len(ingredients)]
@@ -272,7 +286,7 @@ def store_page(row, neighbors):
                     f"<span>● {esc(short)}店、今日も普通に営業中</span><span>● 麦茶は無料・おかわり自由</span>"
                     "<span>● 今日のルー、そのまま買えます</span>")
     neighbor_links = "".join(
-        f'<a href="/curry/{n["slug"]}/">お母さんのライスカレー{esc(short_name(n["municipality"]))}店</a>' for n in neighbors)
+        f'<a href="/curry/{n["slug"]}/">お母さんのライスカレー{esc(short_name(n["municipality"], n["prefecture"]))}店</a>' for n in neighbors)
 
     return head(title, desc, canonical) + f"""<div class="scrub" id="scrub">
 <div class="scrub-stage">
@@ -447,7 +461,7 @@ def pref_page(pref, pref_slug, rows):
     canonical = f"{SITE}/curry/{pref_slug}/"
     title = f"お母さんのライスカレー {pref}の店舗一覧｜全{len(rows)}市町村"
     desc = f"お母さんのライスカレーの{pref}全{len(rows)}市町村の店舗ページ一覧。普通のカレーを、普通に作って、ワンコイン。"
-    items = "".join(f'<li><a href="/curry/{r["slug"]}/">お母さんのライスカレー{esc(short_name(r["municipality"]))}店</a></li>\n' for r in rows)
+    items = "".join(f'<li><a href="/curry/{r["slug"]}/">お母さんのライスカレー{esc(short_name(r["municipality"], r["prefecture"]))}店</a></li>\n' for r in rows)
     return head(title, desc, canonical) + f"""<header class="site"><div class="noren">
 <div class="mark">母</div>
 <div><div class="name">お母さんのライスカレー {esc(pref)}</div><div class="sub">全{len(rows)}市町村に、お母さんのライスカレー。</div></div>

@@ -60,8 +60,22 @@ def h_int(key, salt=""):
 def esc(s):
     return html.escape(s, quote=True)
 
-def short_name(city):
-    """店名用: 川越市→川越（末尾の市/町/村/区を落とす）。"""
+# 県内で短縮すると同名になる7組は、区分を残す（釧路市店/釧路町店など）。
+KEEP_SUFFIX = {
+    ("北海道", "釧路市"), ("北海道", "釧路町"),
+    ("福井県", "越前市"), ("福井県", "越前町"),
+    ("長野県", "松川町"), ("長野県", "松川村"),
+    ("岐阜県", "白川町"), ("岐阜県", "白川村"),
+    ("広島県", "府中市"), ("広島県", "府中町"),
+    ("高知県", "土佐市"), ("高知県", "土佐町"),
+    ("高知県", "四万十市"), ("高知県", "四万十町"),
+}
+
+def short_name(city, pref=None):
+    """店名用: 川越市→川越（末尾の市/町/村/区を落とす）。
+    県内で同名になる7組（KEEP_SUFFIX）だけ区分を残す。"""
+    if (pref, city) in KEEP_SUFFIX:
+        return city
     return re.sub(r"(市|町|村|区)$", "", city) or city
 
 
@@ -109,8 +123,8 @@ TEMPLATE = open(TEMPLATE_PATH, encoding="utf-8").read()
 def store_page(row, neighbors):
     pref, city = row["prefecture"], row["municipality"]
     slug, key = row["slug"], row["jis_code"]
-    store = f"世界の餃子{short_name(city)}店"
-    city_short = short_name(city)
+    store = f"世界の餃子{short_name(city, pref)}店"
+    city_short = short_name(city, pref)
     scene = SCENES[h_int(key, "scene") % len(SCENES)].format(city=city)
     lead = LEADS[h_int(key, "lead") % len(LEADS)].format(city=city)
     canonical = f"{SITE}/gyoza/{slug}/"
@@ -119,7 +133,7 @@ def store_page(row, neighbors):
             f"ネパールのモモ、モンゴルのボーズ、コロンビアのエンパナーダなど、"
             f"世界の包み料理が日替わりで登場する餃子専門店。持ち帰り・冷凍餃子もあります。")
     neighbor_links = "".join(
-        f'<a href="/gyoza/{n["slug"]}/">世界の餃子{esc(short_name(n["municipality"]))}店</a>'
+        f'<a href="/gyoza/{n["slug"]}/">世界の餃子{esc(short_name(n["municipality"], n["prefecture"]))}店</a>'
         for n in neighbors)
     neighbor_links += f'<a href="/gyoza/{row["prefecture_slug"]}/">{esc(pref)}の全店舗</a>'
 
@@ -163,7 +177,7 @@ def pref_page(pref, pref_slug, rows):
     title = f"世界の餃子 {pref}の店舗一覧｜全{len(rows)}市町村"
     desc = f"世界の餃子の{pref}全{len(rows)}市町村の店舗ページ一覧。世界の包み料理が日替わりで楽しめる餃子専門店。"
     items = "".join(
-        f'<li><a href="/gyoza/{r["slug"]}/">世界の餃子{esc(short_name(r["municipality"]))}店</a></li>\n'
+        f'<li><a href="/gyoza/{r["slug"]}/">世界の餃子{esc(short_name(r["municipality"], r["prefecture"]))}店</a></li>\n'
         for r in rows)
     inner = f"""<header><div class="hd">
 <div class="logo"><span class="sub">{esc(pref_slug.upper())} GYOZA</span>世界の餃子 {esc(pref)}</div>

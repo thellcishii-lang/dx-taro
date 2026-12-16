@@ -231,8 +231,22 @@ def price(base, key, salt):
 def esc(s):
     return html.escape(s, quote=True)
 
-def short_name(city):
-    """店名用: 川越市→川越（末尾の市/町/村/区を落とす）。"""
+# 県内で短縮すると同名になる7組は、区分を残す（釧路市店/釧路町店など）。
+KEEP_SUFFIX = {
+    ("北海道", "釧路市"), ("北海道", "釧路町"),
+    ("福井県", "越前市"), ("福井県", "越前町"),
+    ("長野県", "松川町"), ("長野県", "松川村"),
+    ("岐阜県", "白川町"), ("岐阜県", "白川村"),
+    ("広島県", "府中市"), ("広島県", "府中町"),
+    ("高知県", "土佐市"), ("高知県", "土佐町"),
+    ("高知県", "四万十市"), ("高知県", "四万十町"),
+}
+
+def short_name(city, pref=None):
+    """店名用: 川越市→川越（末尾の市/町/村/区を落とす）。
+    県内で同名になる7組（KEEP_SUFFIX）だけ区分を残す。"""
+    if (pref, city) in KEEP_SUFFIX:
+        return city
     return re.sub(r"(市|町|村|区)$", "", city) or city
 
 
@@ -323,7 +337,7 @@ def store_page(row, neighbors):
     pref, city, region = row["prefecture"], row["municipality"], row["region"]
     slug = row["slug"]
     key = row["jis_code"]
-    short = short_name(city)
+    short = short_name(city, pref)
     store = f"八百屋まる八 {short}店"
     produce = REGION_PRODUCE.get(region, REGION_PRODUCE["関東"])
     lead = LEADS[h_int(key, "lead") % len(LEADS)].format(city=city, short=short)
@@ -405,7 +419,7 @@ def store_page(row, neighbors):
     ticker_items += f"<span>● {esc(short)}店、今日も旬が揃ってます</span><span>● 配達は¥2,000以上で無料</span>"
 
     neighbor_links = "".join(
-        f'<a href="/maruhachi/{n["slug"]}/">まる八 {esc(short_name(n["municipality"]))}店</a>' for n in neighbors)
+        f'<a href="/maruhachi/{n["slug"]}/">まる八 {esc(short_name(n["municipality"], n["prefecture"]))}店</a>' for n in neighbors)
 
     return head(title, desc, canonical) + f"""<div class="scrub" id="scrub">
 <div class="scrub-stage">
@@ -532,7 +546,7 @@ def pref_page(pref, pref_slug, rows):
     canonical = f"{SITE}/maruhachi/{pref_slug}/"
     title = f"八百屋まる八 {pref}の店舗一覧｜全{len(rows)}市町村"
     desc = f"八百屋まる八の{pref}全{len(rows)}市町村の店舗ページ一覧。各店とも動画スクラブで店先の朝をお届けします。"
-    items = "".join(f'<li><a href="/maruhachi/{r["slug"]}/">まる八 {esc(short_name(r["municipality"]))}店</a></li>\n' for r in rows)
+    items = "".join(f'<li><a href="/maruhachi/{r["slug"]}/">まる八 {esc(short_name(r["municipality"], r["prefecture"]))}店</a></li>\n' for r in rows)
     return head(title, desc, canonical) + f"""<header class="site"><div class="noren">
 <div class="mark">八</div>
 <div><div class="name">八百屋 まる八 {esc(pref)}</div><div class="sub">全{len(rows)}市町村に、まる八。</div></div>
