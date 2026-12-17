@@ -755,6 +755,79 @@
         to { transform: translateY(0); }
       }
 
+
+      /* P-31 写真で回る商品スクラブ
+         写真8枚（45度刻み）をスクロールで切り替え、ちょうど1回転に見せる。
+         AIへの指定で変えられる値:
+         --spin-height（スクロールの長さ）/ --spin-bottle（商品の大きさ）
+         --spin-bg（背景。写真の背景色と合わせる） */
+      .spin-ctl { margin-top: 14px; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+      .spin-ctl .lbl { font-size: 12.5px; font-weight: 900; letter-spacing: .1em; color: var(--muted); }
+      .spin-ctl button {
+        border: 1.5px solid var(--line); background: transparent; color: var(--ink);
+        border-radius: 999px; padding: 7px 16px; font-weight: 700; font-size: 13.5px;
+      }
+      .spin-ctl button[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+      .spin-spacer {
+        --spin-height: 340vh;
+        --spin-bottle: min(46svh, 420px);
+        --spin-bg: linear-gradient(180deg, #f0e7d7 0%, #eadfc9 55%, #e3d3b6 100%);
+        height: var(--spin-height); position: relative; margin-top: 22px;
+      }
+      .spin-sticky { position: sticky; top: 0; height: 100svh; }
+      .spin-stage {
+        position: absolute; inset: 0; overflow: hidden; border-radius: 18px;
+        background: var(--spin-bg); color: #3d2c17;
+      }
+      .spin-glow {
+        position: absolute; left: 50%; top: 46%; width: 78vmin; height: 78vmin;
+        transform: translate(-50%, -50%); border-radius: 50%;
+        background: radial-gradient(circle, rgba(255,252,244,.95) 0%, rgba(255,252,244,0) 62%);
+        pointer-events: none;
+      }
+      .spin-bottle {
+        position: absolute; left: 50%; top: 47%; height: var(--spin-bottle); aspect-ratio: 4 / 7;
+        transform: translate(-50%, -50%); will-change: transform;
+      }
+      .spin-bottle img {
+        position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+        border-radius: 6px; opacity: 0;
+        -webkit-mask-image: radial-gradient(ellipse 72% 80% at 50% 50%, #000 58%, transparent 94%);
+        mask-image: radial-gradient(ellipse 72% 80% at 50% 50%, #000 58%, transparent 94%);
+      }
+      .spin-shadow {
+        position: absolute; left: 50%; top: calc(47% + var(--spin-bottle) * .52);
+        width: calc(var(--spin-bottle) * .52); height: 26px; border-radius: 50%;
+        transform: translateX(-50%);
+        background: radial-gradient(ellipse, rgba(74,52,20,.42) 0%, rgba(74,52,20,0) 70%);
+        pointer-events: none;
+      }
+      .spin-word {
+        position: absolute; left: 0; right: 0; bottom: 9%; z-index: 3; text-align: center;
+        opacity: 0; transform: translateY(18px); padding: 0 20px; pointer-events: none;
+      }
+      .spin-word .k { font-size: 11.5px; letter-spacing: .42em; font-weight: 900; color: #a97c2f; margin: 0 0 8px; }
+      .spin-word .t {
+        font-family: "Shippori Mincho B1", serif; font-weight: 800;
+        font-size: clamp(24px, 5.4vw, 42px); margin: 0; line-height: 1.45;
+      }
+      .spin-hint {
+        position: absolute; left: 50%; bottom: 22px; transform: translateX(-50%); z-index: 4;
+        font-size: 11px; font-weight: 700; letter-spacing: .22em; color: rgba(61,44,23,.66);
+        white-space: nowrap;
+      }
+      .spin-angle {
+        position: absolute; right: 16px; top: 14px; z-index: 4;
+        font-size: 12px; font-weight: 900; letter-spacing: .14em; color: rgba(61,44,23,.72);
+        background: rgba(255,252,244,.55); border-radius: 999px; padding: 4px 12px;
+      }
+      .spin-shoot {
+        margin-top: 18px; background: var(--panel2); border: 1px solid var(--line);
+        border-radius: 14px; padding: 16px 20px; font-size: 14.5px; line-height: 1.95;
+      }
+      .spin-shoot b { color: var(--accent); }
+      .spin-shoot ol { margin: 6px 0 0; padding-left: 1.4em; }
+
       footer { padding: 44px 0 60px; color: var(--muted); font-size: 13.5px; }
       footer .names { font-weight: 700; color: var(--ink); line-height: 2; }
       .hidden-part { display: none !important; }
@@ -857,6 +930,7 @@
           <a href="#p28" data-jump="p28"><b>P-28</b> 各種ボタン</a>
           <a href="#p29" data-jump="p29"><b>P-29</b> 横に流れる画像帯</a>
           <a href="#p30" data-jump="p30"><b>P-30</b> 縦に流れる画像帯</a>
+          <a href="#p31" data-jump="p31"><b>P-31</b> 写真で回る商品スクラブ</a>
         </nav>
       </div>
     </div>
@@ -1735,11 +1809,65 @@
           <span class="cap">実演中 ― スクロールとは関係なく流れます</span>
         </div>
       </section>
+
+      <!-- P-31 写真で回る商品スクラブ -->
+      <section class="part" id="p31" data-scene="food scroll">
+        <div class="part-head">
+          <span class="pno">P-31</span>
+          <div class="titles">
+            <h2 class="pname serif">写真で回る商品スクラブ<span class="en">PHOTO SPIN SCRUB</span></h2>
+          </div>
+          <span class="scene">場面：商品紹介・主役の見せ方</span>
+        </div>
+        <p class="pdesc">実物の写真<b>8枚（45度刻み）</b>をスクロールで切り替えて、商品が<b>ちょうど1回転</b>して見える部品。3Dモデルではなく写真なので、質感もラベルも実物そのまま。途中でキャッチコピーが浮かび、最後に正面へ戻ります。<b>宙に浮いた感じのバリエーション</b>もあり、回転だけの1方向ではなく、<b>浮かび上がり・傾き・寄り引き・横への漂い</b>をスクロールに合わせて重ねられます。下のボタンで切り替えて、このまま下へスクロールすると進みます。<b>スクロールの長さ・商品の大きさ・背景色・浮き具合は、AIに言うと変えられます。</b></p>
+        <div class="order">
+          <div class="phrase">商品紹介は「写真で回る商品スクラブ」で。写真8枚で1回転、途中でキャッチコピーを浮かべて。宙に浮いた感じで、寄ったり引いたりもして</div>
+          <button type="button" class="copybtn">指定例をコピー</button>
+          <button type="button" class="videobtn" data-video="assets/p31.mp4" data-no="P-31" data-name="写真で回る商品スクラブ">▶ 動きを見る</button>
+        </div>
+        <div class="spin-ctl" role="group" aria-label="動きのバリエーション">
+          <span class="lbl">動き</span>
+          <button type="button" data-spin="" aria-pressed="true">標準・1回転</button>
+          <button type="button" data-spin="float" aria-pressed="false">浮遊・多方向</button>
+        </div>
+        <div class="spin-spacer" id="spinSpacer">
+          <div class="spin-sticky">
+            <div class="spin-stage" id="spinStage">
+              <div class="spin-glow" id="spinGlow"></div>
+              <div class="spin-shadow" id="spinShadow"></div>
+              <div class="spin-bottle" id="spinBottle">
+              <img src="assets/p31-0.webp" alt="ヘアオイルボトル 0度" loading="lazy" />
+              <img src="assets/p31-1.webp" alt="ヘアオイルボトル 45度" loading="lazy" />
+              <img src="assets/p31-2.webp" alt="ヘアオイルボトル 90度" loading="lazy" />
+              <img src="assets/p31-3.webp" alt="ヘアオイルボトル 135度" loading="lazy" />
+              <img src="assets/p31-4.webp" alt="ヘアオイルボトル 180度" loading="lazy" />
+              <img src="assets/p31-5.webp" alt="ヘアオイルボトル 225度" loading="lazy" />
+              <img src="assets/p31-6.webp" alt="ヘアオイルボトル 270度" loading="lazy" />
+              <img src="assets/p31-7.webp" alt="ヘアオイルボトル 315度" loading="lazy" />
+              </div>
+              <div class="spin-word" data-spin-word="0"><p class="k">HAIR OIL</p><p class="t">髪に、静かなツヤを。</p></div>
+              <div class="spin-word" data-spin-word="1"><p class="k">LIGHT &amp; SMOOTH</p><p class="t">ベタつかず、まとまる。</p></div>
+              <div class="spin-word" data-spin-word="2"><p class="k">LUMERA</p><p class="t">正面に戻って、決める。</p></div>
+              <span class="spin-angle" id="spinAngle">0°</span>
+              <span class="spin-hint">SCROLL — スクロールで回ります</span>
+            </div>
+          </div>
+        </div>
+        <div class="spin-shoot">
+          <b>写真の撮り方</b>
+          <ol>
+            <li>スマホを三脚で固定し、商品を回転台や紙の上に置く。</li>
+            <li>45度ずつ回して<b>8枚</b>撮る（正面・斜め・真横・背面…）。商品の位置と大きさは毎回同じに。</li>
+            <li>背景は無地で、<b>ページの背景色と合わせる</b>と写真の四角が見えず、商品だけが浮いて見えます。</li>
+            <li>撮った8枚を渡せば、そのままこの動きになります。枚数を増やすほど滑らかです。</li>
+          </ol>
+        </div>
+      </section>
     </main>
 
     <footer>
       <div class="wrap">
-        <p class="names">P-01 スクラブヒーロー／P-02 寄り続けるヒーロー／P-03 コース・シーケンス／P-04 寄り続けるアップ／P-05 クロスフェード切替／P-06 スクロールで寄るズーム／P-07 速度差パララックス／P-08 固定背景のぞき見／P-09 画像テープ／P-10 文字テープ／P-11 斜めギャラリー／P-12 上から落ちてくる／P-13 真ん中が大きくなる横スライド／P-14 横スクラブ／P-15 右下・左下から交互に入る挿入／P-16 組み合わせ部品／P-17 ビフォーアフター比較スライダー／P-18 メニュー・料金タブ切替／P-19 FAQアコーディオン／P-20 お客様の声スライド／P-21 横スライドカード／P-22 お知らせ一覧／P-23 予約カレンダー・空き状況／P-24 地図・アクセス／P-25 写真拡大ライトボックス／P-26 クーポン表示／P-27 カウントダウン／P-28 各種ボタン／P-29 横に流れる画像帯／P-30 縦に流れる画像帯</p>
+        <p class="names">P-01 スクラブヒーロー／P-02 寄り続けるヒーロー／P-03 コース・シーケンス／P-04 寄り続けるアップ／P-05 クロスフェード切替／P-06 スクロールで寄るズーム／P-07 速度差パララックス／P-08 固定背景のぞき見／P-09 画像テープ／P-10 文字テープ／P-11 斜めギャラリー／P-12 上から落ちてくる／P-13 真ん中が大きくなる横スライド／P-14 横スクラブ／P-15 右下・左下から交互に入る挿入／P-16 組み合わせ部品／P-17 ビフォーアフター比較スライダー／P-18 メニュー・料金タブ切替／P-19 FAQアコーディオン／P-20 お客様の声スライド／P-21 横スライドカード／P-22 お知らせ一覧／P-23 予約カレンダー・空き状況／P-24 地図・アクセス／P-25 写真拡大ライトボックス／P-26 クーポン表示／P-27 カウントダウン／P-28 各種ボタン／P-29 横に流れる画像帯／P-30 縦に流れる画像帯／P-31 写真で回る商品スクラブ</p>
         <p>部品は、新しい見せ方を作るたびにここへ増えていきます。見本には、会席・フレンチ・店内といった題材の写真を使っています。</p>
       </div>
     </footer>
@@ -2094,6 +2222,82 @@
           window.addEventListener("resize", altUpdate);
           altUpdate();
         }
+
+        /* ---------- P-31 写真で回る商品スクラブ ---------- */
+        var spinSpacer = document.getElementById("spinSpacer");
+        if (spinSpacer) {
+          var spinBottle = document.getElementById("spinBottle");
+          var spinImgs = spinBottle.querySelectorAll("img");
+          var spinWords = spinSpacer.querySelectorAll("[data-spin-word]");
+          var spinAngle = document.getElementById("spinAngle");
+          var spinShadow = document.getElementById("spinShadow");
+          var spinGlow = document.getElementById("spinGlow");
+          var spinMode = "";
+          var spinTick = false;
+          function updateSpin() {
+            var r = spinSpacer.getBoundingClientRect();
+            var total = spinSpacer.offsetHeight - window.innerHeight;
+            var p = total > 0 ? Math.min(1, Math.max(0, -r.top / total)) : 0;
+            /* 8枚で1回転。最後は正面（0枚目）へ戻る */
+            var pos = p * 8;
+            var idx = Math.floor(pos) % 8;
+            var frac = pos - Math.floor(pos);
+            spinImgs.forEach(function (im, i) {
+              var o = 0;
+              if (i === idx) o = 1;
+              else if (i === (idx + 1) % 8) o = frac;
+              im.style.opacity = o;
+            });
+            var deg = Math.round(p * 360);
+            spinAngle.textContent = deg + "°";
+            var wordIdx = p < 0.34 ? 0 : p < 0.72 ? 1 : 2;
+            spinWords.forEach(function (w, i) {
+              var on = i === wordIdx && p > 0.04;
+              w.style.opacity = on ? 1 : 0;
+              w.style.transform = "translateY(" + (on ? 0 : 18) + "px)";
+              w.style.transition = "opacity .45s ease, transform .45s ease";
+            });
+            if (spinMode === "float" && !reduced) {
+              /* 浮遊・多方向: 回転に、浮かび上がり・傾き・寄り引き・横の漂いを重ねる */
+              var lift = Math.sin(p * Math.PI * 2) * -34;
+              var drift = Math.sin(p * Math.PI * 1.5) * 42;
+              var tilt = Math.sin(p * Math.PI * 2 + 0.6) * 5;
+              var zoom = 1 + Math.sin(p * Math.PI) * 0.22;
+              spinBottle.style.transform =
+                "translate(calc(-50% + " + drift.toFixed(1) + "px), calc(-50% + " + lift.toFixed(1) + "px))" +
+                " rotate(" + tilt.toFixed(2) + "deg) scale(" + zoom.toFixed(3) + ")";
+              var sh = 1 - Math.abs(Math.sin(p * Math.PI * 2)) * 0.34;
+              spinShadow.style.transform = "translateX(calc(-50% + " + (drift * 0.7).toFixed(1) + "px)) scaleX(" + sh.toFixed(3) + ")";
+              spinShadow.style.opacity = (0.55 + sh * 0.45).toFixed(3);
+              spinGlow.style.transform =
+                "translate(calc(-50% + " + (-drift * 0.8).toFixed(1) + "px), calc(-50% + " + (-lift * 0.6).toFixed(1) + "px))" +
+                " scale(" + (1 + Math.sin(p * Math.PI) * 0.14).toFixed(3) + ")";
+            } else {
+              spinBottle.style.transform = "translate(-50%, -50%)";
+              spinShadow.style.transform = "translateX(-50%)";
+              spinShadow.style.opacity = "1";
+              spinGlow.style.transform = "translate(-50%, -50%)";
+            }
+          }
+          function spinOnScroll() {
+            if (spinTick) return;
+            spinTick = true;
+            requestAnimationFrame(function () { updateSpin(); spinTick = false; });
+          }
+          window.addEventListener("scroll", spinOnScroll, { passive: true });
+          window.addEventListener("resize", spinOnScroll);
+          document.querySelectorAll("[data-spin]").forEach(function (btn) {
+            btn.addEventListener("click", function () {
+              spinMode = btn.dataset.spin;
+              document.querySelectorAll("[data-spin]").forEach(function (b) {
+                b.setAttribute("aria-pressed", b === btn ? "true" : "false");
+              });
+              updateSpin();
+            });
+          });
+          updateSpin();
+        }
+
       })();
     </script>
   
