@@ -289,7 +289,7 @@ def store_page(row, neighbors):
         f'<a href="/curry/{n["slug"]}/">お母さんのライスカレー{esc(short_name(n["municipality"], n["prefecture"]))}店</a>' for n in neighbors)
 
     return head(title, desc, canonical) + f"""<div class="scrub" id="scrub">
-<div class="scrub-stage">
+<div class="scrub-stage"><div><a class="claim-chip claim-chip--scrub" href="#claim"><span class="cc-first">先着1店だけ</span><span>このURL、引き継げます</span><span class="cc-arrow">↓</span></a></div>
 {frames}<div class="final" id="scrubFinal"><div>
 <span class="badge">📅 <span data-today>本日</span> ― {esc(pref)}{esc(city)}</span>
 <h1>普通のカレーを、<br>普通に作って、ワンコイン。</h1>
@@ -435,7 +435,7 @@ def store_page(row, neighbors):
 </form>
 </div></section>
 <section>
-<div class="claim">
+<div class="claim" id="claim">
 <p class="claim-kick">1つの商圏に1店だけ</p>
 <h2>この店、あなたのお店に引き継げます。</h2>
 <p>「{esc(city)}　カレー屋」で検索して、このページが出てきましたか。「お母さんのライスカレー」は、DX-taroのサイト見本をもとに作られた架空の店舗ページです。今ご覧になられたということは検索で目に入ったということかと思います。このように「じぶんでサイト作成」でサイトを作るとドメインパワーでSEO対策が簡単に万全にすることが可能です。じぶんでサイト作成を使うとこのURLをそのまま引き継ぐことが可能です。店名やサイトもじぶんの思いのままに変更できます。また、この「お母さんのライスカレー」で店名そのままやることも可能です。ただし「お母さんのライスカレー〇〇店」でお願いします。市販のルーを、箱の裏通りに作る。コンセプトもここに書かれているので簡単に始められますね！</p>

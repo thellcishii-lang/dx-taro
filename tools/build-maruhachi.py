@@ -422,7 +422,7 @@ def store_page(row, neighbors):
         f'<a href="/maruhachi/{n["slug"]}/">まる八 {esc(short_name(n["municipality"], n["prefecture"]))}店</a>' for n in neighbors)
 
     return head(title, desc, canonical) + f"""<div class="scrub" id="scrub">
-<div class="scrub-stage">
+<div class="scrub-stage"><div><a class="claim-chip claim-chip--scrub" href="#claim"><span class="cc-first">先着1店だけ</span><span>このURL、引き継げます</span><span class="cc-arrow">↓</span></a></div>
 {frames}<div class="final" id="scrubFinal"><div>
 <span class="badge">📅 <span data-today>本日</span>の店先から ― {esc(pref)}{esc(city)}</span>
 <h1>今朝仕入れたものが、<br>今日いちばん旨い。</h1>
@@ -520,7 +520,7 @@ def store_page(row, neighbors):
 <details><summary>値段は毎日変わりますか？</summary><p>仕入れ値で変わります。安く仕入れた日は安く売るのがまる八のやり方です。値札は毎朝、店主の手書きです。</p></details>
 </div></section>
 <section>
-<div class="claim">
+<div class="claim" id="claim">
 <p class="claim-kick">先着1店だけ</p>
 <h2>この{esc(city)}の八百屋ページ、<br>あなたのお店に引き継げます。</h2>
 <p>「{esc(city)}　八百屋」で検索して、このページが出てきましたか。このページは、DX-taroのサイト見本「八百屋 まる八」をもとに作られた架空の店舗ページです。今ご覧になられたということは検索で目に入ったということかと思います。このように「じぶんでサイト作成」でサイトを作るとドメインパワーでSEO対策が簡単に万全にすることが可能です。また、{esc(pref)}{esc(city)}で八百屋を営む方、{esc(city)}でお店を始めたい方は、<strong class="claim-first">先着1店だけ</strong>、このページを引き継げます。毎月3,800円で、検索に出てくる広告枠を持ちながら、編集は自在です。</p>

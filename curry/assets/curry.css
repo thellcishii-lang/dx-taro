@@ -229,3 +229,16 @@ header.site{border-bottom-color:#be3a1e}.mark{background:#be3a1e;font-family:"Hi
 @media(hover:hover){.dx-red-tape:hover .dx-red-tape-in{animation-play-state:paused}}
 @media(prefers-reduced-motion:reduce){.dx-red-tape{white-space:normal}.dx-red-tape-in{animation:none;width:auto}.dx-red-tape-half{display:none}.dx-red-tape-half:first-child{display:block}.dx-red-tape-half span{display:none;white-space:normal}.dx-red-tape-half span:first-child{display:block}.dx-red-tape-half i{display:none}}
 .dx-red-tape{width:100vw;margin-left:calc(50% - 50vw)}
+
+/* 先着URL引き継ぎチップ（ヒーロー／スクラブ右上 → #claim） */
+.claim{scroll-margin-top:16px}
+.claim-chip{display:inline-flex;align-items:center;gap:.55em;margin-top:18px;padding:.62em 1.05em .62em .7em;
+ background:rgba(255,255,255,.96);color:#1c1c1c;border:2px solid #e85d04;border-radius:999px;
+ font-size:15px;font-weight:700;line-height:1.25;text-decoration:none;
+ box-shadow:0 6px 22px rgba(0,0,0,.28);transition:transform .15s ease,box-shadow .15s ease}
+.claim-chip:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(0,0,0,.32)}
+.claim-chip .cc-first{background:#e85d04;color:#fff;border-radius:999px;padding:.28em .7em;font-size:.92em;white-space:nowrap}
+.claim-chip .cc-arrow{color:#e85d04;font-weight:900}
+@media(max-width:640px){.claim-chip{font-size:14px;margin-top:14px}}
+.claim-chip--scrub{position:absolute;top:16px;right:16px;z-index:30;margin:0}
+@media(max-width:640px){.claim-chip--scrub{top:12px;right:12px;font-size:13px}}
