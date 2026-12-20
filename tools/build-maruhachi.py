@@ -283,8 +283,11 @@ def head(title, desc, canonical):
 """
 
 
-IMA_SEC = """<section class="ima-sec"><p class="ima-kick">八百屋は毎日が新鮮が売り！<br>情報も毎日が新鮮に！</p><h2>お店のサイトが、広告になる！</h2><p class="ima-lead">今日の入荷も、特売も、オススメだって、その日の朝にサイトへ掲載！</p><p style="margin:36px 0 0"><a href="https://dx-taro.com/builder/" target="_blank" rel="noopener" style="display:inline-block;background:#ff5a00;color:#fff;font-weight:900;font-size:clamp(17px,2.4vw,22px);padding:18px 38px;border-radius:999px;text-decoration:none;box-shadow:0 10px 30px rgba(0,0,0,.35)">DX-taro じぶんでサイト作成で作ってみる →</a></p></section>"""
+IMA_SEC = """<section class="ima-sec"><p class="ima-kick">八百屋は毎日が新鮮が売り！<br>情報も毎日が新鮮に！</p><h2>お店のサイトが、広告になる！</h2><p class="ima-lead">今日の入荷も、特売も、オススメだって、その日の朝にサイトへ掲載！<br>じぶんでサイト作成ならSNS投稿するように簡単に毎朝サイトを更新できる！</p><p style="margin:36px 0 0"><a href="https://dx-taro.com/builder/" target="_blank" rel="noopener" style="display:inline-block;background:#ff5a00;color:#fff;font-weight:900;font-size:clamp(17px,2.4vw,22px);padding:18px 38px;border-radius:999px;text-decoration:none;box-shadow:0 10px 30px rgba(0,0,0,.35)">DX-taro じぶんでサイト作成で作ってみる →</a></p></section>"""
 RED_TAPE = """<a class="dx-red-tape" href="https://dx-taro.com/builder/" target="_blank" rel="noopener"><span class="dx-red-tape-in"><span class="dx-red-tape-half"><span>このページは「じぶんでサイト作成」で作ったページです。「じぶんでサイト作成」を使えば、誰でも簡単にこのようなサイトが作ることが可能です！</span><i>◆</i><span aria-hidden="true">このページは「じぶんでサイト作成」で作ったページです。「じぶんでサイト作成」を使えば、誰でも簡単にこのようなサイトが作ることが可能です！</span><i aria-hidden="true">◆</i><span aria-hidden="true">このページは「じぶんでサイト作成」で作ったページです。「じぶんでサイト作成」を使えば、誰でも簡単にこのようなサイトが作ることが可能です！</span><i aria-hidden="true">◆</i></span><span class="dx-red-tape-half" aria-hidden="true"><span>このページは「じぶんでサイト作成」で作ったページです。「じぶんでサイト作成」を使えば、誰でも簡単にこのようなサイトが作ることが可能です！</span><i>◆</i><span aria-hidden="true">このページは「じぶんでサイト作成」で作ったページです。「じぶんでサイト作成」を使えば、誰でも簡単にこのようなサイトが作ることが可能です！</span><i aria-hidden="true">◆</i><span aria-hidden="true">このページは「じぶんでサイト作成」で作ったページです。「じぶんでサイト作成」を使えば、誰でも簡単にこのようなサイトが作ることが可能です！</span><i aria-hidden="true">◆</i></span></span></a>"""
+
+# 本日の特売の上に流す斜め赤帯（左が高く右へ下がる2度）
+AD_TAPE = """<a class="dx-red-tape" href="https://dx-taro.com/builder/" target="_blank" rel="noopener" style="margin-top:34px;margin-bottom:10px;width:104vw;margin-left:calc(50% - 52vw);transform:rotate(2deg);box-shadow:0 10px 24px rgba(168,22,22,.35)"><span class="dx-red-tape-in" style="animation-duration:46s"><span class="dx-red-tape-half"><span>今や、スマホを持ってない人を探す方が大変な時代に今だに広告に頼ってませんか？　◆　自身のサイトが、ただの名刺代わりではなく、最高の広告枠として活用できる時代が到来！</span><i>◆</i><span aria-hidden="true">今や、スマホを持ってない人を探す方が大変な時代に今だに広告に頼ってませんか？　◆　自身のサイトが、ただの名刺代わりではなく、最高の広告枠として活用できる時代が到来！</span><i aria-hidden="true">◆</i></span><span class="dx-red-tape-half" aria-hidden="true"><span aria-hidden="true">今や、スマホを持ってない人を探す方が大変な時代に今だに広告に頼ってませんか？　◆　自身のサイトが、ただの名刺代わりではなく、最高の広告枠として活用できる時代が到来！</span><i aria-hidden="true">◆</i><span aria-hidden="true">今や、スマホを持ってない人を探す方が大変な時代に今だに広告に頼ってませんか？　◆　自身のサイトが、ただの名刺代わりではなく、最高の広告枠として活用できる時代が到来！</span><i aria-hidden="true">◆</i></span></span></a>"""
 
 
 # 旬のカレンダーの上にも、ヒーロー下と同じ緑の帯を。ここは角度をつけて流す
@@ -446,6 +449,7 @@ def store_page(row, neighbors):
 <p style="margin:0;color:var(--soft);font-size:14px">店主が今朝、市場で競り落としてきたもの。{esc(short)}店の日替わりです。売り切れたらごめんなさい。</p>
 <ul>
 {morning_items}</ul></div></section>
+{AD_TAPE}
 <section id="tokubai">
 <div class="sec-head"><span class="no">TOKUBAI</span><h2>本日の特売</h2></div>
 <p class="sec-lead">値札は毎朝、店主の手書き。今日の目玉はこの4品——どれも「今夜の食卓にちょうどいい」ものばかりです。価格は税込です。</p>
@@ -532,6 +536,7 @@ def store_page(row, neighbors):
 </ol>
 <p class="claim-url">{canonical}</p>
 <p><a class="btn btn-red" href="https://dx-taro.web.app/signup?claim={urllib.parse.quote(canonical, safe='')}">このURLで申し込む</a></p>
+<p><a class="btn claim-btn2" href="/maruhachi/business/">ビジネス視点での考え方はこちら →</a></p>
 <p class="claim-note">※ {esc(city)}で営業している、または開業予定のお店が対象です。1つの{esc(row["type"])}につき1店だけです。検索順位を保証するものではありません。申し込みだけでは反映されません。仮置きもされませんので、後から申し込んだ方が先に決済された場合、取れない場合がございますので、申し込み後に速やかに決済される事をおすすめ致します。</p>
 </div></section>
 <section>
@@ -589,6 +594,10 @@ def index_page(prefs, total):
 """ + FOOTER
 
 
+def business_page():
+    return '<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8">\n<link rel="icon" href="/favicon.ico" sizes="any">\n<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">\n<link rel="icon" type="image/svg+xml" href="/favicon.svg">\n<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">\n<link rel="apple-touch-icon" href="/apple-touch-icon.png">\n<meta name="description" content="八百屋まる八の全国展開ページを、ビジネス視点で見ると。チェーン店が強い中で、検索に出てくるURLと「まる八」という名前を、月額3,800円（税別）で使える企画の考え方。">\n<link rel="canonical" href="https://dx-taro.com/maruhachi/business/">\n<meta property="og:type" content="website">\n<meta property="og:title" content="このURL、ビジネス視点で見ると。｜八百屋 まる八">\n<meta property="og:description" content="検索に出てくるURLと「まる八」という名前を、月額3,800円（税別）で使える企画を、ビジネス視点で。">\n<meta property="og:url" content="https://dx-taro.com/maruhachi/business/">\n<meta property="og:image" content="https://dx-taro.com/base/assets/f9b681d25bfb4072.jpg">\n<meta name="twitter:card" content="summary_large_image"><meta name="viewport" content="width=device-width,initial-scale=1">\n<title>このURL、ビジネス視点で見ると。｜八百屋 まる八</title><style>:root{--main:#1e6b34;--accent:#d63a1f;--cream:#f7f3e8;--ink:#1d2a1a;--line:#e2dcc8;--mark:#ffe08a}\n*{box-sizing:border-box}body{margin:0;font-family:"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;color:var(--ink);background:var(--cream);line-height:1.9}\nheader{background:var(--main);color:#fff;padding:14px 20px;font-weight:900;letter-spacing:.04em}\nheader small{display:block;font-weight:700;opacity:.85;font-size:12px;letter-spacing:.25em}\nmain{max-width:760px;margin:0 auto;padding:36px 20px 64px}\n.kick{color:var(--accent);font-weight:900;letter-spacing:.3em;font-size:12px}\nh1{font-family:"Hiragino Mincho ProN","Yu Mincho",serif;font-size:clamp(28px,6vw,44px);line-height:1.35;margin:10px 0 18px}\n.lead{font-size:17px;font-weight:700}\nsection{background:#fff;border:1px solid var(--line);border-radius:18px;padding:26px 26px 10px;margin:26px 0}\nh2{font-family:"Hiragino Mincho ProN","Yu Mincho",serif;font-size:23px;line-height:1.45;margin:0 0 12px;color:var(--main)}\n.no{color:var(--accent);font-weight:900;letter-spacing:.25em;font-size:12px}\np{margin:0 0 16px}\nstrong.hl{background:linear-gradient(transparent 62%,var(--mark) 62%)}\n.claim{background:var(--main);color:#fff;border-radius:18px;padding:28px 26px;margin:34px 0}\n.claim h2{color:#fff}.claim .price{font-size:20px;font-weight:900}\n.btn{display:inline-block;background:#fff;color:var(--main);font-weight:900;text-decoration:none;border-radius:999px;padding:12px 26px;margin:8px 0}\n.note{font-size:13px;opacity:.9}\nfooter{text-align:center;font-size:12.5px;color:#666;padding:20px;line-height:1.8}\n.back{font-weight:800;color:var(--main)}\n</style><script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({\'gtm.start\':new Date().getTime(),event:\'gtm.js\'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!=\'dataLayer\'?\'&l=\'+l:\'\';j.async=true;j.src=\'https://www.googletagmanager.com/gtm.js?id=\'+i+dl;f.parentNode.insertBefore(j,f);})(window,document,\'script\',\'dataLayer\',\'GTM-MV2Q72HJ\');</script>\n</head>\n<body>\n<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-MV2Q72HJ" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript><header><small>全国展開シリーズ</small>八百屋 まる八</header><main>\n<p class="kick">BUSINESS VIEW</p><h1>このURL、ビジネス視点で見ると。</h1><p class="lead">今、街を見渡すとほぼチェーン店で溢れかえっており、そのチェーン店が強い中で、この企画は、様々なビジネス要素を含んだ企画となっております。</p>\n<section><span class="no">01 / SEO</span><h2>検索に出てくるURLを、そのまま使える。</h2><p>まずは、SEOに特化している事で、このURLを使い、その地域での主力なキーワードで上位表示されるところが出て来ます。</p>\n<p>SEOは専門業でも、必ずトップに出しますというのは至難の技。トップでなくとも1ページ目に出てくる事が大切ですが、かなり難しい。これを個々のお店でやるとそもそもドメインに力がないから、より難しい事になります。</p>\n<p>それを、上がってきたドメインを<strong class="hl">月額3,800円</strong>で使えるというのは、経営目線としては最高に価値のあるものです。</p></section><section><span class="no">02 / NAME</span><h2>「まる八」という名前ごと、使ってしまう。</h2><p>また、冒頭にも書いたように、このチェーン店が強い中で、このURLを使いお店のPRに使うという使い方の他に、この「まる八」を名前として使ってしまう方法です。</p>\n<p>日本中にある「まる八」という八百屋のこの地域のお店として展開するという事は、それもビジネス視点としては強い吸引力となりうると考えられます。八百屋は他の街から来てもらう店というより、地域の中で毎日選ばれる店です。その地域で1店舗だけ、という形がそのまま強さになります。それも月額3,800円で使えます。</p></section><section><span class="no">03 / FRESH</span><h2>毎日が新鮮な広告を、自分の枠から届ける。</h2><p>また、この3,800円で、その広告枠に、毎日が新鮮な広告を簡単に届けられるようになる。今日の入荷も、特売も、オススメだって、その日の朝にサイトへ掲載できます。</p>\n<p>簡単なサイト作成システムで、もはやSNSを弄るようにサイトを作り上げていけます。</p></section><section><span class="no">04 / VIEW</span><h2>あくまで、1つの視点として。</h2><p>ビジネス視点として考える上での、あくまでも１つの視点としてお伝え出来たらなと思います。</p></section>\n<div class="claim"><h2>先着1店だけ、このURLを引き継げます。</h2>\n<p class="price">ライトプラン月額3,800円（税別）で、引き継ぎの追加料金はありません。</p>\n<p><a class="btn" href="https://dx-taro.com/builder/">じぶんでサイト作成を見る</a></p>\n<p class="note">※ 1つの市町村につき1店だけです。検索順位を保証するものではありません。申し込みだけでは反映されません。仮置きもされませんので、後から申し込んだ方が先に決済された場合、取れない場合がございます。申し込み後に速やかに決済される事をおすすめ致します。</p></div>\n<p><a class="back" href="/maruhachi/">← 八百屋まる八 全国の店舗一覧へ</a></p></main>\n<footer>このページは「じぶんでサイト作成」で作ったページです。<br>運営：Everyone\'s合同会社</footer></body></html>'
+
+
 def main():
     rows = list(csv.DictReader(open(CSV_PATH, encoding="utf-8")))
     assert len(rows) == 1741, len(rows)
@@ -596,7 +605,7 @@ def main():
     for r in rows:
         prefs.setdefault(r["prefecture_slug"], (r["prefecture"], []))[1].append(r)
 
-    urls = [f"{SITE}/maruhachi/", f"{SITE}/maruhachi/domain-power/"]
+    urls = [f"{SITE}/maruhachi/", f"{SITE}/maruhachi/domain-power/", f"{SITE}/maruhachi/business/"]
     total_bytes = 0
     for pref_slug, (pref, prows) in prefs.items():
         urls.append(f"{SITE}/maruhachi/{pref_slug}/")
@@ -612,6 +621,10 @@ def main():
         ppath = os.path.join(OUT, pref_slug, "index.html")
         with open(ppath, "w", encoding="utf-8") as f:
             f.write(pref_page(pref, pref_slug, prows))
+
+    os.makedirs(os.path.join(OUT, "business"), exist_ok=True)
+    with open(os.path.join(OUT, "business", "index.html"), "w", encoding="utf-8") as f:
+        f.write(business_page())
 
     with open(os.path.join(OUT, "index.html"), "w", encoding="utf-8") as f:
         f.write(index_page([(p, s, rs) for s, (p, rs) in prefs.items()], len(rows)))
