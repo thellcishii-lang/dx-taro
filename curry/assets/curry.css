@@ -261,3 +261,15 @@ header.site{border-bottom-color:#be3a1e}.mark{background:#be3a1e;font-family:"Hi
 .shop-filter.is-on{background:#be3a1e;color:#fff}
 .shop-card .stock{margin-top:8px;font-size:13px;font-weight:800;color:#2e6b4f}
 .mother-stars{font-size:13px;font-weight:800;color:#be3a1e}
+
+/* 引き継ぎセクションを厚く（まる八並みの見た目の厚み） */
+.claim{padding:clamp(36px,5.5vw,64px);border:4px solid #ffb02e;box-shadow:0 18px 44px rgba(94,48,6,.35);margin-top:28px}
+.claim-kick{font-size:clamp(22px,3.8vw,34px);padding:10px 32px;margin-bottom:24px}
+.claim h2{font-size:clamp(30px,5vw,46px);line-height:1.35;margin-bottom:22px}
+.claim p{font-size:17px;line-height:2}
+.claim-price{font-size:clamp(20px,3vw,28px);background:rgba(255,176,46,.16);border:2px solid rgba(255,176,46,.55);border-radius:14px;padding:14px 20px}
+.claim-steps{font-size:17px;line-height:2.2;margin:22px 0}
+.claim-url{padding:16px 20px;font-size:15px}
+.claim .btn{padding:16px 38px;font-size:18px;margin:6px 0}
+.claim-note{font-size:13.5px;line-height:1.9}
+@media(max-width:640px){.claim{padding:32px 22px}.claim .btn{display:block;text-align:center;padding:16px 20px}}
