@@ -8,10 +8,10 @@ sitemap.xml の gyoza エントリを更新する。
 店名は「世界の餃子〇〇店」（〇〇は市町村名から市/町/村/区を落とした形。例: 川越市→川越店）。
 本文テンプレートは tools/gyoza-template.html（見本「世界の餃子川越店」由来）、
 共有CSS/JS/画像の原本は tools/gyoza-assets/（生成時に gyoza/assets/ へコピー）。
-2026-12-15: testo点検完了まで全国版は公開停止中。再公開はこのスクリプト実行→commit→push。
-引き継ぎ帯のオプション料金（2026-12-16決定、税別月額・サイト毎）:
-スタンプ500円／プッシュ通知1,500円／クーポン11 1,800円／チャット1,500円、
-全部入りのフルセット3,800円。2026-12-16時点で全部「準備中」。本文は tools/gyoza-template.html 側。
+2026-12-20: testo川越店で確認した形（スクラブ最初→ヒーロー画像着地、スクラブ中
+ヘッダー隠れる、ヒーロー下水平＋オレンジ国名帯、今日の国の下に斜め赤テープ、
+緑の帯の下に赤帯、引き継ぎ厚み＋ビジネス視点リンク、商品ボックスのホバー）を
+全国版に反映。ビジネス視点ページは gyoza/business/index.html（静的、再生成では消えない）。
 町ごとに中身が変わるよう、リード文・店の場所・営業時間・定休日・席数を
 市町村コードで決定的に変える。
 """
@@ -80,7 +80,7 @@ def short_name(city, pref=None):
 
 
 
-def head(title, desc, canonical):
+def head(title, desc, canonical, body_class=""):
     return f"""<!DOCTYPE html>
 <html lang="ja">
 <head>
@@ -105,7 +105,7 @@ def head(title, desc, canonical):
 <script>(function(w,d,s,l,i){{w[l]=w[l]||[];w[l].push({{'gtm.start':new Date().getTime(),event:'gtm.js'}});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);}})(window,document,'script','dataLayer','{GTM}');</script>
 <!-- End Google Tag Manager -->
 </head>
-<body data-store="%%STORE%%">
+<body class="{body_class}" data-store="%%STORE%%">
 <!-- Google Tag Manager (noscript) -->
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id={GTM}" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- End Google Tag Manager (noscript) -->
@@ -155,7 +155,7 @@ def store_page(row, neighbors):
     ]:
         body = body.replace(token, value)
     assert "%%" not in body, slug
-    return (head(title, desc, canonical).replace("%%STORE%%", esc(store))
+    return (head(title, desc, canonical, "scrubbing has-scrub").replace("%%STORE%%", esc(store))
             + body + FOOTER_SCRIPT)
 
 
@@ -235,7 +235,7 @@ def main():
     for r in rows:
         prefs.setdefault(r["prefecture_slug"], (r["prefecture"], []))[1].append(r)
 
-    urls = [f"{SITE}/gyoza/"]
+    urls = [f"{SITE}/gyoza/", f"{SITE}/gyoza/business/"]
     total_bytes = 0
     for pref_slug, (pref, prows) in prefs.items():
         urls.append(f"{SITE}/gyoza/{pref_slug}/")

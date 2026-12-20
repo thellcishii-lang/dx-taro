@@ -1,4 +1,3 @@
-
 const COUNTRIES=[
  {country:"ネパール",name:"モモ",flag:"🇳🇵",img:"/gyoza/assets/img/momo.jpg",price:"620円",tag1:"蒸し／焼き蒸し",tag2:"アチャール添え",
   desc:"チベット文化圏で生まれ、ネパールの国民食になった包み。肉の旨味とスパイスに、トマトとゴマの辛いソース「アチャール」が決め手。蒸しは柔らかくジューシー、底をカリッと焼いて蒸す「コテイ」は香ばしさが加わります。"},
@@ -119,3 +118,52 @@ document.getElementById("contactForm").addEventListener("submit",e=>{
     err.textContent="送信に失敗しました。時間をおいてもう一度お試しください。";err.style.display="block";
   }).then(()=>{btn.disabled=false});
 });
+
+/* 餃子スクラブ: 湯気→羽根が剥がれる→箸で持ち上げ→ヒーロー画像で着地。スクラブ中はヘッダーを隠す */
+(function(){
+  var sec=document.getElementById('gyozaScrub'); if(!sec) return;
+  var imgs=sec.querySelectorAll('.frame img'), phases=sec.querySelectorAll('.phase'),
+      steam=sec.querySelector('.steam'), puffs=steam.querySelectorAll('i'),
+      rail=sec.querySelector('.rail i'), hint=sec.querySelector('.scrollhint'),
+      landing=sec.querySelector('.hero-landing'), copyBox=sec.querySelector('.copy');
+  function clamp(v){return Math.max(0,Math.min(1,v));}
+  function seg(p,a,b){return clamp((p-a)/(b-a));}
+  function ease(v){return v*v*(3-2*v);}
+  function render(){
+    var r=sec.getBoundingClientRect(), total=sec.offsetHeight-window.innerHeight;
+    var p=total>0?clamp(-r.top/total):0;
+    var a=ease(seg(p,.16,.32)), b=ease(seg(p,.42,.58)), c=ease(seg(p,.68,.86));
+    // 1: 湯気の鉄板へ寄る / 2: ヘラで浮く / 3: 羽根のアップ / 4: ヒーロー画像で着地
+    imgs[0].style.opacity=1-a;
+    imgs[0].style.transform='scale('+(1.01+p*.07)+')';
+    imgs[1].style.opacity=a*(1-b);
+    imgs[1].style.transform='scale('+(1.08-a*.04+b*.03)+')';
+    imgs[2].style.opacity=b*(1-c);
+    imgs[2].style.transform='scale('+(1.10-b*.06+c*.02)+')';
+    imgs[3].style.opacity=c;
+    imgs[3].style.transform='scale('+(1.06-c*.06)+')';
+    var land=ease(seg(p,.78,.93));
+    landing.style.opacity=land;
+    landing.style.transform='translateY('+((1-land)*22)+'px)';
+    landing.style.pointerEvents=land>.5?'auto':'none';
+    copyBox.style.opacity=1-ease(seg(p,.66,.80));
+    
+    var steamAmt=Math.sin(Math.min(1,p*1.08)*Math.PI);
+    steam.style.opacity=(steamAmt*.5*(1-b)*(1-c)).toFixed(3);
+    steam.style.transform='translateY('+(-p*16)+'%) scale('+(1+p*.22)+')';
+    puffs.forEach(function(el,i){
+      var sway=Math.sin(p*9+i*1.7)*7;
+      el.style.transform='translate('+sway+'%,'+(-p*(18+i*4))+'%) scale('+(.82+p*.55)+') rotate('+(sway*.7)+'deg)';
+      el.style.opacity=.48+steamAmt*.52;
+    });
+    var vals=[1-ease(seg(p,.14,.26)), ease(seg(p,.20,.32))*(1-ease(seg(p,.38,.48))), ease(seg(p,.46,.58))*(1-ease(seg(p,.66,.78)))];
+    phases.forEach(function(el,i){el.style.opacity=vals[i];el.style.transform='translateY('+((1-vals[i])*18)+'px)';});
+    rail.style.width=(p*100)+'%';
+    hint.style.opacity=1-seg(p,0,.12);
+    // スクラブ中はヘッダーを隠し、過ぎたら戻す
+    document.body.classList.toggle('scrubbing', r.bottom>120);
+  }
+  var ticking=false;
+  function queue(){if(!ticking){ticking=true;requestAnimationFrame(function(){render();ticking=false;});}}
+  addEventListener('scroll',queue,{passive:true}); addEventListener('resize',queue); render();
+})();
