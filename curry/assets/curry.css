@@ -242,3 +242,22 @@ header.site{border-bottom-color:#be3a1e}.mark{background:#be3a1e;font-family:"Hi
 @media(max-width:640px){.claim-chip{font-size:14px;margin-top:14px}}
 .claim-chip--scrub{position:absolute;top:16px;right:16px;z-index:30;margin:0}
 @media(max-width:640px){.claim-chip--scrub{top:12px;right:12px;font-size:13px}}
+
+/* 決めた版（MY書庫）の構成: ヒーロー写真・トッピング・物販・お店について */
+.hero-photo,.shop-photo,.about-photo{margin:28px 0 0;border-radius:18px;overflow:hidden;background:#fff}
+.hero-photo img,.shop-photo img,.about-photo img{width:100%;display:block;object-fit:cover}
+.hero-photo img{max-height:520px}
+.shop-photo img,.about-photo img{max-height:420px}
+.hero-photo figcaption,.shop-photo figcaption,.about-photo figcaption{padding:12px 16px;font-size:13.5px;color:var(--soft)}
+.topping-sim{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px;margin-top:18px}
+.topping-btns{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}
+.topping-btn{border:2px solid #be3a1e;background:#fff;color:#be3a1e;font-weight:800;border-radius:999px;padding:10px 18px;cursor:pointer;font-size:15px}
+.topping-btn.is-on{background:#be3a1e;color:#fff}
+.topping-total{font-size:20px}
+.topping-note{font-size:13.5px;color:var(--soft)}
+.spice{color:#be3a1e;letter-spacing:.2em;font-size:12px}
+.shop-filters{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 4px}
+.shop-filter{border:2px solid #be3a1e;background:#fff;color:#be3a1e;font-weight:800;border-radius:999px;padding:8px 20px;cursor:pointer}
+.shop-filter.is-on{background:#be3a1e;color:#fff}
+.shop-card .stock{margin-top:8px;font-size:13px;font-weight:800;color:#2e6b4f}
+.mother-stars{font-size:13px;font-weight:800;color:#be3a1e}

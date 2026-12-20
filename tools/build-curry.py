@@ -60,14 +60,9 @@ LOCAL_TEXT = [
     "畑から鍋までが短いのが地場の強み。{pref}の{ingredient}は、採れたての香りがそのまま残っています。",
 ]
 VOICES = [
-    ("常連さん", "週に3回は来ます。火曜のジャワカレーが一番好きで、とんかつをのせるのが自分の決まりです。"),
-    ("お子さん連れのお母さん", "土曜の甘口の日は、子どもが自分のお小遣いで払えるのがうれしい。おまけのゼリーに大喜びです。"),
-    ("近くの会社員", "ワンコインでこの量は助かります。麦茶おかわり自由なのも、夏は本当にありがたい。"),
-    ("学生さん", "大盛りにしても600円。テスト期間の昼ごはんは、だいたいここです。"),
-    ("商店街のお店の人", "お母さんたちの声が聞こえると、商店街が元気になります。看板の字も上手なんですよ。"),
-    ("初めて来た人", "普通のカレーって、こんなに美味しかったっけ、と思いました。家の味を思い出します。"),
-    ("年配のお客さん", "辛すぎず、量もちょうどいい。福神漬け大盛り無料なのも、昔の食堂みたいで懐かしい。"),
-    ("カレーうどん目当ての人", "冬のカレーうどんが楽しみで。どろっとしたルーにうどんが絡んで、たまりません。"),
+    ("近所の会社員・40代", "昼に500円で済むのが本当に助かる。しかも毎日ルーが違うから、飽きない。看板を見て『今日はジャワか』と入るのが日課になりました"),
+    ("子連れのお母さん・30代", "土曜の甘口の日は子どもが大喜び。おまけのゼリーと、お母さんたちの『食べな食べな』で、実家に帰ったみたいな気分になります"),
+    ("一人暮らしの学生・20代", "家のカレーの味がするんです。自炊の参考に、帰りに今日のルーを買って帰ることも。箱の裏通りに作れば、同じ味になりました"),
 ]
 TOPPING_REC = [
     ("とんかつ +250円", "注文を受けてから揚げます。出来上がりはカツカレー。サクッという音まで、ごちそうです。"),
@@ -93,32 +88,36 @@ MENU_FLOW_IMGS = ["9d8560c63c40a243.webp", "5c4112928f31b7fd.webp", "1d93c0e0be5
                   "3acd9457e246a5fb.webp", "f30981352a42a6b7.webp"]
 MOTHERS = [
     ("店主・鍋の番人", "よしこお母さん 68歳", "「食べな食べな。遠慮は無用。」",
-     "創業者。カレーの味見は1日3回、必ずごはんで。盛りが少ないと自分で許せないタイプで、大盛りを頼んでいない人の皿にも気持ち多めに盛る癖があります。"),
+     "創業者。カレーの味見は1日3回、必ずごはんで。盛りが少ないと自分で許せないタイプで、大盛りを頼んでいない人の皿にも気持ち多めに盛る癖があります。",
+     "声の大きさ ★★★★★／おまけ ★★★★★／担当：全部"),
     ("ルー係・看板書き", "けいこお母さん 62歳", "「今日のルーは看板に書いといたよ」",
-     "毎朝、店頭の看板を書き換える人。字がとても上手で、看板目当てに写真を撮るお客さんも。ルーの在庫管理も完璧です。"),
+     "毎朝、店頭の看板を書き換える人。字がとても上手で、看板目当てに写真を撮るお客さんも。ルーの在庫管理も完璧で、曜日ごとの仕入れは彼女の頭の中にあります。",
+     "字の上手さ ★★★★★／段取り ★★★★☆／担当：ルー・看板"),
     ("揚げ物係", "みちこお母さん 59歳", "「とんかつ、今揚がったよ！熱いから気をつけて」",
-     "とんかつと唐揚げの専門。揚げたての音で混雑状況が分かるそうです。カウンターの子どもに、こっそり唐揚げを1個おまけするのが日課（店主公認）。"),
+     "とんかつと唐揚げの専門。揚げたての音で混雑状況が分かるそうです。カウンターの子どもに、こっそり唐揚げを1個おまけするのが日課（店主公認）。",
+     "揚げ物の腕 ★★★★★／おまけ ★★★★☆／担当：トッピング"),
     ("レジ・物販コーナー係", "さちこお母さん 55歳", "「今日のルー、家用にも持ってく？」",
-     "最年少なのに一番しっかり者。物販コーナーの棚づくりと、常連さんの「いつもの」を全部覚えているのが自慢です。"),
+     "最年少なのに一番しっかり者。物販コーナーの棚づくりと、常連さんの「いつもの」を全部覚えているのが自慢。レジの電卓を叩く速さは店内一です。",
+     "記憶力 ★★★★★／電卓 ★★★★★／担当：レジ・物販"),
 ]
 SHOP_ITEMS = [
-    ("ハウス食品", "バーモントカレー 甘口", "230g・12皿分。土曜の甘口鍋はこれ。お子様カレーにも。", "320円"),
-    ("ハウス食品", "バーモントカレー 中辛", "230g・12皿分。月曜の主役。家のカレーの、ど真ん中。", "320円"),
-    ("ハウス食品", "ジャワカレー 辛口", "207g・10皿分。火曜より一段辛くしたい日に。汗かきます。", "340円"),
-    ("エスビー食品", "ゴールデンカレー 中辛", "198g・10皿分。木曜の味、そのまま。スパイスの香りが立つ。", "330円"),
-    ("ハウス食品", "こくまろカレー 中辛", "140g・8皿分。水曜のコク。少人数のご家庭にちょうどいい量。", "260円"),
-    ("漬物", "福神漬け（国産）", "150g。お店で出しているのと同じもの。赤いやつです。", "280円"),
-    ("漬物", "らっきょう甘酢漬け", "130g。カレーの相方。ポリポリどうぞ。", "300円"),
-    ("衣料", "お母さんの割烹着", "スタッフと同じ白い割烹着。家で着れば気分はお母さん。", "2,400円"),
+    ("ハウス食品", "バーモントカレー 甘口", "230g・12皿分。土曜の甘口鍋はこれ。お子様カレーにも。", "320円", "amakuchi", "在庫あり"),
+    ("ハウス食品", "バーモントカレー 中辛", "230g・12皿分。月曜の主役。家のカレーの、ど真ん中。", "320円", "chukara", "在庫あり"),
+    ("ハウス食品", "ジャワカレー 辛口", "207g・10皿分。火曜より一段辛くしたい日に。汗かきます。", "340円", "karakuchi", "残りわずか"),
+    ("エスビー食品", "ゴールデンカレー 中辛", "198g・10皿分。木曜の味、そのまま。スパイスの香りが立つ。", "330円", "chukara", "在庫あり"),
+    ("ハウス食品", "こくまろカレー 中辛", "140g・8皿分。水曜のコク。少人数のご家庭にちょうどいい量。", "260円", "chukara", "在庫あり"),
+    ("漬物", "福神漬け（国産）", "150g。お店で出しているのと同じもの。赤いやつです。", "280円", "sonota", "在庫あり"),
+    ("漬物", "らっきょう甘酢漬け", "130g。カレーの相方。ポリポリどうぞ。", "300円", "sonota", "在庫あり"),
+    ("衣料", "お母さんの割烹着", "スタッフと同じ白い割烹着。家で着れば気分はお母さん。", "2,400円", "sonota", "サイズ M・L"),
 ]
 ROUX_ROWS = [
-    (1, "月曜", "バーモントカレー", "中辛", "週の始まりは、まろやかに。りんごとハチミツの甘み。"),
-    (2, "火曜", "ジャワカレー", "中辛", "キリッと辛口寄り。大人の火曜日。"),
-    (3, "水曜", "こくまろカレー", "中辛", "コク深め。週の真ん中のごほうび。"),
-    (4, "木曜", "ゴールデンカレー", "中辛", "スパイスしっかり。昔ながらの洋食屋の味。"),
-    (5, "金曜", "とろけるカレー", "中辛", "なめらかで優しい。1週間おつかれさま。"),
-    (6, "土曜", "バーモントカレー", "甘口＆中辛の2鍋の日", "お子様連れの日。甘口の鍋も炊きます。"),
-    (0, "日曜", "お休み", "定休日", "お母さんたちも休みます。また月曜日に。"),
+    (1, "月曜", "バーモントカレー", "中辛", "●●○○○", "週の始まりは、まろやかに。りんごとハチミツの甘み。"),
+    (2, "火曜", "ジャワカレー", "中辛", "●●●○○", "キリッと辛口寄り。大人の火曜日。"),
+    (3, "水曜", "こくまろカレー", "中辛", "●●○○○", "コク深め。週の真ん中のごほうび。"),
+    (4, "木曜", "ゴールデンカレー", "中辛", "●●●○○", "スパイスしっかり。昔ながらの洋食屋の味。"),
+    (5, "金曜", "とろけるカレー", "中辛", "●●○○○", "なめらかで優しい。1週間おつかれさま。"),
+    (6, "土曜", "バーモントカレー", "甘口＆中辛の2鍋の日", "●○○○○", "お子様連れの日。甘口の鍋も炊きます。"),
+    (0, "日曜", "お休み", "定休日", "—", "お母さんたちも休みます。また月曜日に。"),
 ]
 
 
@@ -204,6 +203,27 @@ FLOW_BAND = ('<div class="flow-band-wrap" aria-hidden="true">'
              + _FLOW_IMGS + _FLOW_IMGS +
              '</div></div></div>')
 
+# 物販コーナーの下、画像だけが流れ続ける2本目の横帯（決めた版の構成）
+_FLOW2_IMGS_LIST = ["4030f83a8797b23a.webp", "9d8560c63c40a243.webp", "5c4112928f31b7fd.webp",
+                    "1d93c0e0be506b7f.webp", "70eabf6f381c0252.webp", "3acd9457e246a5fb.webp",
+                    "f30981352a42a6b7.webp", "eaff22c01b78b1a3.webp"]
+_FLOW2_IMGS = "".join(
+    f'<figure class="flow-card"><img src="/base/assets/{img}" alt="" loading="lazy"></figure>'
+    for img in _FLOW2_IMGS_LIST)
+FLOW_BAND2 = ('<div class="flow-band-wrap" aria-hidden="true">'
+              '<div class="flow-band"><div class="flow-band-in">'
+              + _FLOW2_IMGS + _FLOW2_IMGS +
+              '</div></div></div>')
+
+# 緑の帯の下に、左を高くして斜めに流す赤テープ（まる八と同じ文言・形）
+_AD_PHRASE = "今や、スマホを持ってない人を探す方が大変な時代に今だに広告に頼ってませんか？　◆　自身のサイトが、ただの名刺代わりではなく、最高の広告枠として活用できる時代が到来！"
+AD_TAPE = ('<a class="dx-red-tape" href="https://dx-taro.com/builder/" target="_blank" rel="noopener" '
+           'style="margin-top:34px;margin-bottom:10px;width:104vw;margin-left:calc(50% - 52vw);transform:rotate(2deg);box-shadow:0 10px 24px rgba(168,22,22,.35)">'
+           '<span class="dx-red-tape-in" style="animation-duration:46s">'
+           f'<span class="dx-red-tape-half"><span>{_AD_PHRASE}</span><i>◆</i><span aria-hidden="true">{_AD_PHRASE}</span><i aria-hidden="true">◆</i></span>'
+           f'<span class="dx-red-tape-half" aria-hidden="true"><span aria-hidden="true">{_AD_PHRASE}</span><i>◆</i><span aria-hidden="true">{_AD_PHRASE}</span><i aria-hidden="true">◆</i></span>'
+           '</span></a>')
+
 # 物販コーナーの上の、じぶんでサイト作成の帯（まる八の緑の帯と同じ形）
 IMA_SEC = """<section class="ima-sec"><p class="ima-kick">じぶんでサイト作成なら、飲食店向けに</p><h2>ポスレジ機能　モバイルオーダー<br>予約機能　メニュー表作成機能</h2><p class="ima-lead">売り上げAI分析機能など、飲食店に必要な機能満載！</p><p style="margin:36px 0 0"><a href="https://dx-taro.com/builder/" target="_blank" rel="noopener" style="display:inline-block;background:#ff5a00;color:#fff;font-weight:900;font-size:clamp(17px,2.4vw,22px);padding:18px 38px;border-radius:999px;text-decoration:none;box-shadow:0 10px 30px rgba(0,0,0,.35)">詳しくは　じぶんでサイト作成のページで　→</a></p></section>"""
 RED_TAPE = """<a class="dx-red-tape" href="https://dx-taro.com/builder/" target="_blank" rel="noopener"><span class="dx-red-tape-in"><span class="dx-red-tape-half"><span>このページは「じぶんでサイト作成」で作ったページです。「じぶんでサイト作成」を使えば、誰でも簡単にこのようなサイトが作ることが可能です！</span><i>◆</i><span aria-hidden="true">このページは「じぶんでサイト作成」で作ったページです。「じぶんでサイト作成」を使えば、誰でも簡単にこのようなサイトが作ることが可能です！</span><i aria-hidden="true">◆</i><span aria-hidden="true">このページは「じぶんでサイト作成」で作ったページです。「じぶんでサイト作成」を使えば、誰でも簡単にこのようなサイトが作ることが可能です！</span><i aria-hidden="true">◆</i></span><span class="dx-red-tape-half" aria-hidden="true"><span>このページは「じぶんでサイト作成」で作ったページです。「じぶんでサイト作成」を使えば、誰でも簡単にこのようなサイトが作ることが可能です！</span><i>◆</i><span aria-hidden="true">このページは「じぶんでサイト作成」で作ったページです。「じぶんでサイト作成」を使えば、誰でも簡単にこのようなサイトが作ることが可能です！</span><i aria-hidden="true">◆</i><span aria-hidden="true">このページは「じぶんでサイト作成」で作ったページです。「じぶんでサイト作成」を使えば、誰でも簡単にこのようなサイトが作ることが可能です！</span><i aria-hidden="true">◆</i></span></span></a>"""
@@ -262,22 +282,24 @@ def store_page(row, neighbors):
 
     voice_cards = "".join(
         f'<div class="card"><h3>{esc(who)}</h3><p>「{esc(text)}」</p></div>\n'
-        for who, text in pick(VOICES, key, "voices", 3))
+        for who, text in VOICES)
     ingredient_cards = "".join(
         f'<div class="card"><h3>{esc(n)}</h3><p>{esc(d)}。{esc(pref)}の旬として、{esc(short)}店の鍋に入ります。</p></div>\n'
         for n, d in rotated)
     topping = TOPPING_REC[h_int(key, "topping") % len(TOPPING_REC)]
     shop_cards = "".join(
-        f'<div class="shop-card"><div class="maker">{esc(maker)}</div><h3>{esc(name)}</h3>'
-        f'<p>{esc(note)}</p><div class="pr">{esc(pr)}<small>（税込）</small></div></div>\n'
-        for maker, name, note, pr in pick(SHOP_ITEMS, key, "shop", 6))
+        f'<div class="shop-card" data-cat="{esc(cat)}"><div class="maker">{esc(maker)}</div><h3>{esc(name)}</h3>'
+        f'<p>{esc(note)}</p><div class="pr">{esc(pr)}<small>（税込）</small></div>'
+        f'<div class="stock">{esc(stock)}</div></div>\n'
+        for maker, name, note, pr, cat, stock in SHOP_ITEMS)
     mother_cards = "".join(
-        f'<div class="card"><h3>{esc(role)}</h3><p><strong>{esc(name)}</strong><br>{esc(quote)}</p><p>{esc(text)}</p></div>\n'
-        for role, name, quote, text in MOTHERS)
+        f'<div class="card"><h3>{esc(role)}</h3><p><strong>{esc(name)}</strong><br>{esc(quote)}</p><p>{esc(text)}</p>'
+        f'<p class="mother-stars">{esc(stars)}</p></div>\n'
+        for role, name, quote, text, stars in MOTHERS)
     roux_rows = "".join(
         f'<tr data-dow="{dow}"><th>{esc(day)}</th><td><strong>{esc(roux)}</strong></td>'
-        f'<td>{esc(hot)}</td><td>{esc(note)}</td></tr>\n'
-        for dow, day, roux, hot, note in ROUX_ROWS)
+        f'<td>{esc(hot)}<br><span class="spice">{esc(spice)}</span></td><td>{esc(note)}</td></tr>\n'
+        for dow, day, roux, hot, spice, note in ROUX_ROWS)
 
     open_hour = ["11:00", "11:00", "10:30", "11:30"][h_int(key, "open") % 4]
     close_hour = ["19:00", "20:00", "18:30", "19:30"][h_int(key, "close") % 4]
@@ -304,7 +326,7 @@ def store_page(row, neighbors):
 <div class="mark">母</div>
 <div><div class="name">{esc(store)}</div><div class="sub">{esc(pref)}{esc(city)} ― {esc(scene)}</div></div>
 <nav class="main" aria-label="メインメニュー">
-<a href="#menu">メニュー</a><a href="#roux">今日のルー</a><a href="#shop">物販コーナー</a><a href="#mothers">お母さんたち</a><a href="#info">店舗情報</a>
+<a href="#menu">メニュー</a><a href="#roux">今日のルー</a><a href="#shop">物販コーナー</a><a href="#mothers">お母さんたち</a><a href="#about">お店について</a><a href="#access">アクセス</a><a href="#contact">お問い合わせ</a>
 </nav></div></header>
 <div class="ticker" aria-hidden="true"><div class="ticker-in">{ticker_items}{ticker_items}</div></div>
 <main>
@@ -317,14 +339,15 @@ def store_page(row, neighbors):
 <div><span class="sb-stamp" id="sbStamp">中辛</span></div>
 </div>
 <p class="signboard-cap">▲ {esc(scene)}の店先に出ている看板と、まったく同じ内容です。前を通れば分かります。</p>
+<figure class="hero-photo"><img src="/base/assets/9d8560c63c40a243.webp" alt="今日のカレー（イメージ）"><figcaption>今日のカレー（イメージ）。じゃがいも、にんじん、玉ねぎ、お肉。以上です。</figcaption></figure>
 </section>
 <section id="concept">
 <div class="sec-head"><span class="no">CONCEPT</span><h2>やっぱり日本人はこれが好き！</h2></div>
-<p class="sec-lead">隠し味なし、裏技なし、シェフもなし。市販のルーを、箱の裏に書いてある通りに作るだけ。それが、{esc(short)}店の自慢です。</p>
+<p class="sec-lead">特別なルーや具材は一切使いません。箱の裏に書いてある通りに作ります。アレンジもしません。日本人はこれで育ったから、この味を丁寧に作り上げます！</p>
 <div class="cards">
-<div class="card"><h3>正直 01 ― ルーは市販のもの</h3><p>お店で使っているルーと、物販コーナーで売っているルーは同じもの。家でも同じ味が作れます。</p></div>
-<div class="card"><h3>正直 02 ― 具は普通の大きさ</h3><p>じゃがいも・にんじん・玉ねぎ・お肉。{esc(rotated[0][0])}など地場のものも入ります。ゴロゴロ入って、食べごたえがあります。</p></div>
-<div class="card"><h3>正直 03 ― ワンコインを守ります</h3><p>500円で出すために、品数は少なく、席数も少なく。無理のない範囲で、長く続けられる店にします。</p></div>
+<div class="card"><h3>正直 01 ― ルーは市販品です</h3><p>隠しません。今日のルーは店頭の看板と店内の棚に、そのまま書いてあります。バーモントの日もあれば、ジャワの日もあります。お楽しみに。</p></div>
+<div class="card"><h3>正直 02 ― 作り方は箱の裏通り</h3><p>水の量も、煮込む時間も、箱の裏の指示通り。余計なことをしないのがコツです。ただし野菜の切り方と火加減だけは、お母さんの腕の見せどころ。</p></div>
+<div class="card"><h3>正直 03 ― 具は普通の大きさ</h3><p>じゃがいもはゴロッと、にんじんは輪切り、玉ねぎはくし切り。給食と実家の中間くらいの、誰もが知っているあのカレーです。</p></div>
 </div>
 <div class="note"><p style="margin:0">店主のことば：<b>「高い材料を使えば美味しくなるのは当たり前。普通の材料で、普通に美味しいのが一番むずかしいのよ」</b>——だから毎日、真剣に普通です。</p></div>
 </section>
@@ -343,12 +366,25 @@ def store_page(row, neighbors):
 <li><span class="nm">麦茶</span><small>おかわり自由。遠慮しないでください。</small><span class="p">無料</span></li>
 <li><span class="nm">ラッシー</span><small>辛い日の味方。自家製ヨーグルト使用。</small><span class="p">200円</span></li>
 <li><span class="nm">ラムネ</span><small>瓶のやつです。夏の風物詩。</small><span class="p">150円</span></li>
+<li><span class="nm">ホットコーヒー</span><small>食後にどうぞ。普通のコーヒーです。</small><span class="p">200円</span></li>
 </ul>
 </div>
-<div class="cards">
-<div class="card"><h3>{esc(short)}店のおすすめトッピング</h3><p><strong>{esc(topping[0])}</strong><br>{esc(topping[1])}</p></div>
-<div class="card"><h3>トッピングいろいろ</h3><p>とんかつ +250円／唐揚げ（3個） +200円／ゆで卵 +80円／とろけるチーズ +120円／ウインナー（2本） +150円／コロッケ +130円／らっきょう（5粒） +50円／福神漬け大盛り 無料</p></div>
-<div class="card"><h3>揚げたてをお出しします</h3><p>とんかつ・唐揚げは注文を受けてから揚げるので、混雑時は少しお時間をいただきます。出来上がりはカツカレー。看板はあくまでワンコインの普通のカレーです。</p></div>
+<div class="topping-sim">
+<h3>トッピング・シミュレーター</h3>
+<p>タップして盛ってみてください。お会計の目安がその場で分かります。注文は店頭で「これ全部のせて」と言うだけ。</p>
+<div class="topping-btns">
+<button type="button" class="topping-btn" data-price="250" data-name="とんかつ">とんかつ +250円</button>
+<button type="button" class="topping-btn" data-price="200" data-name="唐揚げ（3個）">唐揚げ（3個） +200円</button>
+<button type="button" class="topping-btn" data-price="80" data-name="ゆで卵">ゆで卵 +80円</button>
+<button type="button" class="topping-btn" data-price="120" data-name="とろけるチーズ">とろけるチーズ +120円</button>
+<button type="button" class="topping-btn" data-price="150" data-name="ウインナー（2本）">ウインナー（2本） +150円</button>
+<button type="button" class="topping-btn" data-price="130" data-name="コロッケ">コロッケ +130円</button>
+<button type="button" class="topping-btn" data-price="0" data-name="福神漬け大盛り">福神漬け大盛り 無料</button>
+<button type="button" class="topping-btn" data-price="50" data-name="らっきょう（5粒）">らっきょう（5粒） +50円</button>
+</div>
+<p class="topping-total">あなたのカレー <strong><span id="toppingTotal">500</span>円（税込）</strong></p>
+<p class="topping-note" id="toppingNote">ライスカレー 500円のみ。トッピングなしも立派な完成形です。</p>
+<p class="topping-note">※ とんかつ・唐揚げは揚げたてをお出しするので、混雑時は少しお時間をいただきます。「全部のせ」は合計が自動で出ます。遠慮なくどうぞ。</p>
 </div></section>
 {ROUX_BAND}
 <section id="roux">
@@ -356,28 +392,37 @@ def store_page(row, neighbors):
 <p class="sec-lead">ルーは曜日ごとに決まっています。でもたまに、お母さんの気まぐれで変わります。最終確認は{esc(short)}店の店頭の看板で。看板が正解です。</p>
 <table class="roux-table">
 {roux_rows}</table>
+<div class="cards">
+<div class="card"><h3>ハウス食品 バーモントカレー</h3><p>りんごとハチミツのまろやかさ。日本中の「家のカレー」の基準みたいな存在です。甘口はお子様カレーの日にも登場。</p></div>
+<div class="card"><h3>ハウス食品 ジャワカレー</h3><p>バーモントの兄弟分で、こちらは大人の辛さ。ローストオニオンの深みがあって、とんかつとの相性が抜群です。</p></div>
+<div class="card"><h3>エスビー食品 ゴールデンカレー</h3><p>スパイス感がしっかり立つ、老舗の味。昭和の洋食屋さんを思い出す香りで、常連さんに根強い人気があります。</p></div>
+</div>
 </section>
-{IMA_SEC}{RED_TAPE}
+{IMA_SEC}{AD_TAPE}{RED_TAPE}
 <section id="shop">
 <div class="sec-head"><span class="no">SHOP CORNER</span><h2>物販コーナー「今日のルー、買えます」</h2></div>
 <p class="sec-lead">レジ横の小さな棚が物販コーナーです。お店で使っているのと、まったく同じルー。「今日の味、家でも作りたい」——その言葉が一番うれしいんです。</p>
+<figure class="shop-photo"><img src="/base/assets/70eabf6f381c0252.webp" alt="物販コーナーのルー棚" loading="lazy"><figcaption>カウンター6席と、レジ横のルー棚。お会計ついでにどうぞ。</figcaption></figure>
+<div class="shop-filters" role="group" aria-label="物販コーナーの絞り込み">
+<button type="button" class="shop-filter is-on" data-filter="all">全部</button>
+<button type="button" class="shop-filter" data-filter="amakuchi">甘口</button>
+<button type="button" class="shop-filter" data-filter="chukara">中辛</button>
+<button type="button" class="shop-filter" data-filter="karakuchi">辛口</button>
+<button type="button" class="shop-filter" data-filter="sonota">その他</button>
+</div>
 <div class="shop-grid">
 {shop_cards}</div>
-<p class="sec-lead">※ 物販は店頭のみ。「今日食べたルーと同じのください」が一番簡単な頼み方です。</p>
+<p class="sec-lead">※ 物販は店頭のみ。お取り置きはお問い合わせフォームからどうぞ。「今日食べたルーと同じのください」が一番簡単な頼み方です。</p>
 </section>
-<section id="local">
-<div class="sec-head"><span class="no">LOCAL</span><h2>{esc(city)}の台所から、地元の具</h2></div>
-<p class="sec-lead">{esc(local)}</p>
-<div class="cards">
-{ingredient_cards}</div></section>
+{FLOW_BAND2}
 <section id="mothers">
 <div class="sec-head"><span class="no">OUR MOTHERS</span><h2>お母さんたち</h2></div>
-<p class="sec-lead">スタッフは全員、強めのアフロの被り物に割烹着とエプロンという「昭和のお母さんスタイル」で統一しています。声は大きいけど、怒ってません。そういう声なんです。</p>
+<p class="sec-lead">スタッフは全員、強めのアフロの被り物に割烹着とエプロン、ひざ下のスカート、白いソックスにサンダルという「昭和のお母さんスタイル」で統一しています。誰か特定のキャラクターではなく、昭和の台所にいた、懐かしいお母さんそのもののイメージです。声は大きいけど、怒ってません。そういう声なんです。</p>
 <div class="owner">
 <div class="photo"><img src="/base/assets/3acd9457e246a5fb.webp" alt="お母さんたちが並ぶ店内" loading="lazy"></div>
 <div class="voice">
-<div class="who">よしこ・けいこ・みちこ・さちこ<small>全員アフロ強め、エプロン常備、声量は標準装備</small></div>
-<blockquote><p>「ちゃんと食べた？」と聞く気持ちと、帰り際に「気をつけてね」と言う気持ちは、本物のお母さんと同じつもりでやっています。</p></blockquote>
+<div class="who">左から：よしこ、けいこ、みちこ、さちこ<small>全員アフロ強め、エプロン常備、声量は標準装備</small></div>
+<blockquote><p>正直に言います：お母さんたちは「お母さんスタイル」のユニフォームを着たスタッフです。本当の親子ではありません。でも「ちゃんと食べた？」と聞く気持ちと、帰り際に「気をつけてね」と言う気持ちは、本物のお母さんと同じつもりでやっています。</p></blockquote>
 <ul class="mekiki">
 <li><span class="k">約束</span><span><strong>売り切れたら閉めます。</strong>その日に作った分だけ。閉店時間が早い日は「売り切れ」の札が出ています。</span></li>
 <li><span class="k">約束</span><span><strong>子どもの「ただいま」を歓迎します。</strong>学校帰りに寄れる店でありたい。お子様カレーは甘口の日に、お小遣いで払える値段にしています。</span></li>
@@ -386,28 +431,44 @@ def store_page(row, neighbors):
 </div>
 <div class="cards">
 {mother_cards}</div></section>
-<section id="voices">
-<div class="sec-head"><span class="no">VOICES</span><h2>お客さんの声</h2></div>
+<section id="about">
+<div class="sec-head"><span class="no">ABOUT</span><h2>お店について</h2></div>
+<p class="sec-lead">{esc(scene)}にある、カウンター6席とテーブル2つの小さな店です。</p>
 <div class="cards">
-{voice_cards}</div></section>
-<section id="info">
-<div class="sec-head"><span class="no">SHOP INFO</span><h2>店舗情報</h2></div>
+<div class="card"><h3>1. 値段はワンコインを守ります</h3><p>500円で出すために、品数は少なく、席数も少なく。無理のない範囲で、長く続けられる店にします。</p></div>
+<div class="card"><h3>2. 売り切れたら閉めます</h3><p>その日に作った分だけ。閉店時間が早い日は「売り切れ」の札が出ています。ごめんなさい、また明日。</p></div>
+<div class="card"><h3>3. 子どもの「ただいま」を歓迎します</h3><p>学校帰りに寄れる店でありたい。お子様カレーは甘口の日に、お小遣いで払える値段にしています。</p></div>
+</div>
+<div class="note"><p style="margin:0"><strong>はじまりの話</strong><br>店主のよしこが、定年後に「何か近所のためになることがしたい」と始めた店です。料理の腕には自信がありましたが、特別なレシピはありませんでした。ある日、近所の子に言われたんです。「よしこさんのカレー、給食より美味しいけど、家と同じ味がする」。<br>それで決めました。家の味でいい。いや、家の味がいい。市販のルーを堂々と使い、日替わりで楽しんでもらう。看板に今日のルーを大きく書くのは、「今日は何かな」と前を通る人の小さな楽しみになればと思ってのことです。</p></div>
+<figure class="about-photo"><img src="/base/assets/3be904c2daac891b.webp" alt="お店の外観" loading="lazy"><figcaption>お店の外観。大きな看板と、今日のルーを書いた黒板が目印です。</figcaption></figure>
+</section>
+<section id="access">
+<div class="sec-head"><span class="no">ACCESS</span><h2>アクセス・営業時間</h2></div>
+<p class="sec-lead">{esc(pref)}{esc(city)}、{esc(scene)}です。大きな看板と、今日のルーを書いた黒板が目印です。</p>
 <div class="morning"><ul class="info-list">
 <li><span>店名</span>{esc(store)}</li>
 <li><span>所在地</span>{esc(pref)}{esc(city)}内（{esc(scene)}）</li>
 <li><span>営業時間</span>{open_hour} 〜 {close_hour}（売り切れ次第、早じまいあり）</li>
 <li><span>定休日</span>日曜日</li>
-<li><span>席数</span>カウンター6席・テーブル2卓</li>
-<li><span>お支払い</span>現金・交通系IC・各種QR決済</li>
-</ul></div></section>
+<li><span>席数</span>カウンター6席、テーブル2卓（8席）</li>
+<li><span>お支払い</span>現金・交通系IC・各種QR決済 ※ワンコインなので現金が一番早いです</li>
+<li><span>連絡</span>お電話は置いていません。お問い合わせは下のフォームからお願いします。</li>
+</ul>
+<p class="sec-lead">駐車場はありません。近隣のコインパーキングをご利用ください。自転車は店頭のスペースへどうぞ。</p></div>
+</section>
+<section id="voices">
+<div class="sec-head"><span class="no">VOICES</span><h2>お客さんの声</h2></div>
+<p class="sec-lead">常連さんも、初めての人も。帰り際のひとことが、この店の給料みたいなものです。</p>
+<div class="cards">
+{voice_cards}</div></section>
 <section id="faq">
 <div class="sec-head"><span class="no">FAQ</span><h2>よくある質問</h2></div>
 <div class="faq">
-<details><summary>ルーは本当に市販のものなんですか？</summary><p>はい。{esc(short)}店の物販コーナーで売っているのと、まったく同じルーです。箱の裏通りに作っています。</p></details>
-<details><summary>予約はできますか？</summary><p>お食事はご来店順です。物販コーナーのお取り置きは、前日までにご連絡ください。</p></details>
-<details><summary>子ども連れでも大丈夫ですか？</summary><p>土曜は甘口と中辛の2鍋の日。お子様カレー（350円・おまけのゼリー付き）は、甘口の日にどうぞ。</p></details>
-<details><summary>テイクアウトはできますか？</summary><p>できます。容器代はいただきません。麦茶は店内でどうぞ。</p></details>
-<details><summary>売り切れたらどうなりますか？</summary><p>その日に作った分だけなので、売り切れたら閉めます。「売り切れ」の札が出ていたら、また明日どうぞ。</p></details>
+<details><summary>本当に市販のルーなんですか？</summary><p>本当に市販品です。今日のルーは店頭の看板と店内の棚に、そのまま書いてあります。隠し味もアレンジもありません。箱の裏通りに、野菜の切り方と火加減だけ丁寧に作っています。</p></details>
+<details><summary>予約はできますか？</summary><p>お食事のご予約は受けていません。ご来店順にご案内します。物販コーナーのルーのお取り置きは、お問い合わせフォームから前日までにご連絡ください。</p></details>
+<details><summary>子どもと一緒でも大丈夫ですか？</summary><p>大歓迎です。土曜は甘口と中辛の2鍋の日で、お子様カレー（350円・おまけのゼリー付き）があります。学校帰りの「ただいま」も待っています。</p></details>
+<details><summary>テイクアウトはできますか？</summary><p>ルーとごはんを分けた容器でお持ち帰りできます。混雑時は少しお時間をいただくことがあります。今日のルーを家で作りたい方は、物販コーナーで同じルーが買えます。</p></details>
+<details><summary>売り切れることはありますか？</summary><p>その日に作った分だけなので、売り切れ次第閉店です。閉店時間が早い日は「売り切れ」の札が出ています。ごめんなさい、また明日どうぞ。</p></details>
 </div></section>
 <section id="contact">
 <div class="sec-head"><span class="no">CONTACT</span><h2>お問い合わせ</h2></div>
@@ -447,6 +508,7 @@ def store_page(row, neighbors):
 </ol>
 <p class="claim-url">{canonical}</p>
 <p><a class="btn btn-red" href="https://dx-taro.web.app/signup?claim={urllib.parse.quote(canonical, safe='')}">このURLで申し込む</a></p>
+<p><a class="btn claim-btn2" href="/curry/business/">ビジネス視点での考え方はこちら →</a></p>
 <p class="claim-note">※ 近くで同じ名前が並ばないよう、お母さんのライスカレーでの出店は1つの商圏に1店だけにします。申し込みだけでは反映されません。仮置きもされませんので、後から申し込んだ方が先に決済された場合、取れない場合がございますので、申し込み後に速やかに決済される事をおすすめ致します。</p>
 </div></section>
 <section>
@@ -504,6 +566,10 @@ def index_page(prefs, total):
 """ + FOOTER
 
 
+def business_page():
+    return '<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">\n<title>このURL、ビジネス視点で見ると。｜お母さんのライスカレー</title>\n<link rel="icon" href="/favicon.ico" sizes="any">\n<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">\n<link rel="icon" type="image/svg+xml" href="/favicon.svg">\n<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">\n<link rel="apple-touch-icon" href="/apple-touch-icon.png">\n<meta name="description" content="お母さんのライスカレーの全国展開ページを、ビジネス視点で見ると。チェーン店が強い中で、検索に出てくるURLと「お母さんのライスカレー」という名前を、月額3,800円（税別）で使える企画の考え方。">\n<link rel="canonical" href="https://dx-taro.com/curry/business/">\n<meta property="og:type" content="website">\n<meta property="og:title" content="このURL、ビジネス視点で見ると。｜お母さんのライスカレー">\n<meta property="og:description" content="検索に出てくるURLと「お母さんのライスカレー」という名前を、月額3,800円（税別）で使える企画を、ビジネス視点で。">\n<meta property="og:url" content="https://dx-taro.com/curry/business/">\n<meta property="og:image" content="https://dx-taro.com/base/assets/9d8560c63c40a243.webp">\n<meta name="twitter:card" content="summary_large_image">\n<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({\'gtm.start\':new Date().getTime(),event:\'gtm.js\'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!=\'dataLayer\'?\'&l=\'+l:\'\';j.async=true;j.src=\'https://www.googletagmanager.com/gtm.js?id=\'+i+dl;f.parentNode.insertBefore(j,f);})(window,document,\'script\',\'dataLayer\',\'GTM-MV2Q72HJ\');</script>\n<style>:root{--main:#be3a1e;--accent:#e8a33d;--cream:#fff8e6;--ink:#3b2410;--line:#ebd6a4;--mark:#ffd9a0}\n*{box-sizing:border-box}body{margin:0;font-family:"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;color:var(--ink);background:var(--cream);line-height:1.9}\nheader{background:var(--main);color:#fff;padding:14px 20px;font-weight:900;letter-spacing:.04em}\nheader small{display:block;font-weight:700;opacity:.85;font-size:12px;letter-spacing:.25em}\nmain{max-width:760px;margin:0 auto;padding:36px 20px 64px}\n.kick{color:var(--accent);font-weight:900;letter-spacing:.3em;font-size:12px}\nh1{font-family:"Hiragino Mincho ProN","Yu Mincho",serif;font-size:clamp(28px,6vw,44px);line-height:1.35;margin:10px 0 18px}\n.lead{font-size:17px;font-weight:700}\nsection{background:#fff;border:1px solid var(--line);border-radius:18px;padding:26px 26px 10px;margin:26px 0}\nh2{font-family:"Hiragino Mincho ProN","Yu Mincho",serif;font-size:23px;line-height:1.45;margin:0 0 12px;color:var(--main)}\n.no{color:var(--accent);font-weight:900;letter-spacing:.25em;font-size:12px}\np{margin:0 0 16px}\nstrong.hl{background:linear-gradient(transparent 62%,var(--mark) 62%)}\n.claim{background:var(--main);color:#fff;border-radius:18px;padding:28px 26px;margin:34px 0}\n.claim h2{color:#fff}.claim .price{font-size:20px;font-weight:900}\n.btn{display:inline-block;background:#fff;color:var(--main);font-weight:900;text-decoration:none;border-radius:999px;padding:12px 26px;margin:8px 0}\n.note{font-size:13px;opacity:.9}\nfooter{text-align:center;font-size:12.5px;color:#666;padding:20px;line-height:1.8}\n.back{font-weight:800;color:var(--main)}\n</style></head>\n<body>\n<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-MV2Q72HJ" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript><header><small>全国展開シリーズ</small>お母さんのライスカレー</header><main>\n<p class="kick">BUSINESS VIEW</p><h1>このURL、ビジネス視点で見ると。</h1><p class="lead">今、街を見渡すとほぼチェーン店で溢れかえっており、そのチェーン店が強い中で、この企画は、様々なビジネス要素を含んだ企画となっております。</p>\n<section><span class="no">01 / SEO</span><h2>検索に出てくるURLを、そのまま使える。</h2><p>まずは、SEOに特化している事で、このURLを使い、その地域での主力なキーワードで上位表示されるところが出て来ます。</p>\n<p>SEOは専門業でも、必ずトップに出しますというのは至難の技。トップでなくとも1ページ目に出てくる事が大切ですが、かなり難しい。これを個々のお店でやるとそもそもドメインに力がないから、より難しい事になります。</p>\n<p>それを、上がってきたドメインを<strong class="hl">月額3,800円</strong>で使えるというのは、経営目線としては最高に価値のあるものです。</p></section><section><span class="no">02 / NAME</span><h2>「お母さんのライスカレー」という名前ごと、使ってしまう。</h2><p>また、冒頭にも書いたように、このチェーン店が強い中で、このURLを使いお店のPRに使うという使い方の他に、この「お母さんのライスカレー」を名前として使ってしまう方法です。</p>\n<p>全国に名前を出している「お母さんのライスカレー」が、全国の地名のカレー検索で上がってきているので、今日はマックにする？ココイチにする？\u3000それとも、お母さんのカレーにする？と、チェーン店と肩を並べるような認知度のお店をやることが可能になります。これはビジネス視点としては非常に強い吸引力となりうると考えられ、その地域で1店舗だけ、という形もそのまま強さになります。さらにこれが月額3,800円で使えるというのは、ビジネス視点で見ても非常に強力ではないでしょうか。</p></section><section><span class="no">03 / FRESH</span><h2>今日のルーを、自分の枠から届ける。</h2><p>また、この3,800円で、その広告枠に、毎日が新鮮な広告を簡単に届けられるようになる。今日のルーも、明日のルーも、その日の朝にサイトへ掲載できます。ブログ記事だって簡単に書けるので、「じぶんでサイト作成」を使えば、もはやSNSを弄るようにサイトを作り上げて行くことが出来ます。</p></section><section><span class="no">04 / VIEW</span><h2>あくまで、1つの視点として。</h2><p>ビジネス視点として考える上での、あくまでも１つの視点としてお伝え出来たらなと思います。</p></section>\n<div class="claim"><h2>先着1店だけ、このURLを引き継げます。</h2>\n<p class="price">ライトプラン月額3,800円（税別）で、引き継ぎの追加料金はありません。</p>\n<p><a class="btn" href="https://dx-taro.com/builder/">じぶんでサイト作成を見る</a></p>\n<p class="note">※ 1つの市町村につき1店だけです。検索順位を保証するものではありません。申し込みだけでは反映されません。仮置きもされませんので、後から申し込んだ方が先に決済された場合、取れない場合がございます。申し込み後に速やかに決済される事をおすすめ致します。</p></div>\n<p><a class="back" href="/curry/">← お母さんのライスカレー 全国の店舗一覧へ</a></p></main>\n<footer>このページは「じぶんでサイト作成」で作ったページです。<br>運営：Everyone\'s合同会社</footer></body></html>'
+
+
 def main():
     rows = list(csv.DictReader(open(CSV_PATH, encoding="utf-8")))
     assert len(rows) == 1741, len(rows)
@@ -511,7 +577,7 @@ def main():
     for r in rows:
         prefs.setdefault(r["prefecture_slug"], (r["prefecture"], []))[1].append(r)
 
-    urls = [f"{SITE}/curry/"]
+    urls = [f"{SITE}/curry/", f"{SITE}/curry/business/"]
     total_bytes = 0
     for pref_slug, (pref, prows) in prefs.items():
         urls.append(f"{SITE}/curry/{pref_slug}/")
@@ -527,6 +593,10 @@ def main():
         ppath = os.path.join(OUT, pref_slug, "index.html")
         with open(ppath, "w", encoding="utf-8") as f:
             f.write(pref_page(pref, pref_slug, prows))
+
+    os.makedirs(os.path.join(OUT, "business"), exist_ok=True)
+    with open(os.path.join(OUT, "business", "index.html"), "w", encoding="utf-8") as f:
+        f.write(business_page())
 
     with open(os.path.join(OUT, "index.html"), "w", encoding="utf-8") as f:
         f.write(index_page([(p, s, rs) for s, (p, rs) in prefs.items()], len(rows)))

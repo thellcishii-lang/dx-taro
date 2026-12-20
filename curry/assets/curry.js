@@ -180,3 +180,33 @@
     }).then(function(){if(btn)btn.disabled=false;});
   });
 })();
+
+/* トッピング・シミュレーター（決めた版） */
+(function(){
+  var btns=document.querySelectorAll('.topping-btn');
+  var totalEl=document.getElementById('toppingTotal');
+  var noteEl=document.getElementById('toppingNote');
+  if(!btns.length||!totalEl) return;
+  function update(){
+    var total=500,names=[];
+    btns.forEach(function(b){ if(b.classList.contains('is-on')){ total+=Number(b.dataset.price||0); names.push(b.dataset.name); }});
+    totalEl.textContent=total.toLocaleString('ja-JP');
+    if(noteEl) noteEl.textContent=names.length?('ライスカレー 500円 ＋ '+names.join('・')):'ライスカレー 500円のみ。トッピングなしも立派な完成形です。';
+  }
+  btns.forEach(function(b){ b.addEventListener('click',function(){ b.classList.toggle('is-on'); update(); }); });
+})();
+
+/* 物販コーナーの絞り込み（決めた版） */
+(function(){
+  var filters=document.querySelectorAll('.shop-filter');
+  var cards=document.querySelectorAll('.shop-card[data-cat]');
+  if(!filters.length||!cards.length) return;
+  filters.forEach(function(f){
+    f.addEventListener('click',function(){
+      filters.forEach(function(x){x.classList.remove('is-on');});
+      f.classList.add('is-on');
+      var cat=f.dataset.filter;
+      cards.forEach(function(c){ c.style.display=(cat==='all'||c.dataset.cat===cat)?'':'none'; });
+    });
+  });
+})();
