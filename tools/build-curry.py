@@ -165,14 +165,14 @@ def head(title, desc, canonical):
 <meta property="og:title" content="{esc(title)}">
 <meta property="og:description" content="{esc(desc)}">
 <meta property="og:url" content="{canonical}">
-<meta property="og:image" content="https://dx-taro.com/base/assets/9d8560c63c40a243.webp">
+<meta property="og:image" content="https://dx-taro.com/base/assets/9d8560c63c40a243.webp?v=20261221">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="stylesheet" href="/curry/assets/curry.css">
+<link rel="stylesheet" href="/curry/assets/curry.css?v=20261221">
 <!-- Google Tag Manager -->
 <script>(function(w,d,s,l,i){{w[l]=w[l]||[];w[l].push({{'gtm.start':new Date().getTime(),event:'gtm.js'}});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);}})(window,document,'script','dataLayer','{GTM}');</script>
 <!-- End Google Tag Manager -->
@@ -196,7 +196,7 @@ ROUX_BAND = ('<div class="season-band-wrap" aria-hidden="true">'
 
 # メニューの上に、画像だけが流れ続ける横帯（マウスを当てると止まる）
 _FLOW_IMGS = "".join(
-    f'<figure class="flow-card"><img src="/base/assets/{img}" alt="" loading="lazy"></figure>'
+    f'<figure class="flow-card"><img src="/base/assets/{img}?v=20261221" alt="" loading="lazy" decoding="async"></figure>'
     for img in MENU_FLOW_IMGS)
 FLOW_BAND = ('<div class="flow-band-wrap" aria-hidden="true">'
              '<div class="flow-band"><div class="flow-band-in">'
@@ -208,7 +208,7 @@ _FLOW2_IMGS_LIST = ["4030f83a8797b23a.webp", "9d8560c63c40a243.webp", "5c4112928
                     "1d93c0e0be506b7f.webp", "70eabf6f381c0252.webp", "3acd9457e246a5fb.webp",
                     "f30981352a42a6b7.webp", "eaff22c01b78b1a3.webp"]
 _FLOW2_IMGS = "".join(
-    f'<figure class="flow-card"><img src="/base/assets/{img}" alt="" loading="lazy"></figure>'
+    f'<figure class="flow-card"><img src="/base/assets/{img}?v=20261221" alt="" loading="lazy" decoding="async"></figure>'
     for img in _FLOW2_IMGS_LIST)
 FLOW_BAND2 = ('<div class="flow-band-wrap" aria-hidden="true">'
               '<div class="flow-band"><div class="flow-band-in">'
@@ -247,7 +247,7 @@ FOOTER = """<p class="dx-madewith" style="margin:0;padding:16px 20px;background:
               </g>
             <g class="dxf-ring-b"><circle cx="300" cy="300" r="272" stroke="rgba(255,180,80,.5)" stroke-width="4" stroke-dasharray="8 18 40 18"/><circle cx="300" cy="300" r="228" stroke="rgba(255,140,40,.55)" stroke-width="7" stroke-dasharray="18 30 70 30"/></g><g class="dxf-ring-a"><circle cx="300" cy="300" r="210" stroke="rgba(140,200,255,.35)" stroke-width="1.5" stroke-dasharray="3 10"/><circle cx="300" cy="300" r="176" stroke="rgba(255,190,90,.65)" stroke-width="5" stroke-dasharray="34 22 12 22"/></g><g class="dxf-ring-c"><circle cx="300" cy="300" r="152" stroke="rgba(255,150,40,.5)" stroke-width="9" stroke-dasharray="22 36 58 36"/><circle cx="300" cy="300" r="128" stroke="rgba(255,210,130,.7)" stroke-width="2" stroke-dasharray="90 40 20 40"/></g></svg>
             <div class="dxf-core"></div><div class="dxf-pulse"></div></div></div><div class="dx-in"><a class="dx-logo" href="https://dx-taro.com/" target="_blank" rel="noopener"><span class="dx-bars"><i></i><i></i><i></i><i></i></span><span class="dx-name">DX<em>-</em>taro<em class="dot">.</em></span></a><p class="dx-tag">AIと話すだけで、<br>ホームページ公開。</p><p class="dx-links"><a href="https://dx-taro.com/builder/" target="_blank" rel="noopener" class="b1">じぶんでサイト作成 →</a><a href="https://dx-taro.com/base/" target="_blank" rel="noopener" class="b2">Base一覧 →</a><a href="https://dx-taro.com/parts/" target="_blank" rel="noopener" class="b3">部品カタログ →</a></p><p class="dx-note">運営：Everyone's合同会社　｜　お問い合わせ：admin@agent-partners.space<br>※このページはDX-taroのサイト見本をもとに作られた架空の店舗ページです。実在の店舗ではありません。</p></div></footer>
-<script src="/curry/assets/curry.js"></script>
+<script src="/curry/assets/curry.js?v=20261221"></script>
 </body>
 </html>
 """
@@ -271,13 +271,13 @@ def store_page(row, neighbors):
             f"今日のルーの看板、メニュー、物販コーナー。{rotated[0][0]}など{region}の地場の具も鍋に入ります。")
 
     frames = ""
-    for img, alt, step, big, small in FRAMES:
+    for fi, (img, alt, step, big, small) in enumerate(FRAMES):
         cap = ""
         if big:
             cap = (f'<div class="cap"><span class="step">{esc(step)}</span>'
                    f'<p class="big">{esc(big)}</p>'
                    f'<p class="small">{esc(small)}</p></div>')
-        frames += (f'<div class="frame"><img src="/base/assets/{img}" alt="{esc(alt)}">'
+        frames += (f'<div class="frame"><img src="/base/assets/{img}?v=20261221" alt="{esc(alt)}" decoding="async" loading="eager"{' fetchpriority="high"' if fi == 0 else '' }>'
                    f'<div class="shade"></div>{cap}</div>\n')
 
     voice_cards = "".join(
@@ -339,7 +339,7 @@ def store_page(row, neighbors):
 <div><span class="sb-stamp" id="sbStamp">中辛</span></div>
 </div>
 <p class="signboard-cap">▲ {esc(scene)}の店先に出ている看板と、まったく同じ内容です。前を通れば分かります。</p>
-<figure class="hero-photo"><img src="/base/assets/9d8560c63c40a243.webp" alt="今日のカレー（イメージ）"><figcaption>今日のカレー（イメージ）。じゃがいも、にんじん、玉ねぎ、お肉。以上です。</figcaption></figure>
+<figure class="hero-photo"><img src="/base/assets/9d8560c63c40a243.webp?v=20261221" alt="今日のカレー（イメージ）" decoding="async" loading="eager"><figcaption>今日のカレー（イメージ）。じゃがいも、にんじん、玉ねぎ、お肉。以上です。</figcaption></figure>
 </section>
 <section id="concept">
 <div class="sec-head"><span class="no">CONCEPT</span><h2>やっぱり日本人はこれが好き！</h2></div>
@@ -402,7 +402,7 @@ def store_page(row, neighbors):
 <section id="shop">
 <div class="sec-head"><span class="no">SHOP CORNER</span><h2>物販コーナー「今日のルー、買えます」</h2></div>
 <p class="sec-lead">レジ横の小さな棚が物販コーナーです。お店で使っているのと、まったく同じルー。「今日の味、家でも作りたい」——その言葉が一番うれしいんです。</p>
-<figure class="shop-photo"><img src="/base/assets/70eabf6f381c0252.webp" alt="物販コーナーのルー棚" loading="lazy"><figcaption>カウンター6席と、レジ横のルー棚。お会計ついでにどうぞ。</figcaption></figure>
+<figure class="shop-photo"><img src="/base/assets/70eabf6f381c0252.webp?v=20261221" alt="物販コーナーのルー棚" loading="lazy" decoding="async"><figcaption>カウンター6席と、レジ横のルー棚。お会計ついでにどうぞ。</figcaption></figure>
 <div class="shop-filters" role="group" aria-label="物販コーナーの絞り込み">
 <button type="button" class="shop-filter is-on" data-filter="all">全部</button>
 <button type="button" class="shop-filter" data-filter="amakuchi">甘口</button>
@@ -419,7 +419,7 @@ def store_page(row, neighbors):
 <div class="sec-head"><span class="no">OUR MOTHERS</span><h2>お母さんたち</h2></div>
 <p class="sec-lead">スタッフは全員、強めのアフロの被り物に割烹着とエプロン、ひざ下のスカート、白いソックスにサンダルという「昭和のお母さんスタイル」で統一しています。誰か特定のキャラクターではなく、昭和の台所にいた、懐かしいお母さんそのもののイメージです。声は大きいけど、怒ってません。そういう声なんです。</p>
 <div class="owner">
-<div class="photo"><img src="/base/assets/3acd9457e246a5fb.webp" alt="お母さんたちが並ぶ店内" loading="lazy"></div>
+<div class="photo"><img src="/base/assets/3acd9457e246a5fb.webp?v=20261221" alt="お母さんたちが並ぶ店内" loading="lazy" decoding="async"></div>
 <div class="voice">
 <div class="who">左から：よしこ、けいこ、みちこ、さちこ<small>全員アフロ強め、エプロン常備、声量は標準装備</small></div>
 <blockquote><p>正直に言います：お母さんたちは「お母さんスタイル」のユニフォームを着たスタッフです。本当の親子ではありません。でも「ちゃんと食べた？」と聞く気持ちと、帰り際に「気をつけてね」と言う気持ちは、本物のお母さんと同じつもりでやっています。</p></blockquote>
@@ -440,7 +440,7 @@ def store_page(row, neighbors):
 <div class="card"><h3>3. 子どもの「ただいま」を歓迎します</h3><p>学校帰りに寄れる店でありたい。お子様カレーは甘口の日に、お小遣いで払える値段にしています。</p></div>
 </div>
 <div class="note"><p style="margin:0"><strong>はじまりの話</strong><br>店主のよしこが、定年後に「何か近所のためになることがしたい」と始めた店です。料理の腕には自信がありましたが、特別なレシピはありませんでした。ある日、近所の子に言われたんです。「よしこさんのカレー、給食より美味しいけど、家と同じ味がする」。<br>それで決めました。家の味でいい。いや、家の味がいい。市販のルーを堂々と使い、日替わりで楽しんでもらう。看板に今日のルーを大きく書くのは、「今日は何かな」と前を通る人の小さな楽しみになればと思ってのことです。</p></div>
-<figure class="about-photo"><img src="/base/assets/3be904c2daac891b.webp" alt="お店の外観" loading="lazy"><figcaption>お店の外観。大きな看板と、今日のルーを書いた黒板が目印です。</figcaption></figure>
+<figure class="about-photo"><img src="/base/assets/3be904c2daac891b.webp?v=20261221" alt="お店の外観" loading="lazy" decoding="async"><figcaption>お店の外観。大きな看板と、今日のルーを書いた黒板が目印です。</figcaption></figure>
 </section>
 <section id="access">
 <div class="sec-head"><span class="no">ACCESS</span><h2>アクセス・営業時間</h2></div>
@@ -567,7 +567,7 @@ def index_page(prefs, total):
 
 
 def business_page():
-    return '<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">\n<title>このURL、ビジネス視点で見ると。｜お母さんのライスカレー</title>\n<link rel="icon" href="/favicon.ico" sizes="any">\n<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">\n<link rel="icon" type="image/svg+xml" href="/favicon.svg">\n<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">\n<link rel="apple-touch-icon" href="/apple-touch-icon.png">\n<meta name="description" content="お母さんのライスカレーの全国展開ページを、ビジネス視点で見ると。チェーン店が強い中で、検索に出てくるURLと「お母さんのライスカレー」という名前を、月額3,800円（税別）で使える企画の考え方。">\n<link rel="canonical" href="https://dx-taro.com/curry/business/">\n<meta property="og:type" content="website">\n<meta property="og:title" content="このURL、ビジネス視点で見ると。｜お母さんのライスカレー">\n<meta property="og:description" content="検索に出てくるURLと「お母さんのライスカレー」という名前を、月額3,800円（税別）で使える企画を、ビジネス視点で。">\n<meta property="og:url" content="https://dx-taro.com/curry/business/">\n<meta property="og:image" content="https://dx-taro.com/base/assets/9d8560c63c40a243.webp">\n<meta name="twitter:card" content="summary_large_image">\n<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({\'gtm.start\':new Date().getTime(),event:\'gtm.js\'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!=\'dataLayer\'?\'&l=\'+l:\'\';j.async=true;j.src=\'https://www.googletagmanager.com/gtm.js?id=\'+i+dl;f.parentNode.insertBefore(j,f);})(window,document,\'script\',\'dataLayer\',\'GTM-MV2Q72HJ\');</script>\n<style>:root{--main:#be3a1e;--accent:#e8a33d;--cream:#fff8e6;--ink:#3b2410;--line:#ebd6a4;--mark:#ffd9a0}\n*{box-sizing:border-box}body{margin:0;font-family:"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;color:var(--ink);background:var(--cream);line-height:1.9}\nheader{background:var(--main);color:#fff;padding:14px 20px;font-weight:900;letter-spacing:.04em}\nheader small{display:block;font-weight:700;opacity:.85;font-size:12px;letter-spacing:.25em}\nmain{max-width:760px;margin:0 auto;padding:36px 20px 64px}\n.kick{color:var(--accent);font-weight:900;letter-spacing:.3em;font-size:12px}\nh1{font-family:"Hiragino Mincho ProN","Yu Mincho",serif;font-size:clamp(28px,6vw,44px);line-height:1.35;margin:10px 0 18px}\n.lead{font-size:17px;font-weight:700}\nsection{background:#fff;border:1px solid var(--line);border-radius:18px;padding:26px 26px 10px;margin:26px 0}\nh2{font-family:"Hiragino Mincho ProN","Yu Mincho",serif;font-size:23px;line-height:1.45;margin:0 0 12px;color:var(--main)}\n.no{color:var(--accent);font-weight:900;letter-spacing:.25em;font-size:12px}\np{margin:0 0 16px}\nstrong.hl{background:linear-gradient(transparent 62%,var(--mark) 62%)}\n.claim{background:var(--main);color:#fff;border-radius:18px;padding:28px 26px;margin:34px 0}\n.claim h2{color:#fff}.claim .price{font-size:20px;font-weight:900}\n.btn{display:inline-block;background:#fff;color:var(--main);font-weight:900;text-decoration:none;border-radius:999px;padding:12px 26px;margin:8px 0}\n.note{font-size:13px;opacity:.9}\nfooter{text-align:center;font-size:12.5px;color:#666;padding:20px;line-height:1.8}\n.back{font-weight:800;color:var(--main)}\n</style></head>\n<body>\n<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-MV2Q72HJ" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript><header><small>全国展開シリーズ</small>お母さんのライスカレー</header><main>\n<p class="kick">BUSINESS VIEW</p><h1>このURL、ビジネス視点で見ると。</h1><p class="lead">今、街を見渡すとほぼチェーン店で溢れかえっており、そのチェーン店が強い中で、この企画は、様々なビジネス要素を含んだ企画となっております。</p>\n<section><span class="no">01 / SEO</span><h2>検索に出てくるURLを、そのまま使える。</h2><p>まずは、SEOに特化している事で、このURLを使い、その地域での主力なキーワードで上位表示されるところが出て来ます。</p>\n<p>SEOは専門業でも、必ずトップに出しますというのは至難の技。トップでなくとも1ページ目に出てくる事が大切ですが、かなり難しい。これを個々のお店でやるとそもそもドメインに力がないから、より難しい事になります。</p>\n<p>それを、上がってきたドメインを<strong class="hl">月額3,800円</strong>で使えるというのは、経営目線としては最高に価値のあるものです。</p></section><section><span class="no">02 / NAME</span><h2>「お母さんのライスカレー」という名前ごと、使ってしまう。</h2><p>また、冒頭にも書いたように、このチェーン店が強い中で、このURLを使いお店のPRに使うという使い方の他に、この「お母さんのライスカレー」を名前として使ってしまう方法です。</p>\n<p>全国に名前を出している「お母さんのライスカレー」が、全国の地名のカレー検索で上がってきているので、今日はマックにする？ココイチにする？\u3000それとも、お母さんのカレーにする？と、チェーン店と肩を並べるような認知度のお店をやることが可能になります。これはビジネス視点としては非常に強い吸引力となりうると考えられ、その地域で1店舗だけ、という形もそのまま強さになります。さらにこれが月額3,800円で使えるというのは、ビジネス視点で見ても非常に強力ではないでしょうか。</p></section><section><span class="no">03 / FRESH</span><h2>今日のルーを、自分の枠から届ける。</h2><p>また、この3,800円で、その広告枠に、毎日が新鮮な広告を簡単に届けられるようになる。今日のルーも、明日のルーも、その日の朝にサイトへ掲載できます。ブログ記事だって簡単に書けるので、「じぶんでサイト作成」を使えば、もはやSNSを弄るようにサイトを作り上げて行くことが出来ます。</p></section><section><span class="no">04 / VIEW</span><h2>あくまで、1つの視点として。</h2><p>ビジネス視点として考える上での、あくまでも１つの視点としてお伝え出来たらなと思います。</p></section>\n<div class="claim"><h2>先着1店だけ、このURLを引き継げます。</h2>\n<p class="price">ライトプラン月額3,800円（税別）で、引き継ぎの追加料金はありません。</p>\n<p><a class="btn" href="https://dx-taro.com/builder/">じぶんでサイト作成を見る</a></p>\n<p class="note">※ 1つの市町村につき1店だけです。検索順位を保証するものではありません。申し込みだけでは反映されません。仮置きもされませんので、後から申し込んだ方が先に決済された場合、取れない場合がございます。申し込み後に速やかに決済される事をおすすめ致します。</p></div>\n<p><a class="back" href="/curry/">← お母さんのライスカレー 全国の店舗一覧へ</a></p></main>\n<footer>このページは「じぶんでサイト作成」で作ったページです。<br>運営：Everyone\'s合同会社</footer></body></html>'
+    return '<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">\n<title>このURL、ビジネス視点で見ると。｜お母さんのライスカレー</title>\n<link rel="icon" href="/favicon.ico" sizes="any">\n<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">\n<link rel="icon" type="image/svg+xml" href="/favicon.svg">\n<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">\n<link rel="apple-touch-icon" href="/apple-touch-icon.png">\n<meta name="description" content="お母さんのライスカレーの全国展開ページを、ビジネス視点で見ると。チェーン店が強い中で、検索に出てくるURLと「お母さんのライスカレー」という名前を、月額3,800円（税別）で使える企画の考え方。">\n<link rel="canonical" href="https://dx-taro.com/curry/business/">\n<meta property="og:type" content="website">\n<meta property="og:title" content="このURL、ビジネス視点で見ると。｜お母さんのライスカレー">\n<meta property="og:description" content="検索に出てくるURLと「お母さんのライスカレー」という名前を、月額3,800円（税別）で使える企画を、ビジネス視点で。">\n<meta property="og:url" content="https://dx-taro.com/curry/business/">\n<meta property="og:image" content="https://dx-taro.com/base/assets/9d8560c63c40a243.webp?v=20261221">\n<meta name="twitter:card" content="summary_large_image">\n<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({\'gtm.start\':new Date().getTime(),event:\'gtm.js\'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!=\'dataLayer\'?\'&l=\'+l:\'\';j.async=true;j.src=\'https://www.googletagmanager.com/gtm.js?id=\'+i+dl;f.parentNode.insertBefore(j,f);})(window,document,\'script\',\'dataLayer\',\'GTM-MV2Q72HJ\');</script>\n<style>:root{--main:#be3a1e;--accent:#e8a33d;--cream:#fff8e6;--ink:#3b2410;--line:#ebd6a4;--mark:#ffd9a0}\n*{box-sizing:border-box}body{margin:0;font-family:"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;color:var(--ink);background:var(--cream);line-height:1.9}\nheader{background:var(--main);color:#fff;padding:14px 20px;font-weight:900;letter-spacing:.04em}\nheader small{display:block;font-weight:700;opacity:.85;font-size:12px;letter-spacing:.25em}\nmain{max-width:760px;margin:0 auto;padding:36px 20px 64px}\n.kick{color:var(--accent);font-weight:900;letter-spacing:.3em;font-size:12px}\nh1{font-family:"Hiragino Mincho ProN","Yu Mincho",serif;font-size:clamp(28px,6vw,44px);line-height:1.35;margin:10px 0 18px}\n.lead{font-size:17px;font-weight:700}\nsection{background:#fff;border:1px solid var(--line);border-radius:18px;padding:26px 26px 10px;margin:26px 0}\nh2{font-family:"Hiragino Mincho ProN","Yu Mincho",serif;font-size:23px;line-height:1.45;margin:0 0 12px;color:var(--main)}\n.no{color:var(--accent);font-weight:900;letter-spacing:.25em;font-size:12px}\np{margin:0 0 16px}\nstrong.hl{background:linear-gradient(transparent 62%,var(--mark) 62%)}\n.claim{background:var(--main);color:#fff;border-radius:18px;padding:28px 26px;margin:34px 0}\n.claim h2{color:#fff}.claim .price{font-size:20px;font-weight:900}\n.btn{display:inline-block;background:#fff;color:var(--main);font-weight:900;text-decoration:none;border-radius:999px;padding:12px 26px;margin:8px 0}\n.note{font-size:13px;opacity:.9}\nfooter{text-align:center;font-size:12.5px;color:#666;padding:20px;line-height:1.8}\n.back{font-weight:800;color:var(--main)}\n</style></head>\n<body>\n<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-MV2Q72HJ" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript><header><small>全国展開シリーズ</small>お母さんのライスカレー</header><main>\n<p class="kick">BUSINESS VIEW</p><h1>このURL、ビジネス視点で見ると。</h1><p class="lead">今、街を見渡すとほぼチェーン店で溢れかえっており、そのチェーン店が強い中で、この企画は、様々なビジネス要素を含んだ企画となっております。</p>\n<section><span class="no">01 / SEO</span><h2>検索に出てくるURLを、そのまま使える。</h2><p>まずは、SEOに特化している事で、このURLを使い、その地域での主力なキーワードで上位表示されるところが出て来ます。</p>\n<p>SEOは専門業でも、必ずトップに出しますというのは至難の技。トップでなくとも1ページ目に出てくる事が大切ですが、かなり難しい。これを個々のお店でやるとそもそもドメインに力がないから、より難しい事になります。</p>\n<p>それを、上がってきたドメインを<strong class="hl">月額3,800円</strong>で使えるというのは、経営目線としては最高に価値のあるものです。</p></section><section><span class="no">02 / NAME</span><h2>「お母さんのライスカレー」という名前ごと、使ってしまう。</h2><p>また、冒頭にも書いたように、このチェーン店が強い中で、このURLを使いお店のPRに使うという使い方の他に、この「お母さんのライスカレー」を名前として使ってしまう方法です。</p>\n<p>全国に名前を出している「お母さんのライスカレー」が、全国の地名のカレー検索で上がってきているので、今日はマックにする？ココイチにする？\u3000それとも、お母さんのカレーにする？と、チェーン店と肩を並べるような認知度のお店をやることが可能になります。これはビジネス視点としては非常に強い吸引力となりうると考えられ、その地域で1店舗だけ、という形もそのまま強さになります。さらにこれが月額3,800円で使えるというのは、ビジネス視点で見ても非常に強力ではないでしょうか。</p></section><section><span class="no">03 / FRESH</span><h2>今日のルーを、自分の枠から届ける。</h2><p>また、この3,800円で、その広告枠に、毎日が新鮮な広告を簡単に届けられるようになる。今日のルーも、明日のルーも、その日の朝にサイトへ掲載できます。ブログ記事だって簡単に書けるので、「じぶんでサイト作成」を使えば、もはやSNSを弄るようにサイトを作り上げて行くことが出来ます。</p></section><section><span class="no">04 / VIEW</span><h2>あくまで、1つの視点として。</h2><p>ビジネス視点として考える上での、あくまでも１つの視点としてお伝え出来たらなと思います。</p></section>\n<div class="claim"><h2>先着1店だけ、このURLを引き継げます。</h2>\n<p class="price">ライトプラン月額3,800円（税別）で、引き継ぎの追加料金はありません。</p>\n<p><a class="btn" href="https://dx-taro.com/builder/">じぶんでサイト作成を見る</a></p>\n<p class="note">※ 1つの市町村につき1店だけです。検索順位を保証するものではありません。申し込みだけでは反映されません。仮置きもされませんので、後から申し込んだ方が先に決済された場合、取れない場合がございます。申し込み後に速やかに決済される事をおすすめ致します。</p></div>\n<p><a class="back" href="/curry/">← お母さんのライスカレー 全国の店舗一覧へ</a></p></main>\n<footer>このページは「じぶんでサイト作成」で作ったページです。<br>運営：Everyone\'s合同会社</footer></body></html>'
 
 
 def main():
