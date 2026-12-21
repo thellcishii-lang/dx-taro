@@ -19,7 +19,7 @@
 <title>見せ方部品カタログ</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@600;800&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@600;800&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&family=Zen+Maru+Gothic:wght@700&family=Klee+One:wght@600&family=Playfair+Display:wght@700&family=Bebas+Neue&display=swap" rel="stylesheet" />
     <style>
       :root {
         --bg: #f5efe3;
@@ -871,7 +871,34 @@
       .vmodal video { display: block; width: 100%; height: auto; max-height: calc(100dvh - 190px); object-fit: contain; background: #0d0b09; }
       @media (max-width: 560px) { .vmodal-title { font-size: 14px; } }
       .vmodal-note { padding: 10px 18px 16px; font-size: 12.5px; color: var(--muted); }
-    </style>
+    
+      /* P-32 字体カタログ / P-33 カードホバー（文字・操作感） */
+      .font-stage { padding: 26px; display: grid; gap: 18px; }
+      .font-row { border-bottom: 1px dashed rgba(243,234,216,.25); padding-bottom: 14px; }
+      .font-row:last-child { border-bottom: none; padding-bottom: 0; }
+      .font-row .fname { font-size: 11px; font-weight: 700; letter-spacing: .14em; opacity: .75; }
+      .font-row .fsample { font-size: clamp(26px, 4.6vw, 44px); line-height: 1.25; margin-top: 4px; }
+      .hover-stage { padding: 26px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+      @media (max-width: 760px) { .hover-stage { grid-template-columns: repeat(2, 1fr); } }
+      .hover-card { background: var(--panel); color: var(--ink); border-radius: 14px; overflow: hidden;
+        box-shadow: 0 4px 14px rgba(0,0,0,.18); transition: transform .3s ease, box-shadow .3s ease; }
+      .hover-card .himg { overflow: hidden; aspect-ratio: 4/3; }
+      .hover-card .himg > div { width: 100%; height: 100%; transition: transform .45s ease;
+        display: flex; align-items: center; justify-content: center; font-size: 34px; }
+      .hover-card .hbody { padding: 12px 14px; }
+      .hover-card .hbody b { display: block; font-size: 15px; }
+      .hover-card .hbody span { font-size: 12.5px; color: var(--muted); }
+      @media (hover: hover) and (pointer: fine) {
+        .hover-card:hover { transform: translateY(-8px) scale(1.015); box-shadow: 0 16px 32px rgba(0,0,0,.28); }
+        .hover-card:hover .himg > div { transform: scale(1.08); }
+      }
+      .hover-card:active { transform: scale(.98); }
+      @media (prefers-reduced-motion: reduce) {
+        .hover-card, .hover-card .himg > div { transition: none; }
+        .hover-card:hover { transform: none; }
+        .hover-card:hover .himg > div { transform: none; }
+      }
+</style>
   </head>
   <body>
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-MV2Q72HJ" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
@@ -898,6 +925,7 @@
           <button type="button" data-filter="space" aria-pressed="false">空間・背景</button>
           <button type="button" data-filter="tape" aria-pressed="false">帯・ギャラリー</button>
           <button type="button" data-filter="enter" aria-pressed="false">入り方</button>
+          <button type="button" data-filter="text" aria-pressed="false">文字・操作感</button>
         </div>
         <nav class="namelist" aria-label="部品一覧">
           <a href="#p01" data-jump="p01"><b>P-01</b> スクラブヒーロー</a>
@@ -931,6 +959,8 @@
           <a href="#p29" data-jump="p29"><b>P-29</b> 横に流れる画像帯</a>
           <a href="#p30" data-jump="p30"><b>P-30</b> 縦に流れる画像帯</a>
           <a href="#p31" data-jump="p31"><b>P-31</b> 写真で回る商品スクラブ</a>
+          <a href="#p32" data-jump="p32"><b>P-32</b> 字体カタログ</a>
+          <a href="#p33" data-jump="p33"><b>P-33</b> カードホバー</a>
         </nav>
       </div>
     </div>
@@ -1863,11 +1893,59 @@
           </ol>
         </div>
       </section>
+
+      <!-- P-32 字体カタログ -->
+      <section class="part" id="p32" data-scene="text">
+        <div class="part-head">
+          <span class="pno">P-32</span>
+          <div class="titles">
+            <h2 class="pname serif">字体カタログ<span class="en">FONT CATALOG</span></h2>
+          </div>
+          <span class="scene">場面：文字・操作感／見出しの字体選び</span>
+        </div>
+        <p class="pdesc">見出し（h1・h2）の字体を、<b>見出し文の実物で見比べて選べる</b>部品。明朝・ゴシック・丸ゴシック・手書き風・英字セリフ・英字ディスプレイなど<b>19種</b>を用意し、英字見出しと日本語見出しで字体を分けることもできます。下はその一部です。読み込むのは使う字体だけなので、ページは重くなりません。<b>字体の名前を言うだけで、その字体に替わります。</b></p>
+        <div class="order">
+          <div class="phrase">見出しは「字体カタログ」の明朝で。英字は Playfair Display にして</div>
+          <button type="button" class="copybtn">指定例をコピー</button>
+        </div>
+        <div class="stage font-stage">
+          <div class="font-row"><div class="fname">明朝 — Shippori Mincho</div><div class="fsample" style="font-family:'Shippori Mincho B1',serif;font-weight:800">想像を、かたちに。MAKING IMAGINATION REAL</div></div>
+          <div class="font-row"><div class="fname">ゴシック — Zen Kaku Gothic New</div><div class="fsample" style="font-family:'Zen Kaku Gothic New',sans-serif;font-weight:900">想像を、かたちに。MAKING IMAGINATION REAL</div></div>
+          <div class="font-row"><div class="fname">丸ゴシック — Zen Maru Gothic</div><div class="fsample" style="font-family:'Zen Maru Gothic',sans-serif;font-weight:700">想像を、かたちに。MAKING IMAGINATION REAL</div></div>
+          <div class="font-row"><div class="fname">手書き風 — Klee One</div><div class="fsample" style="font-family:'Klee One',serif;font-weight:600">想像を、かたちに。MAKING IMAGINATION REAL</div></div>
+          <div class="font-row"><div class="fname">英字セリフ — Playfair Display</div><div class="fsample" style="font-family:'Playfair Display',serif;font-weight:700">MAKING IMAGINATION REAL</div></div>
+          <div class="font-row"><div class="fname">英字ディスプレイ — Bebas Neue</div><div class="fsample" style="font-family:'Bebas Neue',sans-serif;letter-spacing:.04em">MAKING IMAGINATION REAL</div></div>
+          <span class="cap">実演中 ― 全19種はコンソールの部品カタログで見比べられます</span>
+        </div>
+      </section>
+
+      <!-- P-33 カードホバー -->
+      <section class="part" id="p33" data-scene="text">
+        <div class="part-head">
+          <span class="pno">P-33</span>
+          <div class="titles">
+            <h2 class="pname serif">カードホバー<span class="en">CARD HOVER</span></h2>
+          </div>
+          <span class="scene">場面：文字・操作感／商品・メニューのカード</span>
+        </div>
+        <p class="pdesc">マウスを当てると<b>カードがふわっと浮いて、中の画像も少しアップする</b>部品。商品やメニューのカードに付けると、触れた所だけが前に出て、押したくなる感じになります。スマホではタップで少し沈む動きに替わります。下のカードにマウスを当ててみてください。<b>浮き具合・アップ具合・速さは、AIに言うと変えられます。</b></p>
+        <div class="order">
+          <div class="phrase">商品カードは「カードホバー」で。マウスを当てると浮いて、画像も少しアップするように</div>
+          <button type="button" class="copybtn">指定例をコピー</button>
+        </div>
+        <div class="stage hover-stage">
+          <div class="hover-card"><div class="himg"><div style="background:linear-gradient(135deg,#f3ddcb,#e8b34b)">🥟</div></div><div class="hbody"><b>揚げ餃子</b><span>カリッと香ばしく</span></div></div>
+          <div class="hover-card"><div class="himg"><div style="background:linear-gradient(135deg,#dbeafe,#93c5fd)">🥟</div></div><div class="hbody"><b>水餃子</b><span>つるんと、もちもち</span></div></div>
+          <div class="hover-card"><div class="himg"><div style="background:linear-gradient(135deg,#fee2e2,#fca5a5)">🥟</div></div><div class="hbody"><b>焼き餃子</b><span>羽根つき、肉汁たっぷり</span></div></div>
+          <div class="hover-card"><div class="himg"><div style="background:linear-gradient(135deg,#dcfce7,#86efac)">🥟</div></div><div class="hbody"><b>蒸し餃子</b><span>ふっくら、やさしい味</span></div></div>
+          <span class="cap">実演中 ― カードにマウスを当ててください</span>
+        </div>
+      </section>
     </main>
 
     <footer>
       <div class="wrap">
-        <p class="names">P-01 スクラブヒーロー／P-02 寄り続けるヒーロー／P-03 コース・シーケンス／P-04 寄り続けるアップ／P-05 クロスフェード切替／P-06 スクロールで寄るズーム／P-07 速度差パララックス／P-08 固定背景のぞき見／P-09 画像テープ／P-10 文字テープ／P-11 斜めギャラリー／P-12 上から落ちてくる／P-13 真ん中が大きくなる横スライド／P-14 横スクラブ／P-15 右下・左下から交互に入る挿入／P-16 組み合わせ部品／P-17 ビフォーアフター比較スライダー／P-18 メニュー・料金タブ切替／P-19 FAQアコーディオン／P-20 お客様の声スライド／P-21 横スライドカード／P-22 お知らせ一覧／P-23 予約カレンダー・空き状況／P-24 地図・アクセス／P-25 写真拡大ライトボックス／P-26 クーポン表示／P-27 カウントダウン／P-28 各種ボタン／P-29 横に流れる画像帯／P-30 縦に流れる画像帯／P-31 写真で回る商品スクラブ</p>
+        <p class="names">P-01 スクラブヒーロー／P-02 寄り続けるヒーロー／P-03 コース・シーケンス／P-04 寄り続けるアップ／P-05 クロスフェード切替／P-06 スクロールで寄るズーム／P-07 速度差パララックス／P-08 固定背景のぞき見／P-09 画像テープ／P-10 文字テープ／P-11 斜めギャラリー／P-12 上から落ちてくる／P-13 真ん中が大きくなる横スライド／P-14 横スクラブ／P-15 右下・左下から交互に入る挿入／P-16 組み合わせ部品／P-17 ビフォーアフター比較スライダー／P-18 メニュー・料金タブ切替／P-19 FAQアコーディオン／P-20 お客様の声スライド／P-21 横スライドカード／P-22 お知らせ一覧／P-23 予約カレンダー・空き状況／P-24 地図・アクセス／P-25 写真拡大ライトボックス／P-26 クーポン表示／P-27 カウントダウン／P-28 各種ボタン／P-29 横に流れる画像帯／P-30 縦に流れる画像帯／P-31 写真で回る商品スクラブ／P-32 字体カタログ／P-33 カードホバー</p>
         <p>部品は、新しい見せ方を作るたびにここへ増えていきます。見本には、会席・フレンチ・店内といった題材の写真を使っています。</p>
       </div>
     </footer>
