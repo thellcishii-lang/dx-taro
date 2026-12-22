@@ -2785,6 +2785,17 @@
         document.addEventListener("click", function (e) {
           var part = partOf(e.target);
           if (part) post({ type: "dx-taro-part-selected", id: part.id, name: part.name });
+          /* P-32字体カタログ／P-33カードホバーは、このページでは一部だけの表示。
+             押したら埋め込みの中で全見本ページへ直接移る。親コンソールの
+             JSが古いまま（デプロイ後に再読み込みしていない）でも開くように、
+             親のハンドラーだけに頼らない。場所指定中は移らない。 */
+          var SAMPLE_PAGES = { "P-32": "https://dx-taro.web.app/font-catalog.html",
+                               "P-33": "https://dx-taro.web.app/card-hover.html" };
+          if (!pickMode && part && SAMPLE_PAGES[part.id]) {
+            e.preventDefault(); e.stopPropagation();
+            window.location.href = SAMPLE_PAGES[part.id] + "?v=" + Date.now().toString(36);
+            return;
+          }
           if (pickMode) {
             e.preventDefault(); e.stopPropagation();
             var el = e.target;
