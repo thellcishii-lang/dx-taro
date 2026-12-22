@@ -2808,6 +2808,10 @@
           var a = e.target.closest ? e.target.closest("a[href]") : null;
           if (!a) return;
           var href = a.getAttribute("href") || "";
+          /* ページ内アンカー（部品一覧の #p32 等）はこのページの中の移動なので
+             そのまま飛ばす。止めると親が「リンク先を開きません」と出してしまう */
+          if (href.charAt(0) === "#" && href.length > 1 &&
+              document.getElementById(href.slice(1))) return;
           /* 埋め込みプレビューではリンクで移動しない（部品選択は上で通知済み） */
           e.preventDefault(); e.stopPropagation();
           post({ type: "dx-taro-preview-nav", href: href });
