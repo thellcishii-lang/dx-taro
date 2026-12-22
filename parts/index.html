@@ -10,7 +10,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
-    <script>if (window.parent !== window) document.documentElement.classList.add("embedded");</script>
+    <script>if (window.parent !== window || /[?&]embed=1(?:&|$)/.test(location.search)) document.documentElement.classList.add("embedded");</script>
 <link rel="icon" href="/parts/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="192x192" href="/parts/favicon-192.png">
 <link rel="icon" type="image/svg+xml" href="/parts/favicon.svg">
@@ -20,9 +20,6 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@600;800&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&family=Zen+Maru+Gothic:wght@700&family=Klee+One:wght@600&family=Playfair+Display:wght@700&family=Bebas+Neue&display=swap" rel="stylesheet" />
-    <link href="https://fonts.googleapis.com/css2?family=Stardos+Stencil:wght@700&text=MAKING%20IMAGINATION%20REAL&display=swap" rel="stylesheet" />
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&text=MAKING%20IMAGINATION%20REAL&display=swap" rel="stylesheet" />
-    <link href="https://fonts.googleapis.com/css2?family=Yuji+Syuku&family=Mochiy+Pop+One&text=%E6%83%B3%E5%83%8F%E3%82%92%E3%80%81%E3%81%8B%E3%81%9F%E3%81%A1%E3%81%AB%E3%80%82&display=swap" rel="stylesheet" />
     <style>
       :root {
         --bg: #f5efe3;
@@ -114,6 +111,8 @@
       /* コンソール埋め込み時は目次バーを固定しない。
          ポップアップの狭い高さで sticky の目次が上から被さり、
          部品の中身が見えなくなるため。部品名一覧は畳んでおく。 */
+      /* コンソール埋め込み時は公開ページの戻る導線・フッターを出さない */
+      html.embedded .top-back, html.embedded footer { display: none; }
       html.embedded .indexbar { position: static; backdrop-filter: none; -webkit-backdrop-filter: none; }
       html.embedded body.scrubbing .indexbar, html.embedded body.scrolled-down .indexbar { transform: none; opacity: 1; pointer-events: auto; }
       html.embedded .namelist { display: none; }
@@ -896,12 +895,6 @@
         font-weight: 900; font-size: 15px; padding: 12px 30px; border-radius: 999px; text-decoration: none;
       }
       .font-frame-open:hover { background: #f0c268; }
-      .font-frame .font-stage { background: rgba(243,234,216,.05); }
-      .font-stage { padding: 26px; display: grid; gap: 18px; }
-      .font-row { border-bottom: 1px dashed rgba(243,234,216,.25); padding-bottom: 14px; }
-      .font-row:last-child { border-bottom: none; padding-bottom: 0; }
-      .font-row .fname { font-size: 11px; font-weight: 700; letter-spacing: .14em; opacity: .75; }
-      .font-row .fsample { font-size: clamp(26px, 4.6vw, 44px); line-height: 1.25; margin-top: 4px; }
       .hover-stage { padding: 26px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
       @media (max-width: 760px) { .hover-stage { grid-template-columns: repeat(2, 1fr); } }
       .hover-card { background: var(--panel); color: var(--ink); border-radius: 14px; overflow: hidden;
@@ -944,25 +937,12 @@
             </div>
             <span class="scene">場面：文字・操作感／見出しの字体選び</span>
           </div>
-          <p class="pdesc">見出し（h1・h2）の字体を、<b>見出し文の実物で見比べて選べる</b>部品。明朝・筆・ゴシック・丸ゴシック・手書き風・ポップ・等幅・英字・ステンシル・CAPITALSなど<b>79種</b>を用意し、英字見出しと日本語見出しで字体を分けることもできます。下はその一部です。読み込むのは使う字体だけなので、ページは重くなりません。<b>字体の名前を言うだけで、その字体に替わります。</b>また、<b>部品カタログにない字体もAIで作成することが可能です。</b></p>
+          <p class="pdesc">見出し（h1・h2）の字体を、<b>見出し文の実物で見比べて選べる</b>部品。明朝・筆・ゴシック・丸ゴシック・手書き風・ポップ・等幅・英字・ステンシル・CAPITALSなど<b>79種</b>を用意し、英字見出しと日本語見出しで字体を分けることもできます。読み込むのは使う字体だけなので、ページは重くなりません。<b>字体の名前を言うだけで、その字体に替わります。</b>また、<b>部品カタログにない字体もAIで作成することが可能です。</b></p>
           <div class="order">
           <div class="phrase">見出しは「字体カタログ」の明朝で。英字は Playfair Display にして</div>
             <button type="button" class="copybtn">指定例をコピー</button>
           </div>
           <a class="font-frame-open" href="https://dx-taro.web.app/font-catalog.html">全79種の見本を見る →</a>
-          <div class="stage font-stage">
-          <div class="font-row"><div class="fname">明朝 — Shippori Mincho</div><div class="fsample" style="font-family:'Shippori Mincho B1',serif;font-weight:800">想像を、かたちに。MAKING IMAGINATION REAL</div></div>
-          <div class="font-row"><div class="fname">ゴシック — Zen Kaku Gothic New</div><div class="fsample" style="font-family:'Zen Kaku Gothic New',sans-serif;font-weight:900">想像を、かたちに。MAKING IMAGINATION REAL</div></div>
-          <div class="font-row"><div class="fname">丸ゴシック — Zen Maru Gothic</div><div class="fsample" style="font-family:'Zen Maru Gothic',sans-serif;font-weight:700">想像を、かたちに。MAKING IMAGINATION REAL</div></div>
-          <div class="font-row"><div class="fname">手書き風 — Klee One</div><div class="fsample" style="font-family:'Klee One',serif;font-weight:600">想像を、かたちに。MAKING IMAGINATION REAL</div></div>
-          <div class="font-row"><div class="fname">筆・和風 — Yuji Syuku</div><div class="fsample" style="font-family:'Yuji Syuku',serif">想像を、かたちに。</div></div>
-          <div class="font-row"><div class="fname">ポップ — Mochiy Pop One</div><div class="fsample" style="font-family:'Mochiy Pop One',sans-serif">想像を、かたちに。</div></div>
-          <div class="font-row"><div class="fname">英字セリフ — Playfair Display</div><div class="fsample" style="font-family:'Playfair Display',serif;font-weight:700">MAKING IMAGINATION REAL</div></div>
-          <div class="font-row"><div class="fname">英字ディスプレイ — Bebas Neue</div><div class="fsample" style="font-family:'Bebas Neue',sans-serif;letter-spacing:.04em">MAKING IMAGINATION REAL</div></div>
-          <div class="font-row"><div class="fname">英字ステンシル — Stardos Stencil</div><div class="fsample" style="font-family:'Stardos Stencil',serif;font-weight:700;letter-spacing:.04em">MAKING IMAGINATION REAL</div></div>
-          <div class="font-row"><div class="fname">英字CAPITALS — Cinzel Decorative</div><div class="fsample" style="font-family:'Cinzel Decorative',serif;font-weight:700;letter-spacing:.04em">MAKING IMAGINATION REAL</div></div>
-            <span class="cap">下はその一部です ― 押すと全79種の見本が開きます</span>
-          </div>
         </section>
       </div>
     </header>
