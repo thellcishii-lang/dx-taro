@@ -874,7 +874,7 @@
       @media (max-width: 560px) { .vmodal-title { font-size: 14px; } }
       .vmodal-note { padding: 10px 18px 16px; font-size: 12.5px; color: var(--muted); }
     
-      /* 字体カタログ（別枠・上部）/ P-33 カードホバー（文字・操作感） */
+      /* 字体カタログ（別枠・上部）/ P-32 カードホバー（文字・操作感） */
       .font-frame {
         margin-top: 26px; background: var(--stage); color: var(--stage-ink);
         border: 2px solid var(--gold); border-radius: 20px; padding: 26px 26px 22px;
@@ -960,7 +960,6 @@
           <button type="button" data-filter="text" aria-pressed="false">文字・操作感</button>
         </div>
         <nav class="namelist" aria-label="部品一覧">
-          <a href="#font-catalog" data-jump="font-catalog"><b>別枠</b> 字体カタログ 全79種</a>
           <a href="#p01" data-jump="p01"><b>P-01</b> スクラブヒーロー</a>
           <a href="#p02" data-jump="p02"><b>P-02</b> 寄り続けるヒーロー</a>
           <a href="#p03" data-jump="p03"><b>P-03</b> コース・シーケンス</a>
@@ -992,7 +991,7 @@
           <a href="#p29" data-jump="p29"><b>P-29</b> 横に流れる画像帯</a>
           <a href="#p30" data-jump="p30"><b>P-30</b> 縦に流れる画像帯</a>
           <a href="#p31" data-jump="p31"><b>P-31</b> 写真で回る商品スクラブ</a>
-          <a href="#p33" data-jump="p33"><b>P-33</b> カードホバー</a>
+          <a href="#p32" data-jump="p32"><b>P-32</b> カードホバー</a>
         </nav>
       </div>
     </div>
@@ -1927,10 +1926,10 @@
       </section>
 
 
-      <!-- P-33 カードホバー -->
-      <section class="part" id="p33" data-scene="text">
+      <!-- P-32 カードホバー -->
+      <section class="part" id="p32" data-scene="text">
         <div class="part-head">
-          <span class="pno">P-33</span>
+          <span class="pno">P-32</span>
           <div class="titles">
             <h2 class="pname serif">カードホバー<span class="en">CARD HOVER</span></h2>
           </div>
@@ -1953,7 +1952,7 @@
 
     <footer>
       <div class="wrap">
-        <p class="names">P-01 スクラブヒーロー／P-02 寄り続けるヒーロー／P-03 コース・シーケンス／P-04 寄り続けるアップ／P-05 クロスフェード切替／P-06 スクロールで寄るズーム／P-07 速度差パララックス／P-08 固定背景のぞき見／P-09 画像テープ／P-10 文字テープ／P-11 斜めギャラリー／P-12 上から落ちてくる／P-13 真ん中が大きくなる横スライド／P-14 横スクラブ／P-15 右下・左下から交互に入る挿入／P-16 組み合わせ部品／P-17 ビフォーアフター比較スライダー／P-18 メニュー・料金タブ切替／P-19 FAQアコーディオン／P-20 お客様の声スライド／P-21 横スライドカード／P-22 お知らせ一覧／P-23 予約カレンダー・空き状況／P-24 地図・アクセス／P-25 写真拡大ライトボックス／P-26 クーポン表示／P-27 カウントダウン／P-28 各種ボタン／P-29 横に流れる画像帯／P-30 縦に流れる画像帯／P-31 写真で回る商品スクラブ／P-33 カードホバー／字体カタログ（別枠・全79種）</p>
+        <p class="names">P-01 スクラブヒーロー／P-02 寄り続けるヒーロー／P-03 コース・シーケンス／P-04 寄り続けるアップ／P-05 クロスフェード切替／P-06 スクロールで寄るズーム／P-07 速度差パララックス／P-08 固定背景のぞき見／P-09 画像テープ／P-10 文字テープ／P-11 斜めギャラリー／P-12 上から落ちてくる／P-13 真ん中が大きくなる横スライド／P-14 横スクラブ／P-15 右下・左下から交互に入る挿入／P-16 組み合わせ部品／P-17 ビフォーアフター比較スライダー／P-18 メニュー・料金タブ切替／P-19 FAQアコーディオン／P-20 お客様の声スライド／P-21 横スライドカード／P-22 お知らせ一覧／P-23 予約カレンダー・空き状況／P-24 地図・アクセス／P-25 写真拡大ライトボックス／P-26 クーポン表示／P-27 カウントダウン／P-28 各種ボタン／P-29 横に流れる画像帯／P-30 縦に流れる画像帯／P-31 写真で回る商品スクラブ／P-32 カードホバー／字体カタログ（別枠・全79種）</p>
         <p>部品は、新しい見せ方を作るたびにここへ増えていきます。見本には、会席・フレンチ・店内といった題材の写真を使っています。</p>
       </div>
     </footer>
@@ -2629,8 +2628,10 @@
         function post(msg) { window.parent.postMessage(msg, "*"); }
         function partOf(el) {
           if (!el || !el.closest) return null;
-          /* 字体カタログは部品番号を持たない別枠（上部） */
-          if (el.closest("[data-font-catalog]")) return { id: "font", name: "字体カタログ" };
+          /* 字体カタログは部品番号を持たない別枠（上部）。
+             入口は字体枠の「全79種の見本を見る」リンク1つだけ。
+             枠全体やコピーボタンのクリックでは開かない。 */
+          if (el.closest(".font-frame-open")) return { id: "font", name: "字体カタログ" };
           var btn = el.closest(".videobtn");
           if (btn && btn.dataset.no) return { id: btn.dataset.no, name: btn.dataset.name || "" };
           var jump = el.closest("[data-jump]");
@@ -2790,15 +2791,20 @@
         document.addEventListener("click", function (e) {
           var part = partOf(e.target);
           if (part) post({ type: "dx-taro-part-selected", id: part.id, name: part.name });
-          /* 字体カタログ別枠／P-33カードホバーは、このページでは一部だけの表示。
-             押したら埋め込みの中で全見本ページへ直接移る。親コンソールの
-             JSが古いまま（デプロイ後に再読み込みしていない）でも開くように、
-             親のハンドラーだけに頼らない。場所指定中は移らない。 */
+          /* 字体カタログ別枠／P-32カードホバーは見本ページで全部見せる。
+             遷移は親コンソールに一本化する（親がiframeを差し替えて開き、
+             詳細バーに「部品カタログに戻る」を1つだけ出す）。
+             ここで即座に自己遷移すると親の状態と競合し、戻る導線が
+             出なかったり二重になったりする（2026-12-22）。
+             親JSが古くて応答しない場合だけ、少し待って自己遷移する
+             （親が差し替えればこの文書ごと消えてタイマーは発火しない）。
+             場所指定中は移らない。 */
           var SAMPLE_PAGES = { "font": "https://dx-taro.web.app/font-catalog.html",
-                               "P-33": "https://dx-taro.web.app/card-hover.html" };
+                               "P-32": "https://dx-taro.web.app/card-hover.html" };
           if (!pickMode && part && SAMPLE_PAGES[part.id] && !(e.target.closest && e.target.closest(".copybtn"))) {
             e.preventDefault(); e.stopPropagation();
-            window.location.href = SAMPLE_PAGES[part.id] + "?v=" + Date.now().toString(36);
+            var sampleUrl = SAMPLE_PAGES[part.id] + "?v=" + Date.now().toString(36);
+            setTimeout(function () { window.location.href = sampleUrl; }, 600);
             return;
           }
           if (pickMode) {
@@ -2824,7 +2830,7 @@
           var a = e.target.closest ? e.target.closest("a[href]") : null;
           if (!a) return;
           var href = a.getAttribute("href") || "";
-          /* ページ内アンカー（部品一覧の #p33 等）はこのページの中の移動なので
+          /* ページ内アンカー（部品一覧の #p32 等）はこのページの中の移動なので
              そのまま飛ばす。止めると親が「リンク先を開きません」と出してしまう */
           if (href.charAt(0) === "#" && href.length > 1 &&
               document.getElementById(href.slice(1))) return;
