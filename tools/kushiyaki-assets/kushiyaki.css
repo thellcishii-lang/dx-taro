@@ -175,6 +175,8 @@ h2.sec{font-family:"Shippori Mincho",serif;font-size:clamp(32px,5vw,56px);line-h
 /* world beer */
 .beersec{background:linear-gradient(180deg,#1c0f05,#120a04)}
 .beergrid{grid-template-columns:repeat(3,1fr)}
+@media(max-width:860px){.beergrid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.beergrid{grid-template-columns:1fr}}
 .beerprice{font-family:"Shippori Mincho",serif;font-size:22px;color:var(--ember);margin-top:10px}
 
 /* beer big mug + drink menu */
