@@ -951,6 +951,75 @@
         .fade-card { opacity: 1; transform: none; transition: none; }
         .magnet-btn, .drawer-panel, .drawer-veil { transition: none; }
       }
+
+      /* P-39〜P-44 ギャラリー由来の型 */
+      .idx-stage { padding: 10px 26px 34px; }
+      .idx-list { position: relative; }
+      .idx-row { display: flex; align-items: baseline; gap: 18px; width: 100%; text-align: left;
+        background: transparent; border: 0; border-bottom: 1px solid rgba(243,234,216,.28);
+        color: var(--stage-ink); padding: 18px 6px; cursor: pointer; font: inherit; }
+      .idx-row .no { font-size: 13px; letter-spacing: .12em; color: #e8b34b; font-weight: 800; }
+      .idx-row .nm { font-size: clamp(20px,3.4vw,30px); font-weight: 800; flex: 1; transition: transform .3s ease, color .3s ease; }
+      .idx-row .pr { font-size: 15px; opacity: .85; }
+      @media (hover: hover) and (pointer: fine) {
+        .idx-row:hover .nm { transform: translateX(10px); color: #e8b34b; }
+      }
+      .idx-preview { position: absolute; width: 230px; aspect-ratio: 4/3; object-fit: cover; border-radius: 12px;
+        pointer-events: none; opacity: 0; transform: translate(-50%,-58%) rotate(-3deg) scale(.94);
+        transition: opacity .25s ease, transform .25s ease; box-shadow: 0 22px 48px rgba(0,0,0,.45); z-index: 3; }
+      .idx-preview.on { opacity: 1; transform: translate(-50%,-58%) rotate(-3deg) scale(1); }
+      .idx-thumb { display: none; width: 100%; aspect-ratio: 16/9; object-fit: cover; border-radius: 10px; margin-top: 12px; }
+      @media (hover: none) {
+        .idx-preview { display: none; }
+        .idx-row { flex-wrap: wrap; }
+        .idx-row.open .idx-thumb { display: block; }
+      }
+      .bento-grid { display: grid; grid-template-columns: repeat(4,1fr); grid-auto-rows: 118px; gap: 14px; }
+      .bento-cell { border-radius: 16px; overflow: hidden; position: relative; background: var(--panel); color: var(--ink); padding: 18px; }
+      .bento-cell img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+      .bento-cell .tagline { position: absolute; left: 16px; bottom: 14px; color: #fff; font-weight: 900;
+        font-size: clamp(18px,3vw,26px); text-shadow: 0 2px 14px rgba(0,0,0,.55); }
+      .bento-wide { grid-column: span 2; grid-row: span 2; }
+      .bento-tall { grid-row: span 2; }
+      .bento-cell b { display: block; font-size: 17px; margin-bottom: 4px; }
+      .bento-cell span { font-size: 13px; color: var(--muted); }
+      .bento-num { font-size: clamp(30px,5vw,44px); font-weight: 900; color: #e8b34b; line-height: 1.05; }
+      @media (max-width: 640px) {
+        .bento-grid { grid-template-columns: repeat(2,1fr); grid-auto-rows: 104px; }
+      }
+      .cta-frame { max-width: 380px; margin: 0 auto; background: var(--panel); color: var(--ink);
+        border-radius: 22px; overflow: hidden; position: relative; height: 400px; box-shadow: 0 18px 44px rgba(0,0,0,.35); }
+      .cta-scroll { height: 100%; overflow-y: auto; padding: 22px 20px 96px; }
+      .cta-scroll h3 { margin: 0 0 8px; font-size: 22px; }
+      .cta-scroll p { font-size: 14.5px; color: var(--muted); line-height: 1.9; margin: 0 0 14px; }
+      .cta-bar { position: absolute; left: 0; right: 0; bottom: 0; display: grid; grid-template-columns: 1.4fr 1fr 1fr;
+        gap: 8px; padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
+        background: rgba(255,255,255,.92); backdrop-filter: blur(8px); border-top: 1px solid var(--line); }
+      .cta-bar a { text-align: center; text-decoration: none; font-weight: 900; font-size: 15px;
+        padding: 13px 4px; border-radius: 12px; color: var(--ink); border: 1.5px solid var(--line); background: #fff; }
+      .cta-bar a.main { background: var(--accent); border-color: var(--accent); color: #fff; }
+      .fill-text { font-size: clamp(24px,4.4vw,40px); font-weight: 800; line-height: 1.75; margin: 0; }
+      .fill-text .w { opacity: .16; transition: opacity .25s linear; }
+      .mask-line { display: block; overflow: hidden; }
+      .mask-line > span { display: block; transform: translateY(112%); transition: transform .9s cubic-bezier(.22,.9,.3,1); }
+      .mask-head.in .mask-line > span { transform: none; }
+      .mask-head { font-size: clamp(30px,6vw,56px); font-weight: 900; line-height: 1.35; margin: 0; }
+      .mesh-stage { padding: 0; }
+      .mesh-wrap { position: relative; min-height: 340px; }
+      .mesh-wrap canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+      .mesh-copy { position: relative; z-index: 2; padding: 54px 30px; color: #fff; text-shadow: 0 2px 18px rgba(0,0,0,.35); }
+      .mesh-copy h3 { margin: 0 0 8px; font-size: clamp(28px,5.4vw,48px); font-weight: 900; }
+      .mesh-copy p { margin: 0; font-size: 15px; font-weight: 700; }
+      .mesh-ctl { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; padding: 16px 20px; background: var(--stage); }
+      .mesh-ctl label { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 700; }
+      .mesh-ctl input[type="color"] { width: 40px; height: 32px; border: 0; padding: 0; background: none; cursor: pointer; }
+      .mesh-preset { background: transparent; border: 1.5px solid rgba(243,234,216,.55); color: var(--stage-ink);
+        border-radius: 999px; padding: 7px 16px; font-weight: 700; }
+      @media (prefers-reduced-motion: reduce) {
+        .idx-row .nm, .idx-preview, .fill-text .w, .mask-line > span { transition: none; }
+        .fill-text .w { opacity: 1; }
+        .mask-line > span { transform: none; }
+      }
 </style>
   </head>
   <body>
@@ -1034,6 +1103,12 @@
           <a href="#p36" data-jump="p36"><b>P-36</b> マグネットボタン</a>
           <a href="#p37" data-jump="p37"><b>P-37</b> コンフェッティ</a>
           <a href="#p38" data-jump="p38"><b>P-38</b> ドロワーメニュー</a>
+          <a href="#p39" data-jump="p39"><b>P-39</b> インデックス一覧</a>
+          <a href="#p40" data-jump="p40"><b>P-40</b> ベントーグリッド</a>
+          <a href="#p41" data-jump="p41"><b>P-41</b> 下部固定CTAバー</a>
+          <a href="#p42" data-jump="p42"><b>P-42</b> テキストフィル</a>
+          <a href="#p43" data-jump="p43"><b>P-43</b> 行マスク・リビール</a>
+          <a href="#p44" data-jump="p44"><b>P-44</b> メッシュグラデーション背景</a>
         </nav>
       </div>
     </div>
@@ -2092,11 +2167,146 @@
         </div>
         <div class="stage ui-stage"><div class="drawer-frame" data-drawer><div class="drawer-bar"><span>松廼家</span><button type="button" class="drawer-open" data-drawer-open aria-label="メニューを開く">≡</button></div><div class="drawer-body">炭火と会席の店。コースのご案内、店内の様子、アクセスは右上のメニューからどうぞ。</div><div class="drawer-veil" data-drawer-close></div><nav class="drawer-panel"><button type="button" class="drawer-close" data-drawer-close aria-label="メニューを閉じる">×</button><a href="#p38">コース</a><a href="#p38">店内</a><a href="#p38">アクセス</a><a href="#p38">ご予約</a></nav></div><span class="cap">実演中 ― 右上のボタンでメニューが開きます</span></div>
       </section>
+      <!-- P-39 インデックス一覧 -->
+      <section class="part" id="p39" data-scene="food text">
+        <div class="part-head">
+          <span class="pno">P-39</span>
+          <div class="titles">
+            <h2 class="pname serif">インデックス一覧<span class="en">INDEX LIST</span></h2>
+          </div>
+          <span class="scene">場面：料理・主役／メニュー・施術・商品の一覧</span>
+        </div>
+        <p class="pdesc">メニューや施術、商品を<b>番号と細い罫線の一覧</b>にして、PCでは<b>カーソルに小さな写真がついてくる</b>部品。カードを並べるより雑誌っぽく、上品に見えます。スマホではタップした項目の下に写真が出ます。下の一覧にカーソルを当ててみてください。</p>
+        <div class="order">
+          <div class="phrase">メニューは「インデックス一覧」で。番号付きのリストにして、カーソルに写真がついてくるように</div>
+          <button type="button" class="copybtn">指定例をコピー</button>
+        </div>
+        <div class="stage ui-stage idx-stage"><div class="idx-list" data-idx>
+          <button type="button" class="idx-row" data-img="../base/assets/70dfcd984b2afb98.jpg"><span class="no">01</span><span class="nm serif">マルゲリータ</span><span class="pr">¥1,480</span><img class="idx-thumb" src="../base/assets/70dfcd984b2afb98.jpg" alt="薪窯で焼き上げたマルゲリータピッツァ"></button>
+          <button type="button" class="idx-row" data-img="../base/assets/97046e5d224d4ec7.webp"><span class="no">02</span><span class="nm serif">ベリーのパンケーキ</span><span class="pr">¥1,280</span><img class="idx-thumb" src="../base/assets/97046e5d224d4ec7.webp" alt="ベリーとホイップクリームのパンケーキ"></button>
+          <button type="button" class="idx-row" data-img="../base/assets/7978cd6f0f7c1774.webp"><span class="no">03</span><span class="nm serif">本日のケーキ</span><span class="pr">¥680</span><img class="idx-thumb" src="../base/assets/7978cd6f0f7c1774.webp" alt="ショーケースに並ぶ色とりどりのケーキ"></button>
+          <button type="button" class="idx-row" data-img="../base/assets/e3584e87646f544e.jpg"><span class="no">04</span><span class="nm serif">カフェラテ</span><span class="pr">¥580</span><img class="idx-thumb" src="../base/assets/e3584e87646f544e.jpg" alt="ハートのラテアートが描かれたカフェラテ"></button>
+          <img class="idx-preview" data-idx-preview src="../base/assets/70dfcd984b2afb98.jpg" alt="">
+        </div><span class="cap">実演中 ― 一覧にカーソルを当ててください（スマホはタップ）</span></div>
+      </section>
+
+      <!-- P-40 ベントーグリッド -->
+      <section class="part" id="p40" data-scene="space text">
+        <div class="part-head">
+          <span class="pno">P-40</span>
+          <div class="titles">
+            <h2 class="pname serif">ベントーグリッド<span class="en">BENTO GRID</span></h2>
+          </div>
+          <span class="scene">場面：空間・背景／店の強み・特徴の一覧</span>
+        </div>
+        <p class="pdesc">写真・数字・営業時間・こだわりを、<b>大小のカードを弁当箱のように詰めた</b>部品。均等なカード並びより今っぽく、店の強みが一目で伝わります。大きいカードに一番見せたい写真、小さいカードに数字や時間を入れるのがコツです。</p>
+        <div class="order">
+          <div class="phrase">店の特徴は「ベントーグリッド」で。大小のカードに写真と数字と営業時間を詰めて</div>
+          <button type="button" class="copybtn">指定例をコピー</button>
+        </div>
+        <div class="stage ui-stage"><div class="bento-grid">
+          <div class="bento-cell bento-wide"><img src="../base/assets/edf4f151ead513f4.jpg" alt="カフェの店内"><span class="tagline serif">窓際の席で、ゆっくりと。</span></div>
+          <div class="bento-cell"><div class="bento-num">4.9</div><span>口コミ評価（312件）</span></div>
+          <div class="bento-cell"><b>営業時間</b><span>9:00–18:00<br>火曜定休</span></div>
+          <div class="bento-cell bento-tall"><img src="../base/assets/e3584e87646f544e.jpg" alt="ハートのラテアートが描かれたカフェラテ"></div>
+          <div class="bento-cell"><b>自家焙煎</b><span>毎週金曜に焙煎しています。</span></div>
+          <div class="bento-cell"><b>テイクアウト</b><span>全メニュー持ち帰りできます。</span></div>
+        </div><span class="cap">実演中 ― 大小カードの詰め合わせです</span></div>
+      </section>
+
+      <!-- P-41 下部固定CTAバー -->
+      <section class="part" id="p41" data-scene="text">
+        <div class="part-head">
+          <span class="pno">P-41</span>
+          <div class="titles">
+            <h2 class="pname serif">下部固定CTAバー<span class="en">STICKY CTA BAR</span></h2>
+          </div>
+          <span class="scene">場面：文字・操作感／スマホの予約導線</span>
+        </div>
+        <p class="pdesc">スマホでページを読み進めても、<b>「予約する／電話／メニュー」が画面下部に常に出ている</b>部品。デザインの演出というより、予約に直結する実用の型です。下の見本の中をスクロールしても、下のバーは動きません。</p>
+        <div class="order">
+          <div class="phrase">スマホでは「下部固定CTAバー」を付けて。予約と電話とメニューを常に出して</div>
+          <button type="button" class="copybtn">指定例をコピー</button>
+        </div>
+        <div class="stage ui-stage"><div class="cta-frame"><div class="cta-scroll">
+          <h3 class="serif">松廼家</h3>
+          <p>炭火と会席の店。カウンター8席だけの、静かな店内です。</p>
+          <p>コースは旬の魚と野菜を中心に、その日の仕入れで組み立てます。苦手な食材はご予約の時にお知らせください。</p>
+          <p>営業時間は17時から23時まで。日曜と月曜が定休日です。</p>
+          <p>最寄り駅から徒歩6分。お車の方は近隣のコインパーキングをご利用ください。</p>
+          <p>貸し切りは8名様から承ります。記念日のご相談もどうぞ。</p>
+        </div><div class="cta-bar"><a class="main" href="#p41">予約する</a><a href="#p41">電話</a><a href="#p41">メニュー</a></div></div><span class="cap">実演中 ― 見本の中をスクロールしてもバーは残ります</span></div>
+      </section>
+
+      <!-- P-42 テキストフィル -->
+      <section class="part" id="p42" data-scene="scroll text">
+        <div class="part-head">
+          <span class="pno">P-42</span>
+          <div class="titles">
+            <h2 class="pname serif">テキストフィル<span class="en">TEXT FILL</span></h2>
+          </div>
+          <span class="scene">場面：スクロール連動／店主の想い・こだわり文</span>
+        </div>
+        <p class="pdesc">スクロールに合わせて、文章が<b>読む速度で1語ずつ濃くなっていく</b>部品。店主の想いやこだわり文を、最後まで読ませる力が強い型です。下の文は、このページをスクロールすると色づいていきます。</p>
+        <div class="order">
+          <div class="phrase">店主の想いの文は「テキストフィル」で。スクロールで1語ずつ濃くなるように</div>
+          <button type="button" class="copybtn">指定例をコピー</button>
+        </div>
+        <div class="stage ui-stage"><p class="fill-text serif" data-fill>朝、市場で選んだ魚を、備長炭の香りで焼き上げる。それだけのことを、三十年続けてきました。派手なことはしません。けれど、また来たいと思ってもらえる一皿を、今日も焼きます。</p><span class="cap">実演中 ― スクロールすると文字が濃くなります</span></div>
+      </section>
+
+      <!-- P-43 行マスク・リビール -->
+      <section class="part" id="p43" data-scene="enter text">
+        <div class="part-head">
+          <span class="pno">P-43</span>
+          <div class="titles">
+            <h2 class="pname serif">行マスク・リビール<span class="en">LINE MASK REVEAL</span></h2>
+          </div>
+          <span class="scene">場面：入り方／見出しの登場</span>
+        </div>
+        <p class="pdesc">見出しが<b>行ごとに、下からせり上がって現れる</b>部品。タイピング（P-33）より上品で、業種を選ばない高級感の定番です。下の見出しは画面に入るとせり上がります。</p>
+        <div class="order">
+          <div class="phrase">見出しは「行マスク・リビール」で。下からせり上がって現れるように</div>
+          <button type="button" class="copybtn">指定例をコピー</button>
+        </div>
+        <div class="stage ui-stage"><h3 class="mask-head serif" data-mask>
+          <span class="mask-line"><span>炭の香りと、</span></span>
+          <span class="mask-line"><span>旬の魚と、</span></span>
+          <span class="mask-line"><span>静かな夜を。</span></span>
+        </h3><button type="button" class="replay-btn" data-mask-replay>もう一度出す</button><span class="cap">実演中 ― 見出しが行ごとにせり上がります</span></div>
+      </section>
+
+      <!-- P-44 メッシュグラデーション背景 -->
+      <section class="part" id="p44" data-scene="space">
+        <div class="part-head">
+          <span class="pno">P-44</span>
+          <div class="titles">
+            <h2 class="pname serif">メッシュグラデーション背景<span class="en">MESH GRADIENT</span></h2>
+          </div>
+          <span class="scene">場面：空間・背景／色の変化・雰囲気づくり</span>
+        </div>
+        <p class="pdesc">選んだ色が<b>ゆっくり混ざり合って動き続ける</b>背景の部品。写真が弱い店でも、色の変化だけで雰囲気が出ます。下の色見本を変えると、その場で背景の色が変わります。<b>色・速さは、AIに言うと変えられます。</b></p>
+        <div class="order">
+          <div class="phrase">トップの背景は「メッシュグラデーション背景」で。夕焼けみたいな色で、ゆっくり混ざるように</div>
+          <button type="button" class="copybtn">指定例をコピー</button>
+        </div>
+        <div class="stage ui-stage mesh-stage"><div class="mesh-wrap"><canvas data-mesh width="320" height="200"></canvas>
+          <div class="mesh-copy"><h3 class="serif">色が、迎えてくれる。</h3><p>写真の代わりに、色の変化で雰囲気を作る背景です。</p></div>
+        </div><div class="mesh-ctl" data-mesh-ctl>
+          <label>色1 <input type="color" value="#f3ead8"></label>
+          <label>色2 <input type="color" value="#c8533c"></label>
+          <label>色3 <input type="color" value="#2e4756"></label>
+          <label>色4 <input type="color" value="#9f50d3"></label>
+          <button type="button" class="mesh-preset" data-mesh-preset="#fff3d6,#ff7d33,#c8533c,#5b2a86">夕焼け</button>
+          <button type="button" class="mesh-preset" data-mesh-preset="#e8f6f0,#7fb069,#2e6f5e,#173f35">森</button>
+          <button type="button" class="mesh-preset" data-mesh-preset="#eef4ff,#7db4e8,#2e5f8a,#14213d">海</button>
+        </div><span class="cap">実演中 ― 色を変えると背景が変わります</span></div>
+      </section>
     </main>
 
     <footer>
       <div class="wrap">
-        <p class="names">P-01 スクラブヒーロー／P-02 寄り続けるヒーロー／P-03 コース・シーケンス／P-04 寄り続けるアップ／P-05 クロスフェード切替／P-06 スクロールで寄るズーム／P-07 速度差パララックス／P-08 固定背景のぞき見／P-09 画像テープ／P-10 文字テープ／P-11 斜めギャラリー／P-12 上から落ちてくる／P-13 真ん中が大きくなる横スライド／P-14 横スクラブ／P-15 右下・左下から交互に入る挿入／P-16 組み合わせ部品／P-17 ビフォーアフター比較スライダー／P-18 メニュー・料金タブ切替／P-19 FAQアコーディオン／P-20 お客様の声スライド／P-21 横スライドカード／P-22 お知らせ一覧／P-23 予約カレンダー・空き状況／P-24 地図・アクセス／P-25 写真拡大ライトボックス／P-26 クーポン表示／P-27 カウントダウン／P-28 各種ボタン／P-29 横に流れる画像帯／P-30 縦に流れる画像帯／P-31 写真で回る商品スクラブ／P-32 カードホバー／P-33 タイピング見出し／P-34 数字カウントアップ／P-35 スクロール・フェードイン／P-36 マグネットボタン／P-37 コンフェッティ／P-38 ドロワーメニュー／字体カタログ（別枠・全79種）</p>
+        <p class="names">P-01 スクラブヒーロー／P-02 寄り続けるヒーロー／P-03 コース・シーケンス／P-04 寄り続けるアップ／P-05 クロスフェード切替／P-06 スクロールで寄るズーム／P-07 速度差パララックス／P-08 固定背景のぞき見／P-09 画像テープ／P-10 文字テープ／P-11 斜めギャラリー／P-12 上から落ちてくる／P-13 真ん中が大きくなる横スライド／P-14 横スクラブ／P-15 右下・左下から交互に入る挿入／P-16 組み合わせ部品／P-17 ビフォーアフター比較スライダー／P-18 メニュー・料金タブ切替／P-19 FAQアコーディオン／P-20 お客様の声スライド／P-21 横スライドカード／P-22 お知らせ一覧／P-23 予約カレンダー・空き状況／P-24 地図・アクセス／P-25 写真拡大ライトボックス／P-26 クーポン表示／P-27 カウントダウン／P-28 各種ボタン／P-29 横に流れる画像帯／P-30 縦に流れる画像帯／P-31 写真で回る商品スクラブ／P-32 カードホバー／P-33 タイピング見出し／P-34 数字カウントアップ／P-35 スクロール・フェードイン／P-36 マグネットボタン／P-37 コンフェッティ／P-38 ドロワーメニュー／P-39 インデックス一覧／P-40 ベントーグリッド／P-41 下部固定CTAバー／P-42 テキストフィル／P-43 行マスク・リビール／P-44 メッシュグラデーション背景／字体カタログ（別枠・全79種）</p>
         <p>部品は、新しい見せ方を作るたびにここへ増えていきます。見本には、会席・フレンチ・店内といった題材の写真を使っています。</p>
       </div>
     </footer>
@@ -3107,6 +3317,158 @@
           drawer.querySelectorAll("[data-drawer-close]").forEach(function (el) {
             el.addEventListener("click", function () { drawer.classList.remove("open"); });
           });
+        }
+      })();
+    </script>
+    <script>
+      /* P-39〜P-44 ギャラリー由来の型 */
+      (function () {
+        var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        /* P-39 インデックス一覧 */
+        var idx = document.querySelector("[data-idx]");
+        if (idx) {
+          var preview = idx.querySelector("[data-idx-preview]");
+          var fine = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+          idx.querySelectorAll(".idx-row").forEach(function (row) {
+            row.addEventListener("mouseenter", function () {
+              if (!fine) return;
+              preview.src = row.getAttribute("data-img");
+              preview.classList.add("on");
+            });
+            row.addEventListener("click", function () {
+              if (fine) return;
+              var was = row.classList.contains("open");
+              idx.querySelectorAll(".idx-row.open").forEach(function (r) { r.classList.remove("open"); });
+              if (!was) row.classList.add("open");
+            });
+          });
+          idx.addEventListener("mousemove", function (e) {
+            if (!fine) return;
+            var r = idx.getBoundingClientRect();
+            preview.style.left = (e.clientX - r.left) + "px";
+            preview.style.top = (e.clientY - r.top) + "px";
+          });
+          idx.addEventListener("mouseleave", function () { preview.classList.remove("on"); });
+        }
+        /* P-42 テキストフィル */
+        var fill = document.querySelector("[data-fill]");
+        if (fill) {
+          var chunks = fill.textContent.match(/[^、。]+[、。]?/g) || [fill.textContent];
+          fill.textContent = "";
+          var words = chunks.map(function (c) {
+            var sp = document.createElement("span");
+            sp.className = "w";
+            sp.textContent = c;
+            fill.appendChild(sp);
+            return sp;
+          });
+          if (reduced) {
+            words.forEach(function (w) { w.style.opacity = "1"; });
+          } else {
+            var ticking = false;
+            var updateFill = function () {
+              ticking = false;
+              var r = fill.getBoundingClientRect();
+              var vh = window.innerHeight || 800;
+              var progress = (vh * 0.85 - r.top) / (r.height + vh * 0.35);
+              progress = Math.max(0, Math.min(1, progress));
+              var lit = progress * words.length;
+              words.forEach(function (w, i) {
+                var t = Math.max(0, Math.min(1, lit - i));
+                w.style.opacity = String(0.16 + 0.84 * t);
+              });
+            };
+            window.addEventListener("scroll", function () {
+              if (!ticking) { ticking = true; requestAnimationFrame(updateFill); }
+            }, { passive: true });
+            window.addEventListener("resize", updateFill);
+            updateFill();
+          }
+        }
+        /* P-43 行マスク・リビール */
+        var mask = document.querySelector("[data-mask]");
+        if (mask) {
+          mask.querySelectorAll(".mask-line > span").forEach(function (line, i) {
+            line.style.transitionDelay = (i * 0.14) + "s";
+          });
+          var showMask = function () { mask.classList.add("in"); };
+          if (reduced) { showMask(); }
+          else if ("IntersectionObserver" in window) {
+            var mio = new IntersectionObserver(function (entries) {
+              if (entries.some(function (e) { return e.isIntersecting; })) { showMask(); mio.disconnect(); }
+            }, { threshold: 0.4 });
+            mio.observe(mask);
+          } else { showMask(); }
+          var maskReplay = document.querySelector("[data-mask-replay]");
+          if (maskReplay) maskReplay.addEventListener("click", function () {
+            mask.classList.remove("in");
+            setTimeout(showMask, 80);
+          });
+        }
+        /* P-44 メッシュグラデーション背景（自前実装・低解像度キャンバス） */
+        var canvas = document.querySelector("[data-mesh]");
+        var ctl = document.querySelector("[data-mesh-ctl]");
+        if (canvas && ctl) {
+          var ctx = canvas.getContext("2d");
+          var inputs = Array.prototype.slice.call(ctl.querySelectorAll('input[type="color"]'));
+          var blobs = [
+            { x: 0.22, y: 0.30, r: 0.75, sx: 0.13, sy: 0.09, px: 0.0 },
+            { x: 0.78, y: 0.25, r: 0.70, sx: 0.10, sy: 0.14, px: 1.7 },
+            { x: 0.65, y: 0.82, r: 0.80, sx: 0.08, sy: 0.11, px: 3.4 },
+            { x: 0.18, y: 0.85, r: 0.65, sx: 0.15, sy: 0.07, px: 5.1 }
+          ];
+          var hexRgb = function (hex) {
+            var n = parseInt(hex.slice(1), 16);
+            return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+          };
+          var draw = function (t) {
+            var w = canvas.width, h = canvas.height;
+            var colors = inputs.map(function (i) { return i.value; });
+            ctx.fillStyle = colors[0];
+            ctx.fillRect(0, 0, w, h);
+            blobs.forEach(function (b, i) {
+              var cx = (b.x + Math.sin(t * b.sx + b.px) * 0.16) * w;
+              var cy = (b.y + Math.cos(t * b.sy + b.px) * 0.16) * h;
+              var rad = b.r * Math.max(w, h);
+              var rgb = hexRgb(colors[i % colors.length]);
+              var g = ctx.createRadialGradient(cx, cy, 0, cx, cy, rad);
+              g.addColorStop(0, "rgba(" + rgb[0] + "," + rgb[1] + "," + rgb[2] + ",0.95)");
+              g.addColorStop(1, "rgba(" + rgb[0] + "," + rgb[1] + "," + rgb[2] + ",0)");
+              ctx.fillStyle = g;
+              ctx.fillRect(0, 0, w, h);
+            });
+          };
+          var running = false, rafId = null;
+          var loop = function (ts) {
+            draw(ts / 1000);
+            if (running) rafId = requestAnimationFrame(loop);
+          };
+          var start = function () {
+            if (running) return;
+            running = true;
+            if (reduced) { draw(0); running = false; return; }
+            rafId = requestAnimationFrame(loop);
+          };
+          var stop = function () {
+            running = false;
+            if (rafId) cancelAnimationFrame(rafId);
+          };
+          if ("IntersectionObserver" in window) {
+            new IntersectionObserver(function (entries) {
+              entries.forEach(function (e) { if (e.isIntersecting) start(); else stop(); });
+            }, { threshold: 0.05 }).observe(canvas);
+          } else { start(); }
+          inputs.forEach(function (input) {
+            input.addEventListener("input", function () { if (reduced) draw(0); });
+          });
+          ctl.querySelectorAll("[data-mesh-preset]").forEach(function (btn) {
+            btn.addEventListener("click", function () {
+              var cols = btn.getAttribute("data-mesh-preset").split(",");
+              inputs.forEach(function (input, i) { if (cols[i]) input.value = cols[i]; });
+              if (reduced) draw(0);
+            });
+          });
+          draw(0);
         }
       })();
     </script>
