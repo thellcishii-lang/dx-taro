@@ -915,6 +915,42 @@
         .hover-card:hover { transform: none; }
         .hover-card:hover .himg > div { transform: none; }
       }
+
+      /* P-33〜P-38 UIアニメーション */
+      .ui-stage { padding: 34px 26px; background: var(--stage); color: var(--stage-ink); position: relative; overflow: hidden; }
+      .typing-line { font-size: clamp(26px,5vw,44px); font-weight: 800; min-height: 1.5em; margin: 0; }
+      .typing-caret { display: inline-block; width: 3px; height: 1em; background: #e8b34b; margin-left: 4px; vertical-align: -0.12em; animation: caret-blink 0.9s steps(1) infinite; }
+      @keyframes caret-blink { 50% { opacity: 0; } }
+      .count-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 16px; text-align: center; }
+      @media (max-width: 640px) { .count-grid { grid-template-columns: 1fr; } }
+      .count-cell .num { font-size: clamp(34px,6vw,54px); font-weight: 900; color: #e8b34b; line-height: 1.1; }
+      .count-cell .lab { font-size: 13px; opacity: .85; }
+      .fade-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 16px; }
+      @media (max-width: 640px) { .fade-grid { grid-template-columns: 1fr; } }
+      .fade-card { background: var(--panel); color: var(--ink); border-radius: 14px; padding: 20px; opacity: 0; transform: translateY(26px); transition: opacity .7s ease, transform .7s ease; }
+      .fade-card.in { opacity: 1; transform: none; }
+      .fade-card b { display: block; font-size: 17px; margin-bottom: 4px; }
+      .fade-card span { font-size: 13.5px; color: var(--muted); }
+      .magnet-area { min-height: 220px; display: flex; align-items: center; justify-content: center; }
+      .magnet-btn { background: var(--accent); color: #fff; border: 0; border-radius: 999px; padding: 18px 44px; font-size: 17px; font-weight: 900; transition: transform .25s ease; will-change: transform; }
+      .confetti-btn { background: #e8b34b; color: #241c11; border: 0; border-radius: 999px; padding: 16px 40px; font-size: 16px; font-weight: 900; }
+      .confetti-piece { position: absolute; width: 9px; height: 14px; border-radius: 2px; pointer-events: none; }
+      .drawer-frame { max-width: 380px; margin: 0 auto; background: var(--panel); color: var(--ink); border-radius: 18px; overflow: hidden; position: relative; min-height: 340px; box-shadow: 0 18px 44px rgba(0,0,0,.35); }
+      .drawer-bar { display: flex; align-items: center; justify-content: space-between; padding: 14px 18px; border-bottom: 1px solid var(--line); font-weight: 900; }
+      .drawer-open { background: transparent; border: 1.5px solid var(--line); border-radius: 10px; width: 44px; height: 40px; font-size: 18px; color: var(--ink); }
+      .drawer-body { padding: 22px 18px; font-size: 14.5px; color: var(--muted); }
+      .drawer-veil { position: absolute; inset: 0; background: rgba(10,8,5,.45); opacity: 0; pointer-events: none; transition: opacity .35s ease; }
+      .drawer-panel { position: absolute; top: 0; right: 0; bottom: 0; width: 72%; max-width: 280px; background: var(--panel); transform: translateX(105%); transition: transform .4s cubic-bezier(.22,.9,.3,1); padding: 20px; box-shadow: -14px 0 34px rgba(0,0,0,.25); }
+      .drawer-frame.open .drawer-veil { opacity: 1; pointer-events: auto; }
+      .drawer-frame.open .drawer-panel { transform: none; }
+      .drawer-panel a { display: block; padding: 12px 4px; color: var(--ink); text-decoration: none; font-weight: 700; border-bottom: 1px solid var(--line); }
+      .drawer-close { background: transparent; border: 0; font-size: 20px; color: var(--ink); float: right; }
+      .replay-btn { margin-top: 18px; background: transparent; border: 1.5px solid rgba(243,234,216,.55); color: var(--stage-ink); border-radius: 999px; padding: 8px 22px; font-weight: 700; }
+      @media (prefers-reduced-motion: reduce) {
+        .typing-caret { animation: none; }
+        .fade-card { opacity: 1; transform: none; transition: none; }
+        .magnet-btn, .drawer-panel, .drawer-veil { transition: none; }
+      }
 </style>
   </head>
   <body>
@@ -992,6 +1028,12 @@
           <a href="#p30" data-jump="p30"><b>P-30</b> 縦に流れる画像帯</a>
           <a href="#p31" data-jump="p31"><b>P-31</b> 写真で回る商品スクラブ</a>
           <a href="#p32" data-jump="p32"><b>P-32</b> カードホバー</a>
+          <a href="#p33" data-jump="p33"><b>P-33</b> タイピング見出し</a>
+          <a href="#p34" data-jump="p34"><b>P-34</b> 数字カウントアップ</a>
+          <a href="#p35" data-jump="p35"><b>P-35</b> スクロール・フェードイン</a>
+          <a href="#p36" data-jump="p36"><b>P-36</b> マグネットボタン</a>
+          <a href="#p37" data-jump="p37"><b>P-37</b> コンフェッティ</a>
+          <a href="#p38" data-jump="p38"><b>P-38</b> ドロワーメニュー</a>
         </nav>
       </div>
     </div>
@@ -1948,11 +1990,113 @@
           <span class="cap">実演中 ― カードにマウスを当ててください</span>
         </div>
       </section>
+
+      <!-- P-33 タイピング見出し -->
+      <section class="part" id="p33" data-scene="text">
+        <div class="part-head">
+          <span class="pno">P-33</span>
+          <div class="titles">
+            <h2 class="pname serif">タイピング見出し<span class="en">TYPING HEADLINE</span></h2>
+          </div>
+          <span class="scene">場面：文字・操作感／トップの見出し</span>
+        </div>
+        <p class="pdesc">見出しの文字が<b>1文字ずつ打たれていく</b>部品。言葉が切り替わるたびに打ち直すので、店の売りを何個か並べて順番に見せられます。下の見本は実際に打っています。<b>言葉・速さは、AIに言うと変えられます。</b></p>
+        <div class="order">
+          <div class="phrase">トップの見出しは「タイピング見出し」で。売りの言葉を3つ順番に打って</div>
+          <button type="button" class="copybtn">指定例をコピー</button>
+        </div>
+        <div class="stage ui-stage"><p class="typing-line serif"><span data-typing>炭火の香りが、迎えてくれる。</span><span class="typing-caret"></span></p><span class="cap">実演中 ― 言葉が切り替わって打ち直します</span></div>
+      </section>
+
+      <!-- P-34 数字カウントアップ -->
+      <section class="part" id="p34" data-scene="text">
+        <div class="part-head">
+          <span class="pno">P-34</span>
+          <div class="titles">
+            <h2 class="pname serif">数字カウントアップ<span class="en">COUNT UP</span></h2>
+          </div>
+          <span class="scene">場面：文字・操作感／実績・数字の訴求</span>
+        </div>
+        <p class="pdesc">実績の数字が<b>0から数え上がって止まる</b>部品。来店者数、口コミ評価、創業年数——数字で見せたい訴求は、動くと目に留まります。下の見本は画面に入ると数え上がります。</p>
+        <div class="order">
+          <div class="phrase">実績の数字は「数字カウントアップ」で。画面に入ったら数え上がるように</div>
+          <button type="button" class="copybtn">指定例をコピー</button>
+        </div>
+        <div class="stage ui-stage"><div class="count-grid"><div class="count-cell"><div class="num" data-count="12480">0</div><div class="lab">年間の来店者数</div></div><div class="count-cell"><div class="num" data-count="98" data-suffix="%">0</div><div class="lab">また来たいと答えた割合</div></div><div class="count-cell"><div class="num" data-count="32" data-suffix="年">0</div><div class="lab">この土地での営業年数</div></div></div><button type="button" class="replay-btn" data-count-replay>もう一度数える</button><span class="cap">実演中 ― 数字が数え上がります</span></div>
+      </section>
+
+      <!-- P-35 スクロール・フェードイン -->
+      <section class="part" id="p35" data-scene="enter">
+        <div class="part-head">
+          <span class="pno">P-35</span>
+          <div class="titles">
+            <h2 class="pname serif">スクロール・フェードイン<span class="en">SCROLL FADE-IN</span></h2>
+          </div>
+          <span class="scene">場面：入り方／セクションの登場</span>
+        </div>
+        <p class="pdesc">スクロールして画面に入った所から、<b>ふわっと浮かび上がって現れる</b>部品。派手な入り方（P-12・P-15）と違って静かなので、どの店のページにも付けられます。下のカードは順番に現れます。</p>
+        <div class="order">
+          <div class="phrase">各セクションは「スクロール・フェードイン」で。静かに浮かび上がるように</div>
+          <button type="button" class="copybtn">指定例をコピー</button>
+        </div>
+        <div class="stage ui-stage"><div class="fade-grid"><div class="fade-card"><b>素材</b><span>毎朝、市場で選ぶ野菜と魚。</span></div><div class="fade-card"><b>炭火</b><span>備長炭で、香りまで焼き上げる。</span></div><div class="fade-card"><b>空間</b><span>カウンター8席だけの、静かな店内。</span></div></div><button type="button" class="replay-btn" data-fade-replay>もう一度出す</button><span class="cap">実演中 ― カードが順番に現れます</span></div>
+      </section>
+
+      <!-- P-36 マグネットボタン -->
+      <section class="part" id="p36" data-scene="text">
+        <div class="part-head">
+          <span class="pno">P-36</span>
+          <div class="titles">
+            <h2 class="pname serif">マグネットボタン<span class="en">MAGNET BUTTON</span></h2>
+          </div>
+          <span class="scene">場面：文字・操作感／予約ボタンの導線</span>
+        </div>
+        <p class="pdesc">ボタンが<b>カーソルに吸い付くように寄ってくる</b>部品。予約や問い合わせの大事なボタンに付けると、触れたくなる感じが出ます。下のボタンにカーソルを近づけてみてください。スマホでは普通のボタンとして働きます。</p>
+        <div class="order">
+          <div class="phrase">予約ボタンは「マグネットボタン」で。カーソルに吸い付くように</div>
+          <button type="button" class="copybtn">指定例をコピー</button>
+        </div>
+        <div class="stage ui-stage"><div class="magnet-area" data-magnet-area><button type="button" class="magnet-btn" data-magnet>予約する</button></div><span class="cap">実演中 ― ボタンにカーソルを近づけてください</span></div>
+      </section>
+
+      <!-- P-37 コンフェッティ -->
+      <section class="part" id="p37" data-scene="text">
+        <div class="part-head">
+          <span class="pno">P-37</span>
+          <div class="titles">
+            <h2 class="pname serif">コンフェッティ<span class="en">CONFETTI</span></h2>
+          </div>
+          <span class="scene">場面：文字・操作感／お祝い・完了の場面</span>
+        </div>
+        <p class="pdesc">押すと<b>紙吹雪が舞う</b>部品。予約完了、クーポン獲得、周年やキャンペーンの場面で使うと、画面が一気に祝いの空気になります。下のボタンを押してみてください。</p>
+        <div class="order">
+          <div class="phrase">予約が完了したら「コンフェッティ」で紙吹雪を舞わせて</div>
+          <button type="button" class="copybtn">指定例をコピー</button>
+        </div>
+        <div class="stage ui-stage" data-confetti-stage><div style="text-align:center;padding:26px 0"><button type="button" class="confetti-btn" data-confetti>予約が完了しました</button></div><span class="cap">実演中 ― ボタンを押すと紙吹雪が舞います</span></div>
+      </section>
+
+      <!-- P-38 ドロワーメニュー -->
+      <section class="part" id="p38" data-scene="text">
+        <div class="part-head">
+          <span class="pno">P-38</span>
+          <div class="titles">
+            <h2 class="pname serif">ドロワーメニュー<span class="en">DRAWER MENU</span></h2>
+          </div>
+          <span class="scene">場面：文字・操作感／スマホのメニュー</span>
+        </div>
+        <p class="pdesc">スマホのメニューが<b>横から引き出しのように滑り出てくる</b>部品。項目が多い店でも、画面を邪魔せずに畳んでおけます。下の見本の右上のボタンを押してみてください。</p>
+        <div class="order">
+          <div class="phrase">スマホのメニューは「ドロワーメニュー」で。横から滑り出るように</div>
+          <button type="button" class="copybtn">指定例をコピー</button>
+        </div>
+        <div class="stage ui-stage"><div class="drawer-frame" data-drawer><div class="drawer-bar"><span>松廼家</span><button type="button" class="drawer-open" data-drawer-open aria-label="メニューを開く">≡</button></div><div class="drawer-body">炭火と会席の店。コースのご案内、店内の様子、アクセスは右上のメニューからどうぞ。</div><div class="drawer-veil" data-drawer-close></div><nav class="drawer-panel"><button type="button" class="drawer-close" data-drawer-close aria-label="メニューを閉じる">×</button><a href="#p38">コース</a><a href="#p38">店内</a><a href="#p38">アクセス</a><a href="#p38">ご予約</a></nav></div><span class="cap">実演中 ― 右上のボタンでメニューが開きます</span></div>
+      </section>
     </main>
 
     <footer>
       <div class="wrap">
-        <p class="names">P-01 スクラブヒーロー／P-02 寄り続けるヒーロー／P-03 コース・シーケンス／P-04 寄り続けるアップ／P-05 クロスフェード切替／P-06 スクロールで寄るズーム／P-07 速度差パララックス／P-08 固定背景のぞき見／P-09 画像テープ／P-10 文字テープ／P-11 斜めギャラリー／P-12 上から落ちてくる／P-13 真ん中が大きくなる横スライド／P-14 横スクラブ／P-15 右下・左下から交互に入る挿入／P-16 組み合わせ部品／P-17 ビフォーアフター比較スライダー／P-18 メニュー・料金タブ切替／P-19 FAQアコーディオン／P-20 お客様の声スライド／P-21 横スライドカード／P-22 お知らせ一覧／P-23 予約カレンダー・空き状況／P-24 地図・アクセス／P-25 写真拡大ライトボックス／P-26 クーポン表示／P-27 カウントダウン／P-28 各種ボタン／P-29 横に流れる画像帯／P-30 縦に流れる画像帯／P-31 写真で回る商品スクラブ／P-32 カードホバー／字体カタログ（別枠・全79種）</p>
+        <p class="names">P-01 スクラブヒーロー／P-02 寄り続けるヒーロー／P-03 コース・シーケンス／P-04 寄り続けるアップ／P-05 クロスフェード切替／P-06 スクロールで寄るズーム／P-07 速度差パララックス／P-08 固定背景のぞき見／P-09 画像テープ／P-10 文字テープ／P-11 斜めギャラリー／P-12 上から落ちてくる／P-13 真ん中が大きくなる横スライド／P-14 横スクラブ／P-15 右下・左下から交互に入る挿入／P-16 組み合わせ部品／P-17 ビフォーアフター比較スライダー／P-18 メニュー・料金タブ切替／P-19 FAQアコーディオン／P-20 お客様の声スライド／P-21 横スライドカード／P-22 お知らせ一覧／P-23 予約カレンダー・空き状況／P-24 地図・アクセス／P-25 写真拡大ライトボックス／P-26 クーポン表示／P-27 カウントダウン／P-28 各種ボタン／P-29 横に流れる画像帯／P-30 縦に流れる画像帯／P-31 写真で回る商品スクラブ／P-32 カードホバー／P-33 タイピング見出し／P-34 数字カウントアップ／P-35 スクロール・フェードイン／P-36 マグネットボタン／P-37 コンフェッティ／P-38 ドロワーメニュー／字体カタログ（別枠・全79種）</p>
         <p>部品は、新しい見せ方を作るたびにここへ増えていきます。見本には、会席・フレンチ・店内といった題材の写真を使っています。</p>
       </div>
     </footer>
@@ -2849,6 +2993,121 @@
           });
         }, { passive: true });
         document.addEventListener("selectstart", function (e) { if (pickMode) e.preventDefault(); }, true);
+      })();
+    </script>
+
+    <script>
+      /* P-33〜P-38 UIアニメーション */
+      (function () {
+        var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        /* P-33 タイピング */
+        var typing = document.querySelector("[data-typing]");
+        if (typing && !reduced) {
+          var phrases = ["炭火の香りが、迎えてくれる。", "旬の魚を、目の前で焼く。", "カウンター8席だけの店。"];
+          var pi = 0, ci = phrases[0].length, deleting = true;
+          (function tick() {
+            var word = phrases[pi];
+            typing.textContent = word.slice(0, ci);
+            var wait = deleting ? 42 : 96;
+            if (deleting) { ci--; if (ci === 0) { deleting = false; pi = (pi + 1) % phrases.length; wait = 320; } }
+            else { ci++; if (ci === phrases[pi].length) { deleting = true; wait = 2100; } }
+            setTimeout(tick, wait);
+          })();
+        }
+        /* P-34 カウントアップ */
+        function countUp(el) {
+          var target = parseInt(el.getAttribute("data-count"), 10);
+          var suffix = el.getAttribute("data-suffix") || "";
+          if (reduced) { el.textContent = target.toLocaleString() + suffix; return; }
+          var start = null;
+          function step(ts) {
+            if (!start) start = ts;
+            var t = Math.min(1, (ts - start) / 1500);
+            var eased = 1 - Math.pow(1 - t, 3);
+            el.textContent = Math.round(target * eased).toLocaleString() + suffix;
+            if (t < 1) requestAnimationFrame(step);
+          }
+          requestAnimationFrame(step);
+        }
+        var counters = document.querySelectorAll("[data-count]");
+        if ("IntersectionObserver" in window) {
+          var cio = new IntersectionObserver(function (entries) {
+            entries.forEach(function (e) { if (e.isIntersecting) { countUp(e.target); cio.unobserve(e.target); } });
+          }, { threshold: 0.4 });
+          counters.forEach(function (el) { cio.observe(el); });
+        } else { counters.forEach(countUp); }
+        var countReplay = document.querySelector("[data-count-replay]");
+        if (countReplay) countReplay.addEventListener("click", function () { counters.forEach(countUp); });
+        /* P-35 フェードイン */
+        var fadeCards = document.querySelectorAll(".fade-card");
+        function showFades() {
+          fadeCards.forEach(function (card, i) {
+            setTimeout(function () { card.classList.add("in"); }, reduced ? 0 : i * 180);
+          });
+        }
+        if ("IntersectionObserver" in window && fadeCards.length) {
+          var fio = new IntersectionObserver(function (entries) {
+            if (entries.some(function (e) { return e.isIntersecting; })) { showFades(); fio.disconnect(); }
+          }, { threshold: 0.3 });
+          fio.observe(fadeCards[0]);
+        } else { showFades(); }
+        var fadeReplay = document.querySelector("[data-fade-replay]");
+        if (fadeReplay) fadeReplay.addEventListener("click", function () {
+          fadeCards.forEach(function (c) { c.classList.remove("in"); });
+          setTimeout(showFades, 60);
+        });
+        /* P-36 マグネット */
+        var area = document.querySelector("[data-magnet-area]");
+        var magnet = document.querySelector("[data-magnet]");
+        if (area && magnet && !reduced && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+          area.addEventListener("mousemove", function (e) {
+            var r = magnet.getBoundingClientRect();
+            var dx = e.clientX - (r.left + r.width / 2);
+            var dy = e.clientY - (r.top + r.height / 2);
+            var dist = Math.hypot(dx, dy);
+            if (dist < 190) {
+              magnet.style.transform = "translate(" + dx * 0.32 + "px," + dy * 0.32 + "px)";
+            } else { magnet.style.transform = ""; }
+          });
+          area.addEventListener("mouseleave", function () { magnet.style.transform = ""; });
+        }
+        /* P-37 コンフェッティ */
+        var confettiBtn = document.querySelector("[data-confetti]");
+        var confettiStage = document.querySelector("[data-confetti-stage]");
+        if (confettiBtn && confettiStage) {
+          confettiBtn.addEventListener("click", function () {
+            if (reduced) return;
+            var colors = ["#e8b34b", "#ff7d33", "#f3ead8", "#7fb069", "#5b8e7d"];
+            var sr = confettiStage.getBoundingClientRect();
+            var br = confettiBtn.getBoundingClientRect();
+            for (var i = 0; i < 70; i++) {
+              var piece = document.createElement("span");
+              piece.className = "confetti-piece";
+              piece.style.background = colors[i % colors.length];
+              piece.style.left = (br.left - sr.left + br.width / 2) + "px";
+              piece.style.top = (br.top - sr.top + br.height / 2) + "px";
+              confettiStage.appendChild(piece);
+              var angle = Math.random() * Math.PI * 2;
+              var power = 90 + Math.random() * 230;
+              var x = Math.cos(angle) * power;
+              var y = Math.sin(angle) * power - 130;
+              piece.animate([
+                { transform: "translate(0,0) rotate(0deg)", opacity: 1 },
+                { transform: "translate(" + x + "px," + (y + 260) + "px) rotate(" + (Math.random() * 720 - 360) + "deg)", opacity: 0 }
+              ], { duration: 1300 + Math.random() * 700, easing: "cubic-bezier(.16,.84,.44,1)" }).onfinish = (function (el) {
+                return function () { el.remove(); };
+              })(piece);
+            }
+          });
+        }
+        /* P-38 ドロワー */
+        var drawer = document.querySelector("[data-drawer]");
+        if (drawer) {
+          drawer.querySelector("[data-drawer-open]").addEventListener("click", function () { drawer.classList.add("open"); });
+          drawer.querySelectorAll("[data-drawer-close]").forEach(function (el) {
+            el.addEventListener("click", function () { drawer.classList.remove("open"); });
+          });
+        }
       })();
     </script>
   </body>
