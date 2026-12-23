@@ -1599,7 +1599,7 @@
             <div class="shop-cap">
               <h3>予約</h3>
               <p>予約も、全プランに入っています。お店の業種を選ぶと、その業種に合った予約の形になります。美容室ならメニューと担当者、飲食店なら人数と席、宿なら部屋とプラン。業種ごとの形が、最初から用意されています。</p>
-              <p style="margin-top:12px">予約は管理画面でまとめて見られます。1日分だけでも、1週間・1か月分をまとめてでも。そのまま印刷もできます。予約のときにカードで事前決済もできるので、当日の会計もスムーズです。</p>
+              <p style="margin-top:12px">予約は管理画面でまとめて見られます。1日分だけでも、1週間・1か月分をまとめてでも。そのまま印刷もできます。予約の事前決済は準備中です。当日の会計は、対面ならSquareでそのまま受け付けられます。</p>
             </div>
           </a>
           <a class="shop-fig" href="/builder/features/mobile-order/">
@@ -1628,7 +1628,7 @@
             </div>
             <div class="shop-cap">
               <h3>POSレジ</h3>
-              <p>席ごとの注文と会計がひと目で分かります。現金でも、カード決済でも。レシートもペーパーレス機能を搭載し、お客さんのスマホにレシートを表示できます。お金はお店の口座に直接入ります。</p>
+              <p>席ごとの注文と会計がひと目で分かります。現金でも、お店の対面決済Squareでも。レシートもペーパーレス機能を搭載し、お客さんのスマホにレシートを表示できます。お金はお店の口座に直接入ります。</p>
             </div>
           </a>
         </div>
@@ -1713,42 +1713,42 @@
     <section class="payment" id="payment">
       <div class="wrap">
         <div class="sec-head">
-          <h2>カード決済も、サイトに付けられます。</h2>
-          <p class="lead">予約の事前決済から月額課金まで。決済が成功した分だけ、手数料がかかります。</p>
+          <h2>お店の対面はSquare、<br />ネット販売やサブスクはStripe。</h2>
+          <p class="lead">飲食などの単発決済利用ならSquare。店舗でサブスクするならStripe。サイト上で販売などもStripeが便利です。</p>
         </div>
 
         <div class="pay-uses">
           <a class="pay-use" href="/builder/features/card-payment/">
+            <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg></div>
+            <h3>お店の対面はSquare。カードは2.5%※</h3>
+            <p>飲食などの対面の単発決済はSquareがおすすめです。POSのボタンからSquare POSアプリへ飛んで決済し、終わるとPOSへ戻って会計済みになります。</p>
+          </a>
+          <a class="pay-use" href="/builder/features/card-payment/">
+            <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/><path d="M16.5 7.5a4 4 0 0 1 0 5"/><path d="M19 5a7 7 0 0 1 0 10"/></svg></div>
+            <h3>お使いのスマホでタッチ決済も</h3>
+            <p>対応するスマホなら、Square POSアプリでタッチ決済ができます。わざわざ端末を用意する必要もないのがおすすめです。※</p>
+          </a>
+          <a class="pay-use" href="/builder/features/card-payment/">
             <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><path d="M9 16l2 2 4-4"/></svg></div>
-            <h3>予約の事前決済</h3>
-            <p>予約のときに、そのままカードで支払えます。来店前の決済で、当日の会計もスムーズです。</p>
-          </a>
-          <a class="pay-use" href="/builder/features/card-payment/">
-            <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg></div>
-            <h3>物販</h3>
-            <p>商品の販売にも使えます。サイトで注文を受けて、カードで決済まで完結します。</p>
-          </a>
-          <a class="pay-use" href="/builder/features/card-payment/">
-            <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6"/><path d="M9 15l2 2 4-4"/></svg></div>
-            <h3>コース契約</h3>
-            <p>回数券やコースの契約など、まとまった金額の支払いにも対応します。</p>
+            <h3>電子マネーや交通系カードも</h3>
+            <p>Square Readerを使えば、交通系IC・iD・QUICPayなどの電子マネーやQRコード決済も受け付けられます。※</p>
           </a>
           <a class="pay-use" href="/builder/features/card-payment/">
             <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg></div>
-            <h3>月額課金（サブスク）</h3>
-            <p>毎月の会費や定期プランなど、繰り返しの課金にも使えます。</p>
+            <h3>ネット販売やサブスクはStripe</h3>
+            <p>お店でサブスクを使う場合は、Stripeを使うと簡単に仕組み化できます。Squareだと、Squareでの設定が必要になります。サイト上での販売もStripeが便利です。</p>
           </a>
         </div>
 
         <div class="pay-board">
           <div class="pay-fee-main">
-            <span class="lbl">決済手数料（オンラインのカード決済）</span>
-            <p class="big">3.6%<small> ／ 1決済</small></p>
-            <p>決済手数料は <b>3.6%のみ</b>です。初期費用も、決済分の月額固定費もかかりません。</p>
+            <span class="lbl">Square・お店の対面カード決済</span>
+            <p class="big">2.5%<small>※ ／ 1決済</small></p>
+            <p>お店の対面なら、カードは <b>2.5%※</b>。電子マネー・QRコード決済は3.25%です。</p>
           </div>
           <div class="pay-fee-list">
-            <div class="pay-row"><span>初期費用（決済分）</span><b>0円</b></div>
-            <div class="pay-row"><span>月額固定費（決済分）</span><b>0円</b></div>
+            <div class="pay-row"><span>Stripe・ネット決済</span><b>3.6%</b></div>
+            <div class="pay-row"><span>Square・電子マネー／QR</span><b>3.25%</b></div>
             <div class="pay-row"><span>かかるのは</span><b>成功した決済だけ</b></div>
           </div>
         </div>
@@ -1756,20 +1756,20 @@
         <div class="pay-direct">
           <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg></div>
           <div>
-            <b>お金は、お店自身の口座に直接入ります。</b>
-            <p>売上はお店の口座へ直接入金されます。当社が売上を預かることはありません。</p>
+            <b>お金は、お店自身のアカウントに直接入ります。</b>
+            <p>SquareでもStripeでも、売上はお店自身のアカウントへ直接入金されます。当社が売上を預かることはありません。</p>
           </div>
         </div>
 
         <div class="pay-terminal">
           <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/><path d="M16.5 7.5a4 4 0 0 1 0 5"/><path d="M19 5a7 7 0 0 1 0 10"/></svg></div>
           <div>
-            <b>Stripeのタッチ決済端末は、対応予定です。</b>
-            <p>推奨端末は <b>Stripe Reader S700</b>（端末価格46,480円）で、端末はお店でご用意いただく形を予定しています。対面決済の手数料は <b>3.24%</b> です。iD・QUICPay・交通系は使えず、国際ブランドの非接触決済のみ対応予定です。ネット決済はStripeで、現在のオンラインのカード決済（決済画面へ進む形）は手数料3.6%です。iD・QUICPay・交通系を使いたい場合は、POSからSquare POSアプリへ金額付きで飛んで決済し、終わるとPOSへ戻って会計済みになるSquare決済が使えます（POSを開くブラウザとSquare POSアプリが同じスマホ・タブレットに入っていることが条件です。お店のSquareアカウントとSquare Reader、またはタッチ決済対応のスマホ・タブレットをご用意いただく形で、手数料は、主要カードブランド（Visa・Mastercard・American Express・JCB・Diners Club・Discover）の対面決済で2.5%（年間キャッシュレス決済額3,000万円未満かつ中小企業など、Squareの所定の条件を満たす場合。それ以外は3.25%またはカスタム手数料）、電子マネー・QRコード決済は3.25%です。電子マネー（交通系IC・iD・QUICPay）は、お店がご自身のSquareアカウント（Squareデータ）から有効化を申し込む形で、審査・有効化が終わるまでは受け付けられません（お客さん側の申請ではなく、当社が代わりに申し込むこともありません））。</p>
+            <b>おすすめは、飲食などの単発決済ならSquare、サブスクやサイト販売ならStripe。</b>
+            <p>Squareの場合、店舗の対面以外は、別途Square側での設定などが必要になります。Squareで会計する場合は、POSを開くブラウザとSquare POSアプリが同じスマホ・タブレットに入っていることが条件です。予約の事前決済、物販、コース契約、月額課金（サブスク）は、このシステムでは準備中です。</p>
           </div>
         </div>
 
-        <p class="pay-notes">※ 手数料には消費税がかかる場合があります。　※ 端末価格・料率は変わることがあります。</p>
+        <p class="pay-notes">※ Squareの対面カード決済2.5%は、主要カードブランド（Visa・Mastercard・American Express・JCB・Diners Club・Discover）で、年間キャッシュレス決済額3,000万円未満かつ中小企業など、Squareの所定の条件を満たす場合です。それ以外は3.25%またはカスタム手数料です。スマホのタッチ決済は対応機種・OSとSquare側の有効化が条件で、電子マネー（交通系IC・iD・QUICPay）は受け付けられません。電子マネーはSquare Readerと、お店ご自身のSquareアカウント（Squareデータ）からの有効化申し込み・審査が必要です。お客さん側の申請ではなく、当社が代わりに申し込むこともありません。料率は変わることがあります。</p>
       </div>
     </section>
 
