@@ -343,21 +343,22 @@ F = []
 def feat(*a): F.append(a)
 
 feat("agnostic-ai","make","AI","AGNOSTIC AI（AI連携）",
- "このシステム自体はAIを呼びません。管理画面でAI窓口をONにし、APIキーを発行して、説明書の場所と一緒に、お使いの対応AIへ渡します。対応AIが窓口（API）へ接続して、サイト作りを進めます。",
+ "このシステム自体はAIを呼びません。管理画面でAI窓口をONにし、AI連携URLを発行して、お使いの対応AIへ渡します。対応AIが窓口（API）へ接続して、サイト作りを進めます。",
  [("AIが窓口から作る","つないだAIは、サイトとページの作成・更新、素材やお店機能の設定など、窓口でできる範囲の作業を行います。サイト編集画面で部品を並べるのではなく、お使いのAIで話して進めます。"),
   ("説明書はAI側が読み込む","説明書はAI側が読み込むので、「どうやって公開するの？」と聞けば、その場で答えてくれます。マニュアルを探す必要がありません。"),
   ("AIの料金","AIの利用料は、お使いのAIサービスの料金がそのままかかります。このシステムがAI利用料を請求することはありません。その分、月額自体を抑えてあります。無料枠の多いAIをご利用すれば、ほぼAI料金のご負担なくご利用いただけます。"),
   ("AIへ渡る範囲を絞る","AIが読んだ情報は、そのAIの会社へ渡ります。窓口では、予約は名前・時間・人数だけ、問い合わせは名前・件名・日時・未読／既読だけを返し、電話番号やメールアドレス、問い合わせ本文は返しません。")],
- [("AI窓口をONにして、APIキーを発行する","コンソールのAI連携画面「AI-DXシステム（AI窓口）」で「AI窓口をONにする」にチェックを入れ、「APIキーを発行」ボタンを押します。"),
-  ("接続一式をAIに渡す","お使いの対応AIに、キーと説明書の場所を伝えます。<br>接続一式をコピーボタンでコピーして、お使いのAIに渡します。<br>接続一式は発行した画面でしか表示されないので、閉じる前にコピーしてください。"),
+ [("AI窓口をONにして、AI連携URLを発行する","コンソールのAI連携画面「AI-DXシステム（AI窓口）」で「AI窓口をONにする」にチェックを入れ、「AI連携URLを発行」ボタンを押します。"),
+  ("AI連携URLをAIに渡す","お使いの対応AIに、AI連携URLを渡します。<br>AI連携URLをコピーボタンでコピーして、お使いのAIに渡してください。"),
   ("AIが接続を確認してから話す","AIは説明書を読み、接続を確認して、サイト一覧と進捗メモを読んで現状を報告します。その後、作りたいサイトを話し、管理画面のプレビューで確認します。公開は「公開して」と明示したときだけです。")],
  ["どうやって公開するの？","美容室のサイトを作りたい。まず構成を提案して","プレビューで指した見出しを、もっと大きくして"],
- "説明書のURLを読んで窓口（API）へ接続できる対応AIで使えます。すべてのAIで使えるわけではありません。キーは発行した画面でしか表示されません。不要になったキーは管理画面で無効にでき、AI窓口自体もOFFにできます。",
+ "説明書のURLを読んで窓口（API）へ接続できる対応AIで使えます。すべてのAIで使えるわけではありません。AI連携URLは他の人に渡さないでください。不要になったキーは管理画面で無効にでき、AI窓口自体もOFFにできます。",
  ["base-library","preview","parts"],
- """<div class="sec-head" id="usable-ai" style="scroll-margin-top:90px"><h2>使えるAI</h2><p>窓口に繋いでサイト作りを任せられるAIと、素材作りや相談に併用できるAIをまとめました。接続が「○」のAIは、接続一式を渡してサイト作りを進められます。「×」のAIは窓口には繋がらないので、画像素材を作ったり、文章を考えたりする用途で併用してください。</p></div>
+ """<div class="sec-head" id="usable-ai" style="scroll-margin-top:90px"><h2>使えるAI</h2><p>窓口に繋いでサイト作りを任せられるAIと、素材作りや相談に併用できるAIをまとめました。接続が「○」のAIは、AI連携URLを渡してサイト作りを進められます。「×」のAIは窓口には繋がらないので、画像素材を作ったり、文章を考えたりする用途で併用してください。</p></div>
 <div class="table-wrap"><table class="ai-table">
 <tr><th>AI</th><th>窓口への接続</th><th>料金の目安</th><th>画像</th><th>動画</th><th>使える範囲</th></tr>
 <tr><td>Muse</td><td><span class="mark ok">○ 繋がります</span></td><td>無料あり<br>Power $20/月〜</td><td>○ 無料枠内でも作れます</td><td>○ 無料枠内でも作れます</td><td>サイト作りを任せられます。画像・動画の素材作りも同じAIで進められます。<br><br>１週間１億トークンが無料枠で使えるため、１つのサイトならほとんどの作業を無料枠で賄えます。<br>今なら登録時に下記の紹介コードで１０億トークンが貰えます。<p class="referral-code">パーソナルAIエージェント「Muse」をチェックしてみよう。参加後48時間以内に[設定]で私のコードを利用すると、私たち両方が10億のMuseトークンを獲得できます。<br><br>コード: <span data-muse-referral-code>QHUJKD</span><br><a href="https://muse.ai/join" target="_blank" rel="noopener">https://muse.ai/join</a></p></td></tr>
+<tr><td>Dola</td><td><span class="mark ok">○ 繋がります</span></td><td>無料あり<br>Plus ¥3,000/月〜</td><td>○ 制限付きの無料枠あり</td><td>○ 制限付きの無料枠あり</td><td>サイト作りを任せられます。AI連携URLを渡すだけで接続できます。<br><br>画像・動画の素材作りも同じAIで進められます。</td></tr>
 <tr><td>Grok</td><td><span class="mark ok">○ 繋がります</span></td><td>無料あり<br>Plus ¥1,280/月〜</td><td>○ 制限付きの無料枠あり</td><td>Premium ¥5,280/月〜</td><td>サイト作りを任せられます。WebやXの検索も使えます。<br><br>画像や動画・音声などワンランク上の機能にしたい場合にGrokもオススメ。<br>デザイン性などにも長けております。</td></tr>
 <tr><td>Gemini</td><td><span class="mark ng">× 繋がりません</span></td><td>無料あり<br>AI Plus $4.99/月〜</td><td>○ 無料枠でも作れます</td><td>AI Plus以上</td><td>窓口には繋がらないので、画像・動画の素材作りに併用する形です。AI提供元が、他のAPIとの接続を許可していないため、接続できません。</td></tr>
 <tr><td>ChatGPT</td><td><span class="mark ng">× 繋がりません</span></td><td>無料あり<br>Go $8/月、Plus $20/月</td><td>○ 無料枠でも作れます</td><td>×</td><td>窓口には繋がらないので、画像・動画の素材作りに併用する形です。AI提供元が、他のAPIとの接続を許可していないため、接続できません。</td></tr>
@@ -718,11 +719,11 @@ VISUAL = {
   '<div style="background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px 22px;box-shadow:var(--shadow);max-width:340px;text-align:left">'
   '<b style="display:block;margin-bottom:10px">AI-DXシステム（AI窓口）</b>'
   '<span style="display:block;color:var(--ink2);font-size:.92rem;margin-bottom:14px">☑ AI窓口をONにする</span>'
-  '<span style="display:inline-block;background:var(--teal);color:#fff;font-weight:900;border-radius:999px;padding:8px 18px;margin:0 8px 8px 0">APIキーを発行</span>'
-  '<span style="display:inline-block;background:#fff;color:var(--deep);border:1.5px solid var(--teal);font-weight:900;border-radius:999px;padding:7px 18px">接続一式をコピー</span></div>'
+  '<span style="display:inline-block;background:var(--teal);color:#fff;font-weight:900;border-radius:999px;padding:8px 18px;margin:0 8px 8px 0">AI連携URLを発行</span>'
+  '<span style="display:inline-block;background:#fff;color:var(--deep);border:1.5px solid var(--teal);font-weight:900;border-radius:999px;padding:7px 18px">AI連携URLをコピー</span></div>'
   '<div style="font-size:2rem;color:var(--teal);font-weight:900">→</div>'
-  '<div class="chatbox" style="position:static;max-width:360px"><b>あなた</b>「接続一式をそのまま貼る」<br><b>AI</b>「説明書を読んで接続を確認しました。サイト一覧と進捗メモを読んで、現状を報告します」</div></div>',
-  "管理画面で発行した接続一式を、お使いの対応AIへそのまま渡します"),
+  '<div class="chatbox" style="position:static;max-width:360px"><b>あなた</b>「AI連携URLをそのまま貼る」<br><b>AI</b>「説明書を読んで接続を確認しました。サイト一覧と進捗メモを読んで、現状を報告します」</div></div>',
+  "管理画面で発行したAI連携URLを、お使いの対応AIへそのまま渡します"),
 "base-library": ('<div class="shelf">'
   + "".join(f'<div class="book"><div class="cov" style="background:{c}">{n}</div><div class="bt">{n}<small>完成見本</small></div></div>'
             for n,c in [("PLASMA FESTIVAL 2027","#7c3aed"),("LUMIÈRE（ルミエール）","#0f766e"),("Clair（クレール）","#db2777"),("ひだまり珈琲","#b45309"),
