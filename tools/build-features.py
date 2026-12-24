@@ -2,7 +2,7 @@
 # じぶんでサイト作成 機能ページ生成器
 # builder/features/index.html（機能一覧）＋ builder/features/<slug>/index.html（各機能）
 # 共有CSS/JS: builder/features/assets/features.css / features.js
-import html, os, re
+import base64, hashlib, html, os, re
 
 ROOT = os.path.join(os.path.dirname(__file__), "..", "builder", "features")
 BASE = "https://dx-taro.com/builder/features"
@@ -266,14 +266,17 @@ JS = r"""
 GTM = """<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-MV2Q72HJ"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());</script>"""
 
-def head(title, desc, url, orbitron=False):
-    font = "Zen+Kaku+Gothic+New:wght@500;700;900" + ("&family=Orbitron:wght@800;900" if orbitron else "")
+def head(title, desc, url, orbitron=False, shippori=False):
+    font = "Zen+Kaku+Gothic+New:wght@500;700;900" + ("&family=Orbitron:wght@800;900" if orbitron else "") \
+        + ("&family=Shippori+Mincho+B1:wght@600;800" if shippori else "")
     return f"""<!doctype html>
 <html lang="ja"><head>
 {GTM}
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="light">
+<link rel="icon" href="/builder/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="192x192" href="/builder/favicon-192.png">
 <link rel="icon" type="image/svg+xml" href="/builder/favicon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="/builder/favicon-32.png">
 <link rel="apple-touch-icon" href="/builder/apple-touch-icon.png">
@@ -346,7 +349,7 @@ feat("agnostic-ai","make","AI","AGNOSTIC AI（AI連携）",
  "このシステム自体はAIを呼びません。管理画面でAI窓口をONにし、AI連携URLを発行して、お使いの対応AIへ渡します。対応AIが窓口（API）へ接続して、サイト作りを進めます。",
  [("AIが窓口から作る","つないだAIは、サイトとページの作成・更新、素材やお店機能の設定など、窓口でできる範囲の作業を行います。サイト編集画面で部品を並べるのではなく、お使いのAIで話して進めます。"),
   ("説明書はAI側が読み込む","説明書はAI側が読み込むので、「どうやって公開するの？」と聞けば、その場で答えてくれます。マニュアルを探す必要がありません。"),
-  ("AIの料金","AIの利用料は、お使いのAIサービスの料金がそのままかかります。このシステムがAI利用料を請求することはありません。その分、月額自体を抑えてあります。無料枠の多いAIをご利用すれば、ほぼAI料金のご負担なくご利用いただけます。"),
+  ("AI課金は無料枠でほぼ足ります","接続はMCP不要のAI連携URL方式なので、無料枠のAIでもそのまま繋がります。日常のサイト更新は、無料枠の範囲で進められることがほとんどです。画像や動画を大量に作る場合は、有料プランが必要になることがあります。AIの利用料はお使いのAIサービスの料金がそのままかかり、このシステムがAI利用料を請求することはありません。その分、月額自体を抑えてあります。"),
   ("AIへ渡る範囲を絞る","AIが読んだ情報は、そのAIの会社へ渡ります。窓口では、予約は名前・時間・人数だけ、問い合わせは名前・件名・日時・未読／既読だけを返し、電話番号やメールアドレス、問い合わせ本文は返しません。")],
  [("AI窓口をONにして、AI連携URLを発行する","コンソールのAI連携画面「AI-DXシステム（AI窓口）」で「AI窓口をONにする」にチェックを入れ、「AI連携URLを発行」ボタンを押します。"),
   ("AI連携URLをAIに渡す","お使いの対応AIに、AI連携URLを渡します。<br>AI連携URLをコピーボタンでコピーして、お使いのAIに渡してください。"),
@@ -695,7 +698,7 @@ feat("pricing","plan","料","料金との関係",
  [("機能はプランで分けない","サイト作りも、お店の機能も、プランごとに使える・使えないを分けていません。表示されるお店機能は業種タイプに合わせて変わります。"),
   ("ライトは業種タイプ固定","ライトは申し込み時に業種タイプを選び、後から変更できません。スタンダード以上はサイトごとにタイプを選べて、後から変更もできます。"),
   ("初期費用0円・縛りなし","価格はすべて税別、初期費用0円・縛りなしです。"),
-  ("AIの料金","AIの利用料は、お使いのAIサービスの料金がそのままかかります。このシステムがAI利用料を請求することはありません。その分、月額自体を抑えてあります。無料枠の多いAIをご利用すれば、ほぼAI料金のご負担なくご利用いただけます。")],
+  ("AI課金は無料枠でほぼ足ります","接続はMCP不要のAI連携URL方式なので、無料枠のAIでもそのまま繋がります。日常のサイト更新は、無料枠の範囲で進められることがほとんどです。画像や動画を大量に作る場合は、有料プランが必要になることがあります。AIの利用料はお使いのAIサービスの料金がそのままかかり、このシステムがAI利用料を請求することはありません。その分、月額自体を抑えてあります。")],
  [("プランを選ぶ","作りたいサイト数とページ数で選びます。ライトを選ぶ場合は、使う機能に合った業種タイプも選びます。"),
   ("申し込む","申し込み画面からそのまま始められます。")],
  ["どのプランがいい？"],
@@ -729,11 +732,6 @@ VISUAL = {
             for n,c in [("PLASMA FESTIVAL 2027","#7c3aed"),("LUMIÈRE（ルミエール）","#0f766e"),("Clair（クレール）","#db2777"),("ひだまり珈琲","#b45309"),
                         ("株式会社あおい製作所","#155e75"),("そらいろマルシェ","#a21caf"),("ひかりクリニック","#0e7490"),("料亭旅館 月待庵","#166534")])
   + '</div>', "完成見本33件が並ぶ書庫。公開ページでは上から6件が開け、その下は契約後に開けます"),
-"parts": ('<div class="flowband"><div class="track">'
-  + "".join(f'<span class="tile" style="background:{c}">{n}</span>' for n,c in
-            [("P-21 横スライド","#0f766e"),("P-29 流れる画像帯","#c2410c"),("P-17 ビフォーアフター","#155e75"),
-             ("P-19 FAQ","#a21caf"),("P-26 クーポン","#db2777"),("P-30 縦に流れる帯","#166534")]*2)
-  + '</div></div>', "見せ方の部品33件。番号で「P-21を入れて」と指定できます"),
 "preview": (_browser("大きいプレビュー ― 美容室のサイト（下書き）",
    '<p class="sub" style="margin-bottom:12px"><b>PC／タブレット／スマホ</b>　場所指定　自由範囲指定　カラー　閉じる</p>'
    '<h4>髪に、やさしい時間を。</h4><p class="sub">完全予約制のプライベートサロン</p><span class="cta">予約する</span>'),
@@ -891,6 +889,135 @@ def base_embed_html():
                 '<p class="vis-cap">ここではBase一覧のヘッダーからBASE 09までを載せていますが、全ての一覧はリンク先で確認できます。</p></div>')
     return html_part + all_link + "</div>" + script
 
+# 部品カタログ（dx-taro.com/parts/）のヘッダーからP-06「スクロールで寄るズーム」までを、
+# そのまま取り込む。Base書庫と同じく、ページ自体がスクロールして見せる形。
+# CSSは .parts-embed へスコープし、JSはP-01〜P-06に必要な分だけ切り出して使う。
+# data URI画像は重複排除して assets/parts-embed/ へ抽出する（HTMLを軽くするため）。
+def _scope_parts_css(css):
+    css = re.sub(r"/\*.*?\*/", "", css, flags=re.S)
+    out = []
+    i, n = 0, len(css)
+    while i < n:
+        j = css.find("{", i)
+        if j < 0:
+            break
+        prelude = css[i:j].strip()
+        depth, k = 1, j + 1
+        while k < n and depth:
+            if css[k] == "{":
+                depth += 1
+            elif css[k] == "}":
+                depth -= 1
+            k += 1
+        body = css[j + 1:k - 1]
+        if prelude.startswith(("@media", "@supports")):
+            out.append(prelude + "{" + _scope_parts_css(body) + "}")
+        elif prelude.startswith("@"):
+            out.append(prelude + "{" + body.strip() + "}")  # @keyframes はそのまま
+        elif prelude:
+            sels = []
+            for sel in prelude.split(","):
+                sel = sel.strip()
+                if not sel or sel.startswith("html"):
+                    continue  # html前提（スクロール挙動・コンソール埋め込み用）は持ち込まない
+                if sel in (":root", "body"):
+                    sels.append(".parts-embed")
+                elif sel.startswith("body."):
+                    sels.append(re.sub(r"^(body\.[\w-]+)\s+", r"\1 .parts-embed ", sel))
+                elif sel == "main":
+                    sels.append(".parts-embed .catalog-main")
+                else:
+                    sels.append(".parts-embed " + sel.replace("h1.title", ".title"))
+            if sels:
+                out.append(",".join(sels) + "{" + body.strip() + "}")
+        i = k
+    return "\n".join(out)
+
+def parts_embed_html():
+    src_path = os.path.join(os.path.dirname(__file__), "..", "parts", "index.html")
+    with open(src_path, encoding="utf-8") as fh:
+        src = fh.read()
+    # --- CSS: 先頭〜P-06まで + hidden-part/動きを減らす設定/動画ポップアップ ---
+    css_all = src[src.index("<style>") + len("<style>"):src.index("</style>")]
+    css = css_all[:css_all.index("/* P-07 parallax */")]
+    css += css_all[css_all.index(".hidden-part"):]
+    scoped = _scope_parts_css(css)
+    scoped += """
+.parts-embed{overflow-x:clip;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding-bottom:44px}
+.parts-embed .indexbar{top:78px;z-index:5}
+.parts-embed .part{scroll-margin-top:88px}
+.parts-embed .howto .tag{margin-left:0}
+.parts-embed .parts-all{text-align:center;margin-top:36px}
+@media(max-width:640px){.parts-embed .indexbar{top:67px}.parts-embed .part{scroll-margin-top:76px}.parts-embed header.top{padding-top:36px}}
+"""
+    # --- HTML: header.top 〜 P-06セクション終わりまで ---
+    start = src.index('<header class="top">')
+    p07 = src.rindex("<section", 0, src.index('id="p07"'))
+    seg = src[start:p07]
+    assert 'id="p06"' in seg and "スクロールで寄るズーム" in seg
+    # 見出しは機能ページ側のh1と重なるので、見た目はそのままにh1→divへ
+    seg = seg.replace('<h1 class="title serif">', '<div class="title serif">', 1)
+    seg = seg.replace("</h1>", "</div>", 1)
+    seg = seg.replace('<main class="wrap" id="catalog">', '<div class="wrap catalog-main">', 1)
+    # 目次はP-01〜P-06だけ（P-07以降への死んだアンカーを残さない）
+    seg = re.sub(r'\s*<a href="#p(?:0[7-9]|[12]\d|30)" data-jump="p(?:0[7-9]|[12]\d|30)">.*?</a>', "", seg)
+    # 場面フィルタは、この範囲にある場面だけ
+    seg = re.sub(r'\s*<button type="button" data-filter="(?:space|tape|enter)"[^>]*>[^<]*</button>', "", seg)
+    # 動きを見る動画は公開URLで
+    seg = seg.replace('data-video="assets/', 'data-video="https://dx-taro.com/parts/assets/')
+    # data URI画像を重複排除してファイルへ抽出
+    assets_dir = os.path.join(ROOT, "assets", "parts-embed")
+    os.makedirs(assets_dir, exist_ok=True)
+    used = set()
+    def _img_repl(m):
+        ext = "jpg" if m.group(1) == "jpeg" else m.group(1)
+        raw = base64.b64decode(m.group(2))
+        name = hashlib.sha256(raw).hexdigest()[:12] + "." + ext
+        used.add(name)
+        path = os.path.join(assets_dir, name)
+        if not os.path.exists(path) or os.path.getsize(path) != len(raw):
+            with open(path, "wb") as fh:
+                fh.write(raw)
+        return f'src="/builder/features/assets/parts-embed/{name}"'
+    seg = re.sub(r'src="data:image/([a-zA-Z0-9.+-]+);base64,([A-Za-z0-9+/=]+)"', _img_repl, seg)
+    for name in os.listdir(assets_dir):
+        if name not in used:
+            os.remove(os.path.join(assets_dir, name))
+    seg += "</div>"  # catalog-main を閉じる
+    # --- 動きを見る動画モーダル ---
+    vstart = src.index('<div class="vmodal"')
+    vmodal = src[vstart:src.index("<script>", vstart)].strip()
+    # --- JS: コピー/フィルタ/P-01/P-06/目次バー/P-03/P-05 + 動画モーダルだけ切り出す ---
+    scripts = re.findall(r"<script>(.*?)</script>", src, re.S)
+    main_js = next(s for s in scripts if "copy buttons" in s)
+    def _slice(s, begin, end):
+        return s[s.index(begin):s.index(end, s.index(begin))]
+    js = 'var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;\n'
+    js += _slice(main_js, "/* ---------- copy buttons", "/* ---------- tape duplication")
+    js += _slice(main_js, "/* ---------- P-01 scrub hero", "/* ---------- P-06 scroll zoom")
+    js += _slice(main_js, "/* ---------- P-06 scroll zoom", "        var plxFrame")
+    js += _slice(main_js, "/* ---------- 目次バー", "/* ---------- P-03 course sequence")
+    js += _slice(main_js, "/* ---------- P-03 course sequence", "/* ---------- P-12 falling")
+    js = js.replace("document.querySelectorAll", "root.querySelectorAll")
+    js = js.replace("updateScrub(); updateZoom(); updatePlx(); updateIndexbar();",
+                    "updateScrub(); updateZoom(); updateIndexbar();")
+    # 目次バーをしまう判定は、埋め込みヘッダーの下端を基準にする（上にヒーローがあるため）
+    js = js.replace('var limit = topHeader ? topHeader.offsetHeight : 0;',
+                    'var limit = topHeader ? topHeader.getBoundingClientRect().bottom + window.scrollY : 0;')
+    vmodal_js = next(s for s in scripts if 'getElementById("vmodal")' in s)
+    vjs = _slice(vmodal_js, "(function () {", "/* ---------- P-16 combo section")
+    vjs = vjs.replace('document.querySelectorAll(".videobtn")', 'root.querySelectorAll(".videobtn")')
+    vjs = vjs.replace("(function () {",
+                      "(function () { var root=document.querySelector('.parts-embed'); if(!root) return;", 1)
+    script = ("<script>(function(){\n  var root=document.querySelector(\".parts-embed\");if(!root)return;\n"
+              + js + "\n})();\n" + vjs + "})();</script>")
+    all_link = ('<div class="wrap parts-all"><a class="btn primary" href="https://dx-taro.com/parts/">'
+                '部品カタログで全部見る（45件）→</a>'
+                '<p class="vis-cap">ここでは部品カタログのヘッダーからP-06「スクロールで寄るズーム」までを'
+                '載せていますが、全ての一覧はリンク先で確認できます。</p></div>')
+    return ('<div class="parts-embed"><style>' + scoped + "</style>" + seg + all_link + vmodal
+            + "</div>" + script)
+
 # リード文の直下に入れる長文（slug -> html）
 INTRO = {
 "agnostic-ai": """<p class="lead" style="margin-top:18px">DX-taroの特色は、何と言ってもこれです。まずは言葉の成り立ちから。「agnostic（アグノスティック）」はギリシャ語に由来し、もとは「知らない・決めつけない」という意味の言葉です。システム開発の現場では、依存しないという意味でよく使われる言葉です。<br>DX-taroではこれをAIに置き換えて表現しております。</p>
@@ -901,7 +1028,7 @@ def render_feature(f, idx):
     slug, ch, icon, title, lead, points, steps, say, note, related, extra = f
     label = CH[ch][1]
     url = f"{BASE}/{slug}/"
-    out = [head(title, lead, url, orbitron=(slug == "agnostic-ai"))]
+    out = [head(title, lead, url, orbitron=(slug == "agnostic-ai"), shippori=(slug == "parts"))]
     if slug == "agnostic-ai":
         h1 = ('<h1 class="agnostic-logo"><span class="silver">AGNOSTIC</span> '
               '<span class="ai">AI</span><span class="sub">（AI連携）</span></h1>')
@@ -915,6 +1042,8 @@ def render_feature(f, idx):
 </div></div>""")
     if slug == "base-library":
         out.append(base_embed_html())
+    elif slug == "parts":
+        out.append(parts_embed_html())
     elif slug in VISUAL:
         vhtml, vcap = VISUAL[slug]
         out.append(f'<section style="padding:44px 0 0"><div class="wrap"><div class="vis">{vhtml}'
@@ -922,9 +1051,9 @@ def render_feature(f, idx):
     if extra:
         out.append(f'<section style="padding-bottom:0"><div class="wrap">{extra}</div></section>')
     detail_id = ' id="base-library-detail"' if slug == "base-library" else ""
-    # Base書庫はカード側が使い方の説明になっているため、見出しを「使い方」にし、
+    # Base書庫・部品カタログはカード側が使い方の説明になっているため、見出しを「使い方」にし、
     # 下の使い方3ステップは出さない（同じことの二重書きを避ける）
-    points_heading = "使い方" if slug == "base-library" else "できること"
+    points_heading = "使い方" if slug in ("base-library", "parts") else "できること"
     out.append(f'<section{detail_id}><div class="wrap"><div class="sec-head"><h2>{points_heading}</h2></div><div class="grid">')
     for h, p in points:
         out.append(f'<div class="card"><h3>{h}</h3><p>{p}</p></div>')
@@ -932,7 +1061,7 @@ def render_feature(f, idx):
     if note:
         out.append(f'<p class="note">{note}</p>')
     out.append("</div></section>")
-    if slug == "base-library":
+    if slug in ("base-library", "parts"):
         if say:
             bubbles = "".join(f'<span class="bub">「{s}」</span>' for s in say)
             out.append('<section class="alt"><div class="wrap">'
