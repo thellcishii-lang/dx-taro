@@ -98,6 +98,7 @@ def head(title, desc, canonical):
 <link rel="apple-touch-icon" href="/dx-taro-apple-touch-icon.png">
 <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@600;800&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/kushiyaki/assets/kushiyaki.css?v={V}">
+<link rel="stylesheet" href="/assets/contact-modal.css?v=20261226">
 <!-- Google Tag Manager -->
 <script>(function(w,d,s,l,i){{w[l]=w[l]||[];w[l].push({{'gtm.start':new Date().getTime(),event:'gtm.js'}});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);}})(window,document,'script','dataLayer','{GTM}');</script>
 <!-- End Google Tag Manager -->
@@ -109,7 +110,12 @@ def head(title, desc, canonical):
 """
 
 
+CONTACT_BUTTON = '<button type="button" class="dx-contact-open-btn" data-contact-source="kushiyaki" data-open-contact>問い合わせする</button>'
+CONTACT_MODAL = '<div class="dx-contact-modal" id="dxContactModal" data-contact-source="kushiyaki" data-contact-store="世界の串焼き" role="dialog" aria-modal="true" aria-labelledby="dxContactTitle" aria-hidden="true"><div class="dx-contact-sheet"><button type="button" class="dx-contact-close" data-close-contact aria-label="閉じる">×</button><form id="dxContactForm" novalidate><h3 id="dxContactTitle">お問い合わせ</h3><p class="dx-contact-sub">ご質問・持ち帰り・団体さんのご相談はこちらから。返信は2営業日以内を目安にお送りします。</p><label>お名前<span class="dx-contact-req">必須</span></label><input name="name" type="text" autocomplete="name"><label>メールアドレス<span class="dx-contact-req">必須</span></label><input name="email" type="email" autocomplete="email"><label>お問い合わせの種類</label><select name="kind"><option>メニュー・串とビールについて</option><option>持ち帰りの相談</option><option>団体・貸し切り相談</option><option>このページの引き継ぎ・その他</option></select><label>メッセージ<span class="dx-contact-req">必須</span></label><textarea name="message"></textarea><input class="dx-contact-honeypot" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true"><div class="dx-contact-err" id="dxContactErr" role="alert"></div><button class="dx-contact-submit" type="submit">問い合わせする</button></form><div class="dx-contact-done" id="dxContactDone"><div class="big">✉️</div><h3>送信しました。ありがとうございます。</h3><p class="dx-contact-sub" style="margin-top:10px">返信は2営業日以内を目安にお送りします。</p><button type="button" class="dx-contact-open-btn" data-contact-source="kushiyaki" data-close-contact>閉じる</button></div></div></div>'
+
+
 FOOTER_SCRIPT = f"""<script src="/kushiyaki/assets/kushiyaki.js?v={V}"></script>
+<script src="/assets/contact-modal.js?v=20261226"></script>
 </body>
 </html>
 """
@@ -162,7 +168,7 @@ MADE_WITH = """<p class="dx-madewith" style="margin:0;padding:16px 20px;backgrou
 
 def simple_page(title, desc, canonical, inner):
     inner = inner.replace("</header>\n", "</header>\n" + RED_TAPE + "\n", 1)
-    return head(title, desc, canonical) + inner + MADE_WITH + FOOTER_SCRIPT
+    return head(title, desc, canonical) + inner + MADE_WITH + CONTACT_MODAL + FOOTER_SCRIPT
 
 
 def pref_page(pref, pref_slug, rows):
@@ -180,6 +186,7 @@ def pref_page(pref, pref_slug, rows):
 <p class="lead">{esc(pref)}の全{len(rows)}市町村に、世界の串焼きの店ページがあります。お住まいの市町村の串焼き屋をどうぞ。</p>
 <ul class="index-list">
 {items}</ul>
+<p style="margin-top:24px">{CONTACT_BUTTON}</p>
 </div></main>
 """
     return simple_page(title, desc, canonical, inner)
@@ -205,7 +212,7 @@ def index_page(prefs, total):
 <span class="kicker">ABOUT</span>
 <h2 class="sec">世界の串焼きについて</h2>
 <p class="lead">この全国展開は、DX-taro「じぶんでサイト作成」の見本をもとにした世界の串焼きを、全国の市町村に広げたものです。各市町村のページは、1つの商圏に1店だけ、そのURLのまま本物のお店のページに引き継げます。店名そのままの場合は「世界の串焼き〇〇店」でお願いします。ライトプラン月額3,800円（税別）で、引き継ぎの追加料金はありません。申し込みのときに、引き継ぎたいページのURLを書いてください。</p>
-<p style="margin-top:24px"><a class="btn" href="/builder/">じぶんでサイト作成を見る</a> <a class="btn ghost" href="/kushiyaki/business/">ビジネス視点での考え方</a></p>
+<p style="margin-top:24px"><a class="btn" href="/builder/">じぶんでサイト作成を見る</a> <a class="btn ghost" href="/kushiyaki/business/">ビジネス視点での考え方</a> {CONTACT_BUTTON}</p>
 </div></section>
 """
     return simple_page(title, desc, canonical, inner)
