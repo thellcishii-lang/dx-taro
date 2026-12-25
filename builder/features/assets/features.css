@@ -3,7 +3,7 @@
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-weight:500;line-height:1.8}
 .wrap{max-width:1120px;margin:auto;padding:0 24px}section{padding:72px 0}h1,h2,h3{font-weight:900;line-height:1.35;margin:0}p{margin:0}
 header.site{position:sticky;top:0;background:#fff;border-bottom:1px solid var(--line);z-index:10}
-.nav{display:flex;align-items:center;gap:22px;padding:14px 0}.logo{font-weight:900;color:var(--ink);text-decoration:none}.logo b{color:var(--orange)}
+.nav{display:flex;align-items:center;gap:22px;padding:14px 0}.logo{font-family:Inter,"Helvetica Neue",Arial,sans-serif;font-weight:900;letter-spacing:-.023em;color:var(--ink);text-decoration:none}.logo .dot{color:#f97316;margin-left:1px}.dxlogo{font-family:Inter,"Helvetica Neue",Arial,sans-serif;font-weight:900;letter-spacing:-.023em}.dxlogo .dot{color:#f97316;margin-left:1px}.logo b{color:var(--orange)}
 .nav nav{display:flex;gap:18px;margin-left:auto;font-size:.92rem;font-weight:700}.nav nav a{color:var(--ink);text-decoration:none}
 .nav nav a:hover{color:var(--deep)}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:12px 30px;border-radius:999px;font-weight:700;text-decoration:none;border:2px solid transparent;cursor:pointer;font-family:var(--font);font-size:1rem}
@@ -168,7 +168,7 @@ footer .wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
 .base-embed{background:#f4f5f7;color:#161a21;line-height:1.75;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding-bottom:44px}
 .base-embed .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
 .base-embed .latin{font-family:"Archivo","Zen Kaku Gothic New",sans-serif;letter-spacing:.08em}
-.base-embed .lg-o{color:#ff6a00}.base-embed .lg-dot{color:#ff6a00;font-weight:900;font-size:1.12em}
+.base-embed .lg-o{color:inherit}.base-embed .lg-dot{color:#f97316;font-weight:900}
 .base-embed .idx-head{background:#0f2740;color:#fff;overflow:hidden}
 .base-embed .idx-head .wrap{padding-top:44px;padding-bottom:0}
 .base-embed .idx-kicker{font-size:.8rem;font-weight:700;letter-spacing:.22em;color:#ffb27a;margin:0 0 10px}
