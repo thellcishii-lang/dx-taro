@@ -1995,11 +1995,11 @@
         <div class="faq-list">
           <details class="faq">
             <summary>本当に編集画面がないのですか？</summary>
-            <div class="a">はい。あるのはプレビューとチャットだけです。文章の変更、部品の移動・追加はすべてAIに話して行います。編集画面の使い方を覚える必要がないのが、この道具の出発点です。</div>
+            <div class="a">はい、各種設定画面はありますが、そちらも重要な決定以外はすべてAIで行うことも出来、AIがすべてを把握してます。</div>
           </details>
           <details class="faq">
             <summary>どのAIが使えますか？</summary>
-            <div class="a">対応AIを接続できます（AGNOSTIC AI）。システム専用のAIではないので、対応AIのあいだなら乗り換えても作り方は変わりません。対応AIの最新状況についてはお問い合わせください。</div>
+            <div class="a">対応AIを接続できます（AGNOSTIC AI）。システム専用のAIではないので、対応AIのあいだなら乗り換えても作り方は変わりません。<a href="/builder/features/agnostic-ai/">AGNOSTIC AIとは</a>のページで、最新情報が見れます。</div>
           </details>
           <details class="faq">
             <summary>AIの料金</summary>
@@ -2011,7 +2011,7 @@
           </details>
           <details class="faq">
             <summary>スマホでも操作できますか？</summary>
-            <div class="a">できます。プレビューはスマホ幅に切り替わり、話しながら指で範囲を指定する使い方を想定しています。お客様が見る画面と、あなたが作る画面が同じです。</div>
+            <div class="a">基本的にはPCでプレビュー表示しながらスマホでAIと会話しながら進めて行くのをオススメします。画面にチャット画面が出ないので、PC画面全体でイメージを見ながら作っていけます。</div>
           </details>
           <details class="faq">
             <summary>間違えて大きく変えてしまったら？</summary>
@@ -2023,7 +2023,7 @@
           </details>
           <details class="faq">
             <summary>独自ドメインは使えますか？</summary>
-            <div class="a">はい。独自ドメインはアカウントに1つ、特典として付けられます。</div>
+            <div class="a">はい、サイトごとに独自ドメインをつけることが可能です。</div>
           </details>
         </div>
       </div>
@@ -2490,5 +2490,16 @@ els.forEach(function(el){
   },{threshold:0.55});
   io.observe(el);
 });
-})();</script></body>
+})();</script><style>
+body{padding-right:36px}
+.dx-obi{position:fixed;top:0;right:0;bottom:0;width:36px;z-index:60;overflow:hidden;pointer-events:none;background:linear-gradient(180deg,#ee862a,#d96f14);color:#fff;box-shadow:-4px 0 14px rgba(90,45,5,.25)}
+.dx-obi-track{display:flex;flex-direction:column;align-items:center;width:100%;animation:dx-obi-flow 32s linear infinite;will-change:transform}
+.dx-obi-track span{writing-mode:vertical-rl;white-space:nowrap;font-weight:800;font-size:13px;letter-spacing:.22em;padding:14px 0}
+.dx-obi-track .sep{color:#ffe9c9;font-size:10px;letter-spacing:0;padding:2px 0}
+@keyframes dx-obi-flow{from{transform:translateY(0)}to{transform:translateY(-50%)}}
+@media(max-width:860px){body{padding-right:28px}.dx-obi{width:28px}.dx-obi-track span{font-size:11.5px;padding:12px 0}}
+@media(prefers-reduced-motion:reduce){.dx-obi-track{animation:none}}
+</style>
+<div class="dx-obi" aria-label="このページもじぶんでサイト作成で作ってます"><div class="dx-obi-track" aria-hidden="true"><span>このページもじぶんでサイト作成で作ってます</span><span class="sep">◆</span><span>このページもじぶんでサイト作成で作ってます</span><span class="sep">◆</span><span>このページもじぶんでサイト作成で作ってます</span><span class="sep">◆</span><span>このページもじぶんでサイト作成で作ってます</span><span class="sep">◆</span><span>このページもじぶんでサイト作成で作ってます</span><span class="sep">◆</span><span>このページもじぶんでサイト作成で作ってます</span><span class="sep">◆</span><span>このページもじぶんでサイト作成で作ってます</span><span class="sep">◆</span><span>このページもじぶんでサイト作成で作ってます</span><span class="sep">◆</span><span>このページもじぶんでサイト作成で作ってます</span><span class="sep">◆</span><span>このページもじぶんでサイト作成で作ってます</span><span class="sep">◆</span><span>このページもじぶんでサイト作成で作ってます</span><span class="sep">◆</span><span>このページもじぶんでサイト作成で作ってます</span><span class="sep">◆</span></div></div>
+</body>
 </html>
