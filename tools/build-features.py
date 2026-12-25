@@ -254,6 +254,7 @@ JS = r"""
     .then(function(res){return res.json().catch(function(){return{};}).then(function(data){
       if(!res.ok)throw new Error((data.messages&&data.messages[0])||data.message||"送信に失敗しました。時間をおいてもう一度お試しください。");
       form.reset();
+      window.dataLayer=window.dataLayer||[];window.dataLayer.push({event:"generate_lead",contact_source:"builder"});
       if(status)status.textContent="送信しました。ありがとうございます。返信はメールでお送りします。";
       timer=setTimeout(close,1800);
     });})
@@ -315,7 +316,7 @@ FOOT = """
 <label>メールアドレス<input type="email" name="email" required autocomplete="email" placeholder="例：hanako@example.jp"></label>
 <label>内容<textarea name="message" required placeholder="お問い合わせの内容を書いてください"></textarea></label>
 <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
-<button class="btn primary" type="submit">送信する</button>
+<button class="btn primary" type="submit">問い合わせする</button>
 <p class="contact-note" id="contactStatus" role="status"></p>
 </form></div>
 <footer><div class="wrap">

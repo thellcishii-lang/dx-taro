@@ -169,12 +169,13 @@
     if(btn)btn.disabled=true;
     fetch("https://dx-taro.web.app/api/v1/public/site-contact",{
       method:"POST",headers:{"Content-Type":"application/json"},
-      body:JSON.stringify({source:"dx-taro",name:name,email:mail,
+      body:JSON.stringify({source:"curry",name:name,email:mail,
         message:"【"+(form.getAttribute("data-store")||"お母さんのライスカレー")+"へのお問い合わせ】\n種類："+kind+"\n\n"+msg,
         website:""})
     }).then(function(res){
       if(!res.ok)throw new Error("send failed");
       form.reset();done.classList.add("show");
+      window.dataLayer=window.dataLayer||[];window.dataLayer.push({event:"generate_lead",contact_source:"curry"});
     }).catch(function(){
       err.textContent="送信に失敗しました。時間をおいてもう一度お試しください。";err.classList.add("show");
     }).then(function(){if(btn)btn.disabled=false;});

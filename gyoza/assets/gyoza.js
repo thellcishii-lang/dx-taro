@@ -106,11 +106,12 @@ document.getElementById("contactForm").addEventListener("submit",e=>{
   const btn=f.querySelector('button[type="submit"]');btn.disabled=true;
   fetch("https://dx-taro.web.app/api/v1/public/site-contact",{
     method:"POST",headers:{"Content-Type":"application/json"},
-    body:JSON.stringify({source:"dx-taro",name:f.name.value.trim(),email:f.email.value.trim(),
+    body:JSON.stringify({source:"gyoza",name:f.name.value.trim(),email:f.email.value.trim(),
       message:"【"+document.body.dataset.store+"へのお問い合わせ】\n種類："+f.kind.value+"\n\n"+f.message.value.trim(),
       website:""})
   }).then(res=>{
     if(!res.ok)throw new Error("send failed");
+    window.dataLayer=window.dataLayer||[];window.dataLayer.push({event:"generate_lead",contact_source:"gyoza"});
     f.style.display="none";
     document.getElementById("contactDone").style.display="block";
     setTimeout(closeModal,2600);
