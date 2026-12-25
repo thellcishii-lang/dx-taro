@@ -1121,7 +1121,21 @@
   .dx-hand-note>span{opacity:1;clip-path:none}
   .dx-hand-circle.is-drawn .dx-ring ellipse,.dx-hand-circle.is-drawn .dx-hand-note>span{animation:none}
 }
-</style><style>.dx-hand-circle-concierge .dx-ring ellipse{stroke-dasharray:1520;stroke-dashoffset:1520}@media(prefers-reduced-motion:reduce){.dx-hand-circle-concierge .dx-ring ellipse{stroke-dashoffset:0}}</style></head>
+</style><style>.dx-hand-circle-concierge .dx-ring ellipse{stroke-dasharray:1520;stroke-dashoffset:1520}@media(prefers-reduced-motion:reduce){.dx-hand-circle-concierge .dx-ring ellipse{stroke-dashoffset:0}}</style><style>
+.dx-hand-circle-wall .dx-ring ellipse{stroke-dasharray:1520;stroke-dashoffset:1520}
+.dx-hand-circle-wall .dx-hand-note{left:calc(100% + 12px);top:-34px;font-size:clamp(23px,2.5vw,32px);line-height:1.3;z-index:10}
+.dx-hand-write{position:relative;display:inline-block}
+.dx-hand-write .dx-hand-note{left:calc(100% + 20px);top:2px;font-size:clamp(24px,2.7vw,34px);z-index:10}
+.dx-hand-write.is-drawn .dx-hand-note>span{animation:dxNoteWrite .36s ease-out forwards;animation-delay:calc(.15s + var(--i) * .13s)}
+@media(max-width:820px){
+  .dx-hand-circle-wall .dx-hand-note{left:auto;right:-4px;top:-72px;font-size:20px}
+  .dx-hand-write .dx-hand-note{left:calc(100% + 10px);right:auto;top:0;font-size:17px;-webkit-text-stroke-width:1px}
+}
+@media(prefers-reduced-motion:reduce){
+  .dx-hand-circle-wall .dx-ring ellipse{stroke-dashoffset:0}
+  .dx-hand-write.is-drawn .dx-hand-note>span{animation:none}
+}
+</style></head>
   <body>
 
     <!-- ================= HERO ================= -->
@@ -1221,6 +1235,68 @@
       </div>
     </section>
 
+    <!-- ================= AI MAIN ================= -->
+    <section id="ai-main">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2 class="dx-h2-green">「AI機能搭載」とは、全く違う。</h2>
+          <p class="lead">
+            他のツールでAI編集といえば、その編集の部分だけがAIです。
+            ここは違います。<strong>AIが主体になって、ツール全体を動かします。</strong>
+          </p>
+        </div>
+        <div class="vs">
+          <div class="old">
+            <h3>他社の「AI機能搭載」</h3>
+            <ul>
+              <li>編集画面の中に、AIのボタンが付いている</li>
+              <li>文章や画像など、決まった場所だけAIが手伝う</li>
+              <li>動かすのはあなた。使い方を覚えるのは変わらない</li>
+            </ul>
+          </div>
+          <div class="new">
+            <h3>じぶんでサイト作成</h3>
+            <ul>
+              <li>AIが主体で、ツール全体を動かす</li>
+              <li>ページ作りから画面の案内、足りないものの指摘までAIが進める</li>
+              <li>あなたは話して、見て、決めるだけ</li>
+            </ul>
+          </div>
+        </div>
+        <p class="lead" style="margin-top:28px">
+          だから「AIが付いている」のではなく、AIと一緒に動く道具です。
+        </p>
+      </div>
+    </section>
+
+    <!-- ================= AI CONCIERGE ================= -->
+    <section class="concierge" id="ai-renkei">
+      <div class="wrap concierge-grid">
+        <div>
+          <div class="sec-head" style="margin-bottom:28px">
+            <h2 class="dx-hand-circle dx-hand-circle-concierge">AI連携で、<br />つないだ瞬間から<br />コンシェルジュに。<svg class="dx-ring" viewBox="0 0 600 340" preserveAspectRatio="none" aria-hidden="true"><ellipse cx="300" cy="170" rx="292" ry="160" transform="rotate(-1.6 300 170)"/></svg><span class="dx-hand-note" aria-hidden="true"><span style="--i:0">コ</span><span style="--i:1">コ</span><span style="--i:2">が</span><span style="--i:3">凄</span><span style="--i:4">い</span><span style="--i:5">！</span></span></h2>
+          </div>
+          <div class="concierge-copy">
+            <p>AI連携だから、繋いだ瞬間からあなたのコンシェルジュとして、このシステムを内容を細かく教えてくれます。</p>
+            <p>あなたは、まずはAIにつなぐだけ。そうしたら、<strong>手取り足取りどころではなく、あなたの想像を形に変えてくれます。</strong></p>
+            <p>AI連携すると、あなたのAIは敏腕システムエンジニアとして、また、優秀なコンシェルジュとして、あなたをサポートします。</p>
+          </div>
+        </div>
+        <div class="role-stack">
+          <div class="role-card">
+            <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></div>
+            <h3>優秀なコンシェルジュとして</h3>
+            <p>分からないことは、その場で聞けます。このシステムの内容を細かく教えてくれるので、使い方を覚え込む必要はありません。</p>
+          </div>
+          <div class="role-card">
+            <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></div>
+            <h3>敏腕システムエンジニアとして</h3>
+            <p>あなたの想像を形に変えてくれます。思いをことばで伝えるだけで、サイトづくりが進んでいきます。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- ================= TALK ================= -->
     <section id="talk">
       <div class="wrap">
@@ -1273,7 +1349,7 @@
     <section class="share" id="share">
       <div class="wrap">
         <div class="sec-head">
-          <h2>AIとの「言葉の壁」を打ち破る</h2>
+          <h2 class="dx-hand-circle dx-hand-circle-wall">AIとの「言葉の壁」を打ち破る<svg class="dx-ring" viewBox="0 0 700 180" preserveAspectRatio="none" aria-hidden="true"><ellipse cx="350" cy="90" rx="342" ry="80" transform="rotate(-1.6 350 90)"/></svg><span class="dx-hand-note" aria-hidden="true"><span style="--i:0">こ</span><span style="--i:1">れ</span><span style="--i:2">使</span><span style="--i:3">っ</span><span style="--i:4">た</span><span style="--i:5">ら</span><span style="--i:6">元</span><span style="--i:7">に</span><span style="--i:8">は</span><span style="--i:9">戻</span><span style="--i:10">れ</span><span style="--i:11">な</span><span style="--i:12">い</span><br /><span style="--i:13">便</span><span style="--i:14">利</span><span style="--i:15">過</span><span style="--i:16">ぎ</span><span style="--i:17">る</span><span style="--i:18">機</span><span style="--i:19">能</span><span style="--i:20">！</span></span></h2>
           <p class="lead">
             AIと話すだけで構築するのにかけているのが、言葉で言い表せないことをどう共有するか。他にない独自の仕組みが完全解決！
           </p>
@@ -1427,39 +1503,11 @@
       </div>
     </section>
 
-    <!-- ================= AI CONCIERGE ================= -->
-    <section class="concierge" id="ai-renkei">
-      <div class="wrap concierge-grid">
-        <div>
-          <div class="sec-head" style="margin-bottom:28px">
-            <h2 class="dx-hand-circle dx-hand-circle-concierge">AI連携で、<br />つないだ瞬間から<br />コンシェルジュに。<svg class="dx-ring" viewBox="0 0 600 340" preserveAspectRatio="none" aria-hidden="true"><ellipse cx="300" cy="170" rx="292" ry="160" transform="rotate(-1.6 300 170)"/></svg><span class="dx-hand-note" aria-hidden="true"><span style="--i:0">コ</span><span style="--i:1">コ</span><span style="--i:2">が</span><span style="--i:3">凄</span><span style="--i:4">い</span><span style="--i:5">！</span></span></h2>
-          </div>
-          <div class="concierge-copy">
-            <p>AI連携だから、繋いだ瞬間からあなたのコンシェルジュとして、このシステムを内容を細かく教えてくれます。</p>
-            <p>あなたは、まずはAIにつなぐだけ。そうしたら、<strong>手取り足取りどころではなく、あなたの想像を形に変えてくれます。</strong></p>
-            <p>AI連携すると、あなたのAIは敏腕システムエンジニアとして、また、優秀なコンシェルジュとして、あなたをサポートします。</p>
-          </div>
-        </div>
-        <div class="role-stack">
-          <div class="role-card">
-            <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></div>
-            <h3>優秀なコンシェルジュとして</h3>
-            <p>分からないことは、その場で聞けます。このシステムの内容を細かく教えてくれるので、使い方を覚え込む必要はありません。</p>
-          </div>
-          <div class="role-card">
-            <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></div>
-            <h3>敏腕システムエンジニアとして</h3>
-            <p>あなたの想像を形に変えてくれます。思いをことばで伝えるだけで、サイトづくりが進んでいきます。</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
     <!-- ================= FEATURES ================= -->
     <section id="features">
       <div class="wrap">
         <div class="sec-head">
-          <h2 class="dx-h2-green">機能紹介</h2>
+          <h2 class="dx-hand-write">機能紹介<span class="dx-hand-note" aria-hidden="true"><span style="--i:0">ま</span><span style="--i:1">だ</span><span style="--i:2">ま</span><span style="--i:3">だ</span><span style="--i:4">、</span><span style="--i:5">盛</span><span style="--i:6">り</span><span style="--i:7">だ</span><span style="--i:8">く</span><span style="--i:9">さ</span><span style="--i:10">ん</span><span style="--i:11">の</span><span style="--i:12">機</span><span style="--i:13">能</span><span style="--i:14">！</span></span></h2>
           <p class="lead">作るための機能ではなく、「話して、見て、公開する」ための機能だけを揃えました。</p>
         </div>
         <div class="feat-grid">
@@ -1552,7 +1600,7 @@
     <section id="showcase">
       <div class="wrap">
         <div class="sec-head">
-          <h2>見本から選んで、部品で仕上げる。</h2>
+          <h2 class="dx-h2-green">見本から選んで、部品で仕上げる。</h2>
           <p class="lead">完成見本（Base）と見せ方の部品が、最初から揃っています。</p>
         </div>
         <div class="showcase-grid">
@@ -1584,7 +1632,7 @@
     <section id="shop">
       <div class="wrap">
         <div class="sec-head">
-          <h2 class="dx-h2-green">サイトに、お店の機能も付いてきます。</h2>
+          <h2>サイトに、お店の機能も付いてきます。</h2>
           <p class="lead">予約・モバイルオーダー・POSレジ。全プラン、機能は同じです。違うのは数だけ。</p>
         </div>
         <a class="menu-sheet" href="/builder/features/menu-sheet/">
@@ -1676,7 +1724,7 @@
       <div class="wrap analysis-grid">
         <div>
           <div class="sec-head" style="margin-bottom:28px">
-            <h2>知りたい時に繋げば、<br />売上データを元に分析。</h2>
+            <h2 class="dx-h2-green">知りたい時に繋げば、<br />売上データを元に分析。</h2>
           </div>
           <div class="analysis-copy">
             <p>お店の売上データは、そのまま溜まっていきます。知りたい時にAIにつなげば、そのデータを元に分析してくれます。</p>
@@ -1747,7 +1795,7 @@
     <section class="payment" id="payment">
       <div class="wrap">
         <div class="sec-head">
-          <h2 class="dx-h2-green">用途に合わせて、<br />カード決済方法が選べます。</h2>
+          <h2>用途に合わせて、<br />カード決済方法が選べます。</h2>
           <p class="lead">お店の対面はSquare、ネット販売やサブスクはStripe。飲食などの単発決済利用ならSquare。店舗でサブスクするならStripe。サイト上で販売などもStripeが便利です。</p>
         </div>
 
@@ -1815,7 +1863,7 @@
           <p class="pro-label">FOR PROFESSIONALS <span class="jp">制作のプロの方へ</span></p>
 
           <div class="pro-head">
-            <h2 id="pro-heading">サイト制作を<br>仕事にしている方へ<span class="dot">。</span></h2>
+            <h2 class="dx-h2-green" id="pro-heading">サイト制作を<br>仕事にしている方へ<span class="dot">。</span></h2>
             <p class="pro-lead">
               これは、初めての方だけの道具ではありません。サイト制作を生業としている方にも、充分に活用いただけるものです。今までのサイト構築のお仕事を、<span class="hl">時短し、加速する</span>ために使えます。<strong>プロでも満足できるはずです。</strong>
             </p>
@@ -1862,7 +1910,7 @@
     <section class="pricing" id="pricing">
       <div class="wrap">
         <div class="sec-head center">
-          <h2 class="dx-h2-green">料金</h2>
+          <h2>料金</h2>
           <p class="lead">サイト数とページ数で選ぶ、シンプルな4プラン。価格はすべて税別です。</p>
         </div>
         <div class="price-grid">
@@ -1942,7 +1990,7 @@
     <section id="faq">
       <div class="wrap">
         <div class="sec-head center">
-          <h2>よくある質問</h2>
+          <h2 class="dx-h2-green">よくある質問</h2>
         </div>
         <div class="faq-list">
           <details class="faq">
@@ -1984,7 +2032,7 @@
     <!-- ================= FINAL ================= -->
     <section class="final">
       <div class="wrap">
-        <h2 class="dx-h2-green" style="color:#fff!important">思いついたら、話すだけ。</h2>
+        <h2  style="color:#fff!important">思いついたら、話すだけ。</h2>
         <p style="color:#fff">あなたのサイトは、あなたの言葉から生まれます。</p>
         <button class="btn" type="button" data-contact-open>メールで申し込む・相談する</button>
       </div>
@@ -2429,5 +2477,18 @@ var io=new IntersectionObserver(function(entries){
   });
 },{threshold:0.6});
 io.observe(el);
+})();</script><script>(function(){
+var els=[].slice.call(document.querySelectorAll(".dx-hand-write"));
+if(!els.length)return;
+var reduced=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+els.forEach(function(el){
+  if(reduced||!("IntersectionObserver" in window)){el.classList.add("is-drawn");return;}
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){
+      if(entry.isIntersecting){io.unobserve(el);setTimeout(function(){el.classList.add("is-drawn")},350);}
+    });
+  },{threshold:0.55});
+  io.observe(el);
+});
 })();</script></body>
 </html>
