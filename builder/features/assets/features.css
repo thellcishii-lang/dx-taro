@@ -169,19 +169,19 @@ footer .wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
 .base-embed .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
 .base-embed .latin{font-family:"Archivo","Zen Kaku Gothic New",sans-serif;letter-spacing:.08em}
 .base-embed .lg-o{color:inherit}.base-embed .lg-dot{color:#f97316;font-weight:900}
-.base-embed .idx-head{background:#0f2740;color:#fff;overflow:hidden}
+.base-embed .idx-head{background:linear-gradient(180deg,#fff1de 0,#fff7eb 100%);color:#241a12;overflow:hidden;border-bottom:3px solid #ff6a00}
 .base-embed .idx-head .wrap{padding-top:44px;padding-bottom:0}
-.base-embed .idx-kicker{font-size:.8rem;font-weight:700;letter-spacing:.22em;color:#ffb27a;margin:0 0 10px}
-.base-embed .idx-back{display:inline-flex;align-items:center;gap:6px;margin:0 0 20px;padding:7px 16px;border:1.5px solid rgba(255,255,255,.45);border-radius:999px;color:#fff;font-weight:800;font-size:.9rem;text-decoration:none}
+.base-embed .idx-kicker{font-size:.8rem;font-weight:900;letter-spacing:.22em;color:#b34d00;margin:0 0 10px;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}.idx-logo{font-family:Inter,"Helvetica Neue",Arial,sans-serif;font-size:26px;font-weight:900;letter-spacing:-.02em;color:#241a12}.idx-brand-ja{font-family:"Zen Maru Gothic","Hiragino Maru Gothic ProN",sans-serif;font-size:clamp(19px,5.2vw,23px);font-weight:900;letter-spacing:.01em;color:#241a12}
+.base-embed .idx-back{display:inline-flex;align-items:center;gap:6px;margin:0 0 20px;padding:7px 16px;border:1.5px solid #e8c39a;background:#fff;border-radius:999px;color:#8a4a00;font-weight:800;font-size:.9rem;text-decoration:none}
 .base-embed .idx-back:hover{border-color:#ffb27a;color:#ffb27a}
 .base-embed .idx-title{font-size:clamp(2rem,6vw,3.2rem);line-height:1.2;margin:0 0 14px;font-weight:900}
 .base-embed .idx-title .o{color:#ff6a00}
-.base-embed .idx-lead{max-width:44em;color:#d7e0ea;margin:0 0 26px;font-size:1rem}
-.base-embed .idx-lead strong{color:#fff}
+.base-embed .idx-lead{max-width:44em;color:#5d4a38;margin:0 0 26px;font-size:1rem}.idx-lead strong{color:#241a12}
+.base-embed .idx-lead strong{color:#241a12}
 .base-embed .tape{background:#ff6a00;color:#fff;white-space:nowrap;overflow:hidden;transform:rotate(-1.2deg) scale(1.03);margin:6px -10px 0;box-shadow:0 6px 18px rgba(0,0,0,.25)}
 .base-embed .tape-inner{display:inline-block;padding:7px 0;font-weight:800;font-size:.85rem;letter-spacing:.14em;animation:base-tape 30s linear infinite}
 @keyframes base-tape{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-.base-embed .head-space{height:34px;background:#0f2740}
+.base-embed .head-space{height:34px;background:#fff7eb}
 .base-embed .flow{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:-8px 0 8px}
 .base-embed .flow-step{background:#fff;border:1px solid #dde1e7;border-radius:14px;padding:16px 18px;box-shadow:0 10px 30px rgba(15,39,64,.10)}
 .base-embed .flow-step .n{font-family:"Archivo",sans-serif;font-weight:800;color:#ff6a00;font-size:1.3rem;line-height:1}
@@ -192,7 +192,7 @@ footer .wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
 .base-embed .idx-more:hover{background:rgba(255,106,0,.12)}
 .base-embed .filters{display:flex;flex-wrap:wrap;gap:8px;margin:30px 0 18px}
 .base-embed .chip{display:inline-flex;align-items:center;padding:6px 16px;border-radius:999px;border:1.5px solid #dde1e7;background:#fff;color:#4c5563;font-weight:700;font-size:.9rem;text-decoration:none;cursor:pointer}
-.base-embed .chip[aria-pressed="true"]{background:#0f2740;border-color:#0f2740;color:#fff}
+.base-embed .chip[aria-pressed="true"]{background:#ff6a00;border-color:#ff6a00;color:#fff}
 .base-embed .count-note{color:#4c5563;font-size:.9rem;margin:0 0 14px}
 .base-embed .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:22px;padding-bottom:10px}
 .base-embed .card{background:#fff;border:1px solid #dde1e7;border-radius:18px;overflow:hidden;box-shadow:0 10px 30px rgba(15,39,64,.10);display:flex;flex-direction:column;padding:0;transition:transform .25s ease}

@@ -178,19 +178,19 @@ footer .wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
 .base-embed .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
 .base-embed .latin{font-family:"Archivo","Zen Kaku Gothic New",sans-serif;letter-spacing:.08em}
 .base-embed .lg-o{color:#ff6a00}.base-embed .lg-dot{color:#ff6a00;font-weight:900;font-size:1.12em}
-.base-embed .idx-head{background:#0f2740;color:#fff;overflow:hidden}
+.base-embed .idx-head{background:linear-gradient(180deg,#fff1de 0,#fff7eb 100%);color:#241a12;overflow:hidden;border-bottom:3px solid #ff6a00}
 .base-embed .idx-head .wrap{padding-top:44px;padding-bottom:0}
-.base-embed .idx-kicker{font-size:.8rem;font-weight:700;letter-spacing:.22em;color:#ffb27a;margin:0 0 10px}
-.base-embed .idx-back{display:inline-flex;align-items:center;gap:6px;margin:0 0 20px;padding:7px 16px;border:1.5px solid rgba(255,255,255,.45);border-radius:999px;color:#fff;font-weight:800;font-size:.9rem;text-decoration:none}
+.base-embed .idx-kicker{font-size:.8rem;font-weight:900;letter-spacing:.22em;color:#b34d00;margin:0 0 10px;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}.idx-logo{font-family:Inter,"Helvetica Neue",Arial,sans-serif;font-size:26px;font-weight:900;letter-spacing:-.02em;color:#241a12}.idx-brand-ja{font-family:"Zen Maru Gothic","Hiragino Maru Gothic ProN",sans-serif;font-size:clamp(19px,5.2vw,23px);font-weight:900;letter-spacing:.01em;color:#241a12}
+.base-embed .idx-back{display:inline-flex;align-items:center;gap:6px;margin:0 0 20px;padding:7px 16px;border:1.5px solid #e8c39a;background:#fff;border-radius:999px;color:#8a4a00;font-weight:800;font-size:.9rem;text-decoration:none}
 .base-embed .idx-back:hover{border-color:#ffb27a;color:#ffb27a}
 .base-embed .idx-title{font-size:clamp(2rem,6vw,3.2rem);line-height:1.2;margin:0 0 14px;font-weight:900}
 .base-embed .idx-title .o{color:#ff6a00}
-.base-embed .idx-lead{max-width:44em;color:#d7e0ea;margin:0 0 26px;font-size:1rem}
-.base-embed .idx-lead strong{color:#fff}
+.base-embed .idx-lead{max-width:44em;color:#5d4a38;margin:0 0 26px;font-size:1rem}.idx-lead strong{color:#241a12}
+.base-embed .idx-lead strong{color:#241a12}
 .base-embed .tape{background:#ff6a00;color:#fff;white-space:nowrap;overflow:hidden;transform:rotate(-1.2deg) scale(1.03);margin:6px -10px 0;box-shadow:0 6px 18px rgba(0,0,0,.25)}
 .base-embed .tape-inner{display:inline-block;padding:7px 0;font-weight:800;font-size:.85rem;letter-spacing:.14em;animation:base-tape 30s linear infinite}
 @keyframes base-tape{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-.base-embed .head-space{height:34px;background:#0f2740}
+.base-embed .head-space{height:34px;background:#fff7eb}
 .base-embed .flow{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:-8px 0 8px}
 .base-embed .flow-step{background:#fff;border:1px solid #dde1e7;border-radius:14px;padding:16px 18px;box-shadow:0 10px 30px rgba(15,39,64,.10)}
 .base-embed .flow-step .n{font-family:"Archivo",sans-serif;font-weight:800;color:#ff6a00;font-size:1.3rem;line-height:1}
@@ -201,7 +201,7 @@ footer .wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
 .base-embed .idx-more:hover{background:rgba(255,106,0,.12)}
 .base-embed .filters{display:flex;flex-wrap:wrap;gap:8px;margin:30px 0 18px}
 .base-embed .chip{display:inline-flex;align-items:center;padding:6px 16px;border-radius:999px;border:1.5px solid #dde1e7;background:#fff;color:#4c5563;font-weight:700;font-size:.9rem;text-decoration:none;cursor:pointer}
-.base-embed .chip[aria-pressed="true"]{background:#0f2740;border-color:#0f2740;color:#fff}
+.base-embed .chip[aria-pressed="true"]{background:#ff6a00;border-color:#ff6a00;color:#fff}
 .base-embed .count-note{color:#4c5563;font-size:.9rem;margin:0 0 14px}
 .base-embed .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:22px;padding-bottom:10px}
 .base-embed .card{background:#fff;border:1px solid #dde1e7;border-radius:18px;overflow:hidden;box-shadow:0 10px 30px rgba(15,39,64,.10);display:flex;flex-direction:column;padding:0;transition:transform .25s ease}
@@ -294,7 +294,7 @@ def head(title, desc, url, orbitron=False, shippori=False):
 <link rel="stylesheet" href="/builder/features/assets/features.css">
 </head><body>
 <header class="site"><div class="wrap nav"><a class="logo" href="/builder/">DX-taro <b>じぶんでサイト作成</b></a>
-<nav><a href="/builder/">紹介ページ</a><a href="/builder/features/">機能一覧</a><a href="https://dx-taro.com/base/">Base一覧</a><a href="https://dx-taro.com/parts/">部品カタログ</a></nav>
+<nav><a href="/builder/">紹介ページ</a><a href="/builder/features/">機能一覧</a><a href="https://dx-taro.com/base/">Base一覧</a><a href="https://dx-taro.com/parts/?v=20261226">部品カタログ</a></nav>
 <a class="btn primary" style="min-height:44px;padding:8px 22px" href="https://dx-taro.web.app/signup">申し込む</a></div></header>
 """
 
@@ -319,7 +319,7 @@ FOOT = """
 </form></div>
 <footer><div class="wrap">
 <div>DX-taro じぶんでサイト作成<br>運営：Everyone's合同会社</div>
-<div><a href="/builder/">紹介ページ</a> ／ <a href="/builder/features/">機能一覧</a> ／ <a href="https://dx-taro.com/base/">Base一覧</a> ／ <a href="https://dx-taro.com/parts/">見せ方部品カタログ</a><br>
+<div><a href="/builder/">紹介ページ</a> ／ <a href="/builder/features/">機能一覧</a> ／ <a href="https://dx-taro.com/base/">Base一覧</a> ／ <a href="https://dx-taro.com/parts/?v=20261226">見せ方部品カタログ</a><br>
 <a href="/builder/privacy/">プライバシーポリシー</a> ／ <a href="/builder/terms/">利用規約</a> ／ <a href="/builder/tokushoho/">特定商取引法に基づく表記</a> ／ <a href="/builder/security/">セキュリティ</a></div>
 </div></footer>
 <script src="/builder/features/assets/features.js"></script>
@@ -371,8 +371,8 @@ feat("agnostic-ai","make","AI","AGNOSTIC AI（AI連携）",
 <p class="note">料金・無料枠・画像や動画の可否は2026年12月時点の目安です。各AIの料金や仕様は変わることがあるので、申し込み前に公式ページで確認してください。AIが読んだ情報は、そのAIの会社へ渡ります。入力する情報の扱いは、各AIの規約も確認してください。</p>""")
 
 feat("base-library","make","書","Base書庫（完成見本）",
- "業種ごとの完成見本が33件並んだ書庫です。ゼロから考えるのではなく、完成形に近い見本を開いて、自分の店の形に手直ししていくから速いのです。",
- [("一覧から開いて比べる","コンソールのBase一覧から見本を開いて、構成や雰囲気を比べられます。公開ページのBase一覧では上から6件が開け、その下は契約後に開けます。"),
+ "業種ごとの完成見本が35件並んだ書庫です。ゼロから考えるのではなく、完成形に近い見本を開いて、自分の店の形に手直ししていくから速いのです。",
+ [("一覧から開いて比べる","コンソールのBase一覧から見本を開いて、構成や雰囲気を比べられます。公開ページのBase一覧では上から7件が開け、その下は契約後に開けます。"),
   ("通常版と動画スクラブ版","見本によっては、通常版と動画スクラブ版を選んで開けます。採用したサイト全体が作成サイトに反映され編集が可能になります。この時点では、公開はされません。"),
   ("作成中のサイトから選んだ場合","先にサイトを作り、サイト一覧の「Base一覧」から見本を選んで「このサイトで作り始める」を押すと、今のページはすべて見本のページに置き換わります。今までページがあった場合は「現在のページはMY書庫に入れますか？」と確認が出て、「はい」でMY書庫に入れて切り替え、「保存しない」で保存されずに切り替え、「キャンセル」で元の編集サイトに戻ります。ページがまだ無い場合は、そのまま立ち上がります。"),
   ("手直しして自分の形にする","入れた直後は見本のままです。店名・写真・文章を替え、要らないページを消して、自分の形にしていきます。")],
@@ -384,7 +384,7 @@ feat("base-library","make","書","Base書庫（完成見本）",
  ["trial-my-library","parts","preview"],"")
 
 feat("parts","make","部","部品カタログ",
- "見せ方の部品が45件、番号と名前付きで並んでいます。AIはその見本を見て組み立てるので、気になった部品は番号や名前で指定できます。",
+ "見せ方の部品が326件、棚ごとに名前付きで並んでいます。AIはその見本を見て組み立てるので、気になった部品は名前で指定できます。",
  [("番号で指定できる","「P-21を入れて」と番号で言えます。横スライドカード、流れる画像帯、ビフォーアフター、FAQ、クーポンなど、見せ方の部品が揃っています。"),
   ("見本を見て組み立てる","部品カタログは見せ方の見本帳です。AIはカタログの見本を見て、ページに合わせて組み立てます。"),
   ("幅・角度・速さは言葉で","部品ごとに変えられる幅、大きさ、速さ、角度などはAIに言うと変えられます。横に流れる画像帯は「角度つけて」と言うと斜めにもなります。"),
@@ -393,7 +393,7 @@ feat("parts","make","部","部品カタログ",
   ("番号で頼む","AIに「P-21を入れて。スタッフ紹介に使いたい」と伝えます。"),
   ("言葉で調整する","「もっと大きく」「角度つけて斜めに流して」と、言葉で調整します。")],
  ["P-21を入れて","横スライドカードを付けて。マウスを当てると大きくなるように","流れる画像帯を角度つけて斜めに"],
- "部品カタログは公開ページでも見られます：https://dx-taro.com/parts/",
+ "部品カタログは公開ページでも見られます：https://dx-taro.com/parts/?v=20261226",
  ["base-library","agnostic-ai","preview"],"")
 
 feat("preview","make","◎","全画面プレビュー",
@@ -732,7 +732,7 @@ VISUAL = {
   + "".join(f'<div class="book"><div class="cov" style="background:{c}">{n}</div><div class="bt">{n}<small>完成見本</small></div></div>'
             for n,c in [("PLASMA FESTIVAL 2027","#7c3aed"),("LUMIÈRE（ルミエール）","#0f766e"),("Clair（クレール）","#db2777"),("ひだまり珈琲","#b45309"),
                         ("株式会社あおい製作所","#155e75"),("そらいろマルシェ","#a21caf"),("ひかりクリニック","#0e7490"),("料亭旅館 月待庵","#166534")])
-  + '</div>', "完成見本33件が並ぶ書庫。公開ページでは上から6件が開け、その下は契約後に開けます"),
+  + '</div>', "完成見本35件が並ぶ書庫。公開ページでは上から7件が開け、その下は契約後に開けます"),
 "preview": (_browser("大きいプレビュー ― 美容室のサイト（下書き）",
    '<p class="sub" style="margin-bottom:12px"><b>PC／タブレット／スマホ</b>　場所指定　自由範囲指定　カラー　閉じる</p>'
    '<h4>髪に、やさしい時間を。</h4><p class="sub">完全予約制のプライベートサロン</p><span class="cta">予約する</span>'),
@@ -860,6 +860,7 @@ def base_embed_html():
     # 画像とBaseへのリンクは絶対パス／絶対URLに（testoでもそのまま開けるように）
     html_part = html_part.replace('src="assets/', 'src="https://dx-taro.com/base/assets/')
     html_part = html_part.replace('href="#/base/', 'href="https://dx-taro.com/base/#/base/')
+    html_part = html_part.replace('href="ikioidou/"', 'href="https://dx-taro.com/base/ikioidou/"')
     # お問い合わせはmailtoを立ち上げず、その場の問い合わせフォームを開く
     html_part = re.sub(r'<a class="open-btn ghost contact" href="mailto:[^"]*">[^<]*</a>',
                        '<button type="button" class="open-btn ghost contact" data-contact-open>問い合わせする →</button>',
@@ -882,11 +883,11 @@ def base_embed_html():
       var ok=f==="all"||card.getAttribute("data-cat")===f;
       card.style.display=ok?"":"none";if(ok)shown++;
     });
-    if(note)note.textContent="Base "+shown+"件を表示中（全33件） — 上から6件は開けます。その下は契約後に開けます";
+    if(note)note.textContent="Base "+shown+"件を表示中（全35件） — 上から7件は開けます。その下は契約後に開けます";
   });});
 })();</script>"""
     all_link = ('<div class="wrap base-all"><a class="btn primary" href="https://dx-taro.com/base/">'
-                'Base一覧で全部見る（33件）→</a>'
+                'Base一覧で全部見る（35件）→</a>'
                 '<p class="vis-cap">ここではBase一覧のヘッダーからBASE 09までを載せていますが、全ての一覧はリンク先で確認できます。</p></div>')
     return html_part + all_link + "</div>" + script
 
@@ -1012,7 +1013,7 @@ def parts_embed_html():
                       "(function () { var root=document.querySelector('.parts-embed'); if(!root) return;", 1)
     script = ("<script>(function(){\n  var root=document.querySelector(\".parts-embed\");if(!root)return;\n"
               + js + "\n})();\n" + vjs + "})();</script>")
-    all_link = ('<div class="wrap parts-all"><a class="btn primary" href="https://dx-taro.com/parts/">'
+    all_link = ('<div class="wrap parts-all"><a class="btn primary" href="https://dx-taro.com/parts/?v=20261226">'
                 '部品カタログで全部見る（45件）→</a>'
                 '<p class="vis-cap">ここでは部品カタログのヘッダーからP-06「スクロールで寄るズーム」までを'
                 '載せていますが、全ての一覧はリンク先で確認できます。</p></div>')

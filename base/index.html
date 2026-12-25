@@ -21,7 +21,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="/dx-taro-icon-32.png">
 <link rel="apple-touch-icon" href="/dx-taro-apple-touch-icon.png">
 <title>Base一覧｜見本サイトの書庫 — DX-taro. じぶんでサイト作成</title>
-    <meta name="description" content="フェス・美容室・エステ・カフェ・会社・サービス紹介から、マルシェ・クリニック・旅館・料亭・レストラン・居酒屋、デイサービス・老人ホーム・グループホーム・運送会社・歯科医院・スーパー・道の駅・不動産・中古車・板金塗装・チューニング・自転車・八百屋・ラーメン・寿司・蕎麦・カレー・サイト制作請負まで全34件。作ってきた見本サイト（Base）の一覧です。クリックするとそのBaseのページがそのまま開きます。Baseは完成型ではなく、頭の中のイメージを固めるための土台。デザインが決まっていなければ、一番近いBaseから変更して作れます。" />
+    <meta name="description" content="フェス・デザイン事務所・美容室・エステ・カフェ・会社・サービス紹介から、マルシェ・クリニック・旅館・料亭・レストラン・居酒屋、デイサービス・老人ホーム・グループホーム・運送会社・歯科医院・スーパー・道の駅・不動産・中古車・板金塗装・チューニング・自転車・八百屋・ラーメン・寿司・蕎麦・カレー・サイト制作請負まで全35件。作ってきた見本サイト（Base）の一覧です。クリックするとそのBaseのページがそのまま開きます。Baseは完成型ではなく、頭の中のイメージを固めるための土台。デザインが決まっていなければ、一番近いBaseから変更して作れます。" />
     <style>
       button, [role="button"], select, summary, a.btn, a.chip, a.backbtn, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
     </style>
@@ -57,15 +57,17 @@
       .lg-dot{ color:#f97316; font-weight:900; }
 
       /* ---------- index header ---------- */
-      .idx-head{ background:var(--navy); color:#fff; overflow:hidden; }
+      .idx-head{ background:linear-gradient(180deg,#fff1de 0,#fff7eb 100%); color:#241a12; overflow:hidden; border-bottom:3px solid var(--accent); }
       .idx-head .wrap{ padding-top:44px; padding-bottom:0; }
-      .idx-kicker{ font-family:Inter,"Helvetica Neue",Arial,sans-serif; font-size:.8rem; font-weight:900; letter-spacing:.22em; color:#ffb27a; margin:0 0 10px; }
-      .idx-back{ display:inline-flex; align-items:center; gap:6px; margin:0 0 20px; padding:7px 16px; border:1.5px solid rgba(255,255,255,.45); border-radius:999px; color:#fff; font-weight:800; font-size:.9rem; text-decoration:none; }
-      .idx-back:hover{ border-color:#ffb27a; color:#ffb27a; }
+      .idx-kicker{ font-size:.8rem; font-weight:900; letter-spacing:.22em; color:#b34d00; margin:0 0 10px; display:flex; align-items:baseline; gap:12px; flex-wrap:wrap; }
+      .idx-logo{ font-family:Inter,"Helvetica Neue",Arial,sans-serif; font-size:26px; font-weight:900; letter-spacing:-.02em; color:#241a12; }
+      .idx-brand-ja{ font-family:"Zen Maru Gothic","Hiragino Maru Gothic ProN",sans-serif; font-size:clamp(19px,5.2vw,23px); font-weight:900; letter-spacing:.01em; color:#241a12; }
+      .idx-back{ display:inline-flex; align-items:center; gap:6px; margin:0 0 20px; padding:7px 16px; border:1.5px solid #e8c39a; background:#fff; border-radius:999px; color:#8a4a00; font-weight:800; font-size:.9rem; text-decoration:none; }
+      .idx-back:hover{ border-color:var(--accent); color:var(--accent); }
       .idx-head h1{ font-size:clamp(2rem,6vw,3.2rem); line-height:1.2; margin:0 0 14px; font-weight:900; }
       .idx-head h1 .o{ color:var(--accent); }
-      .idx-lead{ max-width:44em; color:#d7e0ea; margin:0 0 26px; font-size:1rem; }
-      .idx-lead strong{ color:#fff; }
+      .idx-lead{ max-width:44em; color:#5d4a38; margin:0 0 26px; font-size:1rem; }
+      .idx-lead strong{ color:#241a12; }
       .tape{
         background:var(--accent); color:#fff; white-space:nowrap; overflow:hidden;
         transform:rotate(-1.2deg) scale(1.03); margin:6px -10px 0;
@@ -73,7 +75,7 @@
       }
       .tape-inner{ display:inline-block; padding:7px 0; font-weight:800; font-size:.85rem; letter-spacing:.14em; animation:tape 30s linear infinite; }
       @keyframes ryokantape{ from{ transform:translateX(0);} to{ transform:translateX(-50%);} }
-      .head-space{ height:34px; background:var(--navy); }
+      .head-space{ height:34px; background:#fff7eb; }
 
       /* ---------- flow strip ---------- */
       .flow{ display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin:-8px 0 8px; }
@@ -89,7 +91,7 @@
         border:1.5px solid var(--line); background:var(--surface); color:var(--ink2);
         font-weight:700; font-size:.9rem; text-decoration:none; cursor:pointer;
       }
-      .chip[aria-pressed="true"]{ background:var(--navy); border-color:var(--navy); color:#fff; }
+      .chip[aria-pressed="true"]{ background:var(--accent); border-color:var(--accent); color:#fff; }
       .count-note{ color:var(--ink2); font-size:.9rem; margin:0 0 14px; }
 
       /* ---------- cards ---------- */
@@ -4074,10 +4076,10 @@ background: var(--soba-indigo-deep); color: #cfc7ae; padding: 40px 16px 34px; ma
       <header class="idx-head">
         <div class="wrap">
           <a class="idx-back" href="https://dx-taro.com/builder/">← じぶんでサイト作成へ戻る</a>
-          <p class="idx-kicker latin">DX<span class="lg-o">-</span>taro<span class="lg-dot">.</span> — SITE BASE LIBRARY</p>
+          <p class="idx-kicker"><span class="idx-logo">DX-taro<span class="lg-dot">.</span></span><span class="idx-brand-ja">じぶんでサイト作成</span><span class="latin">— SITE BASE LIBRARY</span></p>
           <h1>Base<span class="o">一覧</span>｜見本サイトの書庫</h1>
           <p class="idx-lead">
-            ここにあるのは、実際に作ってきた<strong>見本サイト（Base）</strong>です。フェスから美容室、エステ、カフェ、会社、サービス紹介、マルシェ、クリニック、旅館・料亭、レストラン、居酒屋、そしてデイサービス・老人ホーム・グループホームといった介護、運送会社、歯科医院、スーパー、道の駅、不動産、中古車、板金塗装、チューニング、自転車、八百屋、ラーメン、寿司、蕎麦、カレー、そしてサイト制作請負まで、かなりの幅が揃いました。
+            ここにあるのは、実際に作ってきた<strong>見本サイト（Base）</strong>です。フェスからデザイン事務所、美容室、エステ、カフェ、会社、サービス紹介、マルシェ、クリニック、旅館・料亭、レストラン、居酒屋、そしてデイサービス・老人ホーム・グループホームといった介護、運送会社、歯科医院、スーパー、道の駅、不動産、中古車、板金塗装、チューニング、自転車、八百屋、ラーメン、寿司、蕎麦、カレー、そしてサイト制作請負まで、かなりの幅が揃いました。
             カードをクリックすると、<strong>そのBaseのページがそのまま開きます</strong>。まずは、どんなサイトが作れるのか、目で見て確かめてみてください。
           </p>
         </div>
@@ -4114,7 +4116,7 @@ background: var(--soba-indigo-deep); color: #cfc7ae; padding: 40px 16px 34px; ma
           <a class="chip" href="#/" data-filter="company" aria-pressed="false">企業</a>
           <a class="chip" href="#/" data-filter="service" aria-pressed="false">サービス・LP</a>
         </nav>
-        <p class="count-note" id="count-note">Base 34件 — 上から6件は開けます。その下は契約後に開けます</p>
+        <p class="count-note" id="count-note">Base 35件 — 上から7件は開けます。その下は契約後に開けます</p>
 
         <div class="cards" id="cards">
           <!-- 01 FESTIVAL -->
@@ -4134,20 +4136,19 @@ background: var(--soba-indigo-deep); color: #cfc7ae; padding: 40px 16px 34px; ma
             </div>
           </article>
 
-          <!-- 02 SALON -->
-          <article class="card" data-cat="shop">
+          <!-- NEW IKIOIDO -->
+          <article class="card" data-cat="company">
             <div class="thumb">
-              <img src="assets/933e34151ca642cf.jpg" alt="ヘアサロン LUMIÈRE の店内とモデル" loading="lazy" />
-              <span class="no">BASE 02</span>
+              <img src="https://dx-taro.com/kushiyaki/assets/img/hero.jpg" alt="勢い堂のメインビジュアル" loading="lazy" />
+              <span class="no">NEW</span>
             </div>
             <div class="body">
-              <div class="tags"><span class="tag hot">美容室</span><span class="tag">落ち着いた</span><span class="tag">黒基調</span></div>
-              <h2>LUMIÈRE（ルミエール）</h2>
-              <p class="catch">「髪に、静かな贅沢を。」</p>
-              <p class="desc">美容室の1ページ完結型Base。コンセプト、メニュー・料金、スタイリスト、店舗情報まで一枚に集約。小さなお店はLP型で充分、という形の見本です。</p>
-              <p class="meta"><b>向いている人：</b>美容室・理容室・個人サロン ／ <b>構成：</b>LP型＋契約・申し込み一覧・規約ページ</p>
-              <a class="open-btn" href="#/base/salon">通常版を開く →</a>
-              <a class="open-btn ghost" href="#/base/salon-scrub">動画スクラブ版を開く →</a>
+              <div class="tags"><span class="tag hot">デザイン事務所</span><span class="tag">巨大文字</span><span class="tag">動き主役</span></div>
+              <h2>勢い堂</h2>
+              <p class="catch">「勢いで、目を奪う。」</p>
+              <p class="desc">巨大な文字と強い色と動きで、見た人の指を止めるデザイン事務所のBase。ブランド、サイト、パッケージ、キャンペーンまで、勢いそのものを見せる型です。</p>
+              <p class="meta"><b>向いている人：</b>デザイン事務所・制作会社・ブランド ／ <b>構成：</b>1ページ型（巨大タイポ＋動き＋問い合わせ）</p>
+              <a class="open-btn" href="ikioidou/">このBaseを開く →</a>
               <a class="open-btn ghost contact" href="mailto:admin@agent-partners.space">お問い合わせ →</a>
             </div>
           </article>
@@ -4222,6 +4223,7 @@ background: var(--soba-indigo-deep); color: #cfc7ae; padding: 40px 16px 34px; ma
               <a class="open-btn ghost contact" href="mailto:admin@agent-partners.space">お問い合わせ →</a>
             </div>
           </article>
+
           <!-- 07 MARCHE -->
           <article class="card" data-cat="event">
             <div class="thumb">
@@ -4239,6 +4241,25 @@ background: var(--soba-indigo-deep); color: #cfc7ae; padding: 40px 16px 34px; ma
               <a class="open-btn ghost contact" href="mailto:admin@agent-partners.space">お問い合わせ →</a>
             </div>
           </article>
+
+          <!-- 02 SALON -->
+          <article class="card" data-cat="shop">
+            <div class="thumb">
+              <img src="assets/933e34151ca642cf.jpg" alt="ヘアサロン LUMIÈRE の店内とモデル" loading="lazy" />
+              <span class="no">BASE 02</span>
+            </div>
+            <div class="body">
+              <div class="tags"><span class="tag hot">美容室</span><span class="tag">落ち着いた</span><span class="tag">黒基調</span></div>
+              <h2>LUMIÈRE（ルミエール）</h2>
+              <p class="catch">「髪に、静かな贅沢を。」</p>
+              <p class="desc">美容室の1ページ完結型Base。コンセプト、メニュー・料金、スタイリスト、店舗情報まで一枚に集約。小さなお店はLP型で充分、という形の見本です。</p>
+              <p class="meta"><b>向いている人：</b>美容室・理容室・個人サロン ／ <b>構成：</b>LP型＋契約・申し込み一覧・規約ページ</p>
+              <span class="open-btn ghost" aria-disabled="true">契約後に開けます</span>
+              <span class="open-btn ghost" aria-disabled="true">契約後に開けます</span>
+              <a class="open-btn ghost contact" href="mailto:admin@agent-partners.space">お問い合わせ →</a>
+            </div>
+          </article>
+
           <!-- 08 CLINIC -->
           <article class="card" data-cat="company">
             <div class="thumb">
@@ -4256,6 +4277,7 @@ background: var(--soba-indigo-deep); color: #cfc7ae; padding: 40px 16px 34px; ma
               <a class="open-btn ghost contact" href="mailto:admin@agent-partners.space">お問い合わせ →</a>
             </div>
           </article>
+
           <!-- 03 ESTHE -->
           <article class="card" data-cat="shop">
             <div class="thumb">
@@ -4273,6 +4295,7 @@ background: var(--soba-indigo-deep); color: #cfc7ae; padding: 40px 16px 34px; ma
               <a class="open-btn ghost contact" href="mailto:admin@agent-partners.space">お問い合わせ →</a>
             </div>
           </article>
+
           <!-- 10 RYOTEI -->
           <article class="card" data-cat="shop">
             <div class="thumb">
@@ -4290,6 +4313,7 @@ background: var(--soba-indigo-deep); color: #cfc7ae; padding: 40px 16px 34px; ma
               <a class="open-btn ghost contact" href="mailto:admin@agent-partners.space">お問い合わせ →</a>
             </div>
           </article>
+
           <!-- 11 FRENCH -->
           <article class="card" data-cat="shop">
             <div class="thumb">
@@ -4307,6 +4331,7 @@ background: var(--soba-indigo-deep); color: #cfc7ae; padding: 40px 16px 34px; ma
               <a class="open-btn ghost contact" href="mailto:admin@agent-partners.space">お問い合わせ →</a>
             </div>
           </article>
+
           <!-- 12 DINER -->
           <article class="card" data-cat="shop">
             <div class="thumb">
@@ -4324,6 +4349,7 @@ background: var(--soba-indigo-deep); color: #cfc7ae; padding: 40px 16px 34px; ma
               <a class="open-btn ghost contact" href="mailto:admin@agent-partners.space">お問い合わせ →</a>
             </div>
           </article>
+
           <!-- 13 VERDE -->
           <article class="card" data-cat="shop">
             <div class="thumb">
@@ -4341,6 +4367,7 @@ background: var(--soba-indigo-deep); color: #cfc7ae; padding: 40px 16px 34px; ma
               <a class="open-btn ghost contact" href="mailto:admin@agent-partners.space">お問い合わせ →</a>
             </div>
           </article>
+
           <!-- 14 HOMURA -->
           <article class="card" data-cat="shop">
             <div class="thumb">
@@ -4358,6 +4385,7 @@ background: var(--soba-indigo-deep); color: #cfc7ae; padding: 40px 16px 34px; ma
               <a class="open-btn ghost contact" href="mailto:admin@agent-partners.space">お問い合わせ →</a>
             </div>
           </article>
+
           <!-- 15 LUCE -->
           <article class="card" data-cat="shop">
             <div class="thumb">
@@ -4375,6 +4403,7 @@ background: var(--soba-indigo-deep); color: #cfc7ae; padding: 40px 16px 34px; ma
               <a class="open-btn ghost contact" href="mailto:admin@agent-partners.space">お問い合わせ →</a>
             </div>
           </article>
+
           <!-- 16 DAY SERVICE -->
           <article class="card" data-cat="service">
             <div class="thumb">
@@ -4392,6 +4421,7 @@ background: var(--soba-indigo-deep); color: #cfc7ae; padding: 40px 16px 34px; ma
               <a class="open-btn ghost contact" href="mailto:admin@agent-partners.space">お問い合わせ →</a>
             </div>
           </article>
+
           <!-- 17 CARE HOME -->
           <article class="card" data-cat="service">
             <div class="thumb">
@@ -4409,6 +4439,7 @@ background: var(--soba-indigo-deep); color: #cfc7ae; padding: 40px 16px 34px; ma
               <a class="open-btn ghost contact" href="mailto:admin@agent-partners.space">お問い合わせ →</a>
             </div>
           </article>
+
           <!-- 18 TRANSPORT -->
           <article class="card" data-cat="company">
             <div class="thumb">
@@ -4426,6 +4457,7 @@ background: var(--soba-indigo-deep); color: #cfc7ae; padding: 40px 16px 34px; ma
               <a class="open-btn ghost contact" href="mailto:admin@agent-partners.space">お問い合わせ →</a>
             </div>
           </article>
+
           <!-- 19 GROUP HOME -->
           <article class="card" data-cat="service">
             <div class="thumb">
@@ -4443,6 +4475,7 @@ background: var(--soba-indigo-deep); color: #cfc7ae; padding: 40px 16px 34px; ma
               <a class="open-btn ghost contact" href="mailto:admin@agent-partners.space">お問い合わせ →</a>
             </div>
           </article>
+
           <!-- 20 DENTAL -->
           <article class="card" data-cat="company">
             <div class="thumb">
@@ -4460,6 +4493,7 @@ background: var(--soba-indigo-deep); color: #cfc7ae; padding: 40px 16px 34px; ma
               <a class="open-btn ghost contact" href="mailto:admin@agent-partners.space">お問い合わせ →</a>
             </div>
           </article>
+
           <!-- 21 MARKET -->
           <article class="card" data-cat="shop">
             <div class="thumb">
@@ -4477,6 +4511,7 @@ background: var(--soba-indigo-deep); color: #cfc7ae; padding: 40px 16px 34px; ma
               <a class="open-btn ghost contact" href="mailto:admin@agent-partners.space">お問い合わせ →</a>
             </div>
           </article>
+
           <!-- 22 道の駅 もみじ谷 -->
           <article class="card" data-cat="shop">
             <div class="thumb">
@@ -4603,11 +4638,6 @@ background: var(--soba-indigo-deep); color: #cfc7ae; padding: 40px 16px 34px; ma
             </div>
           </article>
 
-
-
-
-
-
           <!-- 29 麺屋 たまき -->
           <article class="card" data-cat="shop">
             <div class="thumb">
@@ -4697,6 +4727,7 @@ background: var(--soba-indigo-deep); color: #cfc7ae; padding: 40px 16px 34px; ma
               <a class="open-btn ghost contact" href="mailto:admin@agent-partners.space">お問い合わせ →</a>
             </div>
           </article>
+
           <!-- 34 RAIHOKEN -->
           <article class="card" data-cat="shop">
             <div class="thumb">
@@ -14523,7 +14554,7 @@ requestAnimationFrame(function(){ requestAnimationFrame(sweep); });
         var META = {
           index: {
             title: "Base一覧｜見本サイトの書庫 — DX-taro じぶんでサイト作成",
-            desc: "フェス・美容室・エステ・カフェ・会社・サービス紹介から、マルシェ・クリニック・旅館・料亭・レストラン・居酒屋、デイサービス・老人ホーム・グループホーム・運送会社・歯科医院・スーパー・道の駅・不動産・中古車・板金塗装・チューニング・自転車・八百屋・ラーメン・寿司・蕎麦・カレー・サイト制作請負まで全34件。作ってきた見本サイト（Base）の一覧です。クリックするとそのBaseのページがそのまま開きます。Baseは完成型ではなく、頭の中のイメージを固めるための土台。デザインが決まっていなければ、一番近いBaseから変更して作れます。"
+            desc: "フェス・デザイン事務所・美容室・エステ・カフェ・会社・サービス紹介から、マルシェ・クリニック・旅館・料亭・レストラン・居酒屋、デイサービス・老人ホーム・グループホーム・運送会社・歯科医院・スーパー・道の駅・不動産・中古車・板金塗装・チューニング・自転車・八百屋・ラーメン・寿司・蕎麦・カレー・サイト制作請負まで全35件。作ってきた見本サイト（Base）の一覧です。クリックするとそのBaseのページがそのまま開きます。Baseは完成型ではなく、頭の中のイメージを固めるための土台。デザインが決まっていなければ、一番近いBaseから変更して作れます。"
           },
           festival: {
             title: "PLASMA FESTIVAL 2027｜音楽フェス公式サイト — Base見本（イベント・フェス）",
@@ -14786,7 +14817,7 @@ raihoken: { contract: "｜ご利用案内", applications: "｜申し込み一覧
               card.style.display = ok ? "" : "none";
               if (ok) shown++;
             });
-            note.textContent = "Base " + shown + "件 — 上から6件は開けます。その下は契約後に開けます";
+            note.textContent = "Base " + shown + "件 — 上から7件は開けます。その下は契約後に開けます";
           });
         });
 
