@@ -263,8 +263,9 @@ JS = r"""
 })();
 """
 
-GTM = """<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-MV2Q72HJ"></script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());</script>"""
+GTM = """<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-MV2Q72HJ');</script>
+<!-- End Google Tag Manager -->"""
 
 def head(title, desc, url, orbitron=False, shippori=False):
     font = "Zen+Kaku+Gothic+New:wght@500;700;900" + ("&family=Orbitron:wght@800;900" if orbitron else "") \
