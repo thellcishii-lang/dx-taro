@@ -6,7 +6,14 @@
   var done = document.getElementById("dxContactDone");
   var err = document.getElementById("dxContactErr");
   var source = modal.getAttribute("data-contact-source") || "dx-taro";
+  /* generate_lead の contact_source は入口ごとに分けられる（未指定なら source と同じ） */
+  var leadSource = modal.getAttribute("data-contact-lead-source") || source;
   var store = modal.getAttribute("data-contact-store") || document.title;
+  var msgRequired = modal.getAttribute("data-msg-required") ||
+    "お名前・メールアドレス・メッセージを入力してください。";
+  var msgFailed = modal.getAttribute("data-msg-failed") ||
+    "送信に失敗しました。時間をおいてもう一度お試しください。";
+  var msgHead = modal.getAttribute("data-msg-head");
   var closeTimer = null;
   var lastOpener = null;
 
@@ -61,19 +68,23 @@
     var message = form.elements.message.value.trim();
     var website = form.elements.website ? form.elements.website.value : "";
     if (!name || !/.+@.+\..+/.test(email) || !message) {
-      err.textContent = "お名前・メールアドレス・メッセージを入力してください。";
+      err.textContent = msgRequired;
       err.style.display = "block";
       return;
     }
     err.style.display = "none";
     var btn = form.querySelector('button[type="submit"]');
     if (btn) btn.disabled = true;
+    var head = msgHead
+      ? msgHead.replace("{store}", store).replace("{kind}", kind)
+          .replace("{title}", document.title).replace("{url}", location.href)
+      : "【" + store + "へのお問い合わせ】\n種類：" + kind +
+        "\nページ：" + document.title + "\nURL：" + location.href + "\n\n";
     var payload = {
       source: source,
       name: name,
       email: email,
-      message: "【" + store + "へのお問い合わせ】\n種類：" + kind +
-        "\nページ：" + document.title + "\nURL：" + location.href + "\n\n" + message,
+      message: head + message,
       website: website
     };
     postContact(payload).then(function (r) {
@@ -89,13 +100,13 @@
     }).then(function (r) {
       if (!r.ok) throw new Error("send failed");
       window.dataLayer = window.dataLayer || [];
-      window.dataLayer.push({ event: "generate_lead", contact_source: source });
+      window.dataLayer.push({ event: "generate_lead", contact_source: leadSource });
       form.reset();
       form.style.display = "none";
       done.style.display = "block";
       closeTimer = setTimeout(closeModal, 2600);
     }).catch(function () {
-      err.textContent = "送信に失敗しました。時間をおいてもう一度お試しください。";
+      err.textContent = msgFailed;
       err.style.display = "block";
     }).then(function () {
       if (btn) btn.disabled = false;

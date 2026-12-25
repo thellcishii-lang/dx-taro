@@ -485,7 +485,8 @@
         .rv{opacity:1;transform:none}
       }
     </style>
-  </head>
+  <link rel="stylesheet" href="/assets/contact-modal.css?v=20261226">
+</head>
   <body>
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-MV2Q72HJ" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div id="progress" aria-hidden="true"></div>
@@ -524,7 +525,7 @@
           <a href="#products">Products</a>
           <a href="#sitebuilder">Site creation</a>
         </nav>
-        <a class="btn btn-org btn-sm head-cta" href="mailto:admin@agent-partners.space">Contact</a>
+        <button type="button" class="btn btn-org btn-sm head-cta" data-contact-source="dx-taro" data-contact-lead-source="intl-top" data-open-contact style="font:inherit;cursor:pointer">Contact</button>
     <details class="lang">
       <summary><span aria-hidden="true">🌐</span> <span class="lang-cur">English</span></summary>
       <div class="lang-menu">
@@ -813,11 +814,11 @@
             </a>
             <article class="product soon shine rv d1">
               <span class="p-tag">WEB BUILDER</span>
-              <h3>DX-taro<span class="taro-dot" aria-hidden="true">.</span> じぶんでサイト作成</h3>
+              <h3>DX-taro<span class="taro-dot" aria-hidden="true">.</span> BUiLD YOUR SiTE YOURSELF</h3>
               <p class="p-sub">Build a website just by talking with AI</p>
               <p class="desc">There is no editing screen. You decide the site you want by talking with the AI, then refine it in words while watching the preview. A system that lets you build even richly animated sites yourself.</p>
               <div class="price">
-                <a class="btn btn-org" href="/builder/en/">Visit the じぶんでサイト作成 page →</a>
+                <a class="btn btn-org" href="/builder/en/">Visit the BUiLD YOUR SiTE YOURSELF page →</a>
               </div>
               <p style="margin-top:14px"><a href="/base/" style="color:#ffa41f;font-weight:700;text-decoration:none">See sample sites →</a></p>
             </article>
@@ -845,15 +846,15 @@
           <div class="rv">
             <p class="sec-tag">SITE BUILDER</p>
             <h2 class="big">You can recreate <span class="accent">this page’s “motion”</span> <br />exactly as it is.</h2>
-            <p>Spinning rings, flowing text, numbers that move as if alive — this very landing page is a working example of a site you can build with じぶんでサイト作成. No production knowledge needed: just talk with the AI, and you can build a site full of motion like this yourself. Start building your site by talking with your AI.</p>
+            <p>Spinning rings, flowing text, numbers that move as if alive — this very landing page is a working example of a site you can build with BUiLD YOUR SiTE YOURSELF. No production knowledge needed: just talk with the AI, and you can build a site full of motion like this yourself. Start building your site by talking with your AI.</p>
             <div class="float-chips" aria-hidden="true">
               <span>No editing screen</span><span>Create it by talking with AI</span><span>Refine it while watching the preview</span><span>Select a range and say “fix this”</span><span>Publish with a single button</span>
             </div>
             <div style="margin-top:34px">
-              <span class="badge-soon">DX-taro. じぶんでサイト作成</span>
+              <span class="badge-soon">DX-taro. BUiLD YOUR SiTE YOURSELF</span>
             </div>
             <div class="cta-btns" style="margin-top:26px">
-              <a class="btn btn-org" href="/builder/en/">Visit the じぶんでサイト作成 page →</a>
+              <a class="btn btn-org" href="/builder/en/">Visit the BUiLD YOUR SiTE YOURSELF page →</a>
               <a class="btn btn-ghost" href="/base/">See sample sites (Base)</a>
               <a class="btn btn-ghost" href="/parts/">Presentation parts catalog</a>
             </div>
@@ -867,9 +868,10 @@
         <div class="wrap">
           <div class="cta-box rv">
             <h2>First, the moment you try it — <br />“That’s it! That’s the one!”</h2>
-            <p>DX isn’t something you learn by hearing it explained — you feel it first-hand. From streamlining estimates and invoices to agency management and site creation, if any of these systems catch your eye, please feel free to reach out by email.</p>
+            <p>DX isn’t something you learn by hearing it explained — you feel it first-hand. From streamlining estimates and invoices to agency management and site creation, if any of these systems catch your eye, please feel free to sign up or reach out.</p>
             <div class="cta-btns">
-              <a class="btn btn-org" href="mailto:admin@agent-partners.space">Contact us by email</a>
+              <a class="btn btn-org" href="https://dx-taro.web.app/signup?lang=en">Sign up</a>
+              <button type="button" class="btn btn-ghost" data-contact-source="dx-taro" data-contact-lead-source="intl-top" data-open-contact style="font:inherit;cursor:pointer">Contact us</button>
               <a class="btn btn-ghost" href="https://www.instagram.com/dx_taro_com/" target="_blank" rel="noopener">Instagram @dx_taro_com</a>
             </div>
           </div>
@@ -1088,5 +1090,11 @@
         });
       });
     </script>
-  </body>
+  <div class="dx-contact-modal" id="dxContactModal" data-contact-source="dx-taro" data-contact-lead-source="intl-top" data-contact-store="DX-taro" data-msg-required="Please enter your name, email address and message." data-msg-failed="Sending failed. Please wait a while and try again." data-msg-head="[Enquiry about {store}]
+Type: {kind}
+Page: {title}
+URL: {url}
+
+" role="dialog" aria-modal="true" aria-labelledby="dxContactTitle" aria-hidden="true"><div class="dx-contact-sheet"><button type="button" class="dx-contact-close" data-close-contact aria-label="Close">×</button><form id="dxContactForm" novalidate><h3 id="dxContactTitle">Contact us</h3><p class="dx-contact-sub">Questions about plans, pricing or signing up — send them here. We usually reply within 2 business days.</p><label>Your name<span class="dx-contact-req">Required</span></label><input name="name" type="text" autocomplete="name"><label>Email address<span class="dx-contact-req">Required</span></label><input name="email" type="email" autocomplete="email"><label>Type of enquiry</label><select name="kind"><option>About the site builder</option><option>About signing up / pricing</option><option>Other</option></select><label>Message<span class="dx-contact-req">Required</span></label><textarea name="message"></textarea><input class="dx-contact-honeypot" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true"><div class="dx-contact-err" id="dxContactErr" role="alert"></div><button class="dx-contact-submit" type="submit">Send enquiry</button></form><div class="dx-contact-done" id="dxContactDone"><div class="big">✉️</div><h3>Sent. Thank you.</h3><p class="dx-contact-sub" style="margin-top:10px">We usually reply within 2 business days.</p><button type="button" class="dx-contact-open-btn" data-contact-source="dx-taro" data-close-contact>Close</button></div></div></div><script src="/assets/contact-modal.js?v=20261226"></script>
+</body>
 </html>

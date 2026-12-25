@@ -6,7 +6,7 @@ kushiyaki/<pref-slug>/<city-slug>/index.html を生成し、
 kushiyaki/index.html（都道府県一覧）、kushiyaki/<pref-slug>/index.html、
 sitemap.xml の kushiyaki エントリを更新する。
 店名は「世界の串焼き〇〇店」（〇〇は市町村名から市/町/村/区を落とした形。例: 川越市→川越店）。
-本文テンプレートは tools/kushiyaki-template.html（testoで決めた川越店版由来）、
+本文テンプレートは tools/_kushiyaki-template.html（_始まりで公開対象外）（testoで決めた川越店版由来）、
 共有CSS/JSの原本は tools/kushiyaki-assets/（生成時に kushiyaki/assets/ へコピー。
 画像 kushiyaki/assets/img/ は既存の公開画像をそのまま使う）。
 ビジネス視点ページは kushiyaki/business/index.html（静的、再生成では消えない）。
@@ -27,7 +27,7 @@ import seo_common
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CSV_PATH = os.path.join(ROOT, "tools", "municipalities.csv")
-TEMPLATE_PATH = os.path.join(ROOT, "tools", "kushiyaki-template.html")
+TEMPLATE_PATH = os.path.join(ROOT, "tools", "_kushiyaki-template.html")
 OUT = os.path.join(ROOT, "kushiyaki")
 SITE = "https://dx-taro.com"
 GTM = "GTM-MV2Q72HJ"

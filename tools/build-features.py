@@ -1016,7 +1016,7 @@ def parts_embed_html():
     script = ("<script>(function(){\n  var root=document.querySelector(\".parts-embed\");if(!root)return;\n"
               + js + "\n})();\n" + vjs + "})();</script>")
     all_link = ('<div class="wrap parts-all"><a class="btn primary" href="https://dx-taro.com/parts/?v=20261226">'
-                '部品カタログで全部見る（45件）→</a>'
+                '部品カタログで全部見る（326件）→</a>'
                 '<p class="vis-cap">ここでは部品カタログのヘッダーからP-06「スクロールで寄るズーム」までを'
                 '載せていますが、全ての一覧はリンク先で確認できます。</p></div>')
     return ('<div class="parts-embed"><style>' + scoped + "</style>" + seg + all_link + vmodal

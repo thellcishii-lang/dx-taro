@@ -485,7 +485,8 @@
         .rv{opacity:1;transform:none}
       }
     </style>
-  </head>
+  <link rel="stylesheet" href="/assets/contact-modal.css?v=20261226">
+</head>
   <body>
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-MV2Q72HJ" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div id="progress" aria-hidden="true"></div>
@@ -524,7 +525,7 @@
           <a href="#products">Prodotti</a>
           <a href="#sitebuilder">Creazione siti</a>
         </nav>
-        <a class="btn btn-org btn-sm head-cta" href="mailto:admin@agent-partners.space">Contatti</a>
+        <button type="button" class="btn btn-org btn-sm head-cta" data-contact-source="dx-taro" data-contact-lead-source="intl-top" data-open-contact style="font:inherit;cursor:pointer">Contatti</button>
     <details class="lang">
       <summary><span aria-hidden="true">🌐</span> <span class="lang-cur">Italiano</span></summary>
       <div class="lang-menu">
@@ -813,11 +814,11 @@
             </a>
             <article class="product soon shine rv d1">
               <span class="p-tag">WEB BUILDER</span>
-              <h3>DX-taro<span class="taro-dot" aria-hidden="true">.</span> じぶんでサイト作成</h3>
+              <h3>DX-taro<span class="taro-dot" aria-hidden="true">.</span> Crea il tuo sito da te</h3>
               <p class="p-sub">Basta parlare con l'IA, e il sito si crea</p>
               <p class="desc">Non c'è una schermata di modifica. Decidi con l'IA che sito vuoi, e lo correggi a parole guardando l'anteprima. Anche siti con animazioni vistose puoi crearli da solo.</p>
               <div class="price">
-                <a class="btn btn-org" href="/builder/it/">Vai alla pagina di じぶんでサイト作成 →</a>
+                <a class="btn btn-org" href="/builder/it/">Vai alla pagina di Crea il tuo sito da te →</a>
               </div>
               <p style="margin-top:14px"><a href="/base/" style="color:#ffa41f;font-weight:700;text-decoration:none">Vedi i siti di esempio →</a></p>
             </article>
@@ -845,15 +846,15 @@
           <div class="rv">
             <p class="sec-tag">SITE BUILDER</p>
             <h2 class="big">Il<span class="accent"> «movimento»</span> di questa pagina<br /> puoi crearlo anche tu, così com'è.</h2>
-            <p>Anelli che girano, scritte che scorrono, numeri che sembrano vivi — questa stessa landing page è un esempio concreto di ciò che si può creare con «じぶんでサイト作成». Anche senza conoscenze di design: basta parlare con l'IA, e anche un sito con così tanti movimenti lo puoi creare da solo. Inizia a creare il tuo sito parlando con la tua IA.</p>
+            <p>Anelli che girano, scritte che scorrono, numeri che sembrano vivi — questa stessa landing page è un esempio concreto di ciò che si può creare con «Crea il tuo sito da te». Anche senza conoscenze di design: basta parlare con l'IA, e anche un sito con così tanti movimenti lo puoi creare da solo. Inizia a creare il tuo sito parlando con la tua IA.</p>
             <div class="float-chips" aria-hidden="true">
               <span>Nessuna schermata di modifica</span><span>Creazione parlando con l'IA</span><span>Correzioni a parole guardando l'anteprima</span><span>Seleziona un'area e di' «Correggi qui»</span><span>Pubblicazione con un clic</span>
             </div>
             <div style="margin-top:34px">
-              <span class="badge-soon">DX-taro. じぶんでサイト作成</span>
+              <span class="badge-soon">DX-taro. Crea il tuo sito da te</span>
             </div>
             <div class="cta-btns" style="margin-top:26px">
-              <a class="btn btn-org" href="/builder/it/">Vai alla pagina di じぶんでサイト作成 →</a>
+              <a class="btn btn-org" href="/builder/it/">Vai alla pagina di Crea il tuo sito da te →</a>
               <a class="btn btn-ghost" href="/base/">Vedi i siti di esempio (Base)</a>
               <a class="btn btn-ghost" href="/parts/">Catalogo dei componenti di presentazione</a>
             </div>
@@ -867,9 +868,10 @@
         <div class="wrap">
           <div class="cta-box rv">
             <h2>Prima di tutto, la sensazione del primo istante:<br /> «È questo! Proprio questo!»</h2>
-            <p>La DX non si impara ascoltando spiegazioni, si sente sulla propria pelle. Dall'efficienza di preventivi e fatture alla gestione delle agenzie e alla creazione di siti — se un sistema ti incuriosisce, scrivici pure un'e-mail.</p>
+            <p>La DX non si impara ascoltando spiegazioni, si sente sulla propria pelle. Dall'efficienza di preventivi e fatture alla gestione delle agenzie e alla creazione di siti — se un sistema ti incuriosisce, iscriviti pure o contattaci.</p>
             <div class="cta-btns">
-              <a class="btn btn-org" href="mailto:admin@agent-partners.space">Contattaci via e-mail</a>
+              <a class="btn btn-org" href="https://dx-taro.web.app/signup?lang=it">Iscriviti</a>
+              <button type="button" class="btn btn-ghost" data-contact-source="dx-taro" data-contact-lead-source="intl-top" data-open-contact style="font:inherit;cursor:pointer">Contattaci</button>
               <a class="btn btn-ghost" href="https://www.instagram.com/dx_taro_com/" target="_blank" rel="noopener">Instagram @dx_taro_com</a>
             </div>
           </div>
@@ -1088,5 +1090,11 @@
         });
       });
     </script>
-  </body>
+  <div class="dx-contact-modal" id="dxContactModal" data-contact-source="dx-taro" data-contact-lead-source="intl-top" data-contact-store="DX-taro" data-msg-required="Inserisci nome, indirizzo e-mail e messaggio." data-msg-failed="Invio non riuscito. Attendi un momento e riprova." data-msg-head="[Richiesta su {store}]
+Tipo: {kind}
+Pagina: {title}
+URL: {url}
+
+" role="dialog" aria-modal="true" aria-labelledby="dxContactTitle" aria-hidden="true"><div class="dx-contact-sheet"><button type="button" class="dx-contact-close" data-close-contact aria-label="Chiudi">×</button><form id="dxContactForm" novalidate><h3 id="dxContactTitle">Contattaci</h3><p class="dx-contact-sub">Domande su piani, prezzi o iscrizione — scrivici qui. Rispondiamo di solito entro 2 giorni lavorativi.</p><label>Il tuo nome<span class="dx-contact-req">Obbligatorio</span></label><input name="name" type="text" autocomplete="name"><label>Indirizzo e-mail<span class="dx-contact-req">Obbligatorio</span></label><input name="email" type="email" autocomplete="email"><label>Tipo di richiesta</label><select name="kind"><option>Sul creatore di siti</option><option>Su iscrizione / prezzi</option><option>Altro</option></select><label>Messaggio<span class="dx-contact-req">Obbligatorio</span></label><textarea name="message"></textarea><input class="dx-contact-honeypot" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true"><div class="dx-contact-err" id="dxContactErr" role="alert"></div><button class="dx-contact-submit" type="submit">Invia la richiesta</button></form><div class="dx-contact-done" id="dxContactDone"><div class="big">✉️</div><h3>Inviato. Grazie.</h3><p class="dx-contact-sub" style="margin-top:10px">Rispondiamo di solito entro 2 giorni lavorativi.</p><button type="button" class="dx-contact-open-btn" data-contact-source="dx-taro" data-close-contact>Chiudi</button></div></div></div><script src="/assets/contact-modal.js?v=20261226"></script>
+</body>
 </html>

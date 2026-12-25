@@ -44,6 +44,7 @@ a{color:#ffa41f}
 footer{text-align:center;color:#7d99b5;font-size:12px;padding:26px 20px 40px;border-top:1px solid #1c3d5a}
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/contact-modal.css?v=20261226">
 </head>
 <body>
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-MV2Q72HJ" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
@@ -63,7 +64,7 @@ footer{text-align:center;color:#7d99b5;font-size:12px;padding:26px 20px 40px;bor
 <div class="card"><h3>DX-taro 見積請求</h3><div class="price">¥2,500<span style="font-size:12px">/月（税別）</span></div><p>手書きノートの写真から見積の下書きまで。AIに頼めば、見積・請求書ができあがります。</p></div>
 <div class="card"><h3>代理店管理システム</h3><div class="price">¥39,800<span style="font-size:12px">/月（税別）</span></div><p>代理店の販売報酬も、支払明細も自動で。代理店網を持つ本部のための仕組みです。</p></div>
 <div class="card"><h3>HTMLメール</h3><div class="price">¥2,500<span style="font-size:12px">/月〜（税別）</span></div><p>見栄えのするメールを、AIと一緒に。会社で使える本格メールシステムです。</p></div>
-<div class="card"><h3>DX-taro じぶんでサイト作成<span class="soon">近日リリース！</span></h3><div class="price">近日公開</div><p>編集画面はありません。AIと話すだけで、制作会社レベルのサイトが作れます。</p></div>
+<div class="card"><h3>DX-taro じぶんでサイト作成</h3><div class="price">¥3,800<span style="font-size:12px">/月〜（税別）</span></div><p>編集画面はありません。AIと話すだけで、制作会社レベルのサイトが作れます。</p></div>
 </div>
 </section>
 <section class="sec">
@@ -71,7 +72,7 @@ footer{text-align:center;color:#7d99b5;font-size:12px;padding:26px 20px 40px;bor
 <p>DX-taroの仕組みは、特定のAIに縛られません。お使いのAIが窓口につながり、仕事を進めます。AIが進化すれば、あなたの仕事のやり方も一緒に進化します。</p>
 </section>
 <div class="cta">
-<a class="btn" href="mailto:admin@agent-partners.space">相談はこちらから（メール）</a>
+<a class="btn" href="https://dx-taro.web.app/signup?plan=light">じぶんでサイト作成に申し込む</a> <button type="button" class="dx-contact-open-btn" data-contact-source="dx-taro" data-contact-lead-source="pref" data-open-contact style="background:#ff6a00;padding:14px 34px;font-size:16px">問い合わせする</button>
 <p style="margin-top:12px;color:#9db8cf;font-size:13px">運営：Everyone's合同会社</p>
 </div>
 <nav class="prefnav">
@@ -126,5 +127,6 @@ footer{text-align:center;color:#7d99b5;font-size:12px;padding:26px 20px 40px;bor
 </nav>
 </main>
 <footer>© Everyone's合同会社 — DX-taro.</footer>
+<div class="dx-contact-modal" id="dxContactModal" data-contact-source="dx-taro" data-contact-lead-source="pref" data-contact-store="DX-taro" role="dialog" aria-modal="true" aria-labelledby="dxContactTitle" aria-hidden="true"><div class="dx-contact-sheet"><button type="button" class="dx-contact-close" data-close-contact aria-label="閉じる">×</button><form id="dxContactForm" novalidate><h3 id="dxContactTitle">お問い合わせ</h3><p class="dx-contact-sub">製品・申し込み・料金のご相談はこちらから。返信は2営業日以内を目安にお送りします。</p><label>お名前<span class="dx-contact-req">必須</span></label><input name="name" type="text" autocomplete="name"><label>メールアドレス<span class="dx-contact-req">必須</span></label><input name="email" type="email" autocomplete="email"><label>お問い合わせの種類</label><select name="kind"><option>じぶんでサイト作成について</option><option>見積・請求／代理店管理／HTMLメールについて</option><option>その他</option></select><label>メッセージ<span class="dx-contact-req">必須</span></label><textarea name="message"></textarea><input class="dx-contact-honeypot" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true"><div class="dx-contact-err" id="dxContactErr" role="alert"></div><button class="dx-contact-submit" type="submit">問い合わせする</button></form><div class="dx-contact-done" id="dxContactDone"><div class="big">✉️</div><h3>送信しました。ありがとうございます。</h3><p class="dx-contact-sub" style="margin-top:10px">返信は2営業日以内を目安にお送りします。</p><button type="button" class="dx-contact-open-btn" data-contact-source="dx-taro" data-close-contact>閉じる</button></div></div></div><script src="/assets/contact-modal.js?v=20261226"></script>
 </body>
 </html>

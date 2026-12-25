@@ -485,7 +485,8 @@
         .rv{opacity:1;transform:none}
       }
     </style>
-  </head>
+  <link rel="stylesheet" href="/assets/contact-modal.css?v=20261226">
+</head>
   <body>
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-MV2Q72HJ" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div id="progress" aria-hidden="true"></div>
@@ -524,7 +525,7 @@
           <a href="#products">产品</a>
           <a href="#sitebuilder">网站制作</a>
         </nav>
-        <a class="btn btn-org btn-sm head-cta" href="mailto:admin@agent-partners.space">联系我们</a>
+        <button type="button" class="btn btn-org btn-sm head-cta" data-contact-source="dx-taro" data-contact-lead-source="intl-top" data-open-contact style="font:inherit;cursor:pointer">联系我们</button>
     <details class="lang">
       <summary><span aria-hidden="true">🌐</span> <span class="lang-cur">中文</span></summary>
       <div class="lang-menu">
@@ -813,11 +814,11 @@
             </a>
             <article class="product soon shine rv d1">
               <span class="p-tag">WEB BUILDER</span>
-              <h3>DX-taro<span class="taro-dot" aria-hidden="true">.</span> じぶんでサイト作成</h3>
+              <h3>DX-taro<span class="taro-dot" aria-hidden="true">.</span> 自己做网站</h3>
               <p class="p-sub">只需和 AI 聊聊，网站就能做出来</p>
               <p class="desc">没有编辑界面。想做的网站，和 AI 聊着决定，一边看预览一边用语言修改。就连动效华丽的网站，也能自己做出来。</p>
               <div class="price">
-                <a class="btn btn-org" href="/builder/zh/">前往 じぶんでサイト作成 页面 →</a>
+                <a class="btn btn-org" href="/builder/zh/">前往 自己做网站 页面 →</a>
               </div>
               <p style="margin-top:14px"><a href="/base/" style="color:#ffa41f;font-weight:700;text-decoration:none">查看示例网站 →</a></p>
             </article>
@@ -845,15 +846,15 @@
           <div class="rv">
             <p class="sec-tag">SITE BUILDER</p>
             <h2 class="big">这个页面的<span class="accent">“动效”</span>、<br />可以原样做出来。</h2>
-            <p>旋转的圆环、流动的文字、仿佛有生命般跳动的数字——这个 LP 本身，就是“じぶんでサイト作成”能做出的网站的实例。不需要制作知识，只需和 AI 聊聊，就连这样动效丰富的网站也能自己做出来。从与你的 AI 对话开始，着手制作你的网站。</p>
+            <p>旋转的圆环、流动的文字、仿佛有生命般跳动的数字——这个 LP 本身，就是“自己做网站”能做出的网站的实例。不需要制作知识，只需和 AI 聊聊，就连这样动效丰富的网站也能自己做出来。从与你的 AI 对话开始，着手制作你的网站。</p>
             <div class="float-chips" aria-hidden="true">
               <span>无需编辑界面</span><span>通过与 AI 对话制作</span><span>一边看预览一边修改</span><span>选定范围，说“这里改一下”</span><span>一键发布</span>
             </div>
             <div style="margin-top:34px">
-              <span class="badge-soon">DX-taro. じぶんでサイト作成</span>
+              <span class="badge-soon">DX-taro. 自己做网站</span>
             </div>
             <div class="cta-btns" style="margin-top:26px">
-              <a class="btn btn-org" href="/builder/zh/">前往 じぶんでサイト作成 页面 →</a>
+              <a class="btn btn-org" href="/builder/zh/">前往 自己做网站 页面 →</a>
               <a class="btn btn-ghost" href="/base/">查看示例网站（Base）</a>
               <a class="btn btn-ghost" href="/parts/">呈现方式零件目录</a>
             </div>
@@ -867,9 +868,10 @@
         <div class="wrap">
           <div class="cta-box rv">
             <h2>首先，体验使用瞬间的<br />“就是这个！就是这个！”。</h2>
-            <p>DX 不是靠听说明来理解的，而是靠亲身体会。从报价、开票的效率化，到代理商管理、网站制作——如果有感兴趣的机制，欢迎随时通过邮件咨询。</p>
+            <p>DX 不是靠听说明来理解的，而是靠亲身体会。从报价、开票的效率化，到代理商管理、网站制作——如果有感兴趣的机制，欢迎随时申请或咨询。</p>
             <div class="cta-btns">
-              <a class="btn btn-org" href="mailto:admin@agent-partners.space">通过邮件咨询</a>
+              <a class="btn btn-org" href="https://dx-taro.web.app/signup?lang=zh">立即申请</a>
+              <button type="button" class="btn btn-ghost" data-contact-source="dx-taro" data-contact-lead-source="intl-top" data-open-contact style="font:inherit;cursor:pointer">联系我们</button>
               <a class="btn btn-ghost" href="https://www.instagram.com/dx_taro_com/" target="_blank" rel="noopener">Instagram @dx_taro_com</a>
             </div>
           </div>
@@ -1088,5 +1090,11 @@
         });
       });
     </script>
-  </body>
+  <div class="dx-contact-modal" id="dxContactModal" data-contact-source="dx-taro" data-contact-lead-source="intl-top" data-contact-store="DX-taro" data-msg-required="请填写姓名、电子邮箱和留言。" data-msg-failed="发送失败。请稍等片刻后重试。" data-msg-head="【关于{store}的咨询】
+类型：{kind}
+页面：{title}
+URL：{url}
+
+" role="dialog" aria-modal="true" aria-labelledby="dxContactTitle" aria-hidden="true"><div class="dx-contact-sheet"><button type="button" class="dx-contact-close" data-close-contact aria-label="关闭">×</button><form id="dxContactForm" novalidate><h3 id="dxContactTitle">联系我们</h3><p class="dx-contact-sub">关于套餐、费用或申请的问题，请从这里发送。我们通常会在2个工作日内回复。</p><label>您的姓名<span class="dx-contact-req">必填</span></label><input name="name" type="text" autocomplete="name"><label>电子邮箱<span class="dx-contact-req">必填</span></label><input name="email" type="email" autocomplete="email"><label>咨询类型</label><select name="kind"><option>关于网站制作</option><option>关于申请／费用</option><option>其他</option></select><label>留言<span class="dx-contact-req">必填</span></label><textarea name="message"></textarea><input class="dx-contact-honeypot" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true"><div class="dx-contact-err" id="dxContactErr" role="alert"></div><button class="dx-contact-submit" type="submit">发送咨询</button></form><div class="dx-contact-done" id="dxContactDone"><div class="big">✉️</div><h3>已发送，谢谢。</h3><p class="dx-contact-sub" style="margin-top:10px">我们通常会在2个工作日内回复。</p><button type="button" class="dx-contact-open-btn" data-contact-source="dx-taro" data-close-contact>关闭</button></div></div></div><script src="/assets/contact-modal.js?v=20261226"></script>
+</body>
 </html>

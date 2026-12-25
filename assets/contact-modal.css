@@ -22,3 +22,8 @@
 .dx-contact-err{display:none;color:#c62828;font-weight:700;font-size:13.5px;margin-top:14px}
 .dx-contact-honeypot{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
 @media(max-width:640px){.dx-contact-sheet{padding:28px 22px 24px}}
+.dx-contact-open-btn[data-contact-source="curry"]{background:#be3a1e}
+.dx-contact-open-btn[data-contact-source="gyoza"]{background:#c0391f}
+.dx-contact-modal[data-contact-source="curry"] .dx-contact-submit{background:#be3a1e}
+.dx-contact-modal[data-contact-source="gyoza"] .dx-contact-submit{background:#c0391f}
+.dx-contact-modal[data-contact-lead-source="base"] .dx-contact-submit{background:#e8641c}

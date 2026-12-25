@@ -6,7 +6,7 @@ gyoza/<pref-slug>/<city-slug>/index.html を生成し、
 gyoza/index.html（都道府県一覧）、gyoza/<pref-slug>/index.html、
 sitemap.xml の gyoza エントリを更新する。
 店名は「世界の餃子〇〇店」（〇〇は市町村名から市/町/村/区を落とした形。例: 川越市→川越店）。
-本文テンプレートは tools/gyoza-template.html（見本「世界の餃子川越店」由来）、
+本文テンプレートは tools/_gyoza-template.html（_始まりで公開対象外）（見本「世界の餃子川越店」由来）、
 共有CSS/JS/画像の原本は tools/gyoza-assets/（生成時に gyoza/assets/ へコピー）。
 2026-12-20: testo川越店で確認した形（スクラブ最初→ヒーロー画像着地、スクラブ中
 ヘッダー隠れる、ヒーロー下水平＋オレンジ国名帯、今日の国の下に斜め赤テープ、
@@ -29,7 +29,7 @@ import seo_common
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CSV_PATH = os.path.join(ROOT, "tools", "municipalities.csv")
-TEMPLATE_PATH = os.path.join(ROOT, "tools", "gyoza-template.html")
+TEMPLATE_PATH = os.path.join(ROOT, "tools", "_gyoza-template.html")
 OUT = os.path.join(ROOT, "gyoza")
 SITE = "https://dx-taro.com"
 GTM = "GTM-MV2Q72HJ"
@@ -83,7 +83,7 @@ def short_name(city, pref=None):
 
 
 
-def head(title, desc, canonical, body_class=""):
+def head(title, desc, canonical, body_class="", contact=False):
     return f"""<!DOCTYPE html>
 <html lang="ja">
 <head>
@@ -105,6 +105,7 @@ def head(title, desc, canonical, body_class=""):
 <link rel="icon" type="image/png" sizes="32x32" href="/dx-taro-icon-32.png">
 <link rel="apple-touch-icon" href="/dx-taro-apple-touch-icon.png">
 <link rel="stylesheet" href="/gyoza/assets/gyoza.css?v=20261221">
+{"""<link rel="stylesheet" href="/assets/contact-modal.css?v=20261226">""" if contact else ""}
 <!-- Google Tag Manager -->
 <script>(function(w,d,s,l,i){{w[l]=w[l]||[];w[l].push({{'gtm.start':new Date().getTime(),event:'gtm.js'}});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);}})(window,document,'script','dataLayer','{GTM}');</script>
 <!-- End Google Tag Manager -->
@@ -115,6 +116,17 @@ def head(title, desc, canonical, body_class=""):
 <!-- End Google Tag Manager (noscript) -->
 """
 
+
+CONTACT_BUTTON = '<button type="button" class="dx-contact-open-btn" data-contact-source="gyoza" data-open-contact>問い合わせする</button>'
+CONTACT_MODAL = '<div class="dx-contact-modal" id="dxContactModal" data-contact-source="gyoza" data-contact-store="世界の餃子" role="dialog" aria-modal="true" aria-labelledby="dxContactTitle" aria-hidden="true"><div class="dx-contact-sheet"><button type="button" class="dx-contact-close" data-close-contact aria-label="閉じる">×</button><form id="dxContactForm" novalidate><h3 id="dxContactTitle">お問い合わせ</h3><p class="dx-contact-sub">餃子・持ち帰り・このページの引き継ぎのご相談はこちらから。返信は2営業日以内を目安にお送りします。</p><label>お名前<span class="dx-contact-req">必須</span></label><input name="name" type="text" autocomplete="name"><label>メールアドレス<span class="dx-contact-req">必須</span></label><input name="email" type="email" autocomplete="email"><label>お問い合わせの種類</label><select name="kind"><option>餃子・メニューについて</option><option>店舗・営業について</option><option>このページの引き継ぎ・その他</option></select><label>メッセージ<span class="dx-contact-req">必須</span></label><textarea name="message"></textarea><input class="dx-contact-honeypot" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true"><div class="dx-contact-err" id="dxContactErr" role="alert"></div><button class="dx-contact-submit" type="submit">問い合わせする</button></form><div class="dx-contact-done" id="dxContactDone"><div class="big">✉️</div><h3>送信しました。ありがとうございます。</h3><p class="dx-contact-sub" style="margin-top:10px">返信は2営業日以内を目安にお送りします。</p><button type="button" class="dx-contact-open-btn" data-contact-source="gyoza" data-close-contact>閉じる</button></div></div></div>'
+SIGNUP_BTN = ('<a class="btn" href="https://dx-taro.web.app/signup?plan=light">'
+              'ライトプランで申し込む</a>')
+PREF_CTA = f"""<section><div class="wrap" style="text-align:center">
+<h2>この県の市町村ページ、あなたのお店に引き継げます。</h2>
+<p class="lead">各市町村のページは1つの商圏に1店だけ、そのURLのまま本物のお店のページに引き継げます。ライトプラン月額3,800円（税別）で、引き継ぎの追加料金はありません。申し込みのときに、引き継ぎたいページのURLを書いてください。</p>
+<p style="margin-top:24px">{SIGNUP_BTN} {CONTACT_BUTTON}</p>
+</div></section>
+"""
 
 FOOTER_SCRIPT = """<script src="/gyoza/assets/gyoza.js?v=20261221"></script>
 </body>
@@ -172,8 +184,10 @@ MADE_WITH = """<p class="dx-madewith" style="margin:0;padding:16px 20px;backgrou
 
 def simple_page(title, desc, canonical, store, inner):
     inner = inner.replace("</header>\n", "</header>\n" + RED_TAPE + "\n", 1)
-    return (head(title, desc, canonical).replace("%%STORE%%", esc(store))
-            + inner + MADE_WITH + FOOTER_SCRIPT)
+    return (head(title, desc, canonical, contact=True).replace("%%STORE%%", esc(store))
+            + inner + MADE_WITH + CONTACT_MODAL
+            + '<script src="/assets/contact-modal.js?v=20261226"></script>\n'
+            + FOOTER_SCRIPT)
 
 
 def pref_page(pref, pref_slug, rows):
@@ -194,7 +208,7 @@ def pref_page(pref, pref_slug, rows):
 <ul class="index-list">
 {items}</ul>
 </div></section>
-"""
+{PREF_CTA}"""
     return simple_page(title, desc, canonical, f"世界の餃子 {pref}", inner)
 
 
@@ -220,7 +234,7 @@ def index_page(prefs, total):
 <span class="kicker">ABOUT</span>
 <h2>世界の餃子について</h2>
 <p class="lead">この全国展開は、DX-taro「じぶんでサイト作成」の見本をもとにした世界の餃子を、全国の市町村に広げたものです。各市町村のページは、1つの商圏に1店だけ、そのURLのまま本物のお店のページに引き継げます。店名そのままの場合は「世界の餃子〇〇店」でお願いします。ライトプラン月額3,800円（税別）で、引き継ぎの追加料金はありません。申し込みのときに、引き継ぎたいページのURLを書いてください。</p>
-<p style="margin-top:24px"><a class="btn" href="/builder/">じぶんでサイト作成を見る</a></p>
+<p style="margin-top:24px"><a class="btn" href="/builder/">じぶんでサイト作成を見る</a> {SIGNUP_BTN} {CONTACT_BUTTON}</p>
 </div></section>
 """
     return simple_page(title, desc, canonical, "世界の餃子 全国", inner)
