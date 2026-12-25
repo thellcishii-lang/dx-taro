@@ -15,6 +15,9 @@ import re
 import sys
 import urllib.parse
 from collections import OrderedDict
+import sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import seo_common
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CSV_PATH = os.path.join(ROOT, "tools", "municipalities.csv")
@@ -610,8 +613,11 @@ def main():
     for pref_slug, (pref, prows) in prefs.items():
         urls.append(f"{SITE}/maruhachi/{pref_slug}/")
         for i, r in enumerate(prows):
-            neighbors = [prows[(i + k) % len(prows)] for k in (1, 2, 3, 4, 5, 6) if len(prows) > 1]
-            page = store_page(r, neighbors)
+            neighbors = seo_common.neighbor_rows(r, 6) or [prows[(i + k) % len(prows)] for k in (1, 2, 3, 4, 5, 6) if len(prows) > 1]
+            page = seo_common.enhance_store(store_page(r, neighbors), "maruhachi", r)
+            if r["jis_code"] in seo_common.EXCLUDE_CODES:
+                urls.append(f"{SITE}/maruhachi/{r['slug']}/")
+                continue
             path = os.path.join(OUT, r["slug"], "index.html")
             os.makedirs(os.path.dirname(path), exist_ok=True)
             with open(path, "w", encoding="utf-8") as f:
@@ -620,7 +626,7 @@ def main():
             urls.append(f"{SITE}/maruhachi/{r['slug']}/")
         ppath = os.path.join(OUT, pref_slug, "index.html")
         with open(ppath, "w", encoding="utf-8") as f:
-            f.write(pref_page(pref, pref_slug, prows))
+            f.write(seo_common.enhance_pref(pref_page(pref, pref_slug, prows), "maruhachi", pref, pref_slug, prows))
 
     os.makedirs(os.path.join(OUT, "business"), exist_ok=True)
     with open(os.path.join(OUT, "business", "index.html"), "w", encoding="utf-8") as f:
@@ -634,7 +640,8 @@ def main():
     sm = open(sm_path, encoding="utf-8").read()
     sm = re.sub(r"<url><loc>https://dx-taro\.com/maruhachi/[^<]*</loc></url>\n?", "", sm)
     entries = "".join(f"<url><loc>{u}</loc></url>\n" for u in urls)
-    sm = sm.replace("</urlset>", entries + "</urlset>")
+    if "</urlset>" in sm:  # 分割後は tools/build-sitemaps.py で再生成
+        sm = sm.replace("</urlset>", entries + "</urlset>")
     with open(sm_path, "w", encoding="utf-8") as f:
         f.write(sm)
 
