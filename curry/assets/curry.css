@@ -288,3 +288,9 @@ header.site{border-bottom-color:#be3a1e}.mark{background:#be3a1e;font-family:"Hi
 .today-chip{margin:4px 0 0;font-size:10px;padding:2px 6px;white-space:nowrap}
 .roux-table td:nth-child(3){font-size:14px;text-align:right}
 }
+
+/* 先着チップ: スクロール後はヘッダーの下に隙間を開けて付いてくる */
+.claim-chip.dx-chip-follow{position:fixed;top:var(--dx-chip-top,100px);right:16px;z-index:890;margin:0;white-space:nowrap;max-width:calc(100vw - 32px);animation:dx-chip-follow-in .35s ease}
+@keyframes dx-chip-follow-in{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:640px){.claim-chip.dx-chip-follow{right:12px;font-size:13px;max-width:calc(100vw - 24px)}}
+@media(prefers-reduced-motion:reduce){.claim-chip.dx-chip-follow{animation:none}}

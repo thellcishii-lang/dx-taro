@@ -32,7 +32,7 @@ TEMPLATE_PATH = os.path.join(ROOT, "tools", "_kushiyaki-template.html")
 OUT = os.path.join(ROOT, "kushiyaki")
 SITE = "https://dx-taro.com"
 GTM = "GTM-MV2Q72HJ"
-V = "20261226c"
+V = "20261226e"
 
 SCENES = [
     "{city}の商店街の角",

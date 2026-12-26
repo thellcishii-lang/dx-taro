@@ -243,3 +243,10 @@ header{right:36px}
 .claim-chip .cc-first{background:#e85d04;color:#fff;border-radius:999px;padding:.28em .7em;font-size:.92em;white-space:nowrap}
 .claim-chip .cc-arrow{color:#e85d04;font-weight:900}
 @media(max-width:640px){.claim-chip{font-size:14px;margin-top:14px}}
+
+/* 先着チップ: スクロール後はヘッダーの下に隙間を開けて付いてくる（右の赤帯分ずらす） */
+.claim-chip.dx-chip-follow{position:fixed;top:var(--dx-chip-top,100px);right:48px;z-index:890;margin:0;white-space:nowrap;max-width:calc(100vw - 64px);animation:dx-chip-follow-in .35s ease}
+@keyframes dx-chip-follow-in{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:860px){.claim-chip.dx-chip-follow{right:40px;max-width:calc(100vw - 52px)}}
+@media(max-width:640px){.claim-chip.dx-chip-follow{font-size:13px}}
+@media(prefers-reduced-motion:reduce){.claim-chip.dx-chip-follow{animation:none}}

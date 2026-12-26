@@ -1,10 +1,13 @@
+/* 市町村ページ専用（トップ・都道府県・ビジネス視点では何もしない） */
+(function(){
+if(!document.getElementById('scrub'))return;
 
 const IMG={hero:"https://dx-taro.com/kushiyaki/assets/img/hero.jpg?v=20261223",grill:"https://dx-taro.com/kushiyaki/assets/img/grill.jpg?v=20261223",platter:"https://dx-taro.com/kushiyaki/assets/img/platter.jpg?v=20261223",counter:"https://dx-taro.com/kushiyaki/assets/img/counter.jpg?v=20261223"};
 // photo strip
 const strip=document.getElementById('strip');
 [IMG.hero,IMG.grill,IMG.platter,IMG.counter,IMG.hero,IMG.grill,IMG.platter,IMG.counter].forEach((s,i)=>{
  const f=document.createElement('figure');const im=document.createElement('img');im.loading='lazy';im.decoding='async';im.src=s;im.alt='';
- im.style.objectPosition=['center','center 30%','center 20%','center'][i%4];f.appendChild(im);strip.appendChild(f);});
+ im.style.objectPosition=['center','center 30%','center 20%','center'][i%4];f.appendChild(im);if(strip)strip.appendChild(f);});
 // embers
 const cv=document.getElementById('embers'),ctx=cv.getContext('2d');let W,H,ps=[];
 function resize(){W=cv.width=cv.offsetWidth;H=cv.height=cv.offsetHeight}
@@ -87,9 +90,52 @@ setWrap(document.querySelector('.wrapcard.on'));
     addEventListener('touchmove',cancel,{passive:true,once:true});
     var jump=function(){
       if(cancelled) return;
-      var y=claim.getBoundingClientRect().top+window.scrollY-16;
+      var hd=document.querySelector('header');
+      var off=(hd?hd.getBoundingClientRect().height:0)+chip.getBoundingClientRect().height+24;
+      var y=claim.getBoundingClientRect().top+window.scrollY-off;
       window.scrollTo({top:y,behavior:'instant'});
     };
     jump(); setTimeout(jump,350); setTimeout(jump,900);
   });
+})();
+})();
+
+/* 先着チップ: ヒーローを過ぎてヘッダーが出たら、ヘッダーの下に隙間を開けて付いてくる */
+(function(){
+  var chip=document.querySelector('.claim-chip');
+  if(!chip) return;
+  var header=document.querySelector('header');
+  var hero=document.querySelector('.hero, #gyozaScrub, #scrub');
+  var parent=chip.parentElement, reserved=false;
+  var placeholder=document.createComment('dx-chip-home');
+  function render(){
+    var follow = hero ? hero.getBoundingClientRect().bottom<=120 : true;
+    if(follow){
+      if(header){
+        document.documentElement.style.setProperty('--dx-chip-top',(header.getBoundingClientRect().height+12)+'px');
+      }
+      if(!reserved && parent && !chip.classList.contains('claim-chip--scrub')){
+        parent.style.minHeight=parent.offsetHeight+'px'; reserved=true;
+      }
+      /* 変形した親要素の中ではfixedが画面基準にならないため、付いてくる間はbody直下へ */
+      if(chip.parentElement!==document.body){
+        if(parent) parent.insertBefore(placeholder,chip);
+        document.body.appendChild(chip);
+      }
+    }else{
+      if(reserved && parent){
+        parent.style.minHeight=''; reserved=false;
+      }
+      if(placeholder.parentElement){
+        placeholder.parentElement.insertBefore(chip,placeholder);
+        placeholder.remove();
+      }
+    }
+    chip.classList.toggle('dx-chip-follow',follow);
+  }
+  var ticking=false;
+  function queue(){if(!ticking){ticking=true;requestAnimationFrame(function(){render();ticking=false;});}}
+  addEventListener('scroll',queue,{passive:true});
+  addEventListener('resize',queue);
+  render();
 })();

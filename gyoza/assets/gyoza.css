@@ -372,3 +372,10 @@ body{padding-right:36px}
 
 /* 店舗一覧・都道府県一覧ではスクラブが無いのでヘッダーは通常表示 */
 body:not(.has-scrub) header{position:sticky;right:auto}
+
+/* 先着チップ: スクロール後はヘッダーの下に隙間を開けて付いてくる（右の赤帯分ずらす） */
+.claim-chip.dx-chip-follow{position:fixed;top:var(--dx-chip-top,100px);right:48px;z-index:890;margin:0;white-space:nowrap;max-width:calc(100vw - 64px);animation:dx-chip-follow-in .35s ease}
+@keyframes dx-chip-follow-in{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:860px){.claim-chip.dx-chip-follow{right:40px;max-width:calc(100vw - 52px)}}
+@media(max-width:640px){.claim-chip.dx-chip-follow{font-size:13px}}
+@media(prefers-reduced-motion:reduce){.claim-chip.dx-chip-follow{animation:none}}
