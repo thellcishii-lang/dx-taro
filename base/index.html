@@ -13901,6 +13901,8 @@ body: JSON.stringify({ source: "curry", name: name, email: mail,
 message: "【お母さんのライスカレーへのお問い合わせ】\n種類：" + kind + "\n\n" + msg, website: "" })
 }).then(function(res){
 if (!res.ok) throw new Error("send failed");
+window.dataLayer = window.dataLayer || [];
+window.dataLayer.push({ event: "generate_lead", contact_source: "base-curry" });
 form.reset();
 document.getElementById("curry-formDone").classList.add("curry-show");
 }).catch(function(){

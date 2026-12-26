@@ -88,15 +88,18 @@ const io=new IntersectionObserver(es=>{
 },{threshold:.12});
 document.querySelectorAll(".rv").forEach(el=>io.observe(el));
 const modal=document.getElementById("contactModal");
-function openModal(){modal.classList.add("open");document.body.style.overflow="hidden"}
-function closeModal(){modal.classList.remove("open");document.body.style.overflow="";
+/* トップ・都道府県ページは共通モーダル（contact-modal.js）側が担当し、
+   このファイルのフォームは無い。その場合はここを素通りする。 */
+function openModal(){if(!modal)return;modal.classList.add("open");document.body.style.overflow="hidden"}
+function closeModal(){if(!modal)return;modal.classList.remove("open");document.body.style.overflow="";
   setTimeout(()=>{document.getElementById("contactForm").style.display="";
     document.getElementById("contactDone").style.display="none"},250)}
 document.querySelectorAll("[data-open-contact]").forEach(b=>b.addEventListener("click",openModal));
 document.querySelectorAll("[data-close-contact]").forEach(b=>b.addEventListener("click",closeModal));
-modal.addEventListener("click",e=>{if(e.target===modal)closeModal()});
+if(modal)modal.addEventListener("click",e=>{if(e.target===modal)closeModal()});
 document.addEventListener("keydown",e=>{if(e.key==="Escape")closeModal()});
-document.getElementById("contactForm").addEventListener("submit",e=>{
+const contactForm=document.getElementById("contactForm");
+if(contactForm)contactForm.addEventListener("submit",e=>{
   e.preventDefault();
   const f=e.target;
   const ok=f.name.value.trim()&&/.+@.+\..+/.test(f.email.value)&&f.message.value.trim();

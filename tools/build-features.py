@@ -254,7 +254,7 @@ JS = r"""
     .then(function(res){return res.json().catch(function(){return{};}).then(function(data){
       if(!res.ok)throw new Error((data.messages&&data.messages[0])||data.message||"送信に失敗しました。時間をおいてもう一度お試しください。");
       form.reset();
-      window.dataLayer=window.dataLayer||[];window.dataLayer.push({event:"generate_lead",contact_source:"builder"});
+      window.dataLayer=window.dataLayer||[];window.dataLayer.push({event:"generate_lead",contact_source:"features"});
       if(status)status.textContent="送信しました。ありがとうございます。返信はメールでお送りします。";
       timer=setTimeout(close,1800);
     });})
