@@ -24,6 +24,7 @@ from collections import OrderedDict
 import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import seo_common
+import future_common
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CSV_PATH = os.path.join(ROOT, "tools", "municipalities.csv")
@@ -238,7 +239,7 @@ def main():
         urls.append(f"{SITE}/kushiyaki/{pref_slug}/")
         for i, r in enumerate(prows):
             neighbors = seo_common.neighbor_rows(r, 6) or [prows[(i + k) % len(prows)] for k in (1, 2, 3, 4, 5, 6) if len(prows) > 1]
-            page = seo_common.enhance_store(store_page(r, neighbors), "kushiyaki", r)
+            page = future_common.apply_future(seo_common.enhance_store(store_page(r, neighbors), "kushiyaki", r), "kushiyaki")
             if r["jis_code"] in seo_common.EXCLUDE_CODES:
                 urls.append(f"{SITE}/kushiyaki/{r['slug']}/")
                 continue
@@ -250,10 +251,10 @@ def main():
             urls.append(f"{SITE}/kushiyaki/{r['slug']}/")
         ppath = os.path.join(OUT, pref_slug, "index.html")
         with open(ppath, "w", encoding="utf-8") as f:
-            f.write(seo_common.enhance_pref(pref_page(pref, pref_slug, prows), "kushiyaki", pref, pref_slug, prows))
+            f.write(future_common.apply_future(seo_common.enhance_pref(pref_page(pref, pref_slug, prows), "kushiyaki", pref, pref_slug, prows), "kushiyaki"))
 
     with open(os.path.join(OUT, "index.html"), "w", encoding="utf-8") as f:
-        f.write(index_page([(p, s, rs) for s, (p, rs) in prefs.items()], len(rows)))
+        f.write(future_common.apply_future(index_page([(p, s, rs) for s, (p, rs) in prefs.items()], len(rows)), "kushiyaki"))
 
     sm_path = os.path.join(ROOT, "sitemap.xml")
     sm = open(sm_path, encoding="utf-8").read()
