@@ -128,7 +128,7 @@ PREF_CTA = f"""<section><div class="wrap" style="text-align:center">
 </div></section>
 """
 
-FOOTER_SCRIPT = """<script src="/gyoza/assets/gyoza.js?v=20261221"></script>
+FOOTER_SCRIPT = """<script src="/gyoza/assets/gyoza.js?v=20261226c"></script>
 </body>
 </html>
 """

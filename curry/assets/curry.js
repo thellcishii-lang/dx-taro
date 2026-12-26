@@ -211,3 +211,25 @@
     });
   });
 })();
+
+/* 先着チップ（#claim）: 長いスムーズスクロール中に遅延画像で高さが伸び、
+   申し込みカードの手前で止まってしまうため、即時ジャンプ＋再補正にする */
+(function(){
+  var chip=document.querySelector('.claim-chip');
+  var claim=document.getElementById('claim');
+  if(!chip||!claim) return;
+  chip.addEventListener('click',function(e){
+    e.preventDefault();
+    try{history.pushState(null,'','#claim');}catch(_){}
+    var cancelled=false;
+    var cancel=function(){cancelled=true;};
+    addEventListener('wheel',cancel,{passive:true,once:true});
+    addEventListener('touchmove',cancel,{passive:true,once:true});
+    var jump=function(){
+      if(cancelled) return;
+      var y=claim.getBoundingClientRect().top+window.scrollY-16;
+      window.scrollTo({top:y,behavior:'instant'});
+    };
+    jump(); setTimeout(jump,350); setTimeout(jump,900);
+  });
+})();

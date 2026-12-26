@@ -232,3 +232,14 @@ header{right:36px}
 .index-list{list-style:none;display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
 .index-list a{display:inline-block;border:1px solid rgba(250,243,231,.35);border-radius:999px;padding:8px 18px;font-weight:700;font-size:14px;transition:.25s}
 .index-list a:hover{background:var(--ember);border-color:var(--ember);color:#fff;transform:translateY(-2px)}
+
+/* 先着URL引き継ぎチップ（ヒーロー → #claim） */
+.claim{scroll-margin-top:16px}
+.claim-chip{display:inline-flex;align-items:center;gap:.55em;margin-top:18px;padding:.62em 1.05em .62em .7em;
+ background:rgba(255,255,255,.96);color:#1c1c1c;border:2px solid #e85d04;border-radius:999px;
+ font-size:15px;font-weight:700;line-height:1.25;text-decoration:none;
+ box-shadow:0 6px 22px rgba(0,0,0,.28);transition:transform .15s ease,box-shadow .15s ease}
+.claim-chip:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(0,0,0,.32)}
+.claim-chip .cc-first{background:#e85d04;color:#fff;border-radius:999px;padding:.28em .7em;font-size:.92em;white-space:nowrap}
+.claim-chip .cc-arrow{color:#e85d04;font-weight:900}
+@media(max-width:640px){.claim-chip{font-size:14px;margin-top:14px}}
