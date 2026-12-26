@@ -108,8 +108,15 @@ setWrap(document.querySelector('.wrapcard.on'));
   var hero=document.querySelector('.hero, #gyozaScrub, #scrub');
   var parent=chip.parentElement, reserved=false;
   var placeholder=document.createComment('dx-chip-home');
+  var homeLeft=null;
   function render(){
     var follow = hero ? hero.getBoundingClientRect().bottom<=120 : true;
+    if(!follow){ homeLeft=chip.getBoundingClientRect().left; }
+    else if(homeLeft===null){ homeLeft=chip.getBoundingClientRect().left; }
+    if(homeLeft!==null){
+      var maxLeft=Math.max(8,window.innerWidth-chip.offsetWidth-8);
+      document.documentElement.style.setProperty('--dx-chip-left',Math.min(homeLeft,maxLeft)+'px');
+    }
     if(follow){
       if(header){
         document.documentElement.style.setProperty('--dx-chip-top',(header.getBoundingClientRect().height+12)+'px');
