@@ -28,17 +28,16 @@ function dayIndex(d){const start=new Date(d.getFullYear(),0,0);return Math.floor
 const now=new Date();
 const today=COUNTRIES[dayIndex(now)%COUNTRIES.length];
 const youbi="日月火水木金土"[now.getDay()];
-document.getElementById("todayDate").textContent=
-  `${now.getMonth()+1}月${now.getDate()}日（${youbi}）の今日の国`;
-document.getElementById("todayName").textContent=`${today.country} ― ${today.name}`;
-document.getElementById("todayDesc").textContent=today.desc;
-document.getElementById("todayPrice").innerHTML=`${today.price} <small>税込・今日の国限定</small>`;
-document.getElementById("todayTag1").textContent=today.tag1;
-document.getElementById("todayTag2").textContent=today.tag2;
-document.getElementById("todayImg").src=today.img;
-document.getElementById("todayImg").alt=`${today.country}の${today.name}`;
-document.getElementById("chipFlag").textContent=today.flag;
-document.getElementById("chipText").textContent=`${today.country}の${today.name}`;
+const setText=(id,v)=>{const el=document.getElementById(id);if(el)el.textContent=v};
+setText("todayDate",`${now.getMonth()+1}月${now.getDate()}日（${youbi}）の今日の国`);
+setText("todayName",`${today.country} ― ${today.name}`);
+setText("todayDesc",today.desc);
+{const el=document.getElementById("todayPrice");if(el)el.innerHTML=`${today.price} <small>税込・今日の国限定</small>`;}
+setText("todayTag1",today.tag1);
+setText("todayTag2",today.tag2);
+{const el=document.getElementById("todayImg");if(el){el.src=today.img;el.alt=`${today.country}の${today.name}`;}}
+setText("chipFlag",today.flag);
+setText("chipText",`${today.country}の${today.name}`);
 const week=document.getElementById("weekList");
 for(let i=0;i<7;i++){
   const d=new Date(now.getFullYear(),now.getMonth(),now.getDate()+i);
@@ -46,7 +45,7 @@ for(let i=0;i<7;i++){
   const s=document.createElement("span");
   if(i===0)s.className="on";
   s.textContent=`${d.getMonth()+1}/${d.getDate()}（${"日月火水木金土"[d.getDay()]}）${i===0?"今日":c.country}`;
-  week.appendChild(s);
+  if(week)week.appendChild(s);
 }
 const grid=document.getElementById("worldGrid");
 COUNTRIES.filter(c=>!c.country.includes("架空")&&c.country!=="南の島").forEach(c=>{
@@ -56,7 +55,7 @@ COUNTRIES.filter(c=>!c.country.includes("架空")&&c.country!=="南の島").forE
     <div class="body"><div class="country">${c.country}</div><h3>${c.name}</h3>
     <p>${c.desc}</p><div class="price">${c.price} <small>税込・今日の国限定</small></div>
     <span class="tag">${c.tag1}</span><span class="tag">${c.tag2}</span></div>`;
-  grid.appendChild(el);
+  if(grid)grid.appendChild(el);
 });
 const EXTRA_WORLD=[
  {country:"中国",name:"羽根つき焼き餃子",img:"/gyoza/assets/img/china-hanetsuki.jpg",price:"480円",tag1:"看板",tag2:"毎日あります",
@@ -73,10 +72,10 @@ EXTRA_WORLD.forEach(c=>{
     <div class="body"><div class="country">${c.country}</div><h3>${c.name}</h3>
     <p>${c.desc}</p><div class="price">${c.price} <small>税込</small></div>
     <span class="tag">${c.tag1}</span><span class="tag">${c.tag2}</span></div>`;
-  grid.appendChild(el);
+  if(grid)grid.appendChild(el);
 });
 const tickItems=COUNTRIES.map(c=>`${c.country}の${c.name}`).join("　🥟　")+"　🥟　";
-document.getElementById("ticker").textContent=tickItems+tickItems;
+setText("ticker",tickItems+tickItems);
 document.querySelectorAll("[data-band]").forEach(track=>{
   const files=track.dataset.band.split(",");
   [...files,...files].forEach(f=>{
@@ -87,41 +86,7 @@ const io=new IntersectionObserver(es=>{
   es.forEach(e=>{e.target.classList.toggle("in",e.isIntersecting)});
 },{threshold:.12});
 document.querySelectorAll(".rv").forEach(el=>io.observe(el));
-const modal=document.getElementById("contactModal");
-/* トップ・都道府県ページは共通モーダル（contact-modal.js）側が担当し、
-   このファイルのフォームは無い。その場合はここを素通りする。 */
-function openModal(){if(!modal)return;modal.classList.add("open");document.body.style.overflow="hidden"}
-function closeModal(){if(!modal)return;modal.classList.remove("open");document.body.style.overflow="";
-  setTimeout(()=>{document.getElementById("contactForm").style.display="";
-    document.getElementById("contactDone").style.display="none"},250)}
-document.querySelectorAll("[data-open-contact]").forEach(b=>b.addEventListener("click",openModal));
-document.querySelectorAll("[data-close-contact]").forEach(b=>b.addEventListener("click",closeModal));
-if(modal)modal.addEventListener("click",e=>{if(e.target===modal)closeModal()});
-document.addEventListener("keydown",e=>{if(e.key==="Escape")closeModal()});
-const contactForm=document.getElementById("contactForm");
-if(contactForm)contactForm.addEventListener("submit",e=>{
-  e.preventDefault();
-  const f=e.target;
-  const ok=f.name.value.trim()&&/.+@.+\..+/.test(f.email.value)&&f.message.value.trim();
-  const err=document.getElementById("contactErr");
-  if(!ok){err.textContent="お名前・メールアドレス・メッセージを入力してください。";err.style.display="block";return}
-  err.style.display="none";
-  const btn=f.querySelector('button[type="submit"]');btn.disabled=true;
-  fetch("https://dx-taro.web.app/api/v1/public/site-contact",{
-    method:"POST",headers:{"Content-Type":"application/json"},
-    body:JSON.stringify({source:"gyoza",name:f.name.value.trim(),email:f.email.value.trim(),
-      message:"【"+document.body.dataset.store+"へのお問い合わせ】\n種類："+f.kind.value+"\n\n"+f.message.value.trim(),
-      website:""})
-  }).then(res=>{
-    if(!res.ok)throw new Error("send failed");
-    window.dataLayer=window.dataLayer||[];window.dataLayer.push({event:"generate_lead",contact_source:"gyoza"});
-    f.style.display="none";
-    document.getElementById("contactDone").style.display="block";
-    setTimeout(closeModal,2600);
-  }).catch(()=>{
-    err.textContent="送信に失敗しました。時間をおいてもう一度お試しください。";err.style.display="block";
-  }).then(()=>{btn.disabled=false});
-});
+/* 問い合わせは共通モーダル（/assets/contact-modal.js）が担当 */
 
 /* 餃子スクラブ: 湯気→羽根が剥がれる→箸で持ち上げ→ヒーロー画像で着地。スクラブ中はヘッダーを隠す */
 (function(){

@@ -1,10 +1,13 @@
+/* 市町村ページ専用（トップ・都道府県・ビジネス視点では何もしない） */
+(function(){
+if(!document.getElementById('scrub'))return;
 
 const IMG={hero:"https://dx-taro.com/kushiyaki/assets/img/hero.jpg?v=20261223",grill:"https://dx-taro.com/kushiyaki/assets/img/grill.jpg?v=20261223",platter:"https://dx-taro.com/kushiyaki/assets/img/platter.jpg?v=20261223",counter:"https://dx-taro.com/kushiyaki/assets/img/counter.jpg?v=20261223"};
 // photo strip
 const strip=document.getElementById('strip');
 [IMG.hero,IMG.grill,IMG.platter,IMG.counter,IMG.hero,IMG.grill,IMG.platter,IMG.counter].forEach((s,i)=>{
  const f=document.createElement('figure');const im=document.createElement('img');im.loading='lazy';im.decoding='async';im.src=s;im.alt='';
- im.style.objectPosition=['center','center 30%','center 20%','center'][i%4];f.appendChild(im);strip.appendChild(f);});
+ im.style.objectPosition=['center','center 30%','center 20%','center'][i%4];f.appendChild(im);if(strip)strip.appendChild(f);});
 // embers
 const cv=document.getElementById('embers'),ctx=cv.getContext('2d');let W,H,ps=[];
 function resize(){W=cv.width=cv.offsetWidth;H=cv.height=cv.offsetHeight}
@@ -92,4 +95,5 @@ setWrap(document.querySelector('.wrapcard.on'));
     };
     jump(); setTimeout(jump,350); setTimeout(jump,900);
   });
+})();
 })();

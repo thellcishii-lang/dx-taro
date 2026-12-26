@@ -157,9 +157,9 @@ def _curry(html):
     html = html.replace('<a href="#contact">お問い合わせ</a>', '')
     # 問い合わせモーダルが無いページ（市町村ページ）にはモーダル一式を足す
     if "dxContactModal" not in html:
-        modal = ('<link rel="stylesheet" href="/assets/contact-modal.css?v=20261226">'
+        modal = ('<link rel="stylesheet" href="/assets/contact-modal.css?v=20261226b">'
                  '<div class="dx-contact-modal" id="dxContactModal" data-contact-source="curry" data-contact-store="お母さんのライスカレー" role="dialog" aria-modal="true" aria-labelledby="dxContactTitle" aria-hidden="true"><div class="dx-contact-sheet"><button type="button" class="dx-contact-close" data-close-contact aria-label="閉じる">×</button><form id="dxContactForm" novalidate><h3 id="dxContactTitle">お問い合わせ</h3><p class="dx-contact-sub">ルー・物販・このページの引き継ぎのご相談はこちらから。返信は2営業日以内を目安にお送りします。</p><label>お名前<span class="dx-contact-req">必須</span></label><input name="name" type="text" autocomplete="name"><label>メールアドレス<span class="dx-contact-req">必須</span></label><input name="email" type="email" autocomplete="email"><label>お問い合わせの種類</label><select name="kind"><option>ルー・物販について</option><option>店舗・営業について</option><option>このページの引き継ぎ・その他</option></select><label>メッセージ<span class="dx-contact-req">必須</span></label><textarea name="message"></textarea><input class="dx-contact-honeypot" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true"><div class="dx-contact-err" id="dxContactErr" role="alert"></div><button class="dx-contact-submit" type="submit">問い合わせする</button></form><div class="dx-contact-done" id="dxContactDone"><div class="big">✉️</div><h3>送信しました。ありがとうございます。</h3><p class="dx-contact-sub" style="margin-top:10px">返信は2営業日以内を目安にお送りします。</p><button type="button" class="dx-contact-open-btn" data-contact-source="curry" data-close-contact>閉じる</button></div></div></div>'
-                 '<script src="/assets/contact-modal.js?v=20261226"></script>')
+                 '<script src="/assets/contact-modal.js?v=20261226b"></script>')
         html = html.replace("</body>", modal + "</body>", 1)
     return html
 

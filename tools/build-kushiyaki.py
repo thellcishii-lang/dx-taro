@@ -99,7 +99,7 @@ def head(title, desc, canonical):
 <link rel="apple-touch-icon" href="/dx-taro-apple-touch-icon.png">
 <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@600;800&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/kushiyaki/assets/kushiyaki.css?v={V}">
-<link rel="stylesheet" href="/assets/contact-modal.css?v=20261226">
+<link rel="stylesheet" href="/assets/contact-modal.css?v=20261226b">
 <!-- Google Tag Manager -->
 <script>(function(w,d,s,l,i){{w[l]=w[l]||[];w[l].push({{'gtm.start':new Date().getTime(),event:'gtm.js'}});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);}})(window,document,'script','dataLayer','{GTM}');</script>
 <!-- End Google Tag Manager -->
@@ -116,7 +116,7 @@ CONTACT_MODAL = '<div class="dx-contact-modal" id="dxContactModal" data-contact-
 
 
 FOOTER_SCRIPT = f"""<script src="/kushiyaki/assets/kushiyaki.js?v={V}"></script>
-<script src="/assets/contact-modal.js?v=20261226"></script>
+<script src="/assets/contact-modal.js?v=20261226b"></script>
 </body>
 </html>
 """

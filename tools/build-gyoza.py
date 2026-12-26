@@ -106,7 +106,7 @@ def head(title, desc, canonical, body_class="", contact=False):
 <link rel="icon" type="image/png" sizes="32x32" href="/dx-taro-icon-32.png">
 <link rel="apple-touch-icon" href="/dx-taro-apple-touch-icon.png">
 <link rel="stylesheet" href="/gyoza/assets/gyoza.css?v=20261221">
-{"""<link rel="stylesheet" href="/assets/contact-modal.css?v=20261226">""" if contact else ""}
+{"""<link rel="stylesheet" href="/assets/contact-modal.css?v=20261226b">""" if contact else ""}
 <!-- Google Tag Manager -->
 <script>(function(w,d,s,l,i){{w[l]=w[l]||[];w[l].push({{'gtm.start':new Date().getTime(),event:'gtm.js'}});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);}})(window,document,'script','dataLayer','{GTM}');</script>
 <!-- End Google Tag Manager -->
@@ -129,7 +129,8 @@ PREF_CTA = f"""<section><div class="wrap" style="text-align:center">
 </div></section>
 """
 
-FOOTER_SCRIPT = """<script src="/gyoza/assets/gyoza.js?v=20261226c"></script>
+FOOTER_SCRIPT = """<script src="/assets/contact-modal.js?v=20261226b"></script>
+<script src="/gyoza/assets/gyoza.js?v=20261226d"></script>
 </body>
 </html>
 """
@@ -172,7 +173,7 @@ def store_page(row, neighbors):
     ]:
         body = body.replace(token, value)
     assert "%%" not in body, slug
-    return (head(title, desc, canonical, "scrubbing has-scrub").replace("%%STORE%%", esc(store))
+    return (head(title, desc, canonical, "scrubbing has-scrub", contact=True).replace("%%STORE%%", esc(store))
             + body + FOOTER_SCRIPT)
 
 
@@ -187,7 +188,6 @@ def simple_page(title, desc, canonical, store, inner):
     inner = inner.replace("</header>\n", "</header>\n" + RED_TAPE + "\n", 1)
     return (head(title, desc, canonical, contact=True).replace("%%STORE%%", esc(store))
             + inner + MADE_WITH + CONTACT_MODAL
-            + '<script src="/assets/contact-modal.js?v=20261226"></script>\n'
             + FOOTER_SCRIPT)
 
 

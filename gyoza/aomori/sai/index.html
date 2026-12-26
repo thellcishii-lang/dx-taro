@@ -39,7 +39,7 @@
       <a href="#fun">店の楽しさ</a>
       <a href="#info">店舗情報</a>
     </nav>
-    <button class="btn dx-signup-bounce" data-open-contact>問い合わせする</button>
+    <button class="btn dx-signup-bounce" data-contact-source="gyoza" data-open-contact>問い合わせする</button>
   </div>
 </header>
 
@@ -296,7 +296,7 @@
           <li><b>今日の国の冷凍パック</b>は数量限定。売り切れたら、またその国の日に。</li>
           <li>お取り置きは、問い合わせフォームから前日までにお願いします。</li>
         </ul>
-        <p style="margin-top:24px"><button class="btn" data-open-contact>問い合わせする</button></p>
+        <p style="margin-top:24px"><button class="btn" data-contact-source="gyoza" data-open-contact>問い合わせする</button></p>
       </div>
       <div class="photo-stack rv">
         <img class="wide" src="/gyoza/assets/img/takeout-box.jpg?v=20261221" alt="持ち帰りの焼き餃子を受け渡す" loading="lazy" decoding="async">
@@ -336,7 +336,7 @@
       <tr><th>営業時間</th><td>11:30〜21:30（売り切れ次第終了）</td></tr>
       <tr><th>定休日</th><td>火曜日</td></tr>
       <tr><th>席数</th><td>カウンター10席、テーブル16席</td></tr>
-      <tr><th>お問い合わせ</th><td>お電話は置いていないお店です。こちらのフォームからお願いします。<br><button class="btn" style="margin-top:12px" data-open-contact>問い合わせする</button></td></tr>
+      <tr><th>お問い合わせ</th><td>お電話は置いていないお店です。こちらのフォームからお願いします。<br><button class="btn" style="margin-top:12px" data-contact-source="gyoza" data-open-contact>問い合わせする</button></td></tr>
     </table>
     </div>
   </div>
@@ -493,36 +493,7 @@ els.forEach(function(el,i){
             <g class="dxf-ring-b"><circle cx="300" cy="300" r="272" stroke="rgba(255,180,80,.5)" stroke-width="4" stroke-dasharray="8 18 40 18"/><circle cx="300" cy="300" r="228" stroke="rgba(255,140,40,.55)" stroke-width="7" stroke-dasharray="18 30 70 30"/></g><g class="dxf-ring-a"><circle cx="300" cy="300" r="210" stroke="rgba(140,200,255,.35)" stroke-width="1.5" stroke-dasharray="3 10"/><circle cx="300" cy="300" r="176" stroke="rgba(255,190,90,.65)" stroke-width="5" stroke-dasharray="34 22 12 22"/></g><g class="dxf-ring-c"><circle cx="300" cy="300" r="152" stroke="rgba(255,150,40,.5)" stroke-width="9" stroke-dasharray="22 36 58 36"/><circle cx="300" cy="300" r="128" stroke="rgba(255,210,130,.7)" stroke-width="2" stroke-dasharray="90 40 20 40"/></g></svg>
             <div class="dxf-core"></div><div class="dxf-pulse"></div></div></div><div class="dx-in"><a class="dx-logo" href="https://dx-taro.com/" target="_blank" rel="noopener"><span class="dx-bars"><i></i><i></i><i></i><i></i></span><span class="dx-name">DX<em>-</em>taro<em class="dot">.</em></span></a><p class="dx-tag">AIと話すだけで、<br>ホームページ公開。</p><p class="dx-links"><a href="https://dx-taro.com/builder/" target="_blank" rel="noopener" class="b1 dx-signup-bounce">じぶんでサイト作成 →</a><a href="https://dx-taro.com/base/" target="_blank" rel="noopener" class="b2 dx-signup-bounce">Base一覧 →</a><a href="https://dx-taro.com/parts/" target="_blank" rel="noopener" class="b3 dx-signup-bounce">部品カタログ →</a></p><p class="dx-note">運営：Everyone's合同会社<br>※「世界の餃子佐井店」は、DX-taro「じぶんでサイト作成」のサイト見本をもとに作られた架空の店舗ページです。実在のお店ではありません。バルカ共和国とグンマー帝国も架空の国です。</p></div></footer>
 
-<div class="modal" id="contactModal" role="dialog" aria-modal="true" aria-labelledby="contactTitle">
-  <div class="sheet">
-    <button class="close" data-close-contact aria-label="閉じる">×</button>
-    <form id="contactForm" novalidate>
-      <h3 id="contactTitle">お問い合わせ</h3>
-      <p class="sub">ご質問・お取り置き・団体さんのご相談はこちらから。返信は2営業日以内を目安にお送りします。</p>
-      <label>お名前<span class="req">必須</span></label>
-      <input name="name" type="text" autocomplete="name">
-      <label>メールアドレス<span class="req">必須</span></label>
-      <input name="email" type="email" autocomplete="email">
-      <label>お問い合わせの種類</label>
-      <select name="kind">
-        <option>メニュー・今日の国について</option>
-        <option>持ち帰り・冷凍餃子のお取り置き</option>
-        <option>団体・貸し切り相談</option>
-        <option>取材・その他のご連絡</option>
-      </select>
-      <label>メッセージ<span class="req">必須</span></label>
-      <textarea name="message"></textarea>
-      <div class="err" id="contactErr">お名前・メールアドレス・メッセージを入力してください。</div>
-      <button class="btn" type="submit">問い合わせする</button>
-    </form>
-    <div class="done" id="contactDone">
-      <div class="big">🥟</div>
-      <h3>送信しました。ありがとうございます。</h3>
-      <p class="sub" style="margin-top:10px">返信は2営業日以内を目安にお送りします。</p>
-      <button class="btn" data-close-contact>閉じる</button>
-    </div>
-  </div>
-</div>
-<script src="/gyoza/assets/gyoza.js?v=20261226c"></script>
+<link rel="stylesheet" href="/assets/contact-modal.css?v=20261226b"><div class="dx-contact-modal" id="dxContactModal" data-contact-source="gyoza" data-contact-store="世界の餃子" role="dialog" aria-modal="true" aria-labelledby="dxContactTitle" aria-hidden="true"><div class="dx-contact-sheet"><button type="button" class="dx-contact-close" data-close-contact aria-label="閉じる">×</button><form id="dxContactForm" novalidate><h3 id="dxContactTitle">お問い合わせ</h3><p class="dx-contact-sub">ご質問・お取り置き・団体さんのご相談はこちらから。返信は2営業日以内を目安にお送りします。</p><label>お名前<span class="dx-contact-req">必須</span></label><input name="name" type="text" autocomplete="name"><label>メールアドレス<span class="dx-contact-req">必須</span></label><input name="email" type="email" autocomplete="email"><label>お問い合わせの種類</label><select name="kind"><option>メニュー・今日の国について</option><option>持ち帰り・冷凍餃子のお取り置き</option><option>団体・貸し切り相談</option><option>このページの引き継ぎ・その他</option></select><label>メッセージ<span class="dx-contact-req">必須</span></label><textarea name="message"></textarea><input class="dx-contact-honeypot" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true"><div class="dx-contact-err" id="dxContactErr" role="alert"></div><button class="dx-contact-submit" type="submit">問い合わせする</button></form><div class="dx-contact-done" id="dxContactDone"><div class="big">✉️</div><h3>送信しました。ありがとうございます。</h3><p class="dx-contact-sub" style="margin-top:10px">返信は2営業日以内を目安にお送りします。</p><button type="button" class="dx-contact-open-btn" data-contact-source="gyoza" data-close-contact>閉じる</button></div></div></div><script src="/assets/contact-modal.js?v=20261226b"></script>
+<script src="/gyoza/assets/gyoza.js?v=20261226d"></script>
 </body>
 </html>

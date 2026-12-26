@@ -37,8 +37,9 @@
     if (lastOpener) lastOpener.focus();
   }
 
-  document.querySelectorAll("[data-open-contact]").forEach(function (btn) {
-    btn.addEventListener("click", function () { openModal(btn); });
+  document.addEventListener("click", function (e) {
+    var btn = e.target.closest ? e.target.closest("[data-open-contact]") : null;
+    if (btn) openModal(btn);
   });
   modal.querySelectorAll("[data-close-contact]").forEach(function (btn) {
     btn.addEventListener("click", closeModal);
