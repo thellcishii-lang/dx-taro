@@ -22,7 +22,7 @@
     <link rel="alternate" hreflang="zh" href="https://dx-taro.com/builder/zh/" />
     <link rel="alternate" hreflang="ko" href="https://dx-taro.com/builder/ko/" />
     <link rel="alternate" hreflang="x-default" href="https://dx-taro.com/builder/" />
-    <meta name="description" content="編集画面はありません。完成見本（Base）を選んで、AIにつなぎ、プレビューを見ながら話すだけ。移動も変更も追加も、全部ことばで。DX-taro じぶんでサイト作成。" />
+    <meta name="description" content="編集画面はありません。見本を眺めてイメージを膨らませて、AIにつなぎ、プレビューを見ながら話すだけ。移動も変更も追加も、全部ことばで。DX-taro じぶんでサイト作成。" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&family=Zen+Maru+Gothic:wght@700;900&family=Orbitron:wght@800;900&family=Archivo:wght@600;800&family=Inter:wght@900&family=Lora:ital,wght@0,500;0,600;0,700;1,500&family=Yomogi&display=swap" rel="stylesheet" />
@@ -1101,6 +1101,29 @@
         .scene{position:static;opacity:1;visibility:visible;transform:none;margin-bottom:22px;height:340px}
         .scrub-caps{display:none}
       }
+
+      /* 固定ヘッダーと中盤CTA（既存の色・ボタン形のまま） */
+      .lp-fixed-header{position:fixed;top:0;left:0;right:0;z-index:900;margin:0;padding:10px 0}
+      .lp-header-in{display:flex;align-items:center;justify-content:space-between;gap:10px}
+      .lp-fixed-header .hero-brand{font-size:clamp(.95rem,2vw,1.35rem)}
+      .lp-header-cta{display:flex;gap:10px;flex:none}
+      .lp-header-cta .btn{min-height:42px;padding:8px 20px;font-size:.95rem}
+      body{padding-top:64px}
+      .mid-cta{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;padding-top:8px;padding-bottom:8px}
+      .concierge-chat{margin-top:28px;min-height:0}
+      .role-stack .concierge-chat{margin-top:10px}
+      .free-copy{max-width:820px}
+      .free-links{display:flex;gap:14px;flex-wrap:wrap;margin-top:36px}
+      body .btn.reveal{transition:transform .18s ease,box-shadow .18s ease,background .18s ease,opacity .85s cubic-bezier(.22,.61,.36,1),translate .85s cubic-bezier(.22,.61,.36,1),scale .85s cubic-bezier(.22,.61,.36,1);transition-delay:0s,0s,0s,var(--reveal-delay,0s),var(--reveal-delay,0s),var(--reveal-delay,0s)}
+      .ai-note-link{border:0;background:none;padding:0;font:inherit;color:var(--teal-deep);text-decoration:underline;cursor:pointer;min-height:0}
+      @media(max-width:640px){
+        body{padding-top:58px}
+        .lp-fixed-header .wrap{padding:0 8px}
+        .lp-fixed-header .hero-brand{font-size:.78rem;letter-spacing:0}
+        .lp-header-cta{gap:6px}
+        .lp-header-cta .btn{min-height:38px;padding:6px 10px;font-size:.82rem;white-space:nowrap}
+        .mid-cta .btn{flex:1}
+      }
     </style>
   <style>h1,h3,h5{color:#68b09b!important}h2,h4,h6{color:#ee862a!important}h2.dx-h2-green{color:#68b09b!important}</style><style>.dx-hand-underline{position:relative;padding-bottom:2px}.dx-hand-underline-svg{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;pointer-events:none}.dx-hand-underline-svg path{fill:none;stroke:#ee862a;stroke-width:2.5;stroke-linecap:round}</style><style>
 .dx-hand-circle{position:relative;display:inline-block;padding:10px 18px 12px 14px;margin-left:-14px}
@@ -1141,21 +1164,21 @@
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-MV2Q72HJ" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- End Google Tag Manager (noscript) -->
 
+<div class="hero-band lp-fixed-header"><div class="wrap lp-header-in"><span class="hero-brand"><span class="hero-brand-en">DX-taro<span class="dot">.</span></span> じぶんでサイト作成</span><span class="lp-header-cta"><button class="btn btn-ghost" type="button" data-contact-open>問い合わせ</button><a class="btn btn-primary" href="#pricing">申し込む</a></span></div></div>
     <!-- ================= HERO ================= -->
     <header class="hero">
-      <div class="hero-band"><div class="wrap"><span class="hero-brand"><span class="hero-brand-en">DX-taro<span class="dot">.</span></span> じぶんでサイト作成</span></div></div>
-      <div class="wrap hero-grid">
+            <div class="wrap hero-grid">
         <div>
           <h1>話すだけで、<br />サイトが<span class="hl">できる。</span></h1>
           <p class="lead">
-            編集画面はありません。完成見本（Base）を選んだり、こんなサイトが作りたいなどをURLをAIに伝えたり、思いをAIに伝えるだけ。
+            編集画面はありません。見本を眺めてイメージを膨らませたり、こんなサイトが作りたいなどをURLをAIに伝えたり、思いをAIに伝えるだけ。
             あとはプレビューを見ながら話すだけ。<span class="dx-hand-underline">移動も、変更も、追加も――全部ことばで終わります</span>。
           </p>
           <div class="hero-cta">
             <a class="btn btn-primary" href="#pricing">料金を見て申し込む</a>
             <a class="btn btn-ghost" href="#scrub">使い方を見る</a>
           </div>
-          <p class="hero-note">プログラミング知識は不要です。使うのは、つないだAIと、あなたのことばだけ。</p>
+          <p class="hero-note">プログラミング知識は不要です。使うのは、つないだAIと、あなたのことばだけ。<br />繋いだ瞬間から、AIがあなたのコンシェルジュになります。作るのも、直すのも、使い方を聞くのも、全部ことばで。</p>
         </div>
 
         <div class="hero-stage">
@@ -1191,52 +1214,51 @@
       </div>
     </header>
 
-    <!-- ================= AGNOSTIC ================= -->
-    <section class="agnostic" id="agnostic">
-      <div class="wrap agnostic-grid">
+    <!-- ================= AI CONCIERGE ================= -->
+    <section class="concierge" id="ai-renkei">
+      <div class="wrap concierge-grid">
         <div>
-          <div class="sec-head" style="margin-bottom:0">
-            <h2 class="dx-hand-circle">つなぐAIは、<br />あなたが選べます。<svg class="dx-ring" viewBox="0 0 600 220" preserveAspectRatio="none" aria-hidden="true"><ellipse cx="300" cy="110" rx="292" ry="100" transform="rotate(-1.6 300 110)"/></svg><span class="dx-hand-note" aria-hidden="true"><span style="--i:0">コ</span><span style="--i:1">コ</span><span style="--i:2">が</span><span style="--i:3">凄</span><span style="--i:4">い</span><span style="--i:5">！</span></span></h2>
-            <div class="agnostic-logo" style="font-family:'Orbitron','Zen Kaku Gothic New',sans-serif;font-size:clamp(34px,5.6vw,64px);font-weight:900;letter-spacing:.04em;line-height:1.05;margin:0 0 22px"><span style="background:linear-gradient(180deg,#d7dee0 0%,#aebbc0 30%,#8b9aa1 52%,#c3ced2 74%,#9fb0b7 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 1px 1px rgba(20,50,55,.22))">AGNOSTIC</span> <span style="color:#ff7a1a">AI</span></div>
-            <p class="lead">
-              DX-taroの特色は、何と言ってもこれです。まずは言葉の成り立ちから。「agnostic（アグノスティック）」はギリシャ語に由来し、もとは「知らない・決めつけない」という意味の言葉です。
-            </p>
-            <p class="lead">
-              このシステム自体はAIを呼びません。つなげられるAIを、そのまま使う設計です（AGNOSTIC AI）。
-              対応AIであれば接続でき、AIが変わっても作り方は変わりません。
-            </p>
+          <div class="sec-head" style="margin-bottom:28px">
+            <h2 class="dx-hand-circle dx-hand-circle-concierge">AI連携で、<br />つないだ瞬間から<br />コンシェルジュに。<svg class="dx-ring" viewBox="0 0 600 340" preserveAspectRatio="none" aria-hidden="true"><ellipse cx="300" cy="170" rx="292" ry="160" transform="rotate(-1.6 300 170)"/></svg><span class="dx-hand-note" aria-hidden="true"><span style="--i:0">コ</span><span style="--i:1">コ</span><span style="--i:2">が</span><span style="--i:3">凄</span><span style="--i:4">い</span><span style="--i:5">！</span></span></h2>
           </div>
-          <p class="ai-note">※ 接続できるのは対応AIのみです。対応状況はお問い合わせください。</p>
-          <div class="ai-free-note">
-            <strong>AI利用料も気にせず編集！</strong>
-            <p>無料枠の多いAIなら、サイト作りのほとんどの作業を無料枠で進められます。</p>
-            <p class="ai-free-note-sub">※ 無料枠の範囲や条件は、お使いのAIサービスによって異なります。</p>
-          </div>
-          <div class="agnostic-links">
-            <a class="btn btn-ghost agnostic-link" href="/builder/features/agnostic-ai/">AGNOSTIC AIとは・繋がるAIを見る →</a>
-            <a class="btn btn-ghost agnostic-link" href="/builder/security/">セキュリティについて →</a>
+          <div class="concierge-copy">
+            <p>AI連携だから、繋いだ瞬間からあなたのコンシェルジュとして、このシステムを内容を細かく教えてくれます。</p>
+            <p>あなたは、まずはAIにつなぐだけ。そうしたら、<strong>手取り足取りどころではなく、あなたの想像を形に変えてくれます。</strong></p>
+            <p>AI連携すると、あなたのAIは敏腕システムエンジニアとして、また、優秀なコンシェルジュとして、あなたをサポートします。</p>
+            <div class="chat-float concierge-chat" aria-label="コンシェルジュとの会話例">
+              <div class="chat-line"><span class="chat-who you">あ</span><div class="chat-txt"><small>あなた</small>繋がった？何からやる？</div></div>
+              <div class="chat-line"><span class="chat-who ai">AI</span><div class="chat-txt"><small>AI</small>まずはデモサイトを作ってみましょう。<br />お店の業種と、名前を適当に考えてみて下さい。</div></div>
+              <div class="chat-line"><span class="chat-who you">あ</span><div class="chat-txt"><small>あなた</small>麺屋　来訪軒でいいかな</div></div>
+              <div class="chat-line"><span class="chat-who ai">AI</span><div class="chat-txt"><small>AI</small>承知しました。<br />今PCに大きなプレビューで出したのですが、見れますか？</div></div>
+              <div class="chat-line"><span class="chat-who you">あ</span><div class="chat-txt"><small>あなた</small>おー！見れる見れる<br />もう、ほぼ出来てる感じ笑</div></div>
+            </div>
           </div>
         </div>
-        <div class="flow-card">
-          <div class="flow-step">
-            <span class="flow-num">1</span>
-            <div><b>AIをつなぐ</b><p>契約してログインしたら、まずはAIを繋ぎましょう。</p></div>
+        <div class="role-stack">
+          <div class="role-card">
+            <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></div>
+            <h3>優秀なコンシェルジュとして</h3>
+            <p>分からないことは、その場で聞けます。このシステムの内容を細かく教えてくれるので、使い方を覚え込む必要はありません。</p>
           </div>
-          <div class="flow-step">
-            <span class="flow-num">2</span>
-            <div><b>作りたいものをAIに話す</b><p>Base一覧から選ぶか、どこかのサイトを見てもらうか、イメージを伝える。</p></div>
+          <div class="role-card">
+            <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></div>
+            <h3>敏腕システムエンジニアとして</h3>
+            <p>あなたの想像を形に変えてくれます。思いをことばで伝えるだけで、サイトづくりが進んでいきます。</p>
           </div>
-          <div class="flow-step">
-            <span class="flow-num">3</span>
-            <div><b>プレビューを見ながら話す</b><p>AIが聞き取り、構成を提案、部品カタログなども使い作っていきます。</p></div>
-          </div>
-          <div class="flow-step">
-            <span class="flow-num">4</span>
-            <div><b>出来上がったら公開</b><p>公開はボタンひとつ。いつでも更新出来ます。</p></div>
+          <div class="chat-float concierge-chat" aria-label="コンシェルジュとの会話例">
+            <div class="chat-line"><span class="chat-who you">あ</span><div class="chat-txt"><small>あなた</small>予約できるようにしたいけど、何から始めればいい？</div></div>
+            <div class="chat-line"><span class="chat-who ai">AI</span><div class="chat-txt"><small>AI</small>予約フォームと、空き状況の表示を付けましょうか。お店の営業時間を教えてください。あとは私が組みます。</div></div>
+            <div class="chat-line"><span class="chat-who you">あ</span><div class="chat-txt"><small>あなた</small>トップに新メニューを出したい</div></div>
+            <div class="chat-line"><span class="chat-who ai">AI</span><div class="chat-txt"><small>AI</small>承知しました。写真を送ってください。目立つ位置に置いて、スマホでも見やすくします。</div></div>
           </div>
         </div>
       </div>
     </section>
+
+    <div class="wrap mid-cta">
+      <button class="btn btn-ghost" type="button" data-contact-open>相談する</button>
+      <a class="btn btn-primary" href="#pricing">申し込む</a>
+    </div>
 
     <!-- ================= AI MAIN ================= -->
     <section id="ai-main">
@@ -1272,33 +1294,29 @@
       </div>
     </section>
 
-    <!-- ================= AI CONCIERGE ================= -->
-    <section class="concierge" id="ai-renkei">
-      <div class="wrap concierge-grid">
-        <div>
-          <div class="sec-head" style="margin-bottom:28px">
-            <h2 class="dx-hand-circle dx-hand-circle-concierge">AI連携で、<br />つないだ瞬間から<br />コンシェルジュに。<svg class="dx-ring" viewBox="0 0 600 340" preserveAspectRatio="none" aria-hidden="true"><ellipse cx="300" cy="170" rx="292" ry="160" transform="rotate(-1.6 300 170)"/></svg><span class="dx-hand-note" aria-hidden="true"><span style="--i:0">コ</span><span style="--i:1">コ</span><span style="--i:2">が</span><span style="--i:3">凄</span><span style="--i:4">い</span><span style="--i:5">！</span></span></h2>
-          </div>
-          <div class="concierge-copy">
-            <p>AI連携だから、繋いだ瞬間からあなたのコンシェルジュとして、このシステムを内容を細かく教えてくれます。</p>
-            <p>あなたは、まずはAIにつなぐだけ。そうしたら、<strong>手取り足取りどころではなく、あなたの想像を形に変えてくれます。</strong></p>
-            <p>AI連携すると、あなたのAIは敏腕システムエンジニアとして、また、優秀なコンシェルジュとして、あなたをサポートします。</p>
-          </div>
+    <!-- ================= FREE / NOT NO-CODE ================= -->
+    <section id="free">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2 class="dx-h2-green">ノーコードとは、全く違います。</h2>
+          <p class="lead">よくあるノーコードは、決まった型の中で、決まった場所だけを変えられます。<br />じぶんでサイト作成は違います。型はありません。自由自在に、なんでも作れます。</p>
         </div>
-        <div class="role-stack">
-          <div class="role-card">
-            <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></div>
-            <h3>優秀なコンシェルジュとして</h3>
-            <p>分からないことは、その場で聞けます。このシステムの内容を細かく教えてくれるので、使い方を覚え込む必要はありません。</p>
-          </div>
-          <div class="role-card">
-            <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></div>
-            <h3>敏腕システムエンジニアとして</h3>
-            <p>あなたの想像を形に変えてくれます。思いをことばで伝えるだけで、サイトづくりが進んでいきます。</p>
-          </div>
+        <div class="concierge-copy free-copy">
+          <p>プロの制作者でさえ、色んなサイトを見て回って、あらゆる機能を集めてきます。<br />本業でない人がそれを探すのは大変です。だから、部品カタログとBase一覧を用意しました。</p>
+          <p>「こんな機能あるんだ！」と眺めるだけで、作りたいものの想像が広がります。<br />カタログは制約ではなく、可能性の見本市です。載っていないものも、AIに話せば作れます。</p>
+          <p>SNSに投稿する感覚で、サイトが育っていきます。</p>
         </div>
+        <p class="free-links">
+          <a class="btn btn-ghost" href="https://dx-taro.com/base/" target="_blank" rel="noopener">Base一覧を眺める</a>
+          <a class="btn btn-ghost" href="https://dx-taro.com/parts/?v=20261226" target="_blank" rel="noopener">部品カタログを眺める</a>
+        </p>
       </div>
     </section>
+
+    <div class="wrap mid-cta">
+      <button class="btn btn-ghost" type="button" data-contact-open>相談する</button>
+      <a class="btn btn-primary" href="#pricing">申し込む</a>
+    </div>
 
     <!-- ================= TALK ================= -->
     <section id="talk">
@@ -1323,8 +1341,8 @@
           </div>
           <div class="talk-card">
             <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.83 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg></div>
-            <h3>手直しが前提の道具</h3>
-            <p>Baseは完成見本。ゼロから作るのではなく、プロの完成形を「自分の店の形」に手直ししていくから速いのです。</p>
+            <h3>出発点は、自由です</h3>
+            <p>プロの完成形を出発点にしても、ゼロから自由に作っても、どちらでも。</p>
           </div>
         </div>
         <div class="vs">
@@ -1340,7 +1358,7 @@
             <h3>じぶんでサイト作成</h3>
             <ul>
               <li>覚えるのは「話す」だけ。編集画面そのものがない</li>
-              <li>部品はAIがカタログから選ぶので、形が崩れない</li>
+              <li>部品カタログから選ぶことも、カタログにないものをAIに作らせることもできます</li>
               <li>プレビューを見ながら、その場でサクサク直せる</li>
             </ul>
           </div>
@@ -1537,12 +1555,12 @@
           <a class="feat" href="/builder/features/base-library/">
             <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg></div>
             <h3>Base書庫（完成見本）</h3>
-            <p>完成見本は全35件の書庫から選べます。上から7件はそのまま開けて、その下は契約後に開けます。プレビューの下のボタンから、その場で開けます。</p>
+            <p>完成見本は全35件。眺めるだけで、作りたいものの想像が広がります。上から7件はそのまま開けて、その下は契約後に開けます。プレビューの下のボタンから、その場で開けます。</p>
           </a>
           <a class="feat" href="/builder/features/parts/">
             <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></div>
             <h3>部品カタログ</h3>
-            <p>P-01「スクラブヒーロー」など、見せ方部品には番号と名前が付いています。AIはここから選んで組むので形が崩れず、気になった部品は番号でそのまま指定できます。</p>
+            <p>P-01「スクラブヒーロー」など、見せ方部品には番号と名前が付いています。気になった部品は番号でそのまま指定でき、カタログにないものもAIに作らせることができます。</p>
           </a>
           <a class="feat" href="/builder/features/publish-history/">
             <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg></div>
@@ -1603,8 +1621,8 @@
     <section id="showcase">
       <div class="wrap">
         <div class="sec-head">
-          <h2 class="dx-h2-green">見本から選んで、部品で仕上げる。</h2>
-          <p class="lead">完成見本（Base）と見せ方の部品が、最初から揃っています。</p>
+          <h2 class="dx-h2-green">見本と部品で、想像の幅を広げる。</h2>
+          <p class="lead">完成見本（Base）と見せ方の部品は、制約ではなく、可能性の見本市です。</p>
         </div>
         <div class="showcase-grid">
           <figure class="showcase-fig">
@@ -1614,7 +1632,7 @@
             </div>
             <div class="shop-cap">
               <h3>Base一覧（見本サイトの書庫）</h3>
-              <p>業種ごとの完成見本が35件。フェス、デザイン事務所、旅館、カフェ、会社、マルシェまで。気に入った見本を選んで、自分の店の内容に手直ししていく形です。ゼロから考えなくて大丈夫です。</p>
+              <p>業種ごとの完成見本が35件。フェス、デザイン事務所、旅館、カフェ、会社、マルシェまで。気に入った見本を出発点にしても、ゼロから自由に作っても、どちらでも。</p>
             </div>
           </figure>
           <figure class="showcase-fig">
@@ -1909,6 +1927,53 @@
       </div>
     </section>
 
+    <!-- ================= AGNOSTIC ================= -->
+    <section class="agnostic" id="agnostic">
+      <div class="wrap agnostic-grid">
+        <div>
+          <div class="sec-head" style="margin-bottom:0">
+            <h2 class="dx-hand-circle">つなぐAIは、<br />あなたが選べます。<svg class="dx-ring" viewBox="0 0 600 220" preserveAspectRatio="none" aria-hidden="true"><ellipse cx="300" cy="110" rx="292" ry="100" transform="rotate(-1.6 300 110)"/></svg><span class="dx-hand-note" aria-hidden="true"><span style="--i:0">コ</span><span style="--i:1">コ</span><span style="--i:2">が</span><span style="--i:3">凄</span><span style="--i:4">い</span><span style="--i:5">！</span></span></h2>
+            <div class="agnostic-logo" style="font-family:'Orbitron','Zen Kaku Gothic New',sans-serif;font-size:clamp(34px,5.6vw,64px);font-weight:900;letter-spacing:.04em;line-height:1.05;margin:0 0 22px"><span style="background:linear-gradient(180deg,#d7dee0 0%,#aebbc0 30%,#8b9aa1 52%,#c3ced2 74%,#9fb0b7 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 1px 1px rgba(20,50,55,.22))">AGNOSTIC</span> <span style="color:#ff7a1a">AI</span></div>
+            <p class="lead">
+              DX-taroの特色は、何と言ってもこれです。まずは言葉の成り立ちから。「agnostic（アグノスティック）」はギリシャ語に由来し、もとは「知らない・決めつけない」という意味の言葉です。
+            </p>
+            <p class="lead">
+              このシステム自体はAIを呼びません。つなげられるAIを、そのまま使う設計です（AGNOSTIC AI）。
+              対応AIであれば接続でき、AIが変わっても作り方は変わりません。
+            </p>
+          </div>
+          <p class="ai-note">※ 接続できるのは対応AIのみです。<a class="ai-note-link" href="/builder/features/agnostic-ai/">対応AIを見る</a>。</p>
+          <div class="ai-free-note">
+            <strong>AI利用料も気にせず編集！</strong>
+            <p>無料枠の多いAIなら、サイト作りのほとんどの作業を無料枠で進められます。</p>
+            <p class="ai-free-note-sub">※ 無料枠の範囲や条件は、お使いのAIサービスによって異なります。</p>
+          </div>
+          <div class="agnostic-links">
+            <a class="btn btn-ghost agnostic-link" href="/builder/features/agnostic-ai/">AGNOSTIC AIとは・繋がるAIを見る →</a>
+            <a class="btn btn-ghost agnostic-link" href="/builder/security/">セキュリティについて →</a>
+          </div>
+        </div>
+        <div class="flow-card">
+          <div class="flow-step">
+            <span class="flow-num">1</span>
+            <div><b>AIをつなぐ</b><p>契約してログインしたら、まずはAIを繋ぎましょう。</p></div>
+          </div>
+          <div class="flow-step">
+            <span class="flow-num">2</span>
+            <div><b>作りたいものをAIに話す</b><p>Base一覧を眺めてイメージを膨らませるか、どこかのサイトを見てもらうか、イメージを伝える。</p></div>
+          </div>
+          <div class="flow-step">
+            <span class="flow-num">3</span>
+            <div><b>プレビューを見ながら話す</b><p>AIが聞き取り、構成を提案、部品カタログなども使い作っていきます。</p></div>
+          </div>
+          <div class="flow-step">
+            <span class="flow-num">4</span>
+            <div><b>出来上がったら公開</b><p>公開はボタンひとつ。いつでも更新出来ます。</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- ================= PRICING ================= -->
     <section class="pricing" id="pricing">
       <div class="wrap">
@@ -2087,7 +2152,7 @@
         var revealSelector = [
           ".hero-grid > div:first-child", ".hero-stage", ".sec-head",
           ".ai-free-note", ".agnostic-link", ".flow-card", ".talk-card", ".vs", ".device-demo",
-          ".share-card", ".concierge-copy", ".role-card", ".feat",
+          ".share-card", ".concierge-copy", ".concierge-chat", ".free-links .btn", ".mid-cta .btn", ".role-card", ".feat",
           "#features .wrap > p", ".showcase-fig", ".showcase-note",
           ".menu-sheet", ".shop-fig",
           "#shop .wrap > p", ".shop-note", ".analysis-copy",
@@ -2506,5 +2571,6 @@ body{padding-right:36px}
 @media(prefers-reduced-motion:reduce){.dx-obi-track{animation:none}}
 </style>
 <div class="dx-obi" aria-label="このページもじぶんでサイト作成で作ってます"><div class="dx-obi-track" aria-hidden="true"><span>このページもじぶんでサイト作成で作ってます</span><span class="sep">◆</span><span>このページもじぶんでサイト作成で作ってます</span><span class="sep">◆</span><span>このページもじぶんでサイト作成で作ってます</span><span class="sep">◆</span><span>このページもじぶんでサイト作成で作ってます</span><span class="sep">◆</span><span>このページもじぶんでサイト作成で作ってます</span><span class="sep">◆</span><span>このページもじぶんでサイト作成で作ってます</span><span class="sep">◆</span><span>このページもじぶんでサイト作成で作ってます</span><span class="sep">◆</span><span>このページもじぶんでサイト作成で作ってます</span><span class="sep">◆</span><span>このページもじぶんでサイト作成で作ってます</span><span class="sep">◆</span><span>このページもじぶんでサイト作成で作ってます</span><span class="sep">◆</span><span>このページもじぶんでサイト作成で作ってます</span><span class="sep">◆</span><span>このページもじぶんでサイト作成で作ってます</span><span class="sep">◆</span></div></div>
-</body>
+<script>(function(){function top(el){var y=0;while(el){y+=el.offsetTop;el=el.offsetParent}return y}function align(){var cs=document.querySelectorAll(".concierge-chat");if(cs.length<2)return;cs[0].style.marginTop="";cs[1].style.marginTop="";if(window.innerWidth<=960)return;var d=top(cs[0])-top(cs[1]);if(d>0)cs[1].style.marginTop=(10+d)+"px";else if(d<0)cs[0].style.marginTop=(28-d)+"px"}window.addEventListener("load",align);window.addEventListener("resize",align);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(align);align();})();</script>
+  </body>
 </html>
