@@ -752,16 +752,20 @@ function renderTabs(){const tin=$("#tabin"),sl=tin.scrollLeft;tin.innerHTML=D.ca
  tin.addEventListener("pointermove",e=>{if(!drag)return;const dx=e.clientX-drag.x;if(Math.abs(dx)>4){moved=true;tin.classList.add("dragging")}if(moved)tin.scrollLeft=drag.sl-dx});
  const endDrag=()=>{drag=null;setTimeout(()=>tin.classList.remove("dragging"),0)};tin.addEventListener("pointerup",endDrag);tin.addEventListener("pointercancel",endDrag);
  tin.addEventListener("click",e=>{if(moved){e.preventDefault();e.stopPropagation();moved=false}},true)}}
+/* コンソールに埋め込まれた時、開いている棚と選んだ項目を親画面へ知らせる */
+let __partsItem=null;
+function notifyPartsView(itemName){try{if(window.parent===window)return;const c=D.cats.find(x=>x.id===cur);if(itemName!==undefined)__partsItem=itemName;window.parent.postMessage({type:"dx-taro-parts-view",shelfId:cur,shelfLabel:c?c.label:null,itemId:null,itemName:__partsItem,scrollY:window.scrollY||0},"*")}catch(e){}}
 function render(){renderTabs();document.getElementById("textspec").style.display=(cur==="text"||cur==="font")?"flex":"none";const c=D.cats.find(x=>x.id===cur);$("#grid").dataset.cat=cur;
- $("#catlabel").textContent=c.label+"（"+c.items.filter(x=>x[0]!=="__group__").length+"点）";$("#catdesc").textContent=c.desc;
+ $("#catlabel").textContent=c.label+"（"+c.items.filter(x=>x[0]!=="__group__").length+"点）";$("#catdesc").textContent=c.desc;__partsItem=null;notifyPartsView();
  $("#grid").innerHTML=c.items.map((it,i)=>it[0]==="__group__"?`<div class="grouphead">${it[1]}</div>`:`<article class="card">${demo(it,i)}<h3>${it[0]}</h3><p>${it[1]}</p><div class="say">AIへの言い方：「${it[2]==="font"?`見出しは${it[0]}で`:`${it[0]}の形にして`}」</div></article>`).join("");
  document.querySelectorAll("[data-type]").forEach(el=>{let n=0;const f=()=>{if(el.dataset.spec)return;const t=el.dataset.type;el.textContent=t.slice(0,++n);if(n<t.length)setTimeout(f,130)};f()});
  document.querySelectorAll("[data-count]").forEach(el=>{const goal=+el.dataset.count;let n=0;const f=()=>{n+=Math.ceil(goal/40);el.textContent=Math.min(n,goal).toLocaleString();if(n<goal)setTimeout(f,40)};f()});
  document.querySelectorAll("[data-rotate]").forEach(el=>{const w=el.dataset.rotate.split(",");let n=0;setInterval(()=>{el.textContent=w[++n%w.length]},1600)});
  document.querySelectorAll("[data-scramble]").forEach(el=>{const chars="あいうえおかきくけこさしすせそたちつてと0123456789";let n=0;const f=()=>{const t=el.dataset.scramble;el.textContent=[...t].map((ch,j)=>j<n?ch:chars[Math.floor(Math.random()*chars.length)]).join("");if(n++<=t.length)setTimeout(f,110);else setTimeout(()=>{n=0;f()},2600)};f()});
  document.querySelectorAll("[data-flap]").forEach(el=>{const words=["本日のおすすめ","営業中です","予約受付中"];let n=0;setInterval(()=>{if(el.dataset.spec)return;n=(n+1)%words.length;[...el.querySelectorAll("i")].forEach((t,j)=>t.textContent=words[n][j]||"　")},2800)});
- document.querySelectorAll(".demo").forEach(d=>d.addEventListener("click",()=>{applySpec(d);d.querySelectorAll("*").forEach(e=>{e.style.animation="none"});void d.offsetWidth;d.querySelectorAll("*").forEach(e=>{e.style.animation=""})}));
+ document.querySelectorAll(".demo").forEach(d=>d.addEventListener("click",()=>{notifyPartsView((d.closest(".card")?.querySelector("h3")?.textContent)||null);applySpec(d);d.querySelectorAll("*").forEach(e=>{e.style.animation="none"});void d.offsetWidth;d.querySelectorAll("*").forEach(e=>{e.style.animation=""})}));
  if(cur==="text"||cur==="font")document.querySelectorAll(".demo.txt,.demo.fontdemo").forEach(applySpec);
+ document.querySelectorAll(".card").forEach(card=>card.addEventListener("click",()=>notifyPartsView(card.querySelector("h3")?.textContent||null)));
  clearInterval(window.__carTimer);window.__carTimer=setInterval(()=>{document.querySelectorAll(".im.v29 .next").forEach(b=>b.click());
   document.querySelectorAll(".car .cd").forEach(cd=>{let n=+cd.textContent.split(" ")[0]%3+1;cd.textContent=n+" / 3";
    cd.closest(".demo").querySelectorAll(".dots i").forEach((x,j)=>x.classList.toggle("on",j===n-1))})},3200)}
