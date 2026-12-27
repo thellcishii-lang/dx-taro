@@ -1,0 +1,284 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>88 Nails｜指先から、きれいが始まる。ネイルサロン</title>
+<meta name="description" content="88 Nailsは、画像が主役のネイルサロン。スクロールで画像が流れ、半透明のカーテンの真ん中に名前がふわっと出る3連スクラブのBase見本です。">
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-MV2Q72HJ');</script>
+<link rel="canonical" href="https://dx-taro.com/base/88nails/">
+<link rel="stylesheet" href="/assets/contact-modal.css?v=20261226">
+<link rel="icon" href="https://dx-taro.com/dx-taro-icon.ico" sizes="any">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Shippori+Mincho:wght@600;800&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}:root{--cream:#f7eed8;--paper:#fffaf0;--rose:#b83a5e;--brown:#3a2415;--brand-color:#003757}
+body{font-family:"Zen Kaku Gothic New",sans-serif;background:var(--paper);color:var(--brown);line-height:1.8;overflow-x:hidden;overflow-x:clip;touch-action:pan-y}
+.hero img,.flow-item img{-webkit-user-drag:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;pointer-events:none}
+h1,.mincho{font-family:"Shippori Mincho",serif}
+.hero{position:relative;display:block;overflow:visible;min-height:0;height:6190svh;width:100vw;margin-left:calc(50% - 50vw);color:#fff}
+.hero-sticky{position:sticky;top:0;height:100vh;height:100dvh;width:100%;overflow:hidden;display:flex;align-items:flex-end;background:#2b1a20}
+/* 一枚ずつの画像が横に流れる: 全画面の一枚が、スクロールに合わせて横へ流れていく */
+.scrub-img{position:absolute;inset:0;opacity:0;will-change:opacity,transform}
+.scrub-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;max-width:none;display:block}
+.scrub-img .blind-strip{position:absolute;top:0;bottom:0;overflow:hidden;will-change:width}
+.scrub-img .blind-strip img{position:absolute;top:0;height:100%;object-fit:cover;max-width:none}
+.hero-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(40,15,25,.12),rgba(35,12,20,.82));z-index:6;pointer-events:none;will-change:opacity}
+/* 文言の無い画像（各スクラブの1〜4枚目）に、画像に合う文言をふわっと出す。位置は左上→右下→左下→真ん中 */
+.img-captions{position:absolute;inset:0;z-index:7;pointer-events:none}
+.img-cap{position:absolute;max-width:min(74vw,580px);font-family:"Shippori Mincho",serif;font-weight:600;font-size:clamp(23px,4.2vw,46px);line-height:1.55;letter-spacing:.06em;color:#fff;text-shadow:0 2px 8px rgba(30,10,18,.6),0 8px 32px rgba(30,10,18,.7);opacity:0;will-change:opacity,transform,filter}
+.img-cap.lt{top:9%;left:6%;text-align:left}
+.img-cap.rb{right:6%;bottom:9%;text-align:right}
+.img-cap.lb{left:6%;bottom:9%;text-align:left}
+.img-cap.center{inset:0;max-width:none;display:flex;align-items:center;justify-content:center;text-align:center;padding:0 8vw}
+.hero .hero-in{position:relative;z-index:8;max-width:1020px;padding:90px 22px 54px;will-change:opacity}
+.kick{display:inline-block;background:var(--rose);padding:5px 16px;border-radius:999px;font-weight:900;letter-spacing:.18em}
+.hero h1{font-size:clamp(42px,9vw,88px);line-height:1.15;margin:16px 0;text-shadow:0 4px 24px rgba(0,0,0,.55)}
+.hero p{font-size:clamp(16px,3vw,22px);font-weight:700;max-width:720px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}.chips span{background:var(--cream);color:var(--brown);font-weight:900;border-radius:999px;padding:7px 15px}
+.hero-curtain{position:absolute;inset:0;z-index:9;pointer-events:none;transform:translateY(101%);will-change:transform;background:rgba(227,224,212,.48);box-shadow:0 -18px 40px rgba(0,0,0,.35)}
+.hero-stage2{position:absolute;inset:0;z-index:11;transform:translateY(101%);will-change:transform;display:flex;align-items:flex-end;overflow:hidden;background:#2b1a20;box-shadow:0 -18px 40px rgba(0,0,0,.35)}
+.hero-curtain-2{z-index:12}
+.hero-stage3{position:absolute;inset:0;z-index:14;transform:translateY(101%);will-change:transform;display:flex;align-items:flex-end;overflow:hidden;background:#2b1a20;box-shadow:0 -18px 40px rgba(0,0,0,.35)}
+.hero-curtain-3{z-index:15}
+/* 名前: 珍しい書体（Cormorant Garamond）で、ど真ん中にふわっと出る */
+.brand-name{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:calc(clamp(32px,8vw,86px)*0.89);text-align:center;line-height:1;letter-spacing:.06em;text-indent:.06em;color:var(--brand-color);white-space:nowrap;pointer-events:auto;user-select:none;-webkit-user-select:none}
+.curtain-name .brand-name{pointer-events:none}
+.curtain-name.on .brand-name{pointer-events:auto}
+.intro-white{position:absolute;inset:0;z-index:20;background:#e3e0d4;display:flex;align-items:center;justify-content:center;pointer-events:none;will-change:opacity}
+/* 選択した部品: 文字の見せ方「文字ばらし」（1文字ずつ順に現れる） */
+.brand-name .ch{display:inline-block;color:inherit!important;opacity:0;pointer-events:none}
+.brand-name .ch.sp{width:.35em}
+@keyframes brandRise{from{transform:translateY(26px);opacity:0}to{transform:none;opacity:1}}
+.intro-white .brand-name .ch{animation:brandRise .75s ease-out both}
+.curtain-name.on .brand-name .ch{animation:brandRise .75s ease-out both}
+.curtain-name{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;opacity:0;will-change:opacity,filter}
+.curtain-name-1{z-index:10}.curtain-name-2{z-index:13}.curtain-name-3{z-index:16}
+/* フッター上: 大きさの違う画像が横に流れる。左を高く（左上がりの傾き）して、左へ流す。画像は大きめ */
+.nail-flow{position:relative;overflow:hidden;pointer-events:none;touch-action:pan-y;background:linear-gradient(180deg,var(--paper),#f6e3e8);padding:124px 0 124px}
+.nail-flow-tilt{transform:rotate(3deg) scale(1.08);transform-origin:center;width:104%;margin-left:-2%}
+.nail-flow-track{display:flex;width:max-content;will-change:transform}
+.nail-flow-group{display:flex;flex:0 0 auto;align-items:center;gap:0;padding-right:0;height:540px}
+.flow-item{position:relative;flex:0 0 auto;width:var(--w);height:var(--h);border-radius:0;overflow:hidden;margin-right:-2px}
+/* 3つに1つ、画像のセンターより少し下に88 Nails。文字だけ、下に細い線 */
+.flow-brand{position:absolute;top:58%;left:50%;transform:translate(-50%,-50%);z-index:2;pointer-events:none;white-space:nowrap;text-align:center;line-height:1;font-family:"Cormorant Garamond",serif;font-weight:600;font-size:clamp(26px,3vw,46px);letter-spacing:.08em;text-indent:.08em;color:#fff;text-shadow:none}
+.flow-brand::after{content:"";display:block;width:56%;height:1px;margin:.24em auto 0;background:currentColor;opacity:.75}
+/* 芯揃え風: 中心はだいたい揃いつつ、少しずつずらす（きっちり揃えない） */
+.nail-flow-group .flow-item:nth-child(10n+1){transform:translateY(-18px)}
+.nail-flow-group .flow-item:nth-child(10n+2){transform:translateY(24px)}
+.nail-flow-group .flow-item:nth-child(10n+3){transform:translateY(-8px)}
+.nail-flow-group .flow-item:nth-child(10n+4){transform:translateY(30px)}
+.nail-flow-group .flow-item:nth-child(10n+5){transform:translateY(-28px)}
+.nail-flow-group .flow-item:nth-child(10n+6){transform:translateY(14px)}
+.nail-flow-group .flow-item:nth-child(10n+7){transform:translateY(-22px)}
+.nail-flow-group .flow-item:nth-child(10n+8){transform:translateY(10px)}
+.nail-flow-group .flow-item:nth-child(10n+9){transform:translateY(-14px)}
+.nail-flow-group .flow-item:nth-child(10n+10){transform:translateY(26px)}
+.flow-item img{width:100%;height:100%;object-fit:cover;display:block}
+@keyframes nailFlowLeft{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media(max-width:640px){.nail-flow{padding:72px 0 76px}.nail-flow-group{height:368px}.flow-item{width:calc(var(--w)*.68);height:calc(var(--h)*.68);border-radius:0}.nail-flow-group{gap:0;padding-right:0}}
+@media(prefers-reduced-motion:reduce){.nail-flow-track{animation:none}.nail-flow-tilt{transform:none}}
+footer{position:relative;z-index:5;background:#2b1a20;color:#f3e8cf;text-align:center;padding:44px 20px 56px}footer a{display:inline-block;color:#fff;font-weight:900;margin:6px;padding:14px 20px;border:1px solid rgba(255,255,255,.55);border-radius:999px;text-decoration:none;-webkit-tap-highlight-color:rgba(255,255,255,.25)}
+@media(prefers-reduced-motion:reduce){.hero{height:100dvh}.hero-curtain,.hero-stage2,.hero-stage3,.intro-white,.curtain-name{display:none}}
+</style></head><body>
+<div class="hero" id="heroScrub"><div class="hero-sticky"><div class="scrub-img"><img src="assets/nail-01.webp" alt="ネイルデザイン"></div><div class="scrub-img"><img src="assets/nail-02.webp" alt="ネイルデザイン"></div><div class="scrub-img"><img src="assets/nail-03.webp" alt="ネイルデザイン"></div><div class="scrub-img"><img src="assets/nail-04.webp" alt="ネイルデザイン"></div><div class="scrub-img"><img src="assets/nail-05.webp" alt="ネイルデザイン"></div><div class="hero-shade"></div><div class="img-captions" aria-hidden="true"><div class="img-cap lt">ベージュの上品さを、指先に。</div><div class="img-cap rb">素肌になじむ、つややかなヌード。</div><div class="img-cap lb">ドレスに映える、淡いピンク。</div><div class="img-cap center">真珠みたいな、やわらかな輝き。</div></div><div class="hero-in" style="opacity:0"><span class="kick">NAIL SALON</span><h1>指先から、<br>きれいが始まる。</h1><p>上品なワンカラーから、さりげないアートまで。毎日目に入る指先だからこそ、丁寧に仕上げます。</p><div class="chips"><span>ワンカラー</span><span>ニュアンス</span><span>ケア</span></div></div><div class="hero-curtain" aria-hidden="true"></div><div class="hero-stage2" aria-hidden="true"><div class="scrub-img"><img src="assets/nail-06.webp" alt="ネイルデザイン"></div><div class="scrub-img"><img src="assets/nail-07.webp" alt="ネイルデザイン"></div><div class="scrub-img"><img src="assets/nail-08.webp" alt="ネイルデザイン"></div><div class="scrub-img"><img src="assets/nail-09.webp" alt="ネイルデザイン"></div><div class="scrub-img"><img src="assets/nail-10.webp" alt="ネイルデザイン"></div><div class="hero-shade"></div><div class="img-captions" aria-hidden="true"><div class="img-cap lt">くすみカラーに、遊び心をひとさじ。</div><div class="img-cap rb">鮮やかな色で、気分まで弾む。</div><div class="img-cap lb">淡いピンクに、花を添えて。</div><div class="img-cap center">指先の先に、虹色のアクセント。</div></div><div class="hero-in" style="opacity:0"><span class="kick">NAIL DESIGN</span><h1>色もアートも、<br>思いのままに。</h1><p>季節の色、好きな柄、その日の気分。デザインは自由に、組み合わせも自由です。</p><div class="chips"><span>カラー</span><span>アート</span><span>季節のデザイン</span></div></div></div><div class="hero-curtain hero-curtain-2" aria-hidden="true"></div><div class="hero-stage3" aria-hidden="true"><div class="scrub-img"><img src="assets/nail-11.webp" alt="ネイルデザイン"></div><div class="scrub-img"><img src="assets/nail-12.webp" alt="ネイルデザイン"></div><div class="scrub-img"><img src="assets/nail-13.webp" alt="ネイルデザイン"></div><div class="scrub-img"><img src="assets/nail-14.webp" alt="ネイルデザイン"></div><div class="scrub-img"><img src="assets/nail-15.webp" alt="ネイルデザイン"></div><div class="hero-shade"></div><div class="img-captions" aria-hidden="true"><div class="img-cap lt">並ぶ色から、今日の一色を。</div><div class="img-cap rb">落ち着いた店内で、ゆっくり選ぶ。</div><div class="img-cap lb">淡くにじむ、マーブルの流れ。</div><div class="img-cap center">花々を描いて、指先に春を。</div></div><div class="hero-in" style="opacity:0"><span class="kick">NAIL SALON</span><h1>サロンで、<br>ゆっくり整える。</h1><p>落ち着いた空間で、ケアから仕上げまで。次の予約まで、きれいが続きます。</p><div class="chips"><span>ジェルネイル</span><span>フットネイル</span><span>ハンドケア</span></div></div></div><div class="hero-curtain hero-curtain-3" aria-hidden="true"></div><div class="curtain-name curtain-name-1" aria-hidden="true"><div class="brand-name" role="img" aria-label="88 Nails"><span class="ch" style="animation-delay:0.00s">8</span><span class="ch" style="animation-delay:0.09s">8</span><span class="ch sp" style="animation-delay:0.18s">&nbsp;</span><span class="ch" style="animation-delay:0.27s">N</span><span class="ch" style="animation-delay:0.36s">a</span><span class="ch" style="animation-delay:0.45s">i</span><span class="ch" style="animation-delay:0.54s">l</span><span class="ch" style="animation-delay:0.63s">s</span></div></div><div class="curtain-name curtain-name-2" aria-hidden="true"><div class="brand-name" role="img" aria-label="88 Nails"><span class="ch" style="animation-delay:0.00s">8</span><span class="ch" style="animation-delay:0.09s">8</span><span class="ch sp" style="animation-delay:0.18s">&nbsp;</span><span class="ch" style="animation-delay:0.27s">N</span><span class="ch" style="animation-delay:0.36s">a</span><span class="ch" style="animation-delay:0.45s">i</span><span class="ch" style="animation-delay:0.54s">l</span><span class="ch" style="animation-delay:0.63s">s</span></div></div><div class="curtain-name curtain-name-3" aria-hidden="true"><div class="brand-name" role="img" aria-label="88 Nails"><span class="ch" style="animation-delay:0.00s">8</span><span class="ch" style="animation-delay:0.09s">8</span><span class="ch sp" style="animation-delay:0.18s">&nbsp;</span><span class="ch" style="animation-delay:0.27s">N</span><span class="ch" style="animation-delay:0.36s">a</span><span class="ch" style="animation-delay:0.45s">i</span><span class="ch" style="animation-delay:0.54s">l</span><span class="ch" style="animation-delay:0.63s">s</span></div></div><div class="intro-white"><div class="brand-name" role="img" aria-label="88 Nails"><span class="ch" style="animation-delay:0.35s">8</span><span class="ch" style="animation-delay:0.44s">8</span><span class="ch sp" style="animation-delay:0.53s">&nbsp;</span><span class="ch" style="animation-delay:0.62s">N</span><span class="ch" style="animation-delay:0.71s">a</span><span class="ch" style="animation-delay:0.80s">i</span><span class="ch" style="animation-delay:0.89s">l</span><span class="ch" style="animation-delay:0.98s">s</span></div></div></div></div>
+<section class="nail-flow" aria-label="ネイルデザインの横スライド">
+ <div class="nail-flow-tilt">
+  <div class="nail-flow-track"><div class="nail-flow-group"><figure class="flow-item" style="--w:560px;--h:460px"><img src="assets/nail-01.webp" alt="ネイルデザイン"></figure><figure class="flow-item" style="--w:380px;--h:340px"><img src="assets/nail-02.webp" alt="ネイルデザイン"></figure><figure class="flow-item" style="--w:480px;--h:520px"><img src="assets/nail-03.webp" alt="ネイルデザイン"><div class="flow-brand" aria-hidden="true">88 Nails</div></figure><figure class="flow-item" style="--w:620px;--h:400px"><img src="assets/nail-04.webp" alt="ネイルデザイン"></figure><figure class="flow-item" style="--w:360px;--h:460px"><img src="assets/nail-05.webp" alt="ネイルデザイン"></figure><figure class="flow-item" style="--w:520px;--h:360px"><img src="assets/nail-06.webp" alt="ネイルデザイン"><div class="flow-brand" aria-hidden="true">88 Nails</div></figure><figure class="flow-item" style="--w:440px;--h:540px"><img src="assets/nail-07.webp" alt="ネイルデザイン"></figure><figure class="flow-item" style="--w:600px;--h:440px"><img src="assets/nail-08.webp" alt="ネイルデザイン"></figure><figure class="flow-item" style="--w:400px;--h:360px"><img src="assets/nail-09.webp" alt="ネイルデザイン"><div class="flow-brand" aria-hidden="true">88 Nails</div></figure><figure class="flow-item" style="--w:540px;--h:480px"><img src="assets/nail-10.webp" alt="ネイルデザイン"></figure><figure class="flow-item" style="--w:560px;--h:460px"><img src="assets/nail-01.webp" alt="ネイルデザイン"></figure><figure class="flow-item" style="--w:380px;--h:340px"><img src="assets/nail-02.webp" alt="ネイルデザイン"><div class="flow-brand" aria-hidden="true">88 Nails</div></figure></div></div>
+ </div>
+</section>
+<footer><div class="mincho" style="font-size:28px;font-weight:800">DX-taro.</div><p>AIと話すだけで、ホームページ公開。</p>
+<p style="margin:16px 0"><a href="https://dx-taro.com/builder/">じぶんでサイト作成 →</a><a href="https://dx-taro.com/base/">Base一覧 →</a><a href="https://dx-taro.com/parts/">部品カタログ →</a><button type="button" data-contact-source="builder" data-contact-lead-source="base" data-open-contact style="display:inline-block;color:#fff;font-weight:900;margin:6px;padding:14px 20px;border:1px solid rgba(255,255,255,.55);border-radius:999px;background:transparent;font-size:16px;cursor:pointer">問い合わせする</button></p>
+<p style="font-size:13px">運営：Everyone's合同会社<br>※このページはDX-taro「じぶんでサイト作成」のBase見本です。ライトプラン月額3,800円（税別）から。</p></footer>
+<script>
+(function(){
+/* 88 Nailsの色はコンソールのカラーパレットで指定する（場所指定で名前を選び、部分の色）。
+   名前は4か所あるので、どれか1つに試し色が付いたら全部に同じ色を出す。
+   試し色を戻したら元の色に戻る。サイト側に色指定欄は出さない */
+addEventListener('message',function(e){
+ var d=e.data||{};
+ if(d.type!=='dx-taro-preview-appearance')return;
+ var color=null;
+ (d.trials||[]).forEach(function(t){
+   if(!t||!t.path||!t.color)return;
+   var el=null;try{el=document.querySelector(t.path)}catch(_){}
+   if(el&&el.closest&&el.closest('.brand-name'))color=t.color;
+ });
+ if(color)document.documentElement.style.setProperty('--brand-color',color);
+ else document.documentElement.style.removeProperty('--brand-color');
+});
+var hero=document.getElementById('heroScrub');if(!hero)return;
+var sticky=hero.querySelector('.hero-sticky');
+var stage2=hero.querySelector('.hero-stage2');
+var stage3=hero.querySelector('.hero-stage3');
+var curtains=[].slice.call(hero.querySelectorAll('.hero-curtain'));
+var curtainNames=[].slice.call(hero.querySelectorAll('.curtain-name'));
+var introWhite=hero.querySelector('.intro-white');
+var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function clamp(v){return Math.max(0,Math.min(1,v))}
+/* ヒーロー1枚分（5枚スクラブ）を作る。4枚目→5枚目だけ縦のブラインド */
+var BLIND_N=10,blindW=0;
+function makeStage(root){
+ var layers=[].slice.call(root.querySelectorAll(':scope > .scrub-img'));
+ var strips=[];
+ var last=layers[4];
+ if(last){
+   var srcImg=last.querySelector('img');
+   if(srcImg){
+     var src=srcImg.getAttribute('src');last.innerHTML='';
+     for(var i=0;i<BLIND_N;i++){
+       var strip=document.createElement('div');strip.className='blind-strip';
+       var im=document.createElement('img');im.src=src;im.alt='';
+       strip.appendChild(im);last.appendChild(strip);strips.push(strip);
+     }
+   }
+ }
+ return {layers:layers,strips:strips,caps:[].slice.call(root.querySelectorAll(':scope > .img-captions .img-cap')),heroIn:root.querySelector(':scope > .hero-in'),shade:root.querySelector(':scope > .hero-shade')};
+}
+var st1=makeStage(sticky);
+var st2=stage2?makeStage(stage2):null;
+var st3=stage3?makeStage(stage3):null;
+function layoutBlind(){
+ blindW=sticky?sticky.clientWidth:innerWidth;
+ [st1,st2,st3].forEach(function(st){
+   if(!st)return;
+   st.strips.forEach(function(strip,i){
+     strip.style.left=(i*blindW/BLIND_N)+'px';
+     var im=strip.querySelector('img');
+     im.style.width=blindW+'px';
+     im.style.left=(-i*blindW/BLIND_N)+'px';
+   });
+ });
+}
+function applyScrub(st,p,stageIdx){
+ var layers=st.layers;
+ var seg=p*(layers.length-1);
+ var idx=Math.min(layers.length-2,Math.floor(seg));
+ var frac=seg-idx;
+ var fade=clamp((frac-0.2)/0.8);
+ if(p>=1){idx=layers.length-1;fade=0}
+ var blindP=p>=1?1:(idx===3?clamp((frac-0.55)/0.45):0);
+ layers.forEach(function(el,i){
+   if(i===4){el.style.opacity=(idx===3||p>=1)?1:0}
+   else if(idx===3&&i===3){el.style.opacity=1}
+   else{el.style.opacity=i===idx?1-fade:(i===idx+1?fade:0)}
+   el.style.zIndex=i+1;
+   /* 5枚の順番: 左に動く → 近づく → 右に動く → 近づく → 左に動く（3回とも同じ順番） */
+   if(i%2===1){
+     var zoomT=reduce?0.5:clamp((seg-(i-1))/2);
+     el.style.transform='scale('+(1.04+0.16*zoomT)+')';
+   }else{
+     var panDir=i===2?1:-1;
+     var pan=reduce?0:Math.max(-1,Math.min(1,seg-i))*4.5*panDir;
+     el.style.transform='scale(1.12) translateX('+pan+'%)';
+   }
+ });
+ st.strips.forEach(function(strip,i){
+   var t=clamp((blindP-i*(0.3/(BLIND_N-1)))/0.7);
+   t=t*t*(3-2*t);
+   strip.style.width=(t*blindW/BLIND_N+(t>=1?1:0))+'px';
+ });
+ /* 文言は画像ごとにふわっと: その画像が主役の時に出て、次へ移る前に消える */
+ st.caps.forEach(function(cap,i){
+   var op=reduce?(i===0?1:0):clamp(1-Math.abs(seg-i)/0.7);
+   op=op*op*(3-2*op);
+   cap.style.opacity=op;
+   cap.style.transform='translateY('+((1-op)*16)+'px)';
+   cap.style.filter='blur('+((1-op)*7)+'px)';
+ });
+ /* 最初の画面とスクラブ中は文字・タブなしで画像だけ。文字・タブはそれぞれのスクラブの最後（着地）でだけ戻す */
+ var textOp=clamp((p-0.96)/0.03);
+ if(st.heroIn){st.heroIn.style.opacity=textOp;st.heroIn.style.pointerEvents=textOp>0.5?'':'none'}
+ if(st.shade)st.shade.style.opacity=0.30+0.70*textOp;
+}
+function render(){
+ var r=hero.getBoundingClientRect();
+ var rawScroll=-r.top;
+ /* 1回目: 5枚スクラブ(12.4) → 5枚目で止まる(1.8) → 半透明カーテンが上がって全部覆う(1.2) → 覆って名前が出てから次のスクラブが上がってくるまで止まる(2.4)。2つめ・3つめの名前とも同じ
+    半透明の下に今のヒーローを入れて、下からヒーローを被せていく(1.2):
+    新しいヒーロー（同じ5枚スクラブ）が下から上がってきて、半透明の上から被さる。
+    被さり切ったら、そのヒーローの中でスクラブが進み(12.4)、5枚目で止まり(1.8)、
+    もう一度半透明カーテンが上がって全部覆う(1.2)。これをもう一度繰り返して合計3回。ヒーロー自体は終始動かさない(stickyのまま)
+    最後(3回目)も半透明で被せて名前が出たら、すぐに下へ行かないようそこで一旦止まる(4.5)。止まってから下の横流れ・フッターへ進む */
+ var unit=hero.offsetHeight/61.9;
+ /* 冒頭: 真っ白で、ど真ん中に名前がふわっと出ている。スクロールで白が溶けて、その後スクラブが始まる */
+ var introSpan=3.0*unit;
+ var scroll=rawScroll-introSpan;
+ if(introWhite){
+   var introP=reduce?1:clamp((rawScroll-0.7*unit)/(2.2*unit));
+   introWhite.style.opacity=1-introP;
+   introWhite.style.visibility=introP>=1?'hidden':'visible';
+ }
+ var scrubSpan=12.4*unit,hold=1.8*unit,curtainSpan=1.2*unit,coveredHold=2.4*unit,riseSpan=1.2*unit;
+ var cycle1End=scrubSpan+hold+curtainSpan+coveredHold;
+ var riseEnd=cycle1End+riseSpan;
+ var cycle2End=riseEnd+scrubSpan+hold+curtainSpan+coveredHold;
+ var rise3End=cycle2End+riseSpan;
+ var curtain1P=reduce?0:clamp((scroll-scrubSpan-hold)/curtainSpan);
+ var riseP=reduce?0:clamp((scroll-cycle1End)/riseSpan);
+ var curtain2P=reduce?0:clamp((scroll-riseEnd-scrubSpan-hold)/curtainSpan);
+ var rise3P=reduce?0:clamp((scroll-cycle2End)/riseSpan);
+ var curtain3P=reduce?0:clamp((scroll-rise3End-scrubSpan-hold)/curtainSpan);
+ if(curtains[0])curtains[0].style.transform='translateY('+((1-curtain1P)*101)+'%)';
+ if(stage2)stage2.style.transform='translateY('+((1-riseP)*101)+'%)';
+ if(curtains[1])curtains[1].style.transform='translateY('+((1-curtain2P)*101)+'%)';
+ if(stage3)stage3.style.transform='translateY('+((1-rise3P)*101)+'%)';
+ if(curtains[2])curtains[2].style.transform='translateY('+((1-curtain3P)*101)+'%)';
+ [curtain1P,curtain2P,curtain3P].forEach(function(cp,i){
+   var el=curtainNames[i];if(!el)return;
+   var np=reduce?0:clamp((cp-0.78)/0.22);
+   el.style.opacity=np;
+   el.style.filter='blur('+((1-np)*8)+'px)';
+   el.classList.toggle('on',np>0);
+ });
+ applyScrub(st1,reduce||scroll<=0?0:clamp(scroll/scrubSpan),0);
+ if(st2)applyScrub(st2,reduce?0:clamp((scroll-riseEnd)/scrubSpan),1);
+ if(st3)applyScrub(st3,reduce?0:clamp((scroll-rise3End)/scrubSpan),2);
+ document.body.classList.toggle('scrubbing',!reduce&&r.top<=0&&r.bottom>innerHeight);
+}
+var ticking=false;
+addEventListener('scroll',function(){if(!ticking){ticking=true;requestAnimationFrame(function(){render();ticking=false})}},{passive:true});
+addEventListener('resize',function(){layoutBlind();render()});layoutBlind();render();
+})();
+</script>
+<script>
+(function(){
+/* 最後の横流れ: 巨大な帯を流すと画像が途切れるので、画面分だけ並べて
+   左へ出た画像を右へ回し続ける。順番・大きさ・芯揃え風のずれ・速さは今まで通り。
+   88 Nailsは3つに1つ(3・6・9…枚目)で、継ぎ目でも間隔は崩れない */
+var track=document.querySelector('.nail-flow-track');if(!track)return;
+var group=track.querySelector('.nail-flow-group');if(!group)return;
+var DATA=[{"w": 560, "h": 460, "src": "assets/nail-01.webp"}, {"w": 380, "h": 340, "src": "assets/nail-02.webp"}, {"w": 480, "h": 520, "src": "assets/nail-03.webp"}, {"w": 620, "h": 400, "src": "assets/nail-04.webp"}, {"w": 360, "h": 460, "src": "assets/nail-05.webp"}, {"w": 520, "h": 360, "src": "assets/nail-06.webp"}, {"w": 440, "h": 540, "src": "assets/nail-07.webp"}, {"w": 600, "h": 440, "src": "assets/nail-08.webp"}, {"w": 400, "h": 360, "src": "assets/nail-09.webp"}, {"w": 540, "h": 480, "src": "assets/nail-10.webp"}];
+var OFF=[-18,24,-8,30,-28,14,-22,10,-14,26];
+var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+var next=0,x=0,last=performance.now(),SPEED=4900/46;
+function make(i){
+ var d=DATA[i%10];
+ var fig=document.createElement('figure');
+ fig.className='flow-item';fig.dataset.i=i;
+ fig.style.setProperty('--w',d.w+'px');fig.style.setProperty('--h',d.h+'px');
+ fig.style.transform='translateY('+OFF[i%10]+'px)';
+ var im=document.createElement('img');im.src=d.src;im.alt='ネイルデザイン';
+ fig.appendChild(im);
+ if(i%3===2){var b=document.createElement('div');b.className='flow-brand';b.setAttribute('aria-hidden','true');b.textContent='88 Nails';fig.appendChild(b)}
+ return fig;
+}
+function itemW(el){return el.offsetWidth-2}
+function fill(){
+ var need=innerWidth*1.6+700,total=0,i;
+ for(i=0;i<group.children.length;i++)total+=itemW(group.children[i]);
+ while(total<need){var f=make(next++);group.appendChild(f);total+=itemW(f)}
+}
+group.innerHTML='';fill();
+function frame(now){
+ var dt=Math.min(100,now-last);last=now;
+ x-=SPEED*dt/1000;
+ var first=group.firstElementChild;
+ while(first&&x+itemW(first)<=0){
+   x+=itemW(first);group.removeChild(first);group.appendChild(make(next++));
+   first=group.firstElementChild;
+ }
+ track.style.transform='translateX('+x+'px)';
+ requestAnimationFrame(frame);
+}
+if(!reduce)requestAnimationFrame(frame);
+addEventListener('resize',fill);
+})();
+</script>
+<div class="dx-contact-modal" id="dxContactModal" data-contact-source="builder" data-contact-lead-source="base" data-contact-store="Base一覧（じぶんでサイト作成）" role="dialog" aria-modal="true" aria-labelledby="dxContactTitle" aria-hidden="true"><div class="dx-contact-sheet"><button type="button" class="dx-contact-close" data-close-contact aria-label="閉じる">×</button><form id="dxContactForm" novalidate><h3 id="dxContactTitle">お問い合わせ</h3><p class="dx-contact-sub">気になるBase・申し込み・料金のご相談はこちらから。返信は2営業日以内を目安にお送りします。</p><label>お名前<span class="dx-contact-req">必須</span></label><input name="name" type="text" autocomplete="name"><label>メールアドレス<span class="dx-contact-req">必須</span></label><input name="email" type="email" autocomplete="email"><label>お問い合わせの種類</label><select name="kind"><option>Baseについて</option><option>申し込み・料金について</option><option>その他</option></select><label>メッセージ<span class="dx-contact-req">必須</span></label><textarea name="message"></textarea><input class="dx-contact-honeypot" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true"><div class="dx-contact-err" id="dxContactErr" role="alert"></div><button class="dx-contact-submit" type="submit">問い合わせする</button></form><div class="dx-contact-done" id="dxContactDone"><div class="big">✉️</div><h3>送信しました。ありがとうございます。</h3><p class="dx-contact-sub" style="margin-top:10px">返信は2営業日以内を目安にお送りします。</p><button type="button" class="dx-contact-open-btn" data-contact-source="builder" data-close-contact>閉じる</button></div></div></div><script src="/assets/contact-modal.js?v=20261226"></script>
+</body></html>
