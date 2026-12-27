@@ -14,7 +14,7 @@
 header{padding:28px 20px 14px;max-width:1180px;margin:auto}h1{font-family:"Hiragino Mincho ProN",serif;font-size:clamp(26px,5vw,42px);color:#68b09b}
 header p{color:#6b5d4f;max-width:760px;margin-top:6px}.how{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.how span{background:#fff;border:1px solid #ead9c2;border-radius:999px;padding:4px 12px;font-size:13px}
 #tabs{position:sticky;top:0;z-index:20;background:rgba(255,248,238,.96);backdrop-filter:blur(6px);border-block:1px solid #ead9c2}
-#tabs .in{max-width:1180px;margin:auto;display:flex;gap:8px;overflow-x:auto;padding:10px 14px;scrollbar-width:none}
+#tabs .in{max-width:1180px;margin:auto;display:flex;flex-wrap:wrap;gap:8px;padding:10px 14px}
 #tabs button{flex:0 0 auto;border:2px solid #e5d3b8;background:#fff;border-radius:999px;padding:8px 14px;font:inherit;font-weight:700;cursor:pointer;color:#5b4a38}
 #tabs button b{background:#f3e5cf;border-radius:999px;padding:0 7px;margin-left:6px;font-size:12px}
 #tabs button.on{background:#ee862a;border-color:#ee862a;color:#fff}#tabs button.on b{background:rgba(255,255,255,.3)}
@@ -478,7 +478,7 @@ main{max-width:1180px;margin:auto;padding:20px 16px 70px}.catdesc{font-family:"H
 <header><h1>部品カタログ</h1><p>教材用。上の分類を選ぶと、その棚の部品だけが一覧で出ます。見本を触って、気に入ったら下の言い方をそのままAIに言ってください。</p>
 <div class="how"><span>1. 分類を選ぶ</span><span>2. 動く部品だけ動きます。タップで最初から</span><span>3. 言い方をそのまま言う</span></div></header>
 <nav id="tabs"><div class="in" id="tabin"></div></nav>
-<main><div class="catdesc" id="catlabel"></div><p class="catnote" id="catdesc"></p><div class="grid" id="grid"></div></main>
+<main><div class="catdesc" id="catlabel"></div><p class="catnote" id="catdesc"></p><div id="textspec" style="display:none;flex-wrap:wrap;gap:10px;align-items:center;background:#fff;border:2px solid #ee862a;border-radius:14px;padding:14px 16px;margin:0 0 16px"><label for="specText" style="font-weight:900">指定した文字</label><input id="specText" type="text" value="88NAILS" placeholder="店の名前など" style="font:inherit;font-size:20px;font-weight:700;padding:9px 14px;border:1.5px solid #d8c3a5;border-radius:10px;min-width:min(280px,70vw)"><button id="specApply" type="button" style="font:inherit;font-weight:900;background:#ee862a;color:#fff;border:none;border-radius:999px;padding:11px 22px;cursor:pointer">この文字で見る</button><span style="color:#6b5d4f;font-size:14px">入力するとその場で文字の部品すべてに反映されます</span></div><div class="grid" id="grid"></div></main>
 <footer style="max-width:1180px;margin:auto;padding:0 16px 60px;text-align:center">
 <p style="font-family:'Hiragino Mincho ProN',serif;font-size:22px;font-weight:700;margin-bottom:14px">気に入った部品で、サイトを作ってみませんか。</p>
 <p style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
@@ -742,20 +742,64 @@ function car(el,d){const demo=el.closest(".demo"),imgs=[...demo.querySelectorAll
 function seg(el){el.parentNode.querySelectorAll("button").forEach(b=>b.classList.remove("on"));el.classList.add("on")}
 function stp(el,d){const s=el.parentNode.querySelector("span");s.textContent=Math.max(0,+s.textContent+d)}
 function badge(el){const e=el.querySelector("em");e.textContent=+e.textContent+1;e.style.animation="none";void e.offsetWidth;e.style.animation="pop .45s"}
-let cur=D.cats[0].id;
+let cur=(()=>{const q=new URLSearchParams(location.search).get('cat')||location.hash.replace('#','');return D.cats.some(c=>c.id===q)?q:D.cats[0].id})();
 function renderTabs(){$("#tabin").innerHTML=D.cats.map(c=>`<button data-id="${c.id}" class="${c.id===cur?'on':''}">${c.label}<b>${c.items.filter(x=>x[0]!=="__group__").length}</b></button>`).join("");
  document.querySelectorAll("#tabin button").forEach(b=>b.onclick=()=>{cur=b.dataset.id;render()})}
-function render(){renderTabs();const c=D.cats.find(x=>x.id===cur);$("#grid").dataset.cat=cur;
+function render(){renderTabs();document.getElementById("textspec").style.display=(cur==="text"||cur==="font")?"flex":"none";const c=D.cats.find(x=>x.id===cur);$("#grid").dataset.cat=cur;
  $("#catlabel").textContent=c.label+"（"+c.items.filter(x=>x[0]!=="__group__").length+"点）";$("#catdesc").textContent=c.desc;
  $("#grid").innerHTML=c.items.map((it,i)=>it[0]==="__group__"?`<div class="grouphead">${it[1]}</div>`:`<article class="card">${demo(it,i)}<h3>${it[0]}</h3><p>${it[1]}</p><div class="say">AIへの言い方：「${it[2]==="font"?`見出しは${it[0]}で`:`${it[0]}の形にして`}」</div></article>`).join("");
- document.querySelectorAll("[data-type]").forEach(el=>{const t=el.dataset.type;let n=0;const f=()=>{el.textContent=t.slice(0,++n);if(n<t.length)setTimeout(f,130)};f()});
+ document.querySelectorAll("[data-type]").forEach(el=>{let n=0;const f=()=>{if(el.dataset.spec)return;const t=el.dataset.type;el.textContent=t.slice(0,++n);if(n<t.length)setTimeout(f,130)};f()});
  document.querySelectorAll("[data-count]").forEach(el=>{const goal=+el.dataset.count;let n=0;const f=()=>{n+=Math.ceil(goal/40);el.textContent=Math.min(n,goal).toLocaleString();if(n<goal)setTimeout(f,40)};f()});
  document.querySelectorAll("[data-rotate]").forEach(el=>{const w=el.dataset.rotate.split(",");let n=0;setInterval(()=>{el.textContent=w[++n%w.length]},1600)});
- document.querySelectorAll("[data-scramble]").forEach(el=>{const t=el.dataset.scramble,chars="あいうえおかきくけこさしすせそたちつてと0123456789";let n=0;const f=()=>{el.textContent=[...t].map((ch,j)=>j<n?ch:chars[Math.floor(Math.random()*chars.length)]).join("");if(n++<=t.length)setTimeout(f,110);else setTimeout(()=>{n=0;f()},2600)};f()});
- document.querySelectorAll("[data-flap]").forEach(el=>{const words=["本日のおすすめ","営業中です","予約受付中"];let n=0;setInterval(()=>{n=(n+1)%words.length;[...el.querySelectorAll("i")].forEach((t,j)=>t.textContent=words[n][j]||"　")},2800)});
- document.querySelectorAll(".demo").forEach(d=>d.addEventListener("click",()=>{d.querySelectorAll("*").forEach(e=>{e.style.animation="none"});void d.offsetWidth;d.querySelectorAll("*").forEach(e=>{e.style.animation=""})}));
+ document.querySelectorAll("[data-scramble]").forEach(el=>{const chars="あいうえおかきくけこさしすせそたちつてと0123456789";let n=0;const f=()=>{const t=el.dataset.scramble;el.textContent=[...t].map((ch,j)=>j<n?ch:chars[Math.floor(Math.random()*chars.length)]).join("");if(n++<=t.length)setTimeout(f,110);else setTimeout(()=>{n=0;f()},2600)};f()});
+ document.querySelectorAll("[data-flap]").forEach(el=>{const words=["本日のおすすめ","営業中です","予約受付中"];let n=0;setInterval(()=>{if(el.dataset.spec)return;n=(n+1)%words.length;[...el.querySelectorAll("i")].forEach((t,j)=>t.textContent=words[n][j]||"　")},2800)});
+ document.querySelectorAll(".demo").forEach(d=>d.addEventListener("click",()=>{applySpec(d);d.querySelectorAll("*").forEach(e=>{e.style.animation="none"});void d.offsetWidth;d.querySelectorAll("*").forEach(e=>{e.style.animation=""})}));
+ if(cur==="text"||cur==="font")document.querySelectorAll(".demo.txt,.demo.fontdemo").forEach(applySpec);
  clearInterval(window.__carTimer);window.__carTimer=setInterval(()=>{document.querySelectorAll(".im.v29 .next").forEach(b=>b.click());
   document.querySelectorAll(".car .cd").forEach(cd=>{let n=+cd.textContent.split(" ")[0]%3+1;cd.textContent=n+" / 3";
    cd.closest(".demo").querySelectorAll(".dots i").forEach((x,j)=>x.classList.toggle("on",j===n-1))})},3200)}
+
+/* 指定した文字を文字部品に反映する */
+function escHtml(x){return x.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
+function specText(){const el=document.getElementById("specText");return el?el.value.trim():""}
+function applySpec(d){
+ const text=specText();if(!text||!d)return;
+ if(d.classList.contains("fontdemo")){
+  const en=d.querySelector(".en"),jp=d.querySelector(".jp");
+  if(en){en.textContent=text;en.style.fontSize=text.length>14?"19px":"30px"}
+  if(jp){jp.textContent=text;jp.style.fontSize=text.length>14?"15px":"22px"}
+  return;
+ }
+ if(!d.classList.contains("txt"))return;
+ const type=d.querySelector("[data-type]");
+ if(type){type.dataset.spec="1";type.dataset.type=text;type.textContent="";let n=0;const f=()=>{type.textContent=text.slice(0,++n);if(n<text.length)setTimeout(f,130)};setTimeout(f,60);return}
+ const scr=d.querySelector("[data-scramble]");
+ if(scr){scr.dataset.scramble=text;const chars="あいうえおかきくけこさしすせそたちつてと0123456789";let n=0;const f=()=>{scr.textContent=[...text].map((ch,j)=>j<n?ch:chars[Math.floor(Math.random()*chars.length)]).join("");if(n++<=text.length)setTimeout(f,110)};f();return}
+ const tape=d.querySelector(".tape");
+ if(tape){tape.textContent=(text+" ・ ").repeat(4);return}
+ const flap=d.querySelector(".flap");
+ if(flap){flap.dataset.spec="1";flap.innerHTML=[...text].map((ch,j)=>`<i style="animation-delay:${j*.13}s">${ch===" "?"　":escHtml(ch)}</i>`).join("");return}
+ const fill=d.querySelector(".fill");
+ if(fill){fill.textContent=text;return}
+ const big=d.querySelector(".bigword");
+ if(big&&big.firstChild){big.firstChild.textContent=text;return}
+ const roll=d.querySelector(".rollnum");
+ if(roll){roll.textContent=text;return}
+ const t=d.querySelector(".t");
+ if(t){
+  if(t.dataset.text!==undefined)t.dataset.text=text;
+  const wrap=t.querySelector(":scope > .marker,:scope > .uline");
+  if(wrap){wrap.textContent=text;return}
+  const small=t.querySelector("small");
+  const spans=t.querySelectorAll(":scope > span");
+  if(small){[...t.childNodes].forEach(n=>{if(n!==small)n.remove()});t.appendChild(document.createTextNode(text))}
+  else if(spans.length>1){t.innerHTML=[...text].map((ch,j)=>`<span style="animation-delay:${j*.09}s">${ch===" "?"　":escHtml(ch)}</span>`).join("")}
+  else t.textContent=text;
+ }
+}
+document.getElementById("specApply").addEventListener("click",()=>{document.querySelectorAll(".demo.txt,.demo.fontdemo").forEach(applySpec)});
+document.getElementById("specText").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();document.getElementById("specApply").click()}});
+let __specTimer=null;
+document.getElementById("specText").addEventListener("input",()=>{clearTimeout(__specTimer);__specTimer=setTimeout(()=>document.querySelectorAll(".demo.txt,.demo.fontdemo").forEach(applySpec),250)});
 render();
 </script></body></html>
