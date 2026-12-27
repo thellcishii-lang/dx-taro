@@ -18,7 +18,7 @@
 body{font-family:"Zen Kaku Gothic New",sans-serif;background:var(--paper);color:var(--brown);line-height:1.8;overflow-x:hidden;overflow-x:clip;touch-action:pan-y}
 .hero img,.flow-item img{-webkit-user-drag:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;pointer-events:none}
 h1,.mincho{font-family:"Shippori Mincho",serif}
-.hero{position:relative;display:block;overflow:visible;min-height:0;height:6190svh;width:100vw;margin-left:calc(50% - 50vw);color:#fff}
+.hero{position:relative;display:block;overflow:visible;min-height:0;height:8737.5svh;width:100vw;margin-left:calc(50% - 50vw);color:#fff}
 .hero-sticky{position:sticky;top:0;height:100vh;height:100dvh;width:100%;overflow:hidden;display:flex;align-items:flex-end;background:#2b1a20}
 /* 一枚ずつの画像が横に流れる: 全画面の一枚が、スクロールに合わせて横へ流れていく */
 .scrub-img{position:absolute;inset:0;opacity:0;will-change:opacity,transform}
@@ -144,6 +144,7 @@ function layoutBlind(){
  blindW=sticky?sticky.clientWidth:innerWidth;
  [st1,st2,st3].forEach(function(st){
    if(!st)return;
+   st._lastP=null;
    st.strips.forEach(function(strip,i){
      strip.style.left=(i*blindW/BLIND_N)+'px';
      var im=strip.querySelector('img');
@@ -153,8 +154,19 @@ function layoutBlind(){
  });
 }
 function applyScrub(st,p,stageIdx){
+ if(st._lastP===p&&!reduce)return;
+ st._lastP=p;
  var layers=st.layers;
- var seg=p*(layers.length-1);
+ /* それぞれの画像の長さを1.2倍（切り替わり3.75→4.5画面分）、
+    ブラインドももう少しゆっくり1.2倍（3.375→4.05画面分）。
+    ブラインド以外の区間13.3125→15.975画面分、スクラブ全体は20.025画面分。
+    2つ目・3つ目の群だけ、1枚目の単独区間を0.9→2.2画面分に延ばす
+    （フェード3.6画面分はそのまま、群全体は21.325画面分）。
+    euは延ばした分を吸収した換算位置で、2枚目以降は今まで通り */
+ var units=p*(stageIdx>0?21.325:20.025);
+ var eu=units;
+ if(stageIdx>0)eu=units<=2.2?units*0.9/2.2:units-1.3;
+ var seg=eu<=15.975?eu/4.5:3.55+0.45*((eu-15.975)/4.05);
  var idx=Math.min(layers.length-2,Math.floor(seg));
  var frac=seg-idx;
  var fade=clamp((frac-0.2)/0.8);
@@ -189,20 +201,20 @@ function applyScrub(st,p,stageIdx){
    cap.style.filter='blur('+((1-op)*7)+'px)';
  });
  /* 最初の画面とスクラブ中は文字・タブなしで画像だけ。文字・タブはそれぞれのスクラブの最後（着地）でだけ戻す */
- var textOp=clamp((p-0.96)/0.03);
+ var textOp=clamp((eu-19.425)/0.45);
  if(st.heroIn){st.heroIn.style.opacity=textOp;st.heroIn.style.pointerEvents=textOp>0.5?'':'none'}
  if(st.shade)st.shade.style.opacity=0.30+0.70*textOp;
 }
 function render(){
  var r=hero.getBoundingClientRect();
  var rawScroll=-r.top;
- /* 1回目: 5枚スクラブ(12.4) → 5枚目で止まる(1.8) → 半透明カーテンが上がって全部覆う(1.2) → 覆って名前が出てから次のスクラブが上がってくるまで止まる(2.4)。2つめ・3つめの名前とも同じ
+ /* 1回目: 5枚スクラブ(20.025、うちブラインド4.05) → 5枚目で止まる(1.8) → 半透明カーテンが上がって全部覆う(1.2) → 覆って名前が出てから次のスクラブが上がってくるまで止まる(2.4)。2つめ・3つめの名前とも同じ
     半透明の下に今のヒーローを入れて、下からヒーローを被せていく(1.2):
     新しいヒーロー（同じ5枚スクラブ）が下から上がってきて、半透明の上から被さる。
-    被さり切ったら、そのヒーローの中でスクラブが進み(12.4)、5枚目で止まり(1.8)、
+    被さり切ったら、そのヒーローの中でスクラブが進み(20.025)、5枚目で止まり(1.8)、
     もう一度半透明カーテンが上がって全部覆う(1.2)。これをもう一度繰り返して合計3回。ヒーロー自体は終始動かさない(stickyのまま)
     最後(3回目)も半透明で被せて名前が出たら、すぐに下へ行かないようそこで一旦止まる(4.5)。止まってから下の横流れ・フッターへ進む */
- var unit=hero.offsetHeight/61.9;
+ var unit=hero.offsetHeight/87.375;
  /* 冒頭: 真っ白で、ど真ん中に名前がふわっと出ている。スクロールで白が溶けて、その後スクラブが始まる */
  var introSpan=3.0*unit;
  var scroll=rawScroll-introSpan;
@@ -211,16 +223,16 @@ function render(){
    introWhite.style.opacity=1-introP;
    introWhite.style.visibility=introP>=1?'hidden':'visible';
  }
- var scrubSpan=12.4*unit,hold=1.8*unit,curtainSpan=1.2*unit,coveredHold=2.4*unit,riseSpan=1.2*unit;
+ var scrubSpan=20.025*unit,scrubSpan23=21.325*unit,hold=1.8*unit,curtainSpan=1.2*unit,coveredHold=2.4*unit,riseSpan=1.2*unit;
  var cycle1End=scrubSpan+hold+curtainSpan+coveredHold;
  var riseEnd=cycle1End+riseSpan;
- var cycle2End=riseEnd+scrubSpan+hold+curtainSpan+coveredHold;
+ var cycle2End=riseEnd+scrubSpan23+hold+curtainSpan+coveredHold;
  var rise3End=cycle2End+riseSpan;
  var curtain1P=reduce?0:clamp((scroll-scrubSpan-hold)/curtainSpan);
  var riseP=reduce?0:clamp((scroll-cycle1End)/riseSpan);
- var curtain2P=reduce?0:clamp((scroll-riseEnd-scrubSpan-hold)/curtainSpan);
+ var curtain2P=reduce?0:clamp((scroll-riseEnd-scrubSpan23-hold)/curtainSpan);
  var rise3P=reduce?0:clamp((scroll-cycle2End)/riseSpan);
- var curtain3P=reduce?0:clamp((scroll-rise3End-scrubSpan-hold)/curtainSpan);
+ var curtain3P=reduce?0:clamp((scroll-rise3End-scrubSpan23-hold)/curtainSpan);
  if(curtains[0])curtains[0].style.transform='translateY('+((1-curtain1P)*101)+'%)';
  if(stage2)stage2.style.transform='translateY('+((1-riseP)*101)+'%)';
  if(curtains[1])curtains[1].style.transform='translateY('+((1-curtain2P)*101)+'%)';
@@ -234,8 +246,8 @@ function render(){
    el.classList.toggle('on',np>0);
  });
  applyScrub(st1,reduce||scroll<=0?0:clamp(scroll/scrubSpan),0);
- if(st2)applyScrub(st2,reduce?0:clamp((scroll-riseEnd)/scrubSpan),1);
- if(st3)applyScrub(st3,reduce?0:clamp((scroll-rise3End)/scrubSpan),2);
+ if(st2)applyScrub(st2,reduce?0:clamp((scroll-riseEnd)/scrubSpan23),1);
+ if(st3)applyScrub(st3,reduce?0:clamp((scroll-rise3End)/scrubSpan23),2);
  document.body.classList.toggle('scrubbing',!reduce&&r.top<=0&&r.bottom>innerHeight);
 }
 var ticking=false;
