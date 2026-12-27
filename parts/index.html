@@ -14,7 +14,7 @@
 header{padding:28px 20px 14px;max-width:1180px;margin:auto}h1{font-family:"Hiragino Mincho ProN",serif;font-size:clamp(26px,5vw,42px);color:#68b09b}
 header p{color:#6b5d4f;max-width:760px;margin-top:6px}.how{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.how span{background:#fff;border:1px solid #ead9c2;border-radius:999px;padding:4px 12px;font-size:13px}
 #tabs{background:#fff8ee;border-block:1px solid #ead9c2}
-#tabs .in{max-width:1180px;margin:auto;display:flex;flex-wrap:wrap;gap:8px;padding:10px 14px}
+#tabs .in{position:relative;max-width:1180px;margin:auto;display:flex;flex-wrap:nowrap;gap:8px;padding:8px 14px;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:#d8c3a5 transparent;cursor:grab}#tabs .in::-webkit-scrollbar{height:6px}#tabs .in::-webkit-scrollbar-thumb{background:#d8c3a5;border-radius:99px}#tabs .in.dragging{cursor:grabbing}#tabs .in.dragging button{pointer-events:none}
 #tabs button{flex:0 0 auto;border:2px solid #e5d3b8;background:#fff;border-radius:999px;padding:8px 14px;font:inherit;font-weight:700;cursor:pointer;color:#5b4a38}
 #tabs button b{background:#f3e5cf;border-radius:999px;padding:0 7px;margin-left:6px;font-size:12px}
 #tabs button.on{background:#ee862a;border-color:#ee862a;color:#fff}#tabs button.on b{background:rgba(255,255,255,.3)}
@@ -743,8 +743,15 @@ function seg(el){el.parentNode.querySelectorAll("button").forEach(b=>b.classList
 function stp(el,d){const s=el.parentNode.querySelector("span");s.textContent=Math.max(0,+s.textContent+d)}
 function badge(el){const e=el.querySelector("em");e.textContent=+e.textContent+1;e.style.animation="none";void e.offsetWidth;e.style.animation="pop .45s"}
 let cur=(()=>{const q=new URLSearchParams(location.search).get('cat')||location.hash.replace('#','');return D.cats.some(c=>c.id===q)?q:D.cats[0].id})();
-function renderTabs(){$("#tabin").innerHTML=D.cats.map(c=>`<button data-id="${c.id}" class="${c.id===cur?'on':''}">${c.label}<b>${c.items.filter(x=>x[0]!=="__group__").length}</b></button>`).join("");
- document.querySelectorAll("#tabin button").forEach(b=>b.onclick=()=>{cur=b.dataset.id;render()})}
+let tabScrollSetup=false;
+function renderTabs(){const tin=$("#tabin"),sl=tin.scrollLeft;tin.innerHTML=D.cats.map(c=>`<button data-id="${c.id}" class="${c.id===cur?'on':''}">${c.label}<b>${c.items.filter(x=>x[0]!=="__group__").length}</b></button>`).join("");
+ tin.scrollLeft=sl;document.querySelectorAll("#tabin button").forEach(b=>b.onclick=()=>{cur=b.dataset.id;render()});
+ const on=tin.querySelector("button.on");if(on){const l=on.offsetLeft,r=l+on.offsetWidth;if(l<tin.scrollLeft)tin.scrollLeft=Math.max(0,l-14);else if(r>tin.scrollLeft+tin.clientWidth)tin.scrollLeft=r-tin.clientWidth+14}
+ if(!tabScrollSetup){tabScrollSetup=true;tin.addEventListener("wheel",e=>{if(tin.scrollWidth>tin.clientWidth&&Math.abs(e.deltaY)>Math.abs(e.deltaX)){tin.scrollLeft+=e.deltaY;e.preventDefault()}},{passive:false});
+ let drag=null,moved=false;tin.addEventListener("pointerdown",e=>{if(e.pointerType!=="mouse")return;drag={x:e.clientX,sl:tin.scrollLeft};moved=false});
+ tin.addEventListener("pointermove",e=>{if(!drag)return;const dx=e.clientX-drag.x;if(Math.abs(dx)>4){moved=true;tin.classList.add("dragging")}if(moved)tin.scrollLeft=drag.sl-dx});
+ const endDrag=()=>{drag=null;setTimeout(()=>tin.classList.remove("dragging"),0)};tin.addEventListener("pointerup",endDrag);tin.addEventListener("pointercancel",endDrag);
+ tin.addEventListener("click",e=>{if(moved){e.preventDefault();e.stopPropagation();moved=false}},true)}}
 function render(){renderTabs();document.getElementById("textspec").style.display=(cur==="text"||cur==="font")?"flex":"none";const c=D.cats.find(x=>x.id===cur);$("#grid").dataset.cat=cur;
  $("#catlabel").textContent=c.label+"（"+c.items.filter(x=>x[0]!=="__group__").length+"点）";$("#catdesc").textContent=c.desc;
  $("#grid").innerHTML=c.items.map((it,i)=>it[0]==="__group__"?`<div class="grouphead">${it[1]}</div>`:`<article class="card">${demo(it,i)}<h3>${it[0]}</h3><p>${it[1]}</p><div class="say">AIへの言い方：「${it[2]==="font"?`見出しは${it[0]}で`:`${it[0]}の形にして`}」</div></article>`).join("");
