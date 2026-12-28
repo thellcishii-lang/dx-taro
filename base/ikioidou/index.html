@@ -161,7 +161,16 @@ footer .band .track .o{color:transparent;-webkit-text-stroke:2px var(--paper)}
 .foot-in{display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px;padding:26px 22px 0;font-weight:700;font-size:13px;letter-spacing:.12em}
 .foot-in b{color:var(--pop)}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+/* DX-taro共通フッター（88 Nailsと同じ形） */
+.dx-base-footer{position:relative;z-index:5;background:#2b1a20;color:#f3e8cf;text-align:center;padding:44px 20px 56px;font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif}
+.dx-base-footer .dxbf-logo{font-family:Inter,"Helvetica Neue",Arial,sans-serif;font-size:28px;font-weight:900;letter-spacing:-.02em}
+.dx-base-footer p{margin:10px 0}
+.dx-base-footer .dxbf-links{margin:16px 0}
+.dx-base-footer .dxbf-links a,.dx-base-footer .dxbf-links button{display:inline-block;color:#fff;font-weight:900;margin:6px;padding:14px 20px;border:1px solid rgba(255,255,255,.55);border-radius:999px;text-decoration:none;background:transparent;font-size:16px;cursor:pointer;-webkit-tap-highlight-color:rgba(255,255,255,.25)}
+.dx-base-footer .dxbf-note{font-size:13px;line-height:1.8}
 </style>
+<link rel="stylesheet" href="/assets/contact-modal.css?v=20261226">
 </head>
 <body>
 <!-- Google Tag Manager (noscript) -->
@@ -352,5 +361,10 @@ document.getElementById("ctaBtn").addEventListener("click", function(e){
   document.getElementById("ctaMsg").textContent = "受け取った。勢いは、ここからだ。（架空の事務所のため送信はされません）";
 });
 </script>
+<footer class="dx-base-footer"><div class="dxbf-logo">DX-taro.</div><p>AIと話すだけで、ホームページ公開。</p>
+<p class="dxbf-links"><a href="https://dx-taro.com/builder/">じぶんでサイト作成 →</a><a href="https://dx-taro.com/base/">Base一覧 →</a><a href="https://dx-taro.com/parts/">部品カタログ →</a><button type="button" data-contact-source="builder" data-contact-lead-source="base" data-open-contact>問い合わせする</button></p>
+<p class="dxbf-note">運営：Everyone's合同会社<br>※このページはDX-taro「じぶんでサイト作成」のBase見本です。ライトプラン月額3,800円（税別）から。</p></footer>
+<div class="dx-contact-modal" id="dxContactModal" data-contact-source="builder" data-contact-lead-source="base" data-contact-store="Base一覧（じぶんでサイト作成）" role="dialog" aria-modal="true" aria-labelledby="dxContactTitle" aria-hidden="true"><div class="dx-contact-sheet"><button type="button" class="dx-contact-close" data-close-contact aria-label="閉じる">×</button><form id="dxContactForm" novalidate><h3 id="dxContactTitle">お問い合わせ</h3><p class="dx-contact-sub">気になるBase・申し込み・料金のご相談はこちらから。返信は2営業日以内を目安にお送りします。</p><label>お名前<span class="dx-contact-req">必須</span></label><input name="name" type="text" autocomplete="name"><label>メールアドレス<span class="dx-contact-req">必須</span></label><input name="email" type="email" autocomplete="email"><label>お問い合わせの種類</label><select name="kind"><option>Baseについて</option><option>申し込み・料金について</option><option>その他</option></select><label>メッセージ<span class="dx-contact-req">必須</span></label><textarea name="message"></textarea><input class="dx-contact-honeypot" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true"><div class="dx-contact-err" id="dxContactErr" role="alert"></div><button class="dx-contact-submit" type="submit">問い合わせする</button></form><div class="dx-contact-done" id="dxContactDone"><div class="big">✉️</div><h3>送信しました。ありがとうございます。</h3><p class="dx-contact-sub" style="margin-top:10px">返信は2営業日以内を目安にお送りします。</p><button type="button" class="dx-contact-open-btn" data-contact-source="builder" data-close-contact>閉じる</button></div></div></div>
+<script src="/assets/contact-modal.js?v=20261226"></script>
 </body>
 </html>
