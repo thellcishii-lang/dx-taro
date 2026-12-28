@@ -397,6 +397,7 @@
         background:transparent;border-radius:0;padding:6px 0 0;overflow:visible;
       }
       .device-frame{
+        container-type:inline-size;
         position:relative;background:#111;overflow:hidden;flex:none;display:flex;flex-direction:column;
         transition:width .55s cubic-bezier(.6,0,.2,1),height .55s cubic-bezier(.6,0,.2,1),border-radius .55s;
         box-shadow:0 30px 70px rgba(13,60,54,.28);
@@ -415,26 +416,28 @@
         background:linear-gradient(180deg,#2a2f33 0 34px,transparent 34px);
         clip-path:polygon(38% 0,62% 0,66% 62%,100% 62%,100% 100%,0 100%,0 62%,34% 62%)}
       .device-frame-outer:has(.device-frame:not(.w-tablet):not(.w-phone)) .dev-stand{display:block}
-      /* 実際のコンソールの大きいプレビュー・ヘッダー（large-bar）と同じ形 */
+      /* 実際のコンソールの大きいプレビュー・ヘッダー（large-bar）と同じ形。
+         枠が狭い時（スマホで見た時）は文字も余白も枠幅に比例して縮み、
+         右端の項目まで切れずに端まで出る。PC幅では今の大きさのまま */
       .preview-head{
-        flex:none;display:flex;align-items:center;gap:6px;background:#fff;color:#1c2733;
-        border-bottom:1px solid #dde3ec;padding:2px 8px;z-index:5;line-height:1.35;
+        flex:none;display:flex;align-items:center;gap:min(6px,.79cqw);background:#fff;color:#1c2733;
+        border-bottom:1px solid #dde3ec;padding:min(2px,.26cqw) min(8px,1.05cqw);z-index:5;line-height:1.35;
         font-family:"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;
         overflow:hidden;white-space:nowrap;
       }
       .preview-head::-webkit-scrollbar{display:none}
-      .preview-head .ph-title{font-size:10.5px;font-weight:700;flex:none}
+      .preview-head .ph-title{font-size:min(10.5px,1.38cqw);font-weight:700;flex:none}
       .preview-head .ph-ghost{
-        flex:none;background:#fff;color:#0b1e3a;border:1px solid #dde3ec;border-radius:8px;
-        padding:2px 7px;font-size:9.5px;font-weight:700;line-height:1.3;
+        flex:none;background:#fff;color:#0b1e3a;border:1px solid #dde3ec;border-radius:min(8px,1.05cqw);
+        padding:min(2px,.26cqw) min(7px,.92cqw);font-size:min(9.5px,1.25cqw);font-weight:700;line-height:1.3;
       }
-      .preview-head .ph-page{flex:1 1 auto;min-width:0;min-width:0;overflow:hidden;text-overflow:ellipsis;color:#6b7686;font-size:10.5px}
-      .preview-head .ph-spacer{flex:0 0 2px;min-width:2px}
-      .preview-head .ph-close{flex:none;background:#0b1e3a;color:#fff;border-radius:8px;padding:2px 7px;font-size:9.5px;font-weight:700;line-height:1.4}
-      .device-switch{display:inline-flex;gap:2px;background:#e8edf5;border:1px solid #dde3ec;border-radius:99px;padding:2px;flex:none}
+      .preview-head .ph-page{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;color:#6b7686;font-size:min(10.5px,1.38cqw)}
+      .preview-head .ph-spacer{flex:0 0 min(2px,.26cqw);min-width:0}
+      .preview-head .ph-close{flex:none;background:#0b1e3a;color:#fff;border-radius:min(8px,1.05cqw);padding:min(2px,.26cqw) min(7px,.92cqw);font-size:min(9.5px,1.25cqw);font-weight:700;line-height:1.4}
+      .device-switch{display:inline-flex;gap:min(2px,.26cqw);background:#e8edf5;border:1px solid #dde3ec;border-radius:99px;padding:min(2px,.26cqw);flex:none}
       .device-switch .dev-btn{
-        background:transparent;color:#0b1e3a;border:none;border-radius:99px;padding:3px 8px;
-        min-height:0;font-size:9.5px;font-weight:700;font-family:inherit;cursor:pointer;white-space:nowrap;line-height:1.4;
+        background:transparent;color:#0b1e3a;border:none;border-radius:99px;padding:min(3px,.39cqw) min(8px,1.05cqw);
+        min-height:0;font-size:min(9.5px,1.25cqw);font-weight:700;font-family:inherit;cursor:pointer;white-space:nowrap;line-height:1.4;
       }
       .device-switch .dev-btn.active{background:#ff7a1a;color:#fff;box-shadow:0 2px 8px rgba(255,122,26,.4)}
       .device-frame.w-phone .preview-head{padding-top:46px}
