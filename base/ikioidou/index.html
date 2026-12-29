@@ -169,6 +169,18 @@ footer .band .track .o{color:transparent;-webkit-text-stroke:2px var(--paper)}
 .dx-base-footer .dxbf-links{margin:16px 0}
 .dx-base-footer .dxbf-links a,.dx-base-footer .dxbf-links button{display:inline-block;color:#fff;font-weight:900;margin:6px;padding:14px 20px;border:1px solid rgba(255,255,255,.55);border-radius:999px;text-decoration:none;background:transparent;font-size:16px;cursor:pointer;-webkit-tap-highlight-color:rgba(255,255,255,.25)}
 .dx-base-footer .dxbf-note{font-size:13px;line-height:1.8}
+
+/* フッター上の帯（mottecoと同じ。全部のBaseページ共通） */
+.builderBand{position:relative;z-index:5;background:#f97316;color:#fff;overflow:hidden;padding:14px 0;font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif}
+.builderBandTrack{display:flex;width:max-content;animation:builderBandFlow 38s linear infinite}
+.builderBand:hover .builderBandTrack,.builderBand:active .builderBandTrack,.builderBand:focus-within .builderBandTrack{animation-play-state:paused}
+.builderBandGroup{display:flex;align-items:center;flex-shrink:0}
+.builderBand a{color:#fff;text-decoration:none;font-weight:700;font-size:15px;letter-spacing:.04em;white-space:nowrap;padding:0 30px}
+.builderBand a:hover{text-decoration:underline;text-underline-offset:4px}
+.builderBand .bandDot{width:7px;height:7px;border-radius:50%;background:#fff;opacity:.85;flex-shrink:0}
+@keyframes builderBandFlow{to{transform:translateX(-50%)}}
+@media(max-width:640px){.builderBand{padding:12px 0}.builderBand a{font-size:14px;padding:0 22px}}
+@media(prefers-reduced-motion:reduce){.builderBandTrack{animation:none}}
 </style>
 <link rel="stylesheet" href="/assets/contact-modal.css?v=20261226">
 </head>
@@ -361,6 +373,7 @@ document.getElementById("ctaBtn").addEventListener("click", function(e){
   document.getElementById("ctaMsg").textContent = "受け取った。勢いは、ここからだ。（架空の事務所のため送信はされません）";
 });
 </script>
+<div class="builderBand" aria-label="じぶんでサイト作成"><div class="builderBandTrack"><div class="builderBandGroup"><a href="https://dx-taro.com/builder/" target="_blank" rel="noopener">このサイトはじぶんでサイト作成にて作られたページです。</a><span class="bandDot"></span><a href="https://dx-taro.com/builder/" target="_blank" rel="noopener">コンシェルジュ機能がついたじぶんでサイト作成なら、誰でも簡単にこのようなサイトが作ることが出来ます。</a><span class="bandDot"></span></div><div class="builderBandGroup" aria-hidden="true"><a href="https://dx-taro.com/builder/" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1">このサイトはじぶんでサイト作成にて作られたページです。</a><span class="bandDot"></span><a href="https://dx-taro.com/builder/" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1">コンシェルジュ機能がついたじぶんでサイト作成なら、誰でも簡単にこのようなサイトが作ることが出来ます。</a><span class="bandDot"></span></div><div class="builderBandGroup" aria-hidden="true"><a href="https://dx-taro.com/builder/" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1">このサイトはじぶんでサイト作成にて作られたページです。</a><span class="bandDot"></span><a href="https://dx-taro.com/builder/" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1">コンシェルジュ機能がついたじぶんでサイト作成なら、誰でも簡単にこのようなサイトが作ることが出来ます。</a><span class="bandDot"></span></div><div class="builderBandGroup" aria-hidden="true"><a href="https://dx-taro.com/builder/" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1">このサイトはじぶんでサイト作成にて作られたページです。</a><span class="bandDot"></span><a href="https://dx-taro.com/builder/" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1">コンシェルジュ機能がついたじぶんでサイト作成なら、誰でも簡単にこのようなサイトが作ることが出来ます。</a><span class="bandDot"></span></div></div></div>
 <footer class="dx-base-footer"><div class="dxbf-logo">DX-taro.</div><p>AIと話すだけで、ホームページ公開。</p>
 <p class="dxbf-links"><a href="https://dx-taro.com/builder/">じぶんでサイト作成 →</a><a href="https://dx-taro.com/base/">Base一覧 →</a><a href="https://dx-taro.com/parts/">部品カタログ →</a><button type="button" data-contact-source="builder" data-contact-lead-source="base" data-open-contact>問い合わせする</button></p>
 <p class="dxbf-note">運営：Everyone's合同会社<br>※このページはDX-taro「じぶんでサイト作成」のBase見本です。ライトプラン月額3,800円（税別）から。</p></footer>
