@@ -4131,6 +4131,7 @@ try{
         var ALLOWED = ["https://dx-taro.web.app", "https://api.dx-taro.com",
           "https://dx-taro-builder.vercel.app", "http://localhost:5000", "http://127.0.0.1:5000"];
         var pickMode = false, picked = [], prevStyles = new WeakMap(), suppressClickUntil = 0;
+        var selBoxes = [], selToolbar = null, selUiRunning = false;
         function post(msg) { window.parent.postMessage(msg, "*"); }
         function elPath(el) {
           var parts = [], node = el;
@@ -4153,7 +4154,9 @@ try{
             tag: el.tagName.toLowerCase(), id: el.id || "", classes: cls, text: text,
             path: elPath(el),
             x: Math.round(r.left / innerWidth * 100), y: Math.round(r.top / innerHeight * 100),
-            w: Math.round(r.width / innerWidth * 100), h: Math.round(r.height / innerHeight * 100)
+            w: Math.round(r.width / innerWidth * 100), h: Math.round(r.height / innerHeight * 100),
+            rectPx: { left: Math.round(r.left + window.scrollX), top: Math.round(r.top + window.scrollY),
+              width: Math.round(r.width), height: Math.round(r.height) }
           };
         }
         function highlight(el, on) {
@@ -4165,9 +4168,69 @@ try{
             if (p) { el.style.outline = p.outline; el.style.outlineOffset = p.outlineOffset; }
           }
         }
-        function clearPicked() { picked.forEach(function (el) { highlight(el, false); }); picked = []; }
+        function clearPicked() {
+          picked.forEach(function (el) { highlight(el, false); });
+          picked = []; removeSelUi();
+        }
         function sendPicked(cleared) {
           post({ type: "dx-taro-preview-elements", elements: picked.map(describe), cleared: !!cleared });
+        }
+        /* 選択の枠は outline だけに頼らない（文字・SVG・インライン要素では描かれない）。
+           枠は別レイヤーで重ね、確定ボタンを出す。参照側なので移動ボタンは無い。 */
+        function removeSelUi() {
+          selBoxes.forEach(function (b) { b.remove(); }); selBoxes = [];
+          if (selToolbar) { selToolbar.remove(); selToolbar = null; }
+        }
+        function layoutSelUi() {
+          if (!picked.length || !document.body) { removeSelUi(); return; }
+          while (selBoxes.length < picked.length) {
+            var box = document.createElement("div");
+            box.setAttribute("data-dx-sel-box", "1");
+            box.style.cssText = "position:absolute;z-index:2147483646;pointer-events:none;border:3px solid #ff7a1a;border-radius:2px;box-sizing:border-box";
+            document.body.appendChild(box); selBoxes.push(box);
+          }
+          while (selBoxes.length > picked.length) selBoxes.pop().remove();
+          picked.forEach(function (el, i) {
+            var r = el.getBoundingClientRect(), box = selBoxes[i];
+            box.style.left = (r.left + window.scrollX - 3) + "px";
+            box.style.top = (r.top + window.scrollY - 3) + "px";
+            box.style.width = Math.max(6, r.width + 6) + "px";
+            box.style.height = Math.max(6, r.height + 6) + "px";
+          });
+          if (!selToolbar) {
+            selToolbar = document.createElement("div");
+            selToolbar.setAttribute("data-dx-sel-toolbar", "1");
+            selToolbar.style.cssText = "position:absolute;z-index:2147483647;display:flex;gap:6px;padding:4px;background:rgba(20,20,20,.88);border-radius:999px;box-shadow:0 4px 16px rgba(0,0,0,.35);font-family:sans-serif";
+            var confirmBtn = document.createElement("button");
+            confirmBtn.type = "button"; confirmBtn.textContent = "確定";
+            confirmBtn.style.cssText = "border:0;border-radius:999px;padding:8px 18px;font-size:14px;font-weight:700;cursor:pointer;touch-action:manipulation;background:#ff7a1a;color:#fff";
+            confirmBtn.addEventListener("pointerdown", function (e) { e.stopPropagation(); }, true);
+            confirmBtn.addEventListener("click", function (e) {
+              e.preventDefault(); e.stopPropagation();
+              if (picked.length) post({ type: "dx-taro-preview-confirmed", elements: picked.map(describe), drag: null });
+              confirmBtn.textContent = "確定しました";
+              setTimeout(function () { confirmBtn.textContent = "確定"; }, 1600);
+            }, true);
+            selToolbar.appendChild(confirmBtn);
+            document.body.appendChild(selToolbar);
+          }
+          var last = picked[picked.length - 1].getBoundingClientRect();
+          var bw = selToolbar.offsetWidth || 110, bh = selToolbar.offsetHeight || 44;
+          var left = Math.max(6, Math.min(last.left + window.scrollX, window.scrollX + innerWidth - bw - 6));
+          var top = last.top - bh - 10;
+          if (top < 6) top = last.bottom + 10;
+          selToolbar.style.left = left + "px";
+          selToolbar.style.top = (top + window.scrollY) + "px";
+        }
+        function selUiLoop() {
+          if (!picked.length) { selUiRunning = false; return; }
+          layoutSelUi();
+          requestAnimationFrame(selUiLoop);
+        }
+        function syncSelectionUi() {
+          if (!picked.length) { removeSelUi(); return; }
+          layoutSelUi();
+          if (!selUiRunning) { selUiRunning = true; requestAnimationFrame(selUiLoop); }
         }
         /* ---- 試しの色（表示だけ。保存しない） ---- */
         var trialOriginals = new WeakMap(), themeSnapshot = null;
@@ -4271,6 +4334,7 @@ try{
             applyTheme(d.themeColor || null);
             applyTrials(d.trials || []);
             picked.forEach(function (el) { highlight(el, true); });
+            layoutSelUi();
           }
           if (d.type === "dx-taro-preview-pause-media") {
             document.querySelectorAll("video").forEach(function (v) { try { v.pause(); } catch (_) {} });
@@ -4314,11 +4378,12 @@ try{
           if (multi) {
             if (idx >= 0) { picked.splice(idx, 1); highlight(el, false); }
             else { picked.push(el); highlight(el, true); }
+            syncSelectionUi();
             sendPicked(picked.length === 0);
           } else if (idx >= 0 && picked.length === 1) {
             clearPicked(); sendPicked(true);
           } else {
-            clearPicked(); picked = [el]; highlight(el, true); sendPicked();
+            clearPicked(); picked = [el]; highlight(el, true); syncSelectionUi(); sendPicked();
           }
         }
         /* スマホ（iPhone）ではリンクやボタンでない要素へのタップで click が
@@ -4327,6 +4392,7 @@ try{
         var tapStart = null;
         document.addEventListener("pointerdown", function (e) {
           if (!pickMode || e.pointerType === "mouse") return;
+          if (selToolbar && selToolbar.contains(e.target)) { tapStart = null; return; }
           tapStart = { id: e.pointerId, x: e.clientX, y: e.clientY, t: Date.now() };
         }, true);
         document.addEventListener("pointercancel", function () { tapStart = null; }, true);
@@ -4340,6 +4406,7 @@ try{
           pickAt(e.target, false);
         }, false);
         document.addEventListener("click", function (e) {
+          if (selToolbar && selToolbar.contains(e.target)) return;
           if (Date.now() < suppressClickUntil) {
             e.preventDefault(); e.stopPropagation(); return;
           }
