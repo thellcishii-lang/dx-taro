@@ -112,6 +112,24 @@
       @keyframes seoFadeUp{ from{ opacity:0; transform:translateY(14px);} to{ opacity:1; transform:none;} }
       @media (prefers-reduced-motion: reduce){ .seo-builder-link{ animation:none; } }
 
+      /* ---------- live site (actually published) ---------- */
+      .live-site{ margin:0 0 30px; animation:seoFadeUp .8s ease both; }
+      .live-site h2.live-head{ font-size:1.35rem; margin:0 0 6px; }
+      .live-site .live-lead{ color:var(--ink2); margin:0 0 16px; max-width:52em; }
+      .live-card{ display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,1fr); background:var(--surface); border:2px solid var(--accent); border-radius:18px; overflow:hidden; box-shadow:var(--shadow); transition:transform .25s ease; }
+      .live-card:hover{ transform:translateY(-4px); }
+      .live-card .thumb{ position:relative; min-height:260px; overflow:hidden; background:var(--surface2); }
+      .live-card .thumb img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; animation:drift 9s ease-in-out infinite; }
+      .live-card .no{ position:absolute; top:12px; left:12px; background:var(--accent); color:#fff; font-weight:800; font-size:.8rem; letter-spacing:.12em; padding:4px 10px; border-radius:6px; }
+      .live-card .body{ padding:22px 24px; display:flex; flex-direction:column; gap:9px; }
+      .live-card h3{ font-size:1.5rem; margin:2px 0 0; line-height:1.35; }
+      .live-card .catch{ font-weight:700; margin:0; }
+      .live-card .desc{ color:var(--ink2); font-size:.94rem; margin:0; flex:1; }
+      .live-card .meta{ font-size:.84rem; color:var(--ink2); border-top:1px dashed var(--line); padding-top:10px; margin:0; }
+      .live-card .meta b{ color:var(--ink); }
+      @media (max-width:760px){ .live-card{ grid-template-columns:1fr; } .live-card .thumb{ min-height:0; aspect-ratio:16/9; } }
+      @media (prefers-reduced-motion: reduce){ .live-site{ animation:none; } .live-card .thumb img{ animation:none; } }
+
       /* ---------- cards ---------- */
       .cards{ display:grid; grid-template-columns:repeat(auto-fill,minmax(320px,1fr)); gap:22px; padding-bottom:10px; }
       @media (max-width:760px){ .cards{ grid-template-columns:1fr; } }
@@ -605,6 +623,26 @@
         </nav>
         <p class="count-note" id="count-note">Base 36件 — 上から7件は開けます。その下は契約後に開けます</p>
         <p class="seo-builder-link">この見本は、AIと話すだけで自分のお店のサイトに変えられます → <a href="/builder/">AIと話すだけでホームページ作成</a>（じぶんでサイト作成・月額3,800円から）</p>
+
+        <section class="live-site" aria-label="実際に公開されているサイト">
+          <h2 class="live-head">実際に作って、公開されているサイト</h2>
+          <p class="live-lead">見本ではなく、じぶんでサイト作成で実際に作って公開している実サイトです。そのまま開いて、スクロールして確かめられます。</p>
+          <article class="live-card">
+            <div class="thumb">
+              <img src="assets/motteco-live.webp" alt="mottECOgoods.com のトップ画面。旅館の料理の横に mottECO のボックスとバッグ" loading="lazy">
+              <span class="no">公開中</span>
+            </div>
+            <div class="body">
+              <div class="tags"><span class="tag hot">実際に公開中</span><span class="tag">商品販売・通販</span><span class="tag">全面スクラブ</span></div>
+              <h3>mottECOgoods.com</h3>
+              <p class="catch">「食べきれなかったら、mottECO!!」</p>
+              <p class="desc">環境省が推薦する「mottECO（モッテコ）」のロゴを使ったオリジナルグッズの販売サイトです。線とロゴから始まって、全面画像がフェードで切り替わり、商品が2対3で入れ替わる、今っぽい画像メインの形で、商品ページ・注文・問い合わせ・会社概要・法務まで入った実サイトとして公開しています。</p>
+              <p class="meta"><b>構成：</b>トップ＋商品3ページ＋会社概要・特商法・プライバシーポリシー ／ <b>注文・問い合わせ：</b>サイト内で受付</p>
+              <a class="open-btn" href="https://dx-taro.web.app/s/f5NEXNzeeJBCIcmlo81r/" target="_blank" rel="noopener">公開中の mottECOgoods.com を開く →</a>
+              <button type="button" class="open-btn ghost contact" data-contact-source="builder" data-contact-lead-source="base" data-open-contact>お問い合わせ →</button>
+            </div>
+          </article>
+        </section>
 
         <div class="cards" id="cards">
           <!-- 01 FESTIVAL -->
