@@ -4130,7 +4130,7 @@ try{
         if (window.parent === window) return;
         var ALLOWED = ["https://dx-taro.web.app", "https://api.dx-taro.com",
           "https://dx-taro-builder.vercel.app", "http://localhost:5000", "http://127.0.0.1:5000"];
-        var pickMode = false, picked = [], prevStyles = new WeakMap();
+        var pickMode = false, picked = [], prevStyles = new WeakMap(), suppressClickUntil = 0;
         function post(msg) { window.parent.postMessage(msg, "*"); }
         function elPath(el) {
           var parts = [], node = el;
@@ -4261,7 +4261,10 @@ try{
         window.addEventListener("message", function (e) {
           if (ALLOWED.indexOf(e.origin) < 0) return;
           var d = e.data || {};
-          if (d.type === "dx-taro-preview-pick-mode") pickMode = !!d.enabled;
+          if (d.type === "dx-taro-preview-pick-mode") {
+            pickMode = !!d.enabled;
+            if (document.documentElement) document.documentElement.style.cursor = pickMode ? "pointer" : "";
+          }
           if (d.type === "dx-taro-preview-clear-selection") { clearPicked(); sendPicked(!d.keepRange); }
           if (d.type === "dx-taro-preview-appearance") {
             applyTrials([]);
@@ -4302,25 +4305,47 @@ try{
           location.hash = allowedHash;
           post({ type: "dx-taro-preview-nav", href: location.hash });
         });
+        function pickAt(el, multi) {
+          if (!el || el.nodeType !== 1) return;
+          if (!multi && (el === document.body || el === document.documentElement)) {
+            clearPicked(); sendPicked(true); return;
+          }
+          var idx = picked.indexOf(el);
+          if (multi) {
+            if (idx >= 0) { picked.splice(idx, 1); highlight(el, false); }
+            else { picked.push(el); highlight(el, true); }
+            sendPicked(picked.length === 0);
+          } else if (idx >= 0 && picked.length === 1) {
+            clearPicked(); sendPicked(true);
+          } else {
+            clearPicked(); picked = [el]; highlight(el, true); sendPicked();
+          }
+        }
+        /* スマホ（iPhone）ではリンクやボタンでない要素へのタップで click が
+           飛ばない事があり、場所指定が効かなかった。タップ自体でも選べるようにする。
+           スクロールした指は pointercancel／移動量で外れる。 */
+        var tapStart = null;
+        document.addEventListener("pointerdown", function (e) {
+          if (!pickMode || e.pointerType === "mouse") return;
+          tapStart = { id: e.pointerId, x: e.clientX, y: e.clientY, t: Date.now() };
+        }, true);
+        document.addEventListener("pointercancel", function () { tapStart = null; }, true);
+        document.addEventListener("pointerup", function (e) {
+          if (!pickMode || !tapStart || e.pointerId !== tapStart.id) return;
+          var st = tapStart; tapStart = null;
+          if (Date.now() - st.t > 700) return;
+          if (Math.abs(e.clientX - st.x) > 12 || Math.abs(e.clientY - st.y) > 12) return;
+          e.preventDefault(); e.stopPropagation();
+          suppressClickUntil = Date.now() + 700;
+          pickAt(e.target, false);
+        }, false);
         document.addEventListener("click", function (e) {
+          if (Date.now() < suppressClickUntil) {
+            e.preventDefault(); e.stopPropagation(); return;
+          }
           if (pickMode) {
             e.preventDefault(); e.stopPropagation();
-            var el = e.target;
-            if (!el || el.nodeType !== 1) return;
-            var multi = e.metaKey || e.shiftKey || e.ctrlKey;
-            if (!multi && (el === document.body || el === document.documentElement)) {
-              clearPicked(); sendPicked(true); return;
-            }
-            var idx = picked.indexOf(el);
-            if (multi) {
-              if (idx >= 0) { picked.splice(idx, 1); highlight(el, false); }
-              else { picked.push(el); highlight(el, true); }
-              sendPicked(picked.length === 0);
-            } else if (idx >= 0 && picked.length === 1) {
-              clearPicked(); sendPicked(true);
-            } else {
-              clearPicked(); picked = [el]; highlight(el, true); sendPicked();
-            }
+            pickAt(e.target, e.metaKey || e.shiftKey || e.ctrlKey);
             return;
           }
           var a = e.target.closest ? e.target.closest("a[href]") : null;
