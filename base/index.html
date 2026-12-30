@@ -139,6 +139,7 @@
         transition:transform .25s ease;
       }
       .card:hover{ transform:translateY(-4px); }
+      .card[data-openable], .live-card[data-openable]{ cursor:pointer; }
       .card .thumb{ position:relative; aspect-ratio:16/9; overflow:hidden; background:var(--surface2); }
       .card .thumb img{ width:100%; height:100%; object-fit:cover; animation:drift 9s ease-in-out infinite; }
       .card:nth-child(2n) .thumb img{ animation-delay:-3s; } .card:nth-child(3n) .thumb img{ animation-delay:-6s; }
@@ -599,7 +600,7 @@
           <h1>Base<span class="o">一覧</span>｜見本サイトの書庫</h1>
           <p class="idx-lead">
             ここにあるのは、実際に作ってきた<strong>見本サイト（Base）</strong>です。フェスからデザイン事務所、美容室、ネイルサロン、エステ、カフェ、会社、サービス紹介、マルシェ、クリニック、旅館・料亭、レストラン、居酒屋、そしてデイサービス・老人ホーム・グループホームといった介護、運送会社、歯科医院、スーパー、道の駅、不動産、中古車、板金塗装、チューニング、自転車、八百屋、ラーメン、寿司、蕎麦、カレー、そしてサイト制作請負まで、かなりの幅が揃いました。
-            カードをクリックすると、<strong>そのBaseのページがそのまま開きます</strong>。まずは、どんなサイトが作れるのか、目で見て確かめてみてください。
+            開けるBaseは、カードをクリックすると<strong>そのBaseのページがそのまま開きます</strong>。まずは、どんなサイトが作れるのか、目で見て確かめてみてください。
           </p>
           <p style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:18px 0 6px">
             <a href="https://dx-taro.web.app/signup" style="display:inline-block;background:#e8641c;color:#fff;font-weight:900;text-decoration:none;border-radius:999px;padding:12px 28px">料金を見て申し込む</a>
@@ -1441,6 +1442,18 @@
               if (ok) shown++;
             });
             if (note) note.textContent = "Base " + shown + "件 — 上から7件は開けます。その下は契約後に開けます";
+          });
+        });
+        // 開けるカードは、画像・題名などカード全体を押しても開く（ボタン・リンク自体はそのまま）
+        Array.prototype.forEach.call(document.querySelectorAll("#cards .card, .live-card"), function (card) {
+          var link = card.querySelector("a.open-btn[href]");
+          if (!link) return;
+          card.setAttribute("data-openable", "");
+          card.addEventListener("click", function (ev) {
+            if (ev.target.closest("a, button")) return;
+            if (window.getSelection && String(window.getSelection())) return;
+            if (link.target === "_blank") window.open(link.href, "_blank", "noopener");
+            else location.href = link.href;
           });
         });
         Array.prototype.forEach.call(document.querySelectorAll("[data-scrollto]"), function (btn) {
