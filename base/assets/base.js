@@ -2380,9 +2380,7 @@ raihoken: { contract: "｜ご利用案内", applications: "｜申し込み一覧
               (location.search.indexOf("embed=1") >= 0 ? (m[2] ? "&embed=1" : "?embed=1") : "");
             return;
           }
-          if (OWN_SLUG && !m && (hash === "#/" || hash === "#")) {
-            if (location.search.indexOf("embed=1") < 0 && window.__baseRouted) { location.href = "/base/"; return; }
-          }
+          /* #/ はそのBaseのトップに留まる。Base一覧へは明示リンク（/base/）でのみ戻る */
           var key = m && views[m[1]] ? m[1] : (OWN_SLUG && views[OWN_SLUG] ? OWN_SLUG : "index");
           window.__baseRouted = true;
           var PUBLIC_OPEN = { festival:1, salon:1, ryokan:1, cafe:1, company:1, dxtaro:1, marche:1 };
