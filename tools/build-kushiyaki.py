@@ -254,7 +254,7 @@ def main():
             f.write(future_common.apply_future(seo_common.enhance_pref(pref_page(pref, pref_slug, prows), "kushiyaki", pref, pref_slug, prows), "kushiyaki"))
 
     with open(os.path.join(OUT, "index.html"), "w", encoding="utf-8") as f:
-        f.write(future_common.apply_future(index_page([(p, s, rs) for s, (p, rs) in prefs.items()], len(rows)), "kushiyaki"))
+        f.write(future_common.apply_future(seo_common.enhance_index(index_page([(p, s, rs) for s, (p, rs) in prefs.items()], len(rows)), "kushiyaki"), "kushiyaki"))
 
     sm_path = os.path.join(ROOT, "sitemap.xml")
     sm = open(sm_path, encoding="utf-8").read()

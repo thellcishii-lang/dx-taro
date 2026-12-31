@@ -640,10 +640,10 @@ def main():
 
     os.makedirs(os.path.join(OUT, "business"), exist_ok=True)
     with open(os.path.join(OUT, "business", "index.html"), "w", encoding="utf-8") as f:
-        f.write(future_common.apply_future(business_page(), "maruhachi"))
+        f.write(future_common.apply_future(seo_common.enhance_business(business_page(), "maruhachi"), "maruhachi"))
 
     with open(os.path.join(OUT, "index.html"), "w", encoding="utf-8") as f:
-        f.write(future_common.apply_future(index_page([(p, s, rs) for s, (p, rs) in prefs.items()], len(rows)), "maruhachi"))
+        f.write(future_common.apply_future(seo_common.enhance_index(index_page([(p, s, rs) for s, (p, rs) in prefs.items()], len(rows)), "maruhachi"), "maruhachi"))
 
     # sitemap: maruhachi エントリを差し替え
     sm_path = os.path.join(ROOT, "sitemap.xml")

@@ -223,7 +223,104 @@ def enhance_store(page_html, series, row, today=None):
     return page_html
 
 
+def _page_meta(page_html):
+    title = re.search(r"<title>(.*?)</title>", page_html, re.S)
+    desc = re.search(r'<meta name="description" content="(.*?)"', page_html, re.S)
+    canonical = re.search(r'<link rel="canonical" href="(.*?)"', page_html)
+    return {
+        "title": html.unescape(title.group(1).strip()) if title else "",
+        "description": html.unescape(desc.group(1).strip()) if desc else "",
+        "canonical": canonical.group(1).strip() if canonical else "",
+    }
+
+
+def _visible_links(page_html, pattern):
+    """ページ内に見えているリンクを、重複なし・出現順で返す。"""
+    seen, links = set(), []
+    for href, label in re.findall(r'<a[^>]+href="([^"]+)"[^>]*>(.*?)</a>', page_html, re.S):
+        if href in seen or not re.fullmatch(pattern, href):
+            continue
+        name = html.unescape(re.sub(r"<[^>]+>", "", label)).strip()
+        name = re.sub(r"\s+", " ", name)
+        if not name:
+            continue
+        seen.add(href)
+        links.append((href, name))
+    return links
+
+
+def _ld_script(graph):
+    payload = json.dumps({"@context": "https://schema.org", "@graph": graph},
+                         ensure_ascii=False)
+    return f'<script type="application/ld+json">{payload}</script>\n'
+
+
+def structured_data(page_html, series, kind, pref=None, pref_slug=None):
+    """トップ／都道府県／ビジネス視点ページの JSON-LD。
+
+    市町村ページと同じく Restaurant / LocalBusiness は入れない
+    （架空の見本店で住所・電話・評価を出していないため）。
+    title・description・canonical・リンク一覧はページ自身の表示から取る。
+    """
+    meta = _page_meta(page_html)
+    canonical = meta["canonical"] or f"{SITE}/{series}/"
+    series_name = SERIES[series]["name"]
+    breadcrumb = [{"@type": "ListItem", "position": 1, "name": series_name,
+                   "item": f"{SITE}/{series}/"}]
+    page_type = "CollectionPage"
+    about = {"@type": "Place", "name": "日本"}
+    items = []
+    if kind == "pref":
+        breadcrumb.append({"@type": "ListItem", "position": 2, "name": pref,
+                           "item": canonical})
+        about = {"@type": "Place", "name": pref}
+        items = _visible_links(page_html, rf"/{series}/{pref_slug}/[^/]+/")
+    elif kind == "business":
+        page_type = "WebPage"
+        breadcrumb.append({"@type": "ListItem", "position": 2, "name": "ビジネス視点",
+                           "item": canonical})
+        about = {"@type": "Thing", "name": series_name}
+    else:  # index（全国トップ）
+        items = [(href, name) for href, name in
+                 _visible_links(page_html, rf"/{series}/[^/]+/")
+                 if href != f"/{series}/business/"]
+    graph = [
+        {"@type": "BreadcrumbList", "itemListElement": breadcrumb},
+        {"@type": page_type, "url": canonical, "name": meta["title"],
+         "description": meta["description"], "inLanguage": "ja", "about": about},
+    ]
+    if items:
+        graph.append({
+            "@type": "ItemList", "numberOfItems": len(items),
+            "itemListElement": [
+                {"@type": "ListItem", "position": i + 1, "name": name,
+                 "url": SITE + href}
+                for i, (href, name) in enumerate(items)],
+        })
+    return _ld_script(graph)
+
+
+def add_structured_data(page_html, series, kind, pref=None, pref_slug=None):
+    """構造化データを </head> 直前へ差し込む（既にあれば何もしない）。"""
+    if "application/ld+json" in page_html:
+        return page_html
+    script = structured_data(page_html, series, kind, pref=pref, pref_slug=pref_slug)
+    if "</head>" in page_html:
+        return page_html.replace("</head>", script + "</head>", 1)
+    return script + page_html
+
+
+def enhance_index(page_html, series):
+    return add_structured_data(page_html, series, "index")
+
+
+def enhance_business(page_html, series):
+    return add_structured_data(page_html, series, "business")
+
+
 def enhance_pref(page_html, series, pref, pref_slug, rows):
+    page_html = add_structured_data(page_html, series, "pref",
+                                    pref=pref, pref_slug=pref_slug)
     section = pref_section(series, pref, pref_slug, rows)
     if '<ul class="index-list">' in page_html:
         return page_html.replace('<ul class="index-list">', section + '<ul class="index-list">', 1)
