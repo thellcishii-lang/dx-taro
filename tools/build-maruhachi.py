@@ -255,7 +255,7 @@ def short_name(city, pref=None):
 
 
 
-def head(title, desc, canonical):
+def head(title, desc, canonical, keywords=None):
     return f"""<!DOCTYPE html>
 <html lang="ja">
 <head>
@@ -263,7 +263,7 @@ def head(title, desc, canonical):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(desc)}">
-<link rel="canonical" href="{canonical}">
+{f'<meta name="keywords" content="{esc(keywords)}">' + chr(10) if keywords else ""}<link rel="canonical" href="{canonical}">
 <meta property="og:type" content="website">
 <meta property="og:title" content="{esc(title)}">
 <meta property="og:description" content="{esc(desc)}">
@@ -360,7 +360,10 @@ def store_page(row, neighbors):
         pref=pref, city=city, short=short, region=region, produce=produce[0][0])
     canonical = f"{SITE}/maruhachi/{slug}/"
     title = f"{store}｜{pref}{city}の八百屋 ― 今朝仕入れたものが、今日いちばん旨い"
-    desc = f"{pref}{city}の八百屋まる八{short}店。毎朝市場で目利きが選ぶ旬の野菜と果物、本日の特売、配達のご案内。{produce[0][0]}など{region}の旬も並びます。"
+    desc = (f"{pref}{city}の八百屋・青果店「八百屋まる八 {short}店」。{city}で野菜や果物をお探しなら、"
+            f"お近くの八百屋・果物屋として毎朝市場で目利きして仕入れる新鮮な野菜、旬の果物、青果を"
+            f"今日いちばん安くお届けします。本日の特売もご案内します。")
+    keywords = f"まる八、{pref}、{city}、八百屋、青果店、野菜、果物、果物屋、青果、新鮮、旬、特売"
 
     frames = ""
     for fi, (img, alt, step, big, small) in enumerate(FRAMES):
@@ -436,11 +439,11 @@ def store_page(row, neighbors):
     neighbor_links = "".join(
         f'<a href="/maruhachi/{n["slug"]}/">まる八 {esc(short_name(n["municipality"], n["prefecture"]))}店</a>' for n in neighbors)
 
-    return head(title, desc, canonical) + f"""<div class="scrub" id="scrub">
+    return head(title, desc, canonical, keywords) + f"""<div class="scrub" id="scrub">
 <div class="scrub-stage"><div><a class="claim-chip claim-chip--scrub" href="#claim"><span class="cc-first">先着1店だけ</span><span>このURL、引き継げます</span><span class="cc-arrow">↓</span></a></div>
 {frames}<div class="final" id="scrubFinal"><div>
 <span class="badge">📅 <span data-today>本日</span>の店先から ― {esc(pref)}{esc(city)}</span>
-<h1>今朝仕入れたものが、<br>今日いちばん旨い。</h1>
+<h1>野菜は、{esc(short)}で今朝仕入れたものが、<br>今日1番安い！</h1>
 <p class="lead">{esc(store)}。{esc(lead)}</p>
 <div class="cta"><a class="btn btn-red" href="#tokubai">本日の特売を見る</a><a class="btn btn-ghost" href="#haitatsu">配達のご案内</a></div>
 </div></div>
@@ -563,9 +566,12 @@ def store_page(row, neighbors):
 def pref_page(pref, pref_slug, rows):
     canonical = f"{SITE}/maruhachi/{pref_slug}/"
     title = f"八百屋まる八 {pref}の店舗一覧｜全{len(rows)}市町村"
-    desc = f"八百屋まる八の{pref}全{len(rows)}市町村の店舗ページ一覧。各店とも動画スクラブで店先の朝をお届けします。"
+    desc = (f"{pref}の「八百屋　まる八」のお店一覧。{pref}で野菜や果物をお探しなら、"
+            f"お近くのまる八で市町村ごとにご覧ください。毎朝市場で目利きして仕入れる新鮮な野菜、"
+            f"旬の果物を今日いちばん安くお届けします。本日の特売もご案内します。")
+    keywords = f"まる八、{pref}、八百屋、青果店、野菜、果物、果物屋、青果、新鮮、旬、特売"
     items = "".join(f'<li><a href="/maruhachi/{r["slug"]}/">まる八 {esc(short_name(r["municipality"], r["prefecture"]))}店</a></li>\n' for r in rows)
-    return head(title, desc, canonical) + f"""<header class="site"><div class="noren">
+    return head(title, desc, canonical, keywords) + f"""<header class="site"><div class="noren">
 <div class="mark">八</div>
 <div><div class="name">八百屋 まる八 {esc(pref)}</div><div class="sub">全{len(rows)}市町村に、まる八。</div></div>
 <nav class="main"><a href="/maruhachi/">全国の店舗一覧</a><a href="/builder/">じぶんでサイト作成</a></nav>
