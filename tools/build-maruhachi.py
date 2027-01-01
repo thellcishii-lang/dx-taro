@@ -137,12 +137,12 @@ PROMISES = [
     ("まとめ買いに、応えます", "漬物用、鍋用、贈答用。量が多い日は声をかけてください。市場で多めに仕入れてきます。"),
 ]
 FRAMES = [
-    ("311c7ec904af3309.jpg", "早朝の市場に並ぶ野菜のコンテナ", "朝5時 ― 市場", "一日は、市場から始まる。", "まだ暗いうちに市場へ。今日並べる野菜は、ここで決まります。"),
-    ("7f7a95d332aad3b8.webp", "店主の手が完熟トマトを確かめる様子", "目利き ― 店主の手", "目で見て、手で触って、選ぶ。", "重さ、張り、香り。市場の手は、ごまかしがききません。"),
-    ("f9b681d25bfb4072.jpg", "完熟トマトのクローズアップ", "旬 ― 完熟", "樹で熟したものだけを、連れて帰る。", "今日の主役は完熟トマト。皮の薄さと甘さで選びました。"),
-    ("222bccc1cef4fdb5.jpg", "朝の光の中で店先に並ぶ野菜", "開店 ― 店先", "9時、店先に並ぶ。", "値札は店主の手書き。今朝の仕入れが、そのまま今日の品揃えです。"),
-    ("d6362196176a0507.webp", "商店街の通り", "地元 ― {city}", "{city}の台所を、支える。", "「いらっしゃい」の声が響く、いつもの通りで待っています。"),
-    ("3bd6b0a02062d0c6.jpg", "色とりどりの野菜が並ぶ、まる八の店先", "", "", ""),
+    ("311c7ec904af3309.jpg", "{city}の八百屋が早朝の市場で仕入れる野菜", "朝5時 ― 市場", "一日は、市場から始まる。", "まだ暗いうちに市場へ。今日並べる野菜は、ここで決まります。"),
+    ("7f7a95d332aad3b8.webp", "{city}で今朝仕入れたトマトを確かめる店主の手", "目利き ― 店主の手", "目で見て、手で触って、選ぶ。", "重さ、張り、香り。市場の手は、ごまかしがききません。"),
+    ("f9b681d25bfb4072.jpg", "{city}で今朝仕入れた完熟トマト", "旬 ― 完熟", "樹で熟したものだけを、連れて帰る。", "今日の主役は完熟トマト。皮の薄さと甘さで選びました。"),
+    ("222bccc1cef4fdb5.jpg", "{city}で今朝仕入れた野菜が並ぶ店先", "開店 ― 店先", "9時、店先に並ぶ。", "値札は店主の手書き。今朝の仕入れが、そのまま今日の品揃えです。"),
+    ("d6362196176a0507.webp", "{city}の八百屋のある商店街の通り", "地元 ― {city}", "{city}の台所を、支える。", "「いらっしゃい」の声が響く、いつもの通りで待っています。"),
+    ("3bd6b0a02062d0c6.jpg", "{city}で今朝仕入れた野菜と果物が並ぶ店先", "", "", ""),
 ]
 
 # ---- ここから大きな帯（IMA_SEC）までは、まる八Base（base/index.html の
@@ -183,11 +183,12 @@ BASE_KUDAMONO = [
 ]
 
 
-def base_grid(items):
+def base_grid(items, city):
     out = ""
     for img, alt, origin, nm, tag, tag_kind, ds, yen, unit in items:
         tag_html = f'<span class="gtag gtag-{tag_kind}">{esc(tag)}</span>' if tag else ""
-        out += (f'<article class="gcard"><img src="/base/assets/{img}?v=20261221" alt="{esc(alt)}" loading="lazy" decoding="async">'
+        item_alt = f"{city}で今朝仕入れた{nm}"
+        out += (f'<article class="gcard"><img src="/base/assets/{img}?v=20261221" alt="{esc(item_alt)}" loading="lazy" decoding="async">'
                 f'<div class="body"><div class="origin">{esc(origin)}</div>'
                 f'<div class="nm">{esc(nm)}{tag_html}</div><p class="ds">{esc(ds)}</p>'
                 f'<div class="pr"><span class="yen">{esc(yen)}</span><span class="unit">{esc(unit)}</span></div>'
@@ -200,7 +201,7 @@ MEKIKI_SEC = """<section id="tenshu">
 <div class="sec-head"><span class="no">MEKIKI</span><h2>店主のおすすめ・目利きの話</h2></div>
 <p class="sec-lead">「いらっしゃい！今日はね——」が口癖の三代目店主。威勢の良さと目利きには、商店街でちょっとした評判があります。</p>
 <div class="owner">
-<div class="photo"><img src="/base/assets/222bccc1cef4fdb5.jpg?v=20261221" alt="色とりどりの野菜と果物が並ぶ、まる八の売り場" loading="lazy" decoding="async"></div>
+<div class="photo"><img src="/base/assets/222bccc1cef4fdb5.jpg?v=20261221" alt="%%CITY%%で今朝仕入れた野菜と果物が並ぶ、まる八の売り場" loading="lazy" decoding="async"></div>
 <div class="voice">
 <div class="who">三代目店主 丸山 八郎<small>まるやま はちろう／市場歴30年・毎朝5時に仕入れ</small></div>
 <blockquote><p>「八百屋はね、野菜を売ってるんじゃないんですよ。『今夜なに作ろう』っていう楽しみを売ってるんです。だから僕は、買ってくれた人の食卓まで想像して声をかけます。『その大根、葉っぱも食べてね』って。」</p></blockquote>
@@ -308,7 +309,7 @@ SEASON_BAND = ('<div class="season-band-wrap" aria-hidden="true">'
 
 # 配達のご案内の上に、野菜や果物の画像だけが流れ続ける横帯（緑の地色なし、画像は大きく）
 _FLOW_IMGS = "".join(
-    f'<figure class="flow-card"><img src="/base/assets/{img}?v=20261221" alt="" loading="lazy" decoding="async"></figure>'
+    f'<figure class="flow-card"><img src="/base/assets/{img}?v=20261221" alt="%%CITY%%で今朝仕入れた{_nm}" loading="lazy" decoding="async"></figure>'
     for img, _alt, _origin, _nm, _tag, _kind, _ds, _yen, _unit
     in BASE_YASAI + BASE_KUDAMONO)
 FLOW_BAND = ('<div class="flow-band-wrap" aria-hidden="true">'
@@ -372,7 +373,7 @@ def store_page(row, neighbors):
             cap = (f'<div class="cap"><span class="step">{esc(step.format(city=city))}</span>'
                    f'<p class="big">{esc(big.format(city=city))}</p>'
                    f'<p class="small">{esc(small.format(city=city))}</p></div>')
-        frames += (f'<div class="frame"><img src="/base/assets/{img}?v=20261221" alt="{esc(alt)}" decoding="async" loading="eager"{' fetchpriority="high"' if fi == 0 else '' }>'
+        frames += (f'<div class="frame"><img src="/base/assets/{img}?v=20261221" alt="{esc(alt.format(city=city))}" decoding="async" loading="eager"{' fetchpriority="high"' if fi == 0 else '' }>'
                    f'<div class="shade"></div>{cap}</div>\n')
 
     morning_items = ""
@@ -428,7 +429,7 @@ def store_page(row, neighbors):
     deals = ""
     for name, ds, img, alt, was, now, unit in BASE_DEALS:
         deals += f"""<article class="deal"><span class="flag">目玉！</span>
-<img src="/base/assets/{img}?v=20261221" alt="{esc(alt)}" loading="lazy" decoding="async">
+<img src="/base/assets/{img}?v=20261221" alt="{esc(city)}で今朝仕入れた{esc(name.split('（')[0])}" loading="lazy" decoding="async">
 <div class="body"><div class="nm">{esc(name)}</div><div class="ds">{esc(ds)}</div>
 <div class="pr"><span class="was">通常 ¥{was}</span><span class="now">¥{now}</span> <span class="tax">/ {unit} 税込</span></div></div></article>\n"""
 
@@ -437,7 +438,7 @@ def store_page(row, neighbors):
     ticker_items += f"<span>● {esc(short)}店、今日も旬が揃ってます</span><span>● 配達は¥2,000以上で無料</span>"
 
     neighbor_links = "".join(
-        f'<a href="/maruhachi/{n["slug"]}/">まる八 {esc(short_name(n["municipality"], n["prefecture"]))}店</a>' for n in neighbors)
+        f'<a href="/maruhachi/{n["slug"]}/">{esc(n["municipality"])}の八百屋｜まる八 {esc(short_name(n["municipality"], n["prefecture"]))}店</a>' for n in neighbors)
 
     return head(title, desc, canonical, keywords) + f"""<div class="scrub" id="scrub">
 <div class="scrub-stage"><div><a class="claim-chip claim-chip--scrub" href="#claim"><span class="cc-first">先着1店だけ</span><span>このURL、引き継げます</span><span class="cc-arrow">↓</span></a></div>
@@ -474,14 +475,14 @@ def store_page(row, neighbors):
 <div class="sec-head"><span class="no">YASAI</span><h2>野菜</h2></div>
 <p class="sec-lead">定番から旬の走りまで、今日の店先に並んでいる野菜です。価格は税込・店頭価格です（市場の入荷で日々変わります）。</p>
 <div class="grid">
-{base_grid(BASE_YASAI)}</div></section>
+{base_grid(BASE_YASAI, city)}</div></section>
 <section id="kudamono">
 <div class="sec-head"><span class="no">KUDAMONO</span><h2>果物</h2></div>
 <p class="sec-lead">果物は「食べごろ」で仕入れます。今日買って、今日明日が一番おいしいものだけ。贈答用の箱詰めも承ります。</p>
 <div class="grid">
-{base_grid(BASE_KUDAMONO)}</div></section>
+{base_grid(BASE_KUDAMONO, city)}</div></section>
 {IMA_SEC}{RED_TAPE}
-{MEKIKI_SEC}<section id="local">
+{MEKIKI_SEC.replace('%%CITY%%', esc(city))}<section id="local">
 <div class="sec-head"><span class="no">LOCAL</span><h2>{esc(city)}の旬、地元の味</h2></div>
 <p class="sec-lead">{esc(local)}</p>
 <div class="cards">
@@ -506,7 +507,7 @@ def store_page(row, neighbors):
 <p style="margin:12px 0 0;color:var(--soft);font-size:14px">材料は全部、今日の店先に揃っています。「献立に迷ったら、まる八に聞く」それで大丈夫です。</p></div>
 <div class="cards">
 {tip_cards}</div></section>
-{FLOW_BAND}
+{FLOW_BAND.replace('%%CITY%%', esc(city))}
 <section id="haitatsu">
 <div class="sec-head"><span class="no">DELIVERY</span><h2>配達のご案内</h2></div>
 <div class="cards">
@@ -570,7 +571,7 @@ def pref_page(pref, pref_slug, rows):
             f"お近くのまる八で市町村ごとにご覧ください。毎朝市場で目利きして仕入れる新鮮な野菜、"
             f"旬の果物を今日いちばん安くお届けします。本日の特売もご案内します。")
     keywords = f"まる八、{pref}、八百屋、青果店、野菜、果物、果物屋、青果、新鮮、旬、特売"
-    items = "".join(f'<li><a href="/maruhachi/{r["slug"]}/">まる八 {esc(short_name(r["municipality"], r["prefecture"]))}店</a></li>\n' for r in rows)
+    items = "".join(f'<li><a href="/maruhachi/{r["slug"]}/">{esc(r["municipality"])}の八百屋｜まる八 {esc(short_name(r["municipality"], r["prefecture"]))}店</a></li>\n' for r in rows)
     return head(title, desc, canonical, keywords) + f"""<header class="site"><div class="noren">
 <div class="mark">八</div>
 <div><div class="name">八百屋 まる八 {esc(pref)}</div><div class="sub">全{len(rows)}市町村に、まる八。</div></div>
@@ -578,7 +579,7 @@ def pref_page(pref, pref_slug, rows):
 </div></header>
 {RED_TAPE}
 <main>
-<section><div class="sec-head"><span class="no">STORES</span><h2>{esc(pref)}の店舗一覧</h2></div>
+<section><div class="sec-head"><span class="no">STORES</span><h1>{esc(pref)}の八百屋一覧</h1></div>
 <p class="sec-lead">{esc(pref)}の全{len(rows)}市町村に、八百屋まる八の店ページがあります。お住まいの市町村の店をどうぞ。</p>
 <ul class="index-list">
 {items}</ul><p style="margin-top:24px">{CONTACT_BUTTON}</p></section>
@@ -593,14 +594,15 @@ def index_page(prefs, total):
     items = "".join(
         f'<li><a href="/maruhachi/{slug}/">{esc(pref)}（{len(rows)}店）</a></li>\n'
         for pref, slug, rows in prefs)
-    return head(title, desc, canonical) + f"""<header class="site"><div class="noren">
+    keywords = "まる八、全国、八百屋、青果店、野菜、果物、果物屋、青果、新鮮、旬、特売"
+    return head(title, desc, canonical, keywords) + f"""<header class="site"><div class="noren">
 <div class="mark">八</div>
 <div><div class="name">八百屋 まる八 全国</div><div class="sub">全国{total}市町村に、まる八。</div></div>
 <nav class="main"><a href="/base/#/base/yaoya">Base一覧</a><a href="/builder/">じぶんでサイト作成</a></nav>
 </div></header>
 {RED_TAPE}
 <main>
-<section><div class="sec-head"><span class="no">ALL STORES</span><h2>全国の店舗一覧</h2></div>
+<section><div class="sec-head"><span class="no">ALL STORES</span><h1>全国の八百屋一覧</h1></div>
 <p class="sec-lead">八百屋まる八は、全国{total}市町村すべてに店ページがある架空の八百屋です。どの店も、スクロールで朝の市場から店先までを辿る動画スクラブで始まります。あなたの市町村のまる八をどうぞ。</p>
 <ul class="index-list">
 {items}</ul></section>

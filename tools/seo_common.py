@@ -9,7 +9,7 @@
 - alt="" の後処理
 データ: tools/municipality-data.json（Wikidata公開データ由来）
 文章: tools/seo_copy.py
-既に上位の自治体（江南市・長柄町）は EXCLUDE_CODES で触らない。
+江南市・長柄町も含め、全市町村を同じ形で生成する（2027-01-01決定）。
 """
 import csv
 import hashlib
@@ -23,8 +23,8 @@ from seo_copy import CAPITAL, PREF_FOOD_CULTURE, PREF_SPECIALTY, SERIES_COPY
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://dx-taro.com"
-# 既に上位にいる自治体は触らない（江南市=23217, 長柄町=12426）
-EXCLUDE_CODES = {"23217", "12426"}
+# 除外自治体なし（江南市・長柄町も全国と同じ形。2027-01-01決定）
+EXCLUDE_CODES = set()
 
 SERIES = {
     "maruhachi": {"name": "まる八", "industry": "八百屋"},

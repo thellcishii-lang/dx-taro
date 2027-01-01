@@ -200,7 +200,7 @@ def pref_page(pref, pref_slug, rows):
 
 def index_page(prefs, total):
     canonical = f"{SITE}/kushiyaki/"
-    title = f"世界の串焼き 全国の店舗一覧｜全{total}市町村の串焼き屋"
+    title = f"全国の串焼き屋一覧｜世界の串焼き 全{total}市町村"
     desc = f"世界の串焼きは全国{total}市町村に店ページを持つ架空の串焼き専門店です。備長炭の焼き鳥からトルコのシシケバブ、タイのサテ、ブラジルのシュラスコまで、12か国の串と各国のビールが並びます。"
     items = "".join(
         f'<li><a href="/kushiyaki/{slug}/">{esc(pref)}（{len(rows)}店）</a></li>\n'
@@ -209,7 +209,7 @@ def index_page(prefs, total):
 <nav><a href="/kushiyaki/business/">ビジネス視点での考え方</a><a href="/base/">Base一覧</a><a href="/builder/">じぶんでサイト作成</a></nav></header>
 <main class="idx-main"><div class="wrap">
 <span class="kicker">ALL STORES</span>
-<h2 class="sec">全国の店舗一覧</h2>
+<h1 class="sec">全国の串焼き屋一覧</h1>
 <p class="lead">世界の串焼きは、全国{total}市町村すべてに店ページがある架空の串焼き専門店です。備長炭の焼き鳥から、トルコのシシケバブ、タイのサテ、ブラジルのシュラスコまで。国が違えば、肉も香辛料も焼き方も違います。あなたの市町村の世界の串焼きをどうぞ。</p>
 <ul class="index-list">
 {items}</ul>
@@ -221,7 +221,8 @@ def index_page(prefs, total):
 <p style="margin-top:24px"><a class="btn" href="/builder/">じぶんでサイト作成を見る</a> <a class="btn ghost" href="/kushiyaki/business/">ビジネス視点での考え方</a> {CONTACT_BUTTON}</p>
 </div></section>
 """
-    return simple_page(title, desc, canonical, inner)
+    keywords = "世界の串焼き、全国、串焼き屋、居酒屋、串焼き、炭火焼き、串料理、串焼き専門店、12か国、ビール"
+    return simple_page(title, desc, canonical, inner, keywords)
 
 
 def main():

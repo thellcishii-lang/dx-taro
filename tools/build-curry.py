@@ -77,15 +77,15 @@ TOPPING_REC = [
     ("ウインナー（2本） +150円", "パリッとした食感が、カレーに合います。"),
 ]
 FRAMES = [
-    ("4030f83a8797b23a.webp", "写真：昭和な台所の大きな鍋で、具がゴロゴロ入ったカレーが湯気を立てて煮えている",
+    ("4030f83a8797b23a.webp", "{city}で仕入れたジャガイモ入りのカレーライス",
      "STEP 1 / 5", "まず、大きな鍋でコトコト。", "じゃがいも・にんじん・玉ねぎ・お肉。具は普通の大きさで、弱火でゆっくり煮込みます。"),
-    ("eaff22c01b78b1a3.webp", "写真：煮えた野菜の鍋に、家庭用8個入りトレーのルーを1個取り出して入れるところ",
+    ("eaff22c01b78b1a3.webp", "{city}じゃなくとも売ってるジャワカレーで作ったカレーライス",
      "STEP 2 / 5", "ルーは、市販のものをそのまま。", "箱の裏に書いてある通りの分量で。隠し味は入れません。それが約束です。"),
-    ("5c4112928f31b7fd.webp", "写真：お玉から、ごはんの山へカレーをたっぷりかけているところ",
+    ("5c4112928f31b7fd.webp", "{city}で仕入れたにんじん入りのカレーライス",
      "STEP 3 / 5", "ごはんに、たっぷりかける。", "盛りが少ないと、お母さんが自分で許せません。気持ち多めに盛ります。"),
-    ("1d93c0e0be506b7f.webp", "写真：揚げたてのとんかつをトングでライスカレーにのせているところ",
+    ("1d93c0e0be506b7f.webp", "{city}で仕入れた豚肉で揚げたてのサクッとトンカツ",
      "STEP 4 / 5", "揚げたて、のせます。", "みちこお母さんのとんかつは、注文を受けてから揚げます。サクッという音まで、ごちそうです。"),
-    ("9d8560c63c40a243.webp", "写真：湯気の立つ、具がゴロゴロ入った普通のライスカレー", "", "", ""),
+    ("9d8560c63c40a243.webp", "{city}で仕入れた玉ねぎ入りのカレーライス", "", "", ""),
 ]
 MENU_FLOW_IMGS = ["9d8560c63c40a243.webp", "5c4112928f31b7fd.webp", "1d93c0e0be506b7f.webp",
                   "4030f83a8797b23a.webp", "eaff22c01b78b1a3.webp", "70eabf6f381c0252.webp",
@@ -156,7 +156,7 @@ def short_name(city, pref=None):
 
 
 
-def head(title, desc, canonical, contact=False):
+def head(title, desc, canonical, contact=False, keywords=None):
     return f"""<!DOCTYPE html>
 <html lang="ja">
 <head>
@@ -164,7 +164,7 @@ def head(title, desc, canonical, contact=False):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(desc)}">
-<link rel="canonical" href="{canonical}">
+{f'<meta name="keywords" content="{esc(keywords)}">' + chr(10) if keywords else ""}<link rel="canonical" href="{canonical}">
 <meta property="og:type" content="website">
 <meta property="og:title" content="{esc(title)}">
 <meta property="og:description" content="{esc(desc)}">
@@ -201,8 +201,18 @@ ROUX_BAND = ('<div class="season-band-wrap" aria-hidden="true">'
              '</div></div></div>')
 
 # メニューの上に、画像だけが流れ続ける横帯（マウスを当てると止まる）
+_FLOW_ALT = {
+    "9d8560c63c40a243.webp": "%%CITY%%で仕入れた玉ねぎ入りのカレーライス",
+    "5c4112928f31b7fd.webp": "%%CITY%%で仕入れたにんじん入りのカレーライス",
+    "1d93c0e0be506b7f.webp": "%%CITY%%で仕入れた豚肉で揚げたてのサクッとトンカツ",
+    "4030f83a8797b23a.webp": "%%CITY%%で仕入れたジャガイモ入りのカレーライス",
+    "eaff22c01b78b1a3.webp": "%%CITY%%じゃなくとも売ってるジャワカレーで作ったカレーライス",
+    "70eabf6f381c0252.webp": "%%CITY%%のカレー屋の物販コーナーのルー棚",
+    "3acd9457e246a5fb.webp": "%%CITY%%のカレー屋のお母さんたちが並ぶ店内",
+    "f30981352a42a6b7.webp": "%%CITY%%で仕入れた豚肉入りのカレーライス",
+}
 _FLOW_IMGS = "".join(
-    f'<figure class="flow-card"><img src="/base/assets/{img}?v=20261221" alt="" loading="lazy" decoding="async"></figure>'
+    f'<figure class="flow-card"><img src="/base/assets/{img}?v=20261221" alt="{_FLOW_ALT[img]}" loading="lazy" decoding="async"></figure>'
     for img in MENU_FLOW_IMGS)
 FLOW_BAND = ('<div class="flow-band-wrap" aria-hidden="true">'
              '<div class="flow-band"><div class="flow-band-in">'
@@ -214,7 +224,7 @@ _FLOW2_IMGS_LIST = ["4030f83a8797b23a.webp", "9d8560c63c40a243.webp", "5c4112928
                     "1d93c0e0be506b7f.webp", "70eabf6f381c0252.webp", "3acd9457e246a5fb.webp",
                     "f30981352a42a6b7.webp", "eaff22c01b78b1a3.webp"]
 _FLOW2_IMGS = "".join(
-    f'<figure class="flow-card"><img src="/base/assets/{img}?v=20261221" alt="" loading="lazy" decoding="async"></figure>'
+    f'<figure class="flow-card"><img src="/base/assets/{img}?v=20261221" alt="{_FLOW_ALT[img]}" loading="lazy" decoding="async"></figure>'
     for img in _FLOW2_IMGS_LIST)
 FLOW_BAND2 = ('<div class="flow-band-wrap" aria-hidden="true">'
               '<div class="flow-band"><div class="flow-band-in">'
@@ -287,9 +297,11 @@ def store_page(row, neighbors):
     local = LOCAL_TEXT[h_int(key, "local") % len(LOCAL_TEXT)].format(
         pref=pref, city=city, short=short, region=region, ingredient=rotated[0][0])
     canonical = f"{SITE}/curry/{slug}/"
-    title = f"{store}｜{pref}{city}のカレー屋 ― 普通のカレーを、普通に作って、ワンコイン"
-    desc = (f"{pref}{city}のカレー屋「{store}」。市販のルーを箱の裏通りに作る、日替わりワンコイン500円のライスカレー。"
-            f"今日のルーの看板、メニュー、物販コーナー。{rotated[0][0]}など{region}の地場の具も鍋に入ります。")
+    title = f"{store}｜{pref}{city}のカレー屋 ― 普通のカレーライスをワンコインで"
+    desc = (f"{pref}{city}のカレー屋・食堂「{store}」。{city}でカレーやランチをお探しなら、"
+            f"お近くのカレー専門店として普通のカレーライスを普通に作ってワンコインでどうぞ。"
+            f"お母さんの味のカレーライスを、毎日気軽に食べられます。")
+    keywords = f"お母さんのライスカレー、{pref}、{city}、カレー屋、食堂、カレー、ライスカレー、カレーライス、カレー専門店、ワンコイン、ランチ"
 
     frames = ""
     for fi, (img, alt, step, big, small) in enumerate(FRAMES):
@@ -298,7 +310,7 @@ def store_page(row, neighbors):
             cap = (f'<div class="cap"><span class="step">{esc(step)}</span>'
                    f'<p class="big">{esc(big)}</p>'
                    f'<p class="small">{esc(small)}</p></div>')
-        frames += (f'<div class="frame"><img src="/base/assets/{img}?v=20261221" alt="{esc(alt)}" decoding="async" loading="eager"{' fetchpriority="high"' if fi == 0 else '' }>'
+        frames += (f'<div class="frame"><img src="/base/assets/{img}?v=20261221" alt="{esc(alt.format(city=city))}" decoding="async" loading="eager"{' fetchpriority="high"' if fi == 0 else '' }>'
                    f'<div class="shade"></div>{cap}</div>\n')
 
     voice_cards = "".join(
@@ -329,13 +341,13 @@ def store_page(row, neighbors):
                     f"<span>● {esc(short)}店、今日も普通に営業中</span><span>● 麦茶は無料・おかわり自由</span>"
                     "<span>● 今日のルー、そのまま買えます</span>")
     neighbor_links = "".join(
-        f'<a href="/curry/{n["slug"]}/">お母さんのライスカレー{esc(short_name(n["municipality"], n["prefecture"]))}店</a>' for n in neighbors)
+        f'<a href="/curry/{n["slug"]}/">{esc(n["municipality"])}のカレー屋｜お母さんのライスカレー{esc(short_name(n["municipality"], n["prefecture"]))}店</a>' for n in neighbors)
 
-    return head(title, desc, canonical) + f"""<div class="scrub" id="scrub">
+    return head(title, desc, canonical, keywords=keywords) + f"""<div class="scrub" id="scrub">
 <div class="scrub-stage"><div><a class="claim-chip claim-chip--scrub" href="#claim"><span class="cc-first">先着1店だけ</span><span>このURL、引き継げます</span><span class="cc-arrow">↓</span></a></div>
 {frames}<div class="final" id="scrubFinal"><div>
 <span class="badge">📅 <span data-today>本日</span> ― {esc(pref)}{esc(city)}</span>
-<h1>普通のカレーを、<br>普通に作って、ワンコイン。</h1>
+<h1>{esc(short)}で、普通のカレーライスを<br>ワンコインで！</h1>
 <p class="lead">{esc(store)}。{esc(lead)}</p>
 <div class="cta"><a class="btn btn-red" href="#menu">メニューを見る</a><a class="btn btn-ghost" href="#roux">今日のルー</a></div>
 </div></div>
@@ -360,7 +372,7 @@ def store_page(row, neighbors):
 <div><span class="sb-stamp" id="sbStamp">中辛</span></div>
 </div>
 <p class="signboard-cap">▲ {esc(scene)}の店先に出ている看板と、まったく同じ内容です。前を通れば分かります。</p>
-<figure class="hero-photo"><img src="/base/assets/9d8560c63c40a243.webp?v=20261221" alt="今日のカレー（イメージ）" decoding="async" loading="eager"><figcaption>今日のカレー（イメージ）。じゃがいも、にんじん、玉ねぎ、お肉。以上です。</figcaption></figure>
+<figure class="hero-photo"><img src="/base/assets/9d8560c63c40a243.webp?v=20261221" alt="{esc(city)}じゃなくとも仕入れられるバーモンドカレーで作ったカレーライス" decoding="async" loading="eager"><figcaption>今日のカレー（イメージ）。じゃがいも、にんじん、玉ねぎ、お肉。以上です。</figcaption></figure>
 </section>
 <section id="concept">
 <div class="sec-head"><span class="no">CONCEPT</span><h2>やっぱり日本人はこれが好き！</h2></div>
@@ -372,7 +384,7 @@ def store_page(row, neighbors):
 </div>
 <div class="note"><p style="margin:0">店主のことば：<b>「高い材料を使えば美味しくなるのは当たり前。普通の材料で、普通に美味しいのが一番むずかしいのよ」</b>——だから毎日、真剣に普通です。</p></div>
 </section>
-{FLOW_BAND}
+{FLOW_BAND.replace('%%CITY%%', esc(city))}
 <section id="menu">
 <div class="sec-head"><span class="no">MENU</span><h2>メニュー</h2></div>
 <p class="sec-lead">品数は少なくていいんです。カレーと、トッピングと、飲み物少し。迷う時間があったら、その分ゆっくり食べてください。</p>
@@ -423,7 +435,7 @@ def store_page(row, neighbors):
 <section id="shop">
 <div class="sec-head"><span class="no">SHOP CORNER</span><h2>物販コーナー「今日のルー、買えます」</h2></div>
 <p class="sec-lead">レジ横の小さな棚が物販コーナーです。お店で使っているのと、まったく同じルー。「今日の味、家でも作りたい」——その言葉が一番うれしいんです。</p>
-<figure class="shop-photo"><img src="/base/assets/70eabf6f381c0252.webp?v=20261221" alt="物販コーナーのルー棚" loading="lazy" decoding="async"><figcaption>カウンター6席と、レジ横のルー棚。お会計ついでにどうぞ。</figcaption></figure>
+<figure class="shop-photo"><img src="/base/assets/70eabf6f381c0252.webp?v=20261221" alt="{esc(city)}のカレー屋の物販コーナーのルー棚" loading="lazy" decoding="async"><figcaption>カウンター6席と、レジ横のルー棚。お会計ついでにどうぞ。</figcaption></figure>
 <div class="shop-filters" role="group" aria-label="物販コーナーの絞り込み">
 <button type="button" class="shop-filter is-on" data-filter="all">全部</button>
 <button type="button" class="shop-filter" data-filter="amakuchi">甘口</button>
@@ -435,12 +447,12 @@ def store_page(row, neighbors):
 {shop_cards}</div>
 <p class="sec-lead">※ 物販は店頭のみ。お取り置きはお問い合わせフォームからどうぞ。「今日食べたルーと同じのください」が一番簡単な頼み方です。</p>
 </section>
-{FLOW_BAND2}
+{FLOW_BAND2.replace('%%CITY%%', esc(city))}
 <section id="mothers">
 <div class="sec-head"><span class="no">OUR MOTHERS</span><h2>お母さんたち</h2></div>
 <p class="sec-lead">スタッフは全員、強めのアフロの被り物に割烹着とエプロン、ひざ下のスカート、白いソックスにサンダルという「昭和のお母さんスタイル」で統一しています。誰か特定のキャラクターではなく、昭和の台所にいた、懐かしいお母さんそのもののイメージです。声は大きいけど、怒ってません。そういう声なんです。</p>
 <div class="owner">
-<div class="photo"><img src="/base/assets/3acd9457e246a5fb.webp?v=20261221" alt="お母さんたちが並ぶ店内" loading="lazy" decoding="async"></div>
+<div class="photo"><img src="/base/assets/3acd9457e246a5fb.webp?v=20261221" alt="{esc(city)}のカレー屋のお母さんたちが並ぶ店内" loading="lazy" decoding="async"></div>
 <div class="voice">
 <div class="who">左から：よしこ、けいこ、みちこ、さちこ<small>全員アフロ強め、エプロン常備、声量は標準装備</small></div>
 <blockquote><p>正直に言います：お母さんたちは「お母さんスタイル」のユニフォームを着たスタッフです。本当の親子ではありません。でも「ちゃんと食べた？」と聞く気持ちと、帰り際に「気をつけてね」と言う気持ちは、本物のお母さんと同じつもりでやっています。</p></blockquote>
@@ -461,7 +473,7 @@ def store_page(row, neighbors):
 <div class="card"><h3>3. 子どもの「ただいま」を歓迎します</h3><p>学校帰りに寄れる店でありたい。お子様カレーは甘口の日に、お小遣いで払える値段にしています。</p></div>
 </div>
 <div class="note"><p style="margin:0"><strong>はじまりの話</strong><br>店主のよしこが、定年後に「何か近所のためになることがしたい」と始めた店です。料理の腕には自信がありましたが、特別なレシピはありませんでした。ある日、近所の子に言われたんです。「よしこさんのカレー、給食より美味しいけど、家と同じ味がする」。<br>それで決めました。家の味でいい。いや、家の味がいい。市販のルーを堂々と使い、日替わりで楽しんでもらう。看板に今日のルーを大きく書くのは、「今日は何かな」と前を通る人の小さな楽しみになればと思ってのことです。</p></div>
-<figure class="about-photo"><img src="/base/assets/3be904c2daac891b.webp?v=20261221" alt="お店の外観" loading="lazy" decoding="async"><figcaption>お店の外観。大きな看板と、今日のルーを書いた黒板が目印です。</figcaption></figure>
+<figure class="about-photo"><img src="/base/assets/3be904c2daac891b.webp?v=20261221" alt="{esc(city)}のカレー屋のお店の外観" loading="lazy" decoding="async"><figcaption>お店の外観。大きな看板と、今日のルーを書いた黒板が目印です。</figcaption></figure>
 </section>
 <section id="access">
 <div class="sec-head"><span class="no">ACCESS</span><h2>アクセス・営業時間</h2></div>
@@ -542,17 +554,20 @@ def store_page(row, neighbors):
 
 def pref_page(pref, pref_slug, rows):
     canonical = f"{SITE}/curry/{pref_slug}/"
-    title = f"お母さんのライスカレー {pref}の店舗一覧｜全{len(rows)}市町村"
-    desc = f"お母さんのライスカレーの{pref}全{len(rows)}市町村の店舗ページ一覧。普通のカレーを、普通に作って、ワンコイン。"
-    items = "".join(f'<li><a href="/curry/{r["slug"]}/">お母さんのライスカレー{esc(short_name(r["municipality"], r["prefecture"]))}店</a></li>\n' for r in rows)
-    return head(title, desc, canonical, contact=True) + f"""<header class="site"><div class="noren">
+    title = f"{pref}のカレー屋一覧｜お母さんのライスカレー 全{len(rows)}市町村"
+    desc = (f"{pref}の「お母さんのライスカレー」のお店一覧。{pref}でカレーやランチをお探しなら、"
+            f"お近くのカレー専門店で市町村ごとにご覧ください。普通のカレーライスを普通に作って"
+            f"ワンコインでどうぞ。お母さんの味のカレーライスを、毎日気軽に食べられます。")
+    keywords = f"お母さんのライスカレー、{pref}、カレー屋、食堂、カレー、ライスカレー、カレーライス、カレー専門店、ワンコイン、ランチ"
+    items = "".join(f'<li><a href="/curry/{r["slug"]}/">{esc(r["municipality"])}のカレー屋｜お母さんのライスカレー{esc(short_name(r["municipality"], r["prefecture"]))}店</a></li>\n' for r in rows)
+    return head(title, desc, canonical, contact=True, keywords=keywords) + f"""<header class="site"><div class="noren">
 <div class="mark">母</div>
 <div><div class="name">お母さんのライスカレー {esc(pref)}</div><div class="sub">全{len(rows)}市町村に、お母さんのライスカレー。</div></div>
 <nav class="main"><a href="/curry/">全国の店舗一覧</a><a href="/builder/">じぶんでサイト作成</a></nav>
 </div></header>
 {RED_TAPE}
 <main>
-<section><div class="sec-head"><span class="no">STORES</span><h2>{esc(pref)}の店舗一覧</h2></div>
+<section><div class="sec-head"><span class="no">STORES</span><h1>{esc(pref)}のカレー屋一覧</h1></div>
 <p class="sec-lead">{esc(pref)}の全{len(rows)}市町村に、お母さんのライスカレーの店ページがあります。お住まいの市町村の店をどうぞ。</p>
 <ul class="index-list">
 {items}</ul></section>
@@ -562,19 +577,22 @@ def pref_page(pref, pref_slug, rows):
 
 def index_page(prefs, total):
     canonical = f"{SITE}/curry/"
-    title = f"お母さんのライスカレー 全国の店舗一覧｜全{total}市町村"
-    desc = f"お母さんのライスカレーは全国{total}市町村に店ページを持つ架空のカレー屋です。普通のカレーを、普通に作って、ワンコイン。"
+    title = f"全国のカレー屋一覧｜お母さんのライスカレー 全{total}市町村"
+    desc = (f"全国のカレー屋一覧。お母さんのライスカレーは全国{total}市町村に店ページを持つ"
+            f"架空のカレー屋・食堂です。普通のカレーライスを普通に作ってワンコインでどうぞ。"
+            f"お母さんの味のカレーライスを、毎日気軽に食べられます。")
+    keywords = "お母さんのライスカレー、全国、カレー屋、食堂、カレー、ライスカレー、カレーライス、カレー専門店、ワンコイン、ランチ"
     items = "".join(
         f'<li><a href="/curry/{slug}/">{esc(pref)}（{len(rows)}店）</a></li>\n'
         for pref, slug, rows in prefs)
-    return head(title, desc, canonical, contact=True) + f"""<header class="site"><div class="noren">
+    return head(title, desc, canonical, contact=True, keywords=keywords) + f"""<header class="site"><div class="noren">
 <div class="mark">母</div>
 <div><div class="name">お母さんのライスカレー 全国</div><div class="sub">全国{total}市町村に、お母さんのライスカレー。</div></div>
 <nav class="main"><a href="/base/">Base一覧</a><a href="/builder/">じぶんでサイト作成</a></nav>
 </div></header>
 {RED_TAPE}
 <main>
-<section><div class="sec-head"><span class="no">ALL STORES</span><h2>全国の店舗一覧</h2></div>
+<section><div class="sec-head"><span class="no">ALL STORES</span><h1>全国のカレー屋一覧</h1></div>
 <p class="sec-lead">お母さんのライスカレーは、全国{total}市町村すべてに店ページがある架空のカレー屋です。市販のルーを、箱の裏通りに作る。日替わり、ワンコイン。あなたの市町村のお母さんのライスカレーをどうぞ。</p>
 <ul class="index-list">
 {items}</ul></section>
@@ -616,9 +634,6 @@ def main():
         for i, r in enumerate(prows):
             neighbors = seo_common.neighbor_rows(r, 6) or [prows[(i + k) % len(prows)] for k in (1, 2, 3, 4, 5, 6) if len(prows) > 1]
             page = future_common.apply_future(seo_common.enhance_store(store_page(r, neighbors), "curry", r), "curry")
-            if r["jis_code"] in seo_common.EXCLUDE_CODES:
-                urls.append(f"{SITE}/curry/{r['slug']}/")
-                continue
             path = os.path.join(OUT, r["slug"], "index.html")
             os.makedirs(os.path.dirname(path), exist_ok=True)
             with open(path, "w", encoding="utf-8") as f:

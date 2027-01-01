@@ -84,7 +84,7 @@ def short_name(city, pref=None):
 
 
 
-def head(title, desc, canonical, body_class="", contact=False):
+def head(title, desc, canonical, body_class="", contact=False, keywords=None):
     return f"""<!DOCTYPE html>
 <html lang="ja">
 <head>
@@ -92,7 +92,7 @@ def head(title, desc, canonical, body_class="", contact=False):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(desc)}">
-<link rel="canonical" href="{canonical}">
+{f'<meta name="keywords" content="{esc(keywords)}">' + chr(10) if keywords else ""}<link rel="canonical" href="{canonical}">
 <meta property="og:type" content="website">
 <meta property="og:title" content="{esc(title)}">
 <meta property="og:description" content="{esc(desc)}">
@@ -111,7 +111,7 @@ def head(title, desc, canonical, body_class="", contact=False):
 <script>(function(w,d,s,l,i){{w[l]=w[l]||[];w[l].push({{'gtm.start':new Date().getTime(),event:'gtm.js'}});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);}})(window,document,'script','dataLayer','{GTM}');</script>
 <!-- End Google Tag Manager -->
 </head>
-<body class="{body_class}" data-store="%%STORE%%">
+<body class="{body_class}" data-store="%%STORE%%" data-city-short="%%CITYSHORT%%">
 <!-- Google Tag Manager (noscript) -->
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id={GTM}" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- End Google Tag Manager (noscript) -->
@@ -146,12 +146,13 @@ def store_page(row, neighbors):
     scene = SCENES[h_int(key, "scene") % len(SCENES)].format(city=city)
     lead = LEADS[h_int(key, "lead") % len(LEADS)].format(city=city)
     canonical = f"{SITE}/gyoza/{slug}/"
-    title = f"{city}の餃子屋｜{store} ― 世界の餃子が日替わりで楽しめる餃子専門店"
-    desc = (f"{pref}{city}で餃子屋をお探しなら、{store}。看板の羽根つき焼き餃子に加え、"
-            f"ネパールのモモ、モンゴルのボーズ、コロンビアのエンパナーダなど、"
-            f"世界の包み料理が日替わりで登場する餃子専門店。持ち帰り・冷凍餃子もあります。")
+    title = f"{store}｜{pref}{city}の餃子屋 ― {city_short}で餃子で世界旅行を体験！"
+    desc = (f"{pref}{city}の餃子屋・町中華「{store}」。{city}で餃子や中華をお探しなら、"
+            f"お近くの餃子専門店として世界の餃子が楽しめます。"
+            f"焼き餃子、水餃子、蒸し餃子、揚げ餃子と、各国の餃子で世界旅行をどうぞ。")
+    keywords = f"世界の餃子、{pref}、{city}、餃子屋、町中華、中華、餃子、餃子専門店、焼き餃子、水餃子、蒸し餃子、揚げ餃子"
     neighbor_links = "".join(
-        f'<a href="/gyoza/{n["slug"]}/">世界の餃子{esc(short_name(n["municipality"], n["prefecture"]))}店</a>'
+        f'<a href="/gyoza/{n["slug"]}/">{esc(n["municipality"])}の餃子屋｜世界の餃子{esc(short_name(n["municipality"], n["prefecture"]))}店</a>'
         for n in neighbors)
     neighbor_links += f'<a href="/gyoza/{row["prefecture_slug"]}/">{esc(pref)}の全店舗</a>'
 
@@ -173,7 +174,7 @@ def store_page(row, neighbors):
     ]:
         body = body.replace(token, value)
     assert "%%" not in body, slug
-    return (head(title, desc, canonical, "scrubbing has-scrub", contact=True).replace("%%STORE%%", esc(store))
+    return (head(title, desc, canonical, "scrubbing has-scrub", contact=True, keywords=keywords).replace("%%STORE%%", esc(store)).replace("%%CITYSHORT%%", esc(city_short))
             + body + FOOTER_SCRIPT)
 
 
@@ -184,19 +185,22 @@ MADE_WITH = """<p class="dx-madewith" style="margin:0;padding:16px 20px;backgrou
 """
 
 
-def simple_page(title, desc, canonical, store, inner):
+def simple_page(title, desc, canonical, store, inner, keywords=None):
     inner = inner.replace("</header>\n", "</header>\n" + RED_TAPE + "\n", 1)
-    return (head(title, desc, canonical, contact=True).replace("%%STORE%%", esc(store))
+    return (head(title, desc, canonical, contact=True, keywords=keywords).replace("%%STORE%%", esc(store)).replace("%%CITYSHORT%%", "")
             + inner + MADE_WITH + CONTACT_MODAL
             + FOOTER_SCRIPT)
 
 
 def pref_page(pref, pref_slug, rows):
     canonical = f"{SITE}/gyoza/{pref_slug}/"
-    title = f"世界の餃子 {pref}の店舗一覧｜全{len(rows)}市町村"
-    desc = f"世界の餃子の{pref}全{len(rows)}市町村の店舗ページ一覧。世界の包み料理が日替わりで楽しめる餃子専門店。"
+    title = f"{pref}の餃子屋一覧｜世界の餃子 全{len(rows)}市町村"
+    desc = (f"{pref}の「世界の餃子」のお店一覧。{pref}で餃子や中華をお探しなら、"
+            f"お近くの餃子専門店で市町村ごとにご覧ください。"
+            f"焼き餃子、水餃子、蒸し餃子、揚げ餃子と、各国の餃子で世界旅行をどうぞ。")
+    keywords = f"世界の餃子、{pref}、餃子屋、町中華、中華、餃子、餃子専門店、焼き餃子、水餃子、蒸し餃子、揚げ餃子"
     items = "".join(
-        f'<li><a href="/gyoza/{r["slug"]}/">世界の餃子{esc(short_name(r["municipality"], r["prefecture"]))}店</a></li>\n'
+        f'<li><a href="/gyoza/{r["slug"]}/">{esc(r["municipality"])}の餃子屋｜世界の餃子{esc(short_name(r["municipality"], r["prefecture"]))}店</a></li>\n'
         for r in rows)
     inner = f"""<header><div class="hd">
 <div class="logo"><span class="sub">{esc(pref_slug.upper())} GYOZA</span>世界の餃子 {esc(pref)}</div>
@@ -204,19 +208,22 @@ def pref_page(pref, pref_slug, rows):
 </div></header>
 <section><div class="wrap">
 <span class="kicker">STORES</span>
-<h2>{esc(pref)}の店舗一覧</h2>
+<h1>{esc(pref)}の餃子屋一覧</h1>
 <p class="lead">{esc(pref)}の全{len(rows)}市町村に、世界の餃子の店ページがあります。お住まいの市町村の餃子屋をどうぞ。</p>
 <ul class="index-list">
 {items}</ul>
 </div></section>
 {PREF_CTA}"""
-    return simple_page(title, desc, canonical, f"世界の餃子 {pref}", inner)
+    return simple_page(title, desc, canonical, f"世界の餃子 {pref}", inner, keywords)
 
 
 def index_page(prefs, total):
     canonical = f"{SITE}/gyoza/"
-    title = f"世界の餃子 全国の店舗一覧｜全{total}市町村の餃子屋"
-    desc = f"世界の餃子は全国{total}市町村に店ページを持つ架空の餃子専門店です。世界の包み料理が日替わりで登場します。"
+    title = f"全国の餃子屋一覧｜世界の餃子 全{total}市町村"
+    desc = (f"全国の餃子屋一覧。世界の餃子は全国{total}市町村に店ページを持つ"
+            f"架空の餃子屋・町中華です。焼き餃子、水餃子、蒸し餃子、揚げ餃子と、"
+            f"各国の餃子で世界旅行をどうぞ。")
+    keywords = "世界の餃子、全国、餃子屋、町中華、中華、餃子、餃子専門店、焼き餃子、水餃子、蒸し餃子、揚げ餃子"
     items = "".join(
         f'<li><a href="/gyoza/{slug}/">{esc(pref)}（{len(rows)}店）</a></li>\n'
         for pref, slug, rows in prefs)
@@ -226,7 +233,7 @@ def index_page(prefs, total):
 </div></header>
 <section><div class="wrap">
 <span class="kicker">ALL STORES</span>
-<h2>全国の店舗一覧</h2>
+<h1>全国の餃子屋一覧</h1>
 <p class="lead">世界の餃子は、全国{total}市町村すべてに店ページがある架空の餃子専門店です。看板は羽根つき焼き餃子、そこに日替わりの「今日の国」が加わります。あなたの市町村の世界の餃子をどうぞ。</p>
 <ul class="index-list">
 {items}</ul>
@@ -238,7 +245,7 @@ def index_page(prefs, total):
 <p style="margin-top:24px"><a class="btn" href="/builder/">じぶんでサイト作成を見る</a> {SIGNUP_BTN} {CONTACT_BUTTON}</p>
 </div></section>
 """
-    return simple_page(title, desc, canonical, "世界の餃子 全国", inner)
+    return simple_page(title, desc, canonical, "世界の餃子 全国", inner, keywords)
 
 
 def main():
@@ -261,9 +268,6 @@ def main():
         for i, r in enumerate(prows):
             neighbors = seo_common.neighbor_rows(r, 6) or [prows[(i + k) % len(prows)] for k in (1, 2, 3, 4, 5, 6) if len(prows) > 1]
             page = future_common.apply_future(seo_common.enhance_store(store_page(r, neighbors), "gyoza", r), "gyoza")
-            if r["jis_code"] in seo_common.EXCLUDE_CODES:
-                urls.append(f"{SITE}/gyoza/{r['slug']}/")
-                continue
             path = os.path.join(OUT, r["slug"], "index.html")
             os.makedirs(os.path.dirname(path), exist_ok=True)
             with open(path, "w", encoding="utf-8") as f:
