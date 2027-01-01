@@ -76,7 +76,7 @@ def short_name(city, pref=None):
     return re.sub(r"(市|町|村|区)$", "", city) or city
 
 
-def head(title, desc, canonical):
+def head(title, desc, canonical, keywords=None):
     return f"""<!DOCTYPE html>
 <html lang="ja">
 <head>
@@ -84,7 +84,7 @@ def head(title, desc, canonical):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(desc)}">
-<link rel="canonical" href="{canonical}">
+{f'<meta name="keywords" content="{esc(keywords)}">' + chr(10) if keywords else ""}<link rel="canonical" href="{canonical}">
 <meta property="og:type" content="website">
 <meta property="og:title" content="{esc(title)}">
 <meta property="og:description" content="{esc(desc)}">
@@ -131,12 +131,14 @@ def store_page(row, neighbors):
     city_short = short_name(city, pref)
     scene = SCENES[h_int(key, "scene") % len(SCENES)].format(city=city)
     canonical = f"{SITE}/kushiyaki/{slug}/"
-    title = f"{city}の串焼き屋｜{store} ― 炭火の串で世界旅行"
-    desc = (f"{pref}{city}の串焼き専門店。備長炭の焼き鳥に、トルコのシシケバブ、"
-            f"タイのサテ、ブラジルのシュラスコまで。12か国の串焼きと各国のビール、"
-            f"サラダとソースをどうぞ。")
+    store_sp = f"世界の串焼き {city_short}店"
+    title = f"{store_sp}｜{pref}{city}の串焼き屋 ― {city_short}で串焼きで世界旅行を体験！"
+    desc = (f"{pref}{city}の串焼き屋・居酒屋「{store_sp}」。{city}で串焼きや炭火焼きをお探しなら、"
+            f"お近くの串焼き専門店として12か国の串料理をサラダとソースで、巻いて食べる楽しみもどうぞ。"
+            f"シシケバブ、サテ、シュラスコに12種のビールも揃います。")
+    keywords = f"世界の串焼き、{pref}、{city}、串焼き屋、居酒屋、串焼き、炭火焼き、串料理、串焼き専門店、12か国、ビール"
     neighbor_links = "".join(
-        f'<a href="/kushiyaki/{n["slug"]}/">世界の串焼き{esc(short_name(n["municipality"], n["prefecture"]))}店</a>'
+        f'<a href="/kushiyaki/{n["slug"]}/">{esc(n["municipality"])}の串焼き屋｜世界の串焼き {esc(short_name(n["municipality"], n["prefecture"]))}店</a>'
         for n in neighbors)
     neighbor_links += f'<a href="/kushiyaki/{row["prefecture_slug"]}/">{esc(pref)}の全店舗</a>'
 
@@ -157,7 +159,7 @@ def store_page(row, neighbors):
     ]:
         body = body.replace(token, value)
     assert "%%" not in body, slug
-    return head(title, desc, canonical) + body + FOOTER_SCRIPT
+    return head(title, desc, canonical, keywords) + body + FOOTER_SCRIPT
 
 
 RED_TAPE = """<a class="dx-red-tape" href="https://dx-taro.com/builder/" target="_blank" rel="noopener"><span class="dx-red-tape-in"><span class="dx-red-tape-half"><span>このページは「じぶんでサイト作成」で作ったページです。「じぶんでサイト作成」を使えば、誰でも簡単にこのようなサイトが作ることが可能です！</span><i>◆</i><span aria-hidden="true">このページは「じぶんでサイト作成」で作ったページです。「じぶんでサイト作成」を使えば、誰でも簡単にこのようなサイトが作ることが可能です！</span><i aria-hidden="true">◆</i><span aria-hidden="true">このページは「じぶんでサイト作成」で作ったページです。「じぶんでサイト作成」を使えば、誰でも簡単にこのようなサイトが作ることが可能です！</span><i aria-hidden="true">◆</i></span><span class="dx-red-tape-half" aria-hidden="true"><span>このページは「じぶんでサイト作成」で作ったページです。「じぶんでサイト作成」を使えば、誰でも簡単にこのようなサイトが作ることが可能です！</span><i>◆</i><span aria-hidden="true">このページは「じぶんでサイト作成」で作ったページです。「じぶんでサイト作成」を使えば、誰でも簡単にこのようなサイトが作ることが可能です！</span><i aria-hidden="true">◆</i><span aria-hidden="true">このページは「じぶんでサイト作成」で作ったページです。「じぶんでサイト作成」を使えば、誰でも簡単にこのようなサイトが作ることが可能です！</span><i aria-hidden="true">◆</i></span></span></a>"""
@@ -167,30 +169,33 @@ MADE_WITH = """<p class="dx-madewith" style="margin:0;padding:16px 20px;backgrou
 """
 
 
-def simple_page(title, desc, canonical, inner):
+def simple_page(title, desc, canonical, inner, keywords=None):
     inner = inner.replace("</header>\n", "</header>\n" + RED_TAPE + "\n", 1)
-    return head(title, desc, canonical) + inner + MADE_WITH + CONTACT_MODAL + FOOTER_SCRIPT
+    return head(title, desc, canonical, keywords) + inner + MADE_WITH + CONTACT_MODAL + FOOTER_SCRIPT
 
 
 def pref_page(pref, pref_slug, rows):
     canonical = f"{SITE}/kushiyaki/{pref_slug}/"
-    title = f"世界の串焼き {pref}の店舗一覧｜全{len(rows)}市町村"
-    desc = f"世界の串焼きの{pref}全{len(rows)}市町村の店舗ページ一覧。12か国の串と各国のビールが楽しめる串焼き専門店。"
+    title = f"{pref}の串焼き屋一覧｜世界の串焼き 全{len(rows)}市町村"
+    desc = (f"{pref}の「世界の串焼き」のお店一覧。{pref}で串焼きや炭火焼きをお探しなら、"
+            f"お近くの世界の串焼きで市町村ごとにご覧ください。12か国の串料理をサラダとソースで、"
+            f"巻いて食べる楽しみもどうぞ。12種のビールも揃います。")
+    keywords = f"世界の串焼き、{pref}、串焼き屋、居酒屋、串焼き、炭火焼き、串料理、串焼き専門店、12か国、ビール"
     items = "".join(
-        f'<li><a href="/kushiyaki/{r["slug"]}/">世界の串焼き{esc(short_name(r["municipality"], r["prefecture"]))}店</a></li>\n'
+        f'<li><a href="/kushiyaki/{r["slug"]}/">{esc(r["municipality"])}の串焼き屋｜世界の串焼き {esc(short_name(r["municipality"], r["prefecture"]))}店</a></li>\n'
         for r in rows)
     inner = f"""<header><div class="logo"><small>{esc(pref_slug.upper())} KUSHIYAKI</small>世界の串焼き {esc(pref)}</div>
 <nav><a href="/kushiyaki/">全国の店舗一覧</a><a href="/kushiyaki/business/">ビジネス視点での考え方</a><a href="/builder/">じぶんでサイト作成</a></nav></header>
 <main class="idx-main"><div class="wrap">
 <span class="kicker">STORES</span>
-<h2 class="sec">{esc(pref)}の店舗一覧</h2>
+<h1 class="sec">{esc(pref)}の串焼き屋一覧</h1>
 <p class="lead">{esc(pref)}の全{len(rows)}市町村に、世界の串焼きの店ページがあります。お住まいの市町村の串焼き屋をどうぞ。</p>
 <ul class="index-list">
 {items}</ul>
 <p style="margin-top:24px">{CONTACT_BUTTON}</p>
 </div></main>
 """
-    return simple_page(title, desc, canonical, inner)
+    return simple_page(title, desc, canonical, inner, keywords)
 
 
 def index_page(prefs, total):
@@ -240,9 +245,6 @@ def main():
         for i, r in enumerate(prows):
             neighbors = seo_common.neighbor_rows(r, 6) or [prows[(i + k) % len(prows)] for k in (1, 2, 3, 4, 5, 6) if len(prows) > 1]
             page = future_common.apply_future(seo_common.enhance_store(store_page(r, neighbors), "kushiyaki", r), "kushiyaki")
-            if r["jis_code"] in seo_common.EXCLUDE_CODES:
-                urls.append(f"{SITE}/kushiyaki/{r['slug']}/")
-                continue
             path = os.path.join(OUT, r["slug"], "index.html")
             os.makedirs(os.path.dirname(path), exist_ok=True)
             with open(path, "w", encoding="utf-8") as f:

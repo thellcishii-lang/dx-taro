@@ -66,7 +66,7 @@ const LINEUP=[
  {c:"ペルー",n:"アンティクーチョ",d:"唐辛子とビネガーに漬けた牛串。南米の炭火の香りがします。",p:"1,080円",sal:"サルサ・クリオージャ（赤玉ねぎ）",sau:"アヒ・アマリージョソース",img:"https://dx-taro.com/kushiyaki/assets/img/skewer-anticucho.jpg?v=20261223",pos:"center"},
  {c:"フィリピン",n:"バーベキュー串",d:"甘い醤油ダレに漬けた豚串。炭火で焦がしたタレの香りが食欲をそそります。",p:"880円",sal:"アチャラ（青パパイヤの酢漬け）",sau:"スカ（酢・にんにく・唐辛子）",img:"https://dx-taro.com/kushiyaki/assets/img/skewer-pinoybbq.jpg?v=20261223",pos:"center"}];
 document.getElementById('lineup').innerHTML=LINEUP.map(x=>
- '<article class="lcard rv"><div class="ph"><img loading="lazy" decoding="async" src="'+x.img+'" alt="'+x.c+'の'+x.n+'" style="object-position:'+x.pos+'"></div><div class="body"><div class="country">'+x.c+'</div><h3>'+x.n+'</h3><p>'+x.d+'</p><div class="pair"><div><span>サラダ</span><b>'+x.sal+'</b></div><div><span>ソース</span><b>'+x.sau+'</b></div></div><div class="price">'+x.p+' <small>2本セット・サラダ付き・税込</small></div></div></article>').join('');
+ '<article class="lcard rv"><div class="ph"><img loading="lazy" decoding="async" src="'+x.img+'" alt="'+(document.querySelector('.kick')?document.querySelector('.kick').textContent.replace(/の串焼き専門店$/,''):'')+'で楽しめる'+x.n+'" style="object-position:'+x.pos+'"></div><div class="body"><div class="country">'+x.c+'</div><h3>'+x.n+'</h3><p>'+x.d+'</p><div class="pair"><div><span>サラダ</span><b>'+x.sal+'</b></div><div><span>ソース</span><b>'+x.sau+'</b></div></div><div class="price">'+x.p+' <small>2本セット・サラダ付き・税込</small></div></div></article>').join('');
 document.querySelectorAll('#lineup .rv').forEach(el=>io.observe(el));
 // wrap chooser
 const combo=document.getElementById('combo');
