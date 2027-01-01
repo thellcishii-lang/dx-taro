@@ -631,9 +631,6 @@ def main():
         for i, r in enumerate(prows):
             neighbors = seo_common.neighbor_rows(r, 6) or [prows[(i + k) % len(prows)] for k in (1, 2, 3, 4, 5, 6) if len(prows) > 1]
             page = future_common.apply_future(seo_common.enhance_store(store_page(r, neighbors), "maruhachi", r), "maruhachi")
-            if r["jis_code"] in seo_common.EXCLUDE_CODES:
-                urls.append(f"{SITE}/maruhachi/{r['slug']}/")
-                continue
             path = os.path.join(OUT, r["slug"], "index.html")
             os.makedirs(os.path.dirname(path), exist_ok=True)
             with open(path, "w", encoding="utf-8") as f:
